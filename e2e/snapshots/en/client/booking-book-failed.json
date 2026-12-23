@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Book a session\n\nCouldn’t load your trainer’s open times.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- alert:\n  - text:  Couldn’t load your trainer’s open times.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Book a session\n\nCouldn’t load your trainer’s open times.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- alert:\n  - text:  Couldn’t load your trainer’s open times.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Book a session\n\nCouldn’t load your trainer’s open times.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- alert:\n  - text:  Couldn’t load your trainer’s open times.\n  - button \"Try again\""
+  }
+}

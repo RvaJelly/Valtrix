@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Workout\n\nNo workout in progress\nStart one from your plan.\nGo to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  No workout in progress Start one from your plan.\n- button \"Go to your plan\""
+  },
+  "390": {
+    "text": "Workout\n\nNo workout in progress\nStart one from your plan.\nGo to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  No workout in progress Start one from your plan.\n- button \"Go to your plan\""
+  },
+  "1280": {
+    "text": "Workout\n\nNo workout in progress\nStart one from your plan.\nGo to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  No workout in progress Start one from your plan.\n- button \"Go to your plan\""
+  }
+}

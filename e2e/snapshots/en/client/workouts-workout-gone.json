@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nWorkout unavailable\nThis workout is no longer in your plan.\nBack to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000fff\n- heading [level=1]\n- text:  Workout unavailable This workout is no longer in your plan.\n- button \"Back to your plan\""
+  },
+  "390": {
+    "text": "\nWorkout unavailable\nThis workout is no longer in your plan.\nBack to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000fff\n- heading [level=1]\n- text:  Workout unavailable This workout is no longer in your plan.\n- button \"Back to your plan\""
+  },
+  "1280": {
+    "text": "\nWorkout unavailable\nThis workout is no longer in your plan.\nBack to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000fff\n- heading [level=1]\n- text:  Workout unavailable This workout is no longer in your plan.\n- button \"Back to your plan\""
+  }
+}

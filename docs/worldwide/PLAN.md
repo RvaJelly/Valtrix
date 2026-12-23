@@ -2228,6 +2228,20 @@ least both apps' `npm run i18n`, `npx tsc --noEmit`, `npx expo lint`, `npm test`
 Starts after Train 3 has merged and `node scripts/worldwide-gate.mjs --train --strict` passes. Nothing is translated
 before this train ends. Four waves, each merged by the conductor before the next starts.
 
+Before its waves, from Train 3's merge step (the conductor, or one M package from Train 4's base; the core is the
+conductor's, as M2c says):
+
+- **A time-range argument in the format core.** M3b's four messages take their times as `{from, time, short}–{to,
+  time, short}` (`client.home.next.spoken`, `client.home.waiting.when`, `client.workouts.plan.request.title` and
+  `.spoken`), so on a 12-hour clock a waiting row reads "10:00 am–11:00 am" where the session rows under it keep
+  `timeRange()`'s CLDR interval "10:00 – 11:00 am", and in `ar-XB` the bare times follow the right-to-left line while
+  the session rows' range runs left to right (M3b's report 4, items 1 and 2). One argument that formats a range from two
+  instants (CLDR's interval, `fmt().timeRange` behind a message argument) brings the interval back into the four
+  messages and settles the direction; `m3b.json` then gains the entries for the English that changes back.
+- **The coach's year tests.** Coach `(tabs)/calendar.tsx:193` and `lib/paid.ts:116` compare years on the device's
+  clock; M3b's `sameYear()` (the identical `lib/format.ts` of both apps) is there to use (M3b's report 4, item 5;
+  TRAINS.md Train 3 Follow-ups).
+
 ### Wave 4.0: FZ-g
 
 #### FZ-g. The English glossary

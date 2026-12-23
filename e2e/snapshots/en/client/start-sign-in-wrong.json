@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "WELCOME BACK\nSign in to your Voltrix account.\nEmail\nPassword\n\n\nThat email and password don’t match.\nForgot password?\nSign in\n⁨New here?⁩ ⁨Create an account⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- heading \"Welcome back\" [level=1]\n- text: Sign in to your Voltrix account. Email\n- textbox \"Email\":\n  - /placeholder: you@example.com\n  - text: sipho@example.com\n- text: Password\n- textbox \"Password\": not my password\n- button \"Show password\": \n- alert:  That email and password don’t match.\n- button \"Forgot password?\"\n- button \"Sign in\"\n- button \"⁨New here?⁩ ⁨Create an account⁩\""
+  },
+  "390": {
+    "text": "WELCOME BACK\nSign in to your Voltrix account.\nEmail\nPassword\n\n\nThat email and password don’t match.\nForgot password?\nSign in\n⁨New here?⁩ ⁨Create an account⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- heading \"Welcome back\" [level=1]\n- text: Sign in to your Voltrix account. Email\n- textbox \"Email\":\n  - /placeholder: you@example.com\n  - text: sipho@example.com\n- text: Password\n- textbox \"Password\": not my password\n- button \"Show password\": \n- alert:  That email and password don’t match.\n- button \"Forgot password?\"\n- button \"Sign in\"\n- button \"⁨New here?⁩ ⁨Create an account⁩\""
+  },
+  "1280": {
+    "text": "WELCOME BACK\nSign in to your Voltrix account.\nEmail\nPassword\n\n\nThat email and password don’t match.\nForgot password?\nSign in\n⁨New here?⁩ ⁨Create an account⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- heading \"Welcome back\" [level=1]\n- text: Sign in to your Voltrix account. Email\n- textbox \"Email\":\n  - /placeholder: you@example.com\n  - text: sipho@example.com\n- text: Password\n- textbox \"Password\": not my password\n- button \"Show password\": \n- alert:  That email and password don’t match.\n- button \"Forgot password?\"\n- button \"Sign in\"\n- button \"⁨New here?⁩ ⁨Create an account⁩\""
+  }
+}

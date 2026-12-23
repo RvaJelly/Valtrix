@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CORE FINISHER\nTM\nFrom ⁨Thandi Mokoena⁩ · Any day, once a week\n1 EXERCISE\n1\nHollow hold\nCore · Bodyweight\n3 × ⁨20 s⁩ · ⁨2:30 min⁩ rest\n\nStart workout\nJust tick it off",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000402\n- heading [level=1]\n- heading \"Core finisher\" [level=1]\n- text: TM From ⁨Thandi Mokoena⁩ · Any day, once a week\n- heading \"1 exercise\" [level=1]\n- text: 1 Hollow hold Core · Bodyweight 3 × ⁨20 s⁩ · ⁨2:30 min⁩ rest\n- button \"Start ⁨Core finisher⁩\":  Start workout\n- button \"Just tick it off\""
+  },
+  "390": {
+    "text": "CORE FINISHER\nTM\nFrom ⁨Thandi Mokoena⁩ · Any day, once a week\n1 EXERCISE\n1\nHollow hold\nCore · Bodyweight\n3 × ⁨20 s⁩ · ⁨2:30 min⁩ rest\n\nStart workout\nJust tick it off",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000402\n- heading [level=1]\n- heading \"Core finisher\" [level=1]\n- text: TM From ⁨Thandi Mokoena⁩ · Any day, once a week\n- heading \"1 exercise\" [level=1]\n- text: 1 Hollow hold Core · Bodyweight 3 × ⁨20 s⁩ · ⁨2:30 min⁩ rest\n- button \"Start ⁨Core finisher⁩\":  Start workout\n- button \"Just tick it off\""
+  },
+  "1280": {
+    "text": "CORE FINISHER\nTM\nFrom ⁨Thandi Mokoena⁩ · Any day, once a week\n1 EXERCISE\n1\nHollow hold\nCore · Bodyweight\n3 × ⁨20 s⁩ · ⁨2:30 min⁩ rest\n\nStart workout\nJust tick it off",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000402\n- heading [level=1]\n- heading \"Core finisher\" [level=1]\n- text: TM From ⁨Thandi Mokoena⁩ · Any day, once a week\n- heading \"1 exercise\" [level=1]\n- text: 1 Hollow hold Core · Bodyweight 3 × ⁨20 s⁩ · ⁨2:30 min⁩ rest\n- button \"Start ⁨Core finisher⁩\":  Start workout\n- button \"Just tick it off\""
+  }
+}

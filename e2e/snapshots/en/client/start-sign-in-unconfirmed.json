@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "WELCOME BACK\nSign in to your Voltrix account.\nEmail\nPassword\n\nForgot password?\n\nConfirm your email first. We’ll send you a code to do it.\nSend a code\nSign in\n⁨New here?⁩ ⁨Create an account⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- heading \"Welcome back\" [level=1]\n- text: Sign in to your Voltrix account. Email\n- textbox \"Email\":\n  - /placeholder: you@example.com\n  - text: mbali@example.com\n- text: Password\n- textbox \"Password\": password\n- button \"Show password\": \n- button \"Forgot password?\"\n- alert:\n  - text:  Confirm your email first. We’ll send you a code to do it.\n  - button \"Send a code\"\n- button \"Sign in\"\n- button \"⁨New here?⁩ ⁨Create an account⁩\""
+  },
+  "390": {
+    "text": "WELCOME BACK\nSign in to your Voltrix account.\nEmail\nPassword\n\nForgot password?\n\nConfirm your email first. We’ll send you a code to do it.\nSend a code\nSign in\n⁨New here?⁩ ⁨Create an account⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- heading \"Welcome back\" [level=1]\n- text: Sign in to your Voltrix account. Email\n- textbox \"Email\":\n  - /placeholder: you@example.com\n  - text: mbali@example.com\n- text: Password\n- textbox \"Password\": password\n- button \"Show password\": \n- button \"Forgot password?\"\n- alert:\n  - text:  Confirm your email first. We’ll send you a code to do it.\n  - button \"Send a code\"\n- button \"Sign in\"\n- button \"⁨New here?⁩ ⁨Create an account⁩\""
+  },
+  "1280": {
+    "text": "WELCOME BACK\nSign in to your Voltrix account.\nEmail\nPassword\n\nForgot password?\n\nConfirm your email first. We’ll send you a code to do it.\nSend a code\nSign in\n⁨New here?⁩ ⁨Create an account⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- heading \"Welcome back\" [level=1]\n- text: Sign in to your Voltrix account. Email\n- textbox \"Email\":\n  - /placeholder: you@example.com\n  - text: mbali@example.com\n- text: Password\n- textbox \"Password\": password\n- button \"Show password\": \n- button \"Forgot password?\"\n- alert:\n  - text:  Confirm your email first. We’ll send you a code to do it.\n  - button \"Send a code\"\n- button \"Sign in\"\n- button \"⁨New here?⁩ ⁨Create an account⁩\""
+  }
+}

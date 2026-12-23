@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Weekly check-in\n\nCouldn’t load your check-ins. Check your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Weekly check-in\" [level=1]\n- alert:\n  - text:  Couldn’t load your check-ins. Check your connection and try again.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Weekly check-in\n\nCouldn’t load your check-ins. Check your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Weekly check-in\" [level=1]\n- alert:\n  - text:  Couldn’t load your check-ins. Check your connection and try again.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Weekly check-in\n\nCouldn’t load your check-ins. Check your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Weekly check-in\" [level=1]\n- alert:\n  - text:  Couldn’t load your check-ins. Check your connection and try again.\n  - button \"Try again\""
+  }
+}

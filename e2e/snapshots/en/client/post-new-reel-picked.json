@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "New reel\n⁨Caption⁩ (optional)\nShare reel\nChoose another",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text: ⁨Caption⁩ (optional)\n- textbox \"Caption\":\n  - /placeholder: Say something about your video\n- button \"Share reel\"\n- button \"Choose another\""
+  },
+  "390": {
+    "text": "New reel\n⁨Caption⁩ (optional)\nShare reel\nChoose another",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text: ⁨Caption⁩ (optional)\n- textbox \"Caption\":\n  - /placeholder: Say something about your video\n- button \"Share reel\"\n- button \"Choose another\""
+  },
+  "1280": {
+    "text": "New reel\n⁨Caption⁩ (optional)\nShare reel\nChoose another",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text: ⁨Caption⁩ (optional)\n- textbox \"Caption\":\n  - /placeholder: Say something about your video\n- button \"Share reel\"\n- button \"Choose another\""
+  }
+}

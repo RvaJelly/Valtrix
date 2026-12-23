@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Profile\nChange photo\nRemove\nYour photo shows on your stories and reels.\nYour name\nSave name",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Profile\" [level=1]\n- img \"Photo of ⁨Sipho Ndlovu⁩\"\n- button \"Change photo\"\n- button \"Remove\"\n- text: Your photo shows on your stories and reels. Your name\n- textbox \"Your name\": Sipho Ndlovu\n- button \"Save name\" [disabled]"
+  },
+  "390": {
+    "text": "Profile\nChange photo\nRemove\nYour photo shows on your stories and reels.\nYour name\nSave name",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Profile\" [level=1]\n- img \"Photo of ⁨Sipho Ndlovu⁩\"\n- button \"Change photo\"\n- button \"Remove\"\n- text: Your photo shows on your stories and reels. Your name\n- textbox \"Your name\": Sipho Ndlovu\n- button \"Save name\" [disabled]"
+  },
+  "1280": {
+    "text": "Profile\nChange photo\nRemove\nYour photo shows on your stories and reels.\nYour name\nSave name",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Profile\" [level=1]\n- img \"Photo of ⁨Sipho Ndlovu⁩\"\n- button \"Change photo\"\n- button \"Remove\"\n- text: Your photo shows on your stories and reels. Your name\n- textbox \"Your name\": Sipho Ndlovu\n- button \"Save name\" [disabled]"
+  }
+}

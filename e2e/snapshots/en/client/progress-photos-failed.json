@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Progress photos\n\nCouldn’t load your photos. Check your connection and try again.\nTry again\nOnly you and your trainers can see these.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Progress photos\" [level=1]\n- alert:\n  - text:  Couldn’t load your photos. Check your connection and try again.\n  - button \"Try again\"\n- text: Only you and your trainers can see these."
+  },
+  "390": {
+    "text": "Progress photos\n\nCouldn’t load your photos. Check your connection and try again.\nTry again\nOnly you and your trainers can see these.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Progress photos\" [level=1]\n- alert:\n  - text:  Couldn’t load your photos. Check your connection and try again.\n  - button \"Try again\"\n- text: Only you and your trainers can see these."
+  },
+  "1280": {
+    "text": "Progress photos\n\nCouldn’t load your photos. Check your connection and try again.\nTry again\nOnly you and your trainers can see these.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Progress photos\" [level=1]\n- alert:\n  - text:  Couldn’t load your photos. Check your connection and try again.\n  - button \"Try again\"\n- text: Only you and your trainers can see these."
+  }
+}

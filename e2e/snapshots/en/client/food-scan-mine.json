@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nType a barcode\nNo camera here. Type the number under the barcode instead.\nBarcode number\nLook it up\n\nProtein bar\nGym Fuel\n1 serving (⁨60 g⁩): 210 kcal · Protein ⁨20 g⁩ · Carbs ⁨22 g⁩ · Fat ⁨6 g⁩\nHOW MUCH?\n\nserving\n\n210 kcal\n20 g\nProtein\n22 g\nCarbs\n6 g\nFat\nAdd to Lunch\nCancel\nOne of your own foods",
+    "dialogs": [],
+    "aria": "- button \"Close\": \n- text: Type a barcode No camera here. Type the number under the barcode instead. Barcode number\n- textbox \"Barcode number\":\n  - /placeholder: For example ⁦6001234567890⁩\n  - text: \"6009876500017\"\n- button \"Look it up\" [disabled]:\n  - text: Look it up\n  - progressbar:\n    - img\n- dialog:\n  - button \"Close\"\n  - text: \" Protein bar Gym Fuel 1 serving (⁨60 g⁩): 210 kcal · Protein ⁨20 g⁩ · Carbs ⁨22 g⁩ · Fat ⁨6 g⁩ How much?\"\n  - button \"Less\": \n  - textbox \"Amount\": \"1\"\n  - text: serving\n  - button \"More\": \n  - text: 210 kcal 20 g Protein 22 g Carbs 6 g Fat\n  - button \"Add to Lunch\"\n  - button \"Cancel\"\n  - text: One of your own foods"
+  },
+  "390": {
+    "text": "\nType a barcode\nNo camera here. Type the number under the barcode instead.\nBarcode number\nLook it up\n\nProtein bar\nGym Fuel\n1 serving (⁨60 g⁩): 210 kcal · Protein ⁨20 g⁩ · Carbs ⁨22 g⁩ · Fat ⁨6 g⁩\nHOW MUCH?\n\nserving\n\n210 kcal\n20 g\nProtein\n22 g\nCarbs\n6 g\nFat\nAdd to Lunch\nCancel\nOne of your own foods",
+    "dialogs": [],
+    "aria": "- button \"Close\": \n- text: Type a barcode No camera here. Type the number under the barcode instead. Barcode number\n- textbox \"Barcode number\":\n  - /placeholder: For example ⁦6001234567890⁩\n  - text: \"6009876500017\"\n- button \"Look it up\" [disabled]:\n  - text: Look it up\n  - progressbar:\n    - img\n- dialog:\n  - button \"Close\"\n  - text: \" Protein bar Gym Fuel 1 serving (⁨60 g⁩): 210 kcal · Protein ⁨20 g⁩ · Carbs ⁨22 g⁩ · Fat ⁨6 g⁩ How much?\"\n  - button \"Less\": \n  - textbox \"Amount\": \"1\"\n  - text: serving\n  - button \"More\": \n  - text: 210 kcal 20 g Protein 22 g Carbs 6 g Fat\n  - button \"Add to Lunch\"\n  - button \"Cancel\"\n  - text: One of your own foods"
+  },
+  "1280": {
+    "text": "\nType a barcode\nNo camera here. Type the number under the barcode instead.\nBarcode number\nLook it up\n\nProtein bar\nGym Fuel\n1 serving (⁨60 g⁩): 210 kcal · Protein ⁨20 g⁩ · Carbs ⁨22 g⁩ · Fat ⁨6 g⁩\nHOW MUCH?\n\nserving\n\n210 kcal\n20 g\nProtein\n22 g\nCarbs\n6 g\nFat\nAdd to Lunch\nCancel\nOne of your own foods",
+    "dialogs": [],
+    "aria": "- button \"Close\": \n- text: Type a barcode No camera here. Type the number under the barcode instead. Barcode number\n- textbox \"Barcode number\":\n  - /placeholder: For example ⁦6001234567890⁩\n  - text: \"6009876500017\"\n- button \"Look it up\" [disabled]:\n  - text: Look it up\n  - progressbar:\n    - img\n- dialog:\n  - button \"Close\"\n  - text: \" Protein bar Gym Fuel 1 serving (⁨60 g⁩): 210 kcal · Protein ⁨20 g⁩ · Carbs ⁨22 g⁩ · Fat ⁨6 g⁩ How much?\"\n  - button \"Less\": \n  - textbox \"Amount\": \"1\"\n  - text: serving\n  - button \"More\": \n  - text: 210 kcal 20 g Protein 22 g Carbs 6 g Fat\n  - button \"Add to Lunch\"\n  - button \"Cancel\"\n  - text: One of your own foods"
+  }
+}

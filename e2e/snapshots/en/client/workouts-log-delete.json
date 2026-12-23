@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "Workout\nUPPER BODY PUSH\nFri 13 Nov · ⁨17:00–18:05⁩ · ⁨1 h 5 min⁩\nYOUR NOTE\nShoulder felt fine. The last set was hard.\nNEW BESTS\n\nDumbbell bench press\nHeaviest: ⁨16 kg⁩ × 8 (was ⁨15 kg⁩)\n\nPush-up\nMost reps: 15 (was 12)\nSETS\nDumbbell bench press\nNew best\n1\n⁨15 kg⁩ × 10\n2\n⁨16 kg⁩ × 8\nPush-up\nNew best\n1\n15 reps\n2\n1 rep\nSide plank\nSet 1 ✓\nDelete workout",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this workout?\n\nIt’s removed from your history and personal bests. The tick on your plan stays; untick it there if you want."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000501\n- heading \"Workout\" [level=1]\n- heading \"Upper body push\" [level=1]\n- text: Fri 13 Nov · ⁨17:00–18:05⁩ · ⁨1 h 5 min⁩ Your note Shoulder felt fine. The last set was hard.\n- heading \"New bests\" [level=1]\n- text: \" Dumbbell bench press Heaviest: ⁨16 kg⁩ × 8 (was ⁨15 kg⁩)  Push-up Most reps: 15 (was 12)\"\n- heading \"Sets\" [level=1]\n- text: Dumbbell bench press New best 1 ⁨15 kg⁩ × 10 2 ⁨16 kg⁩ × 8 Push-up New best 1 15 reps 2 1 rep Side plank Set 1 ✓\n- button \"Delete workout\""
+  },
+  "390": {
+    "text": "Workout\nUPPER BODY PUSH\nFri 13 Nov · ⁨17:00–18:05⁩ · ⁨1 h 5 min⁩\nYOUR NOTE\nShoulder felt fine. The last set was hard.\nNEW BESTS\n\nDumbbell bench press\nHeaviest: ⁨16 kg⁩ × 8 (was ⁨15 kg⁩)\n\nPush-up\nMost reps: 15 (was 12)\nSETS\nDumbbell bench press\nNew best\n1\n⁨15 kg⁩ × 10\n2\n⁨16 kg⁩ × 8\nPush-up\nNew best\n1\n15 reps\n2\n1 rep\nSide plank\nSet 1 ✓\nDelete workout",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this workout?\n\nIt’s removed from your history and personal bests. The tick on your plan stays; untick it there if you want."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000501\n- heading \"Workout\" [level=1]\n- heading \"Upper body push\" [level=1]\n- text: Fri 13 Nov · ⁨17:00–18:05⁩ · ⁨1 h 5 min⁩ Your note Shoulder felt fine. The last set was hard.\n- heading \"New bests\" [level=1]\n- text: \" Dumbbell bench press Heaviest: ⁨16 kg⁩ × 8 (was ⁨15 kg⁩)  Push-up Most reps: 15 (was 12)\"\n- heading \"Sets\" [level=1]\n- text: Dumbbell bench press New best 1 ⁨15 kg⁩ × 10 2 ⁨16 kg⁩ × 8 Push-up New best 1 15 reps 2 1 rep Side plank Set 1 ✓\n- button \"Delete workout\""
+  },
+  "1280": {
+    "text": "Workout\nUPPER BODY PUSH\nFri 13 Nov · ⁨17:00–18:05⁩ · ⁨1 h 5 min⁩\nYOUR NOTE\nShoulder felt fine. The last set was hard.\nNEW BESTS\n\nDumbbell bench press\nHeaviest: ⁨16 kg⁩ × 8 (was ⁨15 kg⁩)\n\nPush-up\nMost reps: 15 (was 12)\nSETS\nDumbbell bench press\nNew best\n1\n⁨15 kg⁩ × 10\n2\n⁨16 kg⁩ × 8\nPush-up\nNew best\n1\n15 reps\n2\n1 rep\nSide plank\nSet 1 ✓\nDelete workout",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this workout?\n\nIt’s removed from your history and personal bests. The tick on your plan stays; untick it there if you want."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000501\n- heading \"Workout\" [level=1]\n- heading \"Upper body push\" [level=1]\n- text: Fri 13 Nov · ⁨17:00–18:05⁩ · ⁨1 h 5 min⁩ Your note Shoulder felt fine. The last set was hard.\n- heading \"New bests\" [level=1]\n- text: \" Dumbbell bench press Heaviest: ⁨16 kg⁩ × 8 (was ⁨15 kg⁩)  Push-up Most reps: 15 (was 12)\"\n- heading \"Sets\" [level=1]\n- text: Dumbbell bench press New best 1 ⁨15 kg⁩ × 10 2 ⁨16 kg⁩ × 8 Push-up New best 1 15 reps 2 1 rep Side plank Set 1 ✓\n- button \"Delete workout\""
+  }
+}

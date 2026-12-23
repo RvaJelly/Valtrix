@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "History\nWorkouts\nPersonal bests\n\nCouldn’t load your workouts. Check your connection and try again.\nTry again\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- alert:\n  - text:  Couldn’t load your workouts. Check your connection and try again.\n  - button \"Try again\"\n- text: Your trainers can see this."
+  },
+  "390": {
+    "text": "History\nWorkouts\nPersonal bests\n\nCouldn’t load your workouts. Check your connection and try again.\nTry again\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- alert:\n  - text:  Couldn’t load your workouts. Check your connection and try again.\n  - button \"Try again\"\n- text: Your trainers can see this."
+  },
+  "1280": {
+    "text": "History\nWorkouts\nPersonal bests\n\nCouldn’t load your workouts. Check your connection and try again.\nTry again\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- alert:\n  - text:  Couldn’t load your workouts. Check your connection and try again.\n  - button \"Try again\"\n- text: Your trainers can see this."
+  }
+}

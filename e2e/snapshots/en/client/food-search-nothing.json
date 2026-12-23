@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Search foods\n\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nNothing found for “⁨xyzzy⁩”\nTry other words, scan the barcode, or enter it yourself.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n  - text: xyzzy\n- button \"Clear search\": \n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- text:  Nothing found for “⁨xyzzy⁩” Try other words, scan the barcode, or enter it yourself."
+  },
+  "390": {
+    "text": "Search foods\n\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nNothing found for “⁨xyzzy⁩”\nTry other words, scan the barcode, or enter it yourself.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n  - text: xyzzy\n- button \"Clear search\": \n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- text:  Nothing found for “⁨xyzzy⁩” Try other words, scan the barcode, or enter it yourself."
+  },
+  "1280": {
+    "text": "Search foods\n\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nNothing found for “⁨xyzzy⁩”\nTry other words, scan the barcode, or enter it yourself.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n  - text: xyzzy\n- button \"Clear search\": \n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- text:  Nothing found for “⁨xyzzy⁩” Try other words, scan the barcode, or enter it yourself."
+  }
+}

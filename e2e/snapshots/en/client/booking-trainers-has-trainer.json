@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Trainers\n\nYou have a trainer\nYou train with ⁨Thandi⁩. To find someone new, leave ⁨Thandi⁩ in Settings first.\nOpen Settings",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text:  You have a trainer You train with ⁨Thandi⁩. To find someone new, leave ⁨Thandi⁩ in Settings first.\n- button \"Open Settings\""
+  },
+  "390": {
+    "text": "Trainers\n\nYou have a trainer\nYou train with ⁨Thandi⁩. To find someone new, leave ⁨Thandi⁩ in Settings first.\nOpen Settings",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text:  You have a trainer You train with ⁨Thandi⁩. To find someone new, leave ⁨Thandi⁩ in Settings first.\n- button \"Open Settings\""
+  },
+  "1280": {
+    "text": "Trainers\n\nYou have a trainer\nYou train with ⁨Thandi⁩. To find someone new, leave ⁨Thandi⁩ in Settings first.\nOpen Settings",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text:  You have a trainer You train with ⁨Thandi⁩. To find someone new, leave ⁨Thandi⁩ in Settings first.\n- button \"Open Settings\""
+  }
+}

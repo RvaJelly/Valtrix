@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Workout\n\nNot in your plan any more\nYour trainer has taken this workout out of your plan.\nGo to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  Not in your plan any more Your trainer has taken this workout out of your plan.\n- button \"Go to your plan\""
+  },
+  "390": {
+    "text": "Workout\n\nNot in your plan any more\nYour trainer has taken this workout out of your plan.\nGo to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  Not in your plan any more Your trainer has taken this workout out of your plan.\n- button \"Go to your plan\""
+  },
+  "1280": {
+    "text": "Workout\n\nNot in your plan any more\nYour trainer has taken this workout out of your plan.\nGo to your plan",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  Not in your plan any more Your trainer has taken this workout out of your plan.\n- button \"Go to your plan\""
+  }
+}

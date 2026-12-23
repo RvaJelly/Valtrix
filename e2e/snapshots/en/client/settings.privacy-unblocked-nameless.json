@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Privacy and blocked people\nYOUR TRAINERS SEE\nYour food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.\nBLOCKED PEOPLE\nMD\nMusa Dube\nUnblock\n\nPrivacy Policy\nHow Voltrix uses your information\n\nVoltrix member unblocked",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy and blocked people\" [level=1]\n- heading \"Your trainers see\" [level=1]\n- text: Your food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.\n- heading \"Blocked people\" [level=1]\n- text: MD Musa Dube\n- button \"Unblock ⁨Musa Dube⁩\": Unblock\n- button \" Privacy Policy How Voltrix uses your information \"\n- text: Voltrix member unblocked"
+  },
+  "390": {
+    "text": "Privacy and blocked people\nYOUR TRAINERS SEE\nYour food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.\nBLOCKED PEOPLE\nMD\nMusa Dube\nUnblock\n\nPrivacy Policy\nHow Voltrix uses your information\n\nVoltrix member unblocked",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy and blocked people\" [level=1]\n- heading \"Your trainers see\" [level=1]\n- text: Your food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.\n- heading \"Blocked people\" [level=1]\n- text: MD Musa Dube\n- button \"Unblock ⁨Musa Dube⁩\": Unblock\n- button \" Privacy Policy How Voltrix uses your information \"\n- text: Voltrix member unblocked"
+  },
+  "1280": {
+    "text": "Privacy and blocked people\nYOUR TRAINERS SEE\nYour food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.\nBLOCKED PEOPLE\nMD\nMusa Dube\nUnblock\n\nPrivacy Policy\nHow Voltrix uses your information\n\nVoltrix member unblocked",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy and blocked people\" [level=1]\n- heading \"Your trainers see\" [level=1]\n- text: Your food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.\n- heading \"Blocked people\" [level=1]\n- text: MD Musa Dube\n- button \"Unblock ⁨Musa Dube⁩\": Unblock\n- button \" Privacy Policy How Voltrix uses your information \"\n- text: Voltrix member unblocked"
+  }
+}

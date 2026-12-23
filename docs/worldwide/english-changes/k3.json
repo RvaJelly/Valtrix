@@ -2345,8 +2345,9 @@
     "key": "",
     "before": "Reminders ⁨30 min⁩ before sessions",
     "after": "Reminders ⁨30 min⁩ before sessions",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -2354,8 +2355,9 @@
     "key": "",
     "before": "Reminders ⁨30 min⁩ before sessions",
     "after": "Reminders ⁨30 min⁩ before sessions",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -2381,8 +2383,9 @@
     "key": "",
     "before": "Reminders ⁨30 min⁩ before sessions",
     "after": "Reminders ⁨30 min⁩ before sessions",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -2390,8 +2393,9 @@
     "key": "",
     "before": "Reminders ⁨30 min⁩ before sessions",
     "after": "Reminders ⁨30 min⁩ before sessions",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -2426,8 +2430,9 @@
     "key": "",
     "before": "Reminders ⁨30 min⁩ before sessions",
     "after": "Reminders ⁨30 min⁩ before sessions",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -5882,8 +5887,9 @@
     "key": "",
     "before": "Reminders ⁨30 min⁩ before sessions",
     "after": "Reminders ⁨30 min⁩ before sessions",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -5972,8 +5978,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -5990,8 +5997,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6008,8 +6016,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6026,8 +6035,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6044,8 +6054,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6062,8 +6073,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6080,8 +6092,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6098,8 +6111,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6116,8 +6130,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6134,8 +6149,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6170,8 +6186,9 @@
     "key": "",
     "before": "Reminders ⁨30 min⁩ before sessions",
     "after": "Reminders ⁨30 min⁩ before sessions",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",
@@ -6188,8 +6205,9 @@
     "key": "",
     "before": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
     "after": "A notification 30 min before every booked session. On a computer, only while Voltrix is open.",
-    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too.",
-    "kind": "change"
+    "why": "The same words; only an invisible space differs: a length or a date now comes from the format core and CLDR (\"45 min\", \"30 min\" with a no-break space, design-worldwide 4.4), where the code joined it with a plain space, or the other way round. The marks of design-worldwide 1.7 are added too. Whole lines only (`lines`), set by the conductor at pass 2 of the merge step: the accessibility tree writes a no-break space as a space, so the entry must not touch its lines.",
+    "kind": "change",
+    "lines": true
   },
   {
     "app": "client",

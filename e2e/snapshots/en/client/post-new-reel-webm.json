@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "New reel\n\nReels are videos up to 60 seconds and 50 MB. Everyone on Voltrix can watch them.\n\nChoose a file\n\nPlease use an MP4 or MOV video, so it plays on every phone.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text:  Reels are videos up to 60 seconds and 50 MB. Everyone on Voltrix can watch them.\n- button \" Choose a file\"\n- alert:  Please use an MP4 or MOV video, so it plays on every phone."
+  },
+  "390": {
+    "text": "New reel\n\nReels are videos up to 60 seconds and 50 MB. Everyone on Voltrix can watch them.\n\nChoose a file\n\nPlease use an MP4 or MOV video, so it plays on every phone.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text:  Reels are videos up to 60 seconds and 50 MB. Everyone on Voltrix can watch them.\n- button \" Choose a file\"\n- alert:  Please use an MP4 or MOV video, so it plays on every phone."
+  },
+  "1280": {
+    "text": "New reel\n\nReels are videos up to 60 seconds and 50 MB. Everyone on Voltrix can watch them.\n\nChoose a file\n\nPlease use an MP4 or MOV video, so it plays on every phone.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text:  Reels are videos up to 60 seconds and 50 MB. Everyone on Voltrix can watch them.\n- button \" Choose a file\"\n- alert:  Please use an MP4 or MOV video, so it plays on every phone."
+  }
+}

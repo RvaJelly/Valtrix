@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Workout\n\nCouldn’t load this workout\nCheck your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000501\n- heading \"Workout\" [level=1]\n- text:  Couldn’t load this workout Check your connection and try again.\n- button \"Try again\""
+  },
+  "390": {
+    "text": "Workout\n\nCouldn’t load this workout\nCheck your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000501\n- heading \"Workout\" [level=1]\n- text:  Couldn’t load this workout Check your connection and try again.\n- button \"Try again\""
+  },
+  "1280": {
+    "text": "Workout\n\nCouldn’t load this workout\nCheck your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c1a30000-0000-4000-8000-000000000501\n- heading \"Workout\" [level=1]\n- text:  Couldn’t load this workout Check your connection and try again.\n- button \"Try again\""
+  }
+}

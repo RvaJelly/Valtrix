@@ -502,5 +502,23 @@
     "after": "07:00–07:45",
     "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
     "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b). Added by the conductor at pass 2 of the merge step: M3a keeps Sipho's requests on the no-name Plan states (m3a.json adds the waiting row there with its base's spoken times), and M3b's base had no row on these two screens, so M3b listed none; the merged branch draws M3a's row with M3b's spoken line.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b). Added by the conductor at pass 2 of the merge step: M3a keeps Sipho's requests on the no-name Plan states (m3a.json adds the waiting row there with its base's spoken times), and M3b's base had no row on these two screens, so M3b listed none; the merged branch draws M3a's row with M3b's spoken line.",
+    "kind": "change"
   }
 ]

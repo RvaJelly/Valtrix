@@ -772,5 +772,104 @@
     "after": "Story from ⁨Lerato Dlamini⁩",
     "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
     "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, settings-notifications), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-ask",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-blocked",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-failed",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-later",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-on",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-from",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-to",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-unavailable",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The entry above, on the visible text of the merged train: by the time K5's entries apply, K3's entry has already put CLDR's no-break space into “30 min” (k3.json, this screen), so the isolation marks go around “30 min” there; the accessibility tree writes the no-break space as a space, which the entry above still matches. Added by the conductor at pass 2 of the merge step (TRAINS.md, Train 3, Merge step).",
+    "kind": "assembled"
   }
 ]

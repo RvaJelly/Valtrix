@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "PLAN\nWorkouts\nSessions\n\nCould not load everything. Check your internet connection.\nTry again\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\n\nNothing booked\nYour booked sessions show here.\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- alert:\n  - text:  Could not load everything. Check your internet connection.\n  - button \"Try again\"\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Your booked sessions show here.\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "PLAN\nWorkouts\nSessions\n\nCould not load everything. Check your internet connection.\nTry again\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\n\nNothing booked\nYour booked sessions show here.\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- alert:\n  - text:  Could not load everything. Check your internet connection.\n  - button \"Try again\"\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Your booked sessions show here.\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\n\nCould not load everything. Check your internet connection.\nTry again\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\n\nNothing booked\nYour booked sessions show here.",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- alert:\n  - text:  Could not load everything. Check your internet connection.\n  - button \"Try again\"\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Your booked sessions show here."
+  }
+}

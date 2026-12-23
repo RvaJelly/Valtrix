@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHATS\n\nNo chats yet\nOnce you accept your trainer’s invite, you can message and call them here.\nFind a trainer\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- text:  No chats yet Once you accept your trainer’s invite, you can message and call them here.\n- button \"Find a trainer\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "CHATS\n\nNo chats yet\nOnce you accept your trainer’s invite, you can message and call them here.\nFind a trainer\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- text:  No chats yet Once you accept your trainer’s invite, you can message and call them here.\n- button \"Find a trainer\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nCHATS\n\nNo chats yet\nOnce you accept your trainer’s invite, you can message and call them here.\nFind a trainer",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text:  No chats yet Once you accept your trainer’s invite, you can message and call them here.\n- button \"Find a trainer\""
+  }
+}

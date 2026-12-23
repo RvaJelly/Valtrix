@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "TM\nTHANDI MOKOENA\nThandi Fitness\nArchived you\n\n⁨Thandi⁩ archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.\n\nView profile\n\n\nLeave ⁨Thandi⁩\nYou can join again if ⁨Thandi⁩ sends you a new invite.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- text: TM Thandi Mokoena Thandi Fitness Archived you  ⁨Thandi⁩ archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.\n- button \" View profile \"\n- button \"Leave ⁨Thandi Mokoena⁩\":  Leave ⁨Thandi⁩\n- text: You can join again if ⁨Thandi⁩ sends you a new invite."
+  },
+  "390": {
+    "text": "TM\nTHANDI MOKOENA\nThandi Fitness\nArchived you\n\n⁨Thandi⁩ archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.\n\nView profile\n\n\nLeave ⁨Thandi⁩\nYou can join again if ⁨Thandi⁩ sends you a new invite.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- text: TM Thandi Mokoena Thandi Fitness Archived you  ⁨Thandi⁩ archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.\n- button \" View profile \"\n- button \"Leave ⁨Thandi Mokoena⁩\":  Leave ⁨Thandi⁩\n- text: You can join again if ⁨Thandi⁩ sends you a new invite."
+  },
+  "1280": {
+    "text": "TM\nTHANDI MOKOENA\nThandi Fitness\nArchived you\n\n⁨Thandi⁩ archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.\n\nView profile\n\n\nLeave ⁨Thandi⁩\nYou can join again if ⁨Thandi⁩ sends you a new invite.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- text: TM Thandi Mokoena Thandi Fitness Archived you  ⁨Thandi⁩ archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.\n- button \" View profile \"\n- button \"Leave ⁨Thandi Mokoena⁩\":  Leave ⁨Thandi⁩\n- text: You can join again if ⁨Thandi⁩ sends you a new invite."
+  }
+}

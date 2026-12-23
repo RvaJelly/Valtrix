@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "PLAN\nWorkouts\nSessions\n\nNo workouts yet\nWhen your trainer adds workouts to your plan, they show up here, day by day.\nFind a trainer\n\nWorkout history\nYour workouts and personal bests\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- text:  No workouts yet When your trainer adds workouts to your plan, they show up here, day by day.\n- button \"Find a trainer\"\n- button \" Workout history Your workouts and personal bests \"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "PLAN\nWorkouts\nSessions\n\nNo workouts yet\nWhen your trainer adds workouts to your plan, they show up here, day by day.\nFind a trainer\n\nWorkout history\nYour workouts and personal bests\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- text:  No workouts yet When your trainer adds workouts to your plan, they show up here, day by day.\n- button \"Find a trainer\"\n- button \" Workout history Your workouts and personal bests \"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\n\nNo workouts yet\nWhen your trainer adds workouts to your plan, they show up here, day by day.\nFind a trainer\n\nWorkout history\nYour workouts and personal bests\n",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- text:  No workouts yet When your trainer adds workouts to your plan, they show up here, day by day.\n- button \"Find a trainer\"\n- button \" Workout history Your workouts and personal bests \""
+  }
+}

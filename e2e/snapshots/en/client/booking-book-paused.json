@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Book a session\n\n⁨Thandi⁩ has paused your sessions\nMessage ⁨Thandi⁩ to book.\n\nMessage ⁨Thandi⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  ⁨Thandi⁩ has paused your sessions Message ⁨Thandi⁩ to book.\n- button \" Message ⁨Thandi⁩\""
+  },
+  "390": {
+    "text": "Book a session\n\n⁨Thandi⁩ has paused your sessions\nMessage ⁨Thandi⁩ to book.\n\nMessage ⁨Thandi⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  ⁨Thandi⁩ has paused your sessions Message ⁨Thandi⁩ to book.\n- button \" Message ⁨Thandi⁩\""
+  },
+  "1280": {
+    "text": "Book a session\n\n⁨Thandi⁩ has paused your sessions\nMessage ⁨Thandi⁩ to book.\n\nMessage ⁨Thandi⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  ⁨Thandi⁩ has paused your sessions Message ⁨Thandi⁩ to book.\n- button \" Message ⁨Thandi⁩\""
+  }
+}

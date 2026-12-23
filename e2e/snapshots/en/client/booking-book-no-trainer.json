@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Book a session\n\nFind a trainer to book with\nOnce you train with someone on Voltrix, book their open times here.\nTrainers",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  Find a trainer to book with Once you train with someone on Voltrix, book their open times here.\n- button \"Trainers\""
+  },
+  "390": {
+    "text": "Book a session\n\nFind a trainer to book with\nOnce you train with someone on Voltrix, book their open times here.\nTrainers",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  Find a trainer to book with Once you train with someone on Voltrix, book their open times here.\n- button \"Trainers\""
+  },
+  "1280": {
+    "text": "Book a session\n\nFind a trainer to book with\nOnce you train with someone on Voltrix, book their open times here.\nTrainers",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  Find a trainer to book with Once you train with someone on Voltrix, book their open times here.\n- button \"Trainers\""
+  }
+}

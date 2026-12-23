@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "New story\n\nCould not share it. Try again.\nShare to your story\nChoose another",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- img \"Your photo\"\n- alert:  Could not share it. Try again.\n- button \"Share to your story\"\n- button \"Choose another\""
+  },
+  "390": {
+    "text": "New story\n\nCould not share it. Try again.\nShare to your story\nChoose another",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- img \"Your photo\"\n- alert:  Could not share it. Try again.\n- button \"Share to your story\"\n- button \"Choose another\""
+  },
+  "1280": {
+    "text": "New story\n\nCould not share it. Try again.\nShare to your story\nChoose another",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- img \"Your photo\"\n- alert:  Could not share it. Try again.\n- button \"Share to your story\"\n- button \"Choose another\""
+  }
+}

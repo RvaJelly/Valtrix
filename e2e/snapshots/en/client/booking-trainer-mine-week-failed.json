@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nTM\nTHANDI MOKOENA\n\nVerified\nThandi Fitness\nYour trainer\n\nMessage\n\nCall\nTHEIR WEEK\n\nCouldn’t load ⁨Thandi⁩’s week.\nTry again\nREELS\n\nThree moves for stronger knees\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- heading \"Thandi Mokoena\" [level=1]\n- button \"Verified trainer\":  Verified\n- text: Thandi Fitness Your trainer\n- button \" Message\"\n- button \" Call\"\n- heading \"Their week\" [level=1]\n- alert:\n  - text:  Couldn’t load ⁨Thandi⁩’s week.\n  - button \"Try again\"\n- heading \"Reels\" [level=1]\n- 'button \"Reel: ⁨Three moves for stronger knees⁩\"':  Three moves for stronger knees\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  },
+  "390": {
+    "text": "\nTM\nTHANDI MOKOENA\n\nVerified\nThandi Fitness\nYour trainer\n\nMessage\n\nCall\nTHEIR WEEK\n\nCouldn’t load ⁨Thandi⁩’s week.\nTry again\nREELS\n\nThree moves for stronger knees\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- heading \"Thandi Mokoena\" [level=1]\n- button \"Verified trainer\":  Verified\n- text: Thandi Fitness Your trainer\n- button \" Message\"\n- button \" Call\"\n- heading \"Their week\" [level=1]\n- alert:\n  - text:  Couldn’t load ⁨Thandi⁩’s week.\n  - button \"Try again\"\n- heading \"Reels\" [level=1]\n- 'button \"Reel: ⁨Three moves for stronger knees⁩\"':  Three moves for stronger knees\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  },
+  "1280": {
+    "text": "\nTM\nTHANDI MOKOENA\n\nVerified\nThandi Fitness\nYour trainer\n\nMessage\n\nCall\nTHEIR WEEK\n\nCouldn’t load ⁨Thandi⁩’s week.\nTry again\nREELS\n\nThree moves for stronger knees\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- heading \"Thandi Mokoena\" [level=1]\n- button \"Verified trainer\":  Verified\n- text: Thandi Fitness Your trainer\n- button \" Message\"\n- button \" Call\"\n- heading \"Their week\" [level=1]\n- alert:\n  - text:  Couldn’t load ⁨Thandi⁩’s week.\n  - button \"Try again\"\n- heading \"Reels\" [level=1]\n- 'button \"Reel: ⁨Three moves for stronger knees⁩\"':  Three moves for stronger knees\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  }
+}

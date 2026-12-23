@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "This story has ended.\n",
+    "dialogs": [],
+    "aria": "- text: This story has ended.\n- button \"Close\": "
+  },
+  "390": {
+    "text": "This story has ended.\n",
+    "dialogs": [],
+    "aria": "- text: This story has ended.\n- button \"Close\": "
+  },
+  "1280": {
+    "text": "This story has ended.\n",
+    "dialogs": [],
+    "aria": "- text: This story has ended.\n- button \"Close\": "
+  }
+}

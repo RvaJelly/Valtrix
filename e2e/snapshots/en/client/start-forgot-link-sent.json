@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nCHECK YOUR EMAIL\nIf ⁦sipho@example.com⁩ has a Voltrix account, we’ve sent it a link to choose a new password.\n\nSend it again\nBack to sign in",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If ⁦sipho@example.com⁩ has a Voltrix account, we’ve sent it a link to choose a new password.\n- button \" Send it again\"\n- button \"Back to sign in\""
+  },
+  "390": {
+    "text": "\nCHECK YOUR EMAIL\nIf ⁦sipho@example.com⁩ has a Voltrix account, we’ve sent it a link to choose a new password.\n\nSend it again\nBack to sign in",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If ⁦sipho@example.com⁩ has a Voltrix account, we’ve sent it a link to choose a new password.\n- button \" Send it again\"\n- button \"Back to sign in\""
+  },
+  "1280": {
+    "text": "\nCHECK YOUR EMAIL\nIf ⁦sipho@example.com⁩ has a Voltrix account, we’ve sent it a link to choose a new password.\n\nSend it again\nBack to sign in",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If ⁦sipho@example.com⁩ has a Voltrix account, we’ve sent it a link to choose a new password.\n- button \" Send it again\"\n- button \"Back to sign in\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nCouldn’t load this trainer. Check your connection.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- alert:\n  - text:  Couldn’t load this trainer. Check your connection.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "\nCouldn’t load this trainer. Check your connection.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- alert:\n  - text:  Couldn’t load this trainer. Check your connection.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "\nCouldn’t load this trainer. Check your connection.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000001\n- heading [level=1]\n- alert:\n  - text:  Couldn’t load this trainer. Check your connection.\n  - button \"Try again\""
+  }
+}

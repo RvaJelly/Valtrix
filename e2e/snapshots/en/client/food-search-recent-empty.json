@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Recent foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nNo recent foods\nFoods you add show here, so you can add them again in one tap.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Recent foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- text:  No recent foods Foods you add show here, so you can add them again in one tap."
+  },
+  "390": {
+    "text": "Recent foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nNo recent foods\nFoods you add show here, so you can add them again in one tap.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Recent foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- text:  No recent foods Foods you add show here, so you can add them again in one tap."
+  },
+  "1280": {
+    "text": "Recent foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nNo recent foods\nFoods you add show here, so you can add them again in one tap.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Recent foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- text:  No recent foods Foods you add show here, so you can add them again in one tap."
+  }
+}

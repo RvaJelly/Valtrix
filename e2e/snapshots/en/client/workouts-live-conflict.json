@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Workout\nWORKOUT IN PROGRESS\nUpper body push\nFinish or discard it before you start another one.\nContinue it\nDiscard it and start ⁨Full body A⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text: Workout in progress Upper body push Finish or discard it before you start another one.\n- button \"Continue it\"\n- button \"Discard it and start ⁨Full body A⁩\""
+  },
+  "390": {
+    "text": "Workout\nWORKOUT IN PROGRESS\nUpper body push\nFinish or discard it before you start another one.\nContinue it\nDiscard it and start ⁨Full body A⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text: Workout in progress Upper body push Finish or discard it before you start another one.\n- button \"Continue it\"\n- button \"Discard it and start ⁨Full body A⁩\""
+  },
+  "1280": {
+    "text": "Workout\nWORKOUT IN PROGRESS\nUpper body push\nFinish or discard it before you start another one.\nContinue it\nDiscard it and start ⁨Full body A⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text: Workout in progress Upper body push Finish or discard it before you start another one.\n- button \"Continue it\"\n- button \"Discard it and start ⁨Full body A⁩\""
+  }
+}

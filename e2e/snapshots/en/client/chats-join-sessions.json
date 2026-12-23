@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "PLAN\nWorkouts\nSessions\nBook with ⁨Thandi⁩\nPick a time that suits you.\nBook a session\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\nNOVEMBER 2026\nMON\n16\n08:55–09:40\nVideo call\n\n\nJoin video call\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- text: Book with ⁨Thandi⁩ Pick a time that suits you.\n- button \"Book a session\"\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- heading \"November 2026\" [level=1]\n- button \"Mon 16, ⁨08:55–09:40⁩, Video call\": Mon 16 08:55–09:40 Video call \n- button \"Join video call with ⁨Thandi Mokoena⁩\":  Join video call\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "PLAN\nWorkouts\nSessions\nBook with ⁨Thandi⁩\nPick a time that suits you.\nBook a session\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\nNOVEMBER 2026\nMON\n16\n08:55–09:40\nVideo call\n\n\nJoin video call\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- text: Book with ⁨Thandi⁩ Pick a time that suits you.\n- button \"Book a session\"\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- heading \"November 2026\" [level=1]\n- button \"Mon 16, ⁨08:55–09:40⁩, Video call\": Mon 16 08:55–09:40 Video call \n- button \"Join video call with ⁨Thandi Mokoena⁩\":  Join video call\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\nBook with ⁨Thandi⁩\nPick a time that suits you.\nBook a session\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\nNOVEMBER 2026\nMON\n16\n08:55–09:40\nVideo call\n\n\nJoin video call",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- text: Book with ⁨Thandi⁩ Pick a time that suits you.\n- button \"Book a session\"\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- heading \"November 2026\" [level=1]\n- button \"Mon 16, ⁨08:55–09:40⁩, Video call\": Mon 16 08:55–09:40 Video call \n- button \"Join video call with ⁨Thandi Mokoena⁩\":  Join video call"
+  }
+}

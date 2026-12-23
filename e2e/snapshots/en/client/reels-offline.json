@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Couldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]"
+  },
+  "390": {
+    "text": "Couldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]"
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nCouldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]\n- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": "
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Workout\n\nNo exercises yet\nYour trainer hasn’t added exercises to this workout yet.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  No exercises yet Your trainer hasn’t added exercises to this workout yet."
+  },
+  "390": {
+    "text": "Workout\n\nNo exercises yet\nYour trainer hasn’t added exercises to this workout yet.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  No exercises yet Your trainer hasn’t added exercises to this workout yet."
+  },
+  "1280": {
+    "text": "Workout\n\nNo exercises yet\nYour trainer hasn’t added exercises to this workout yet.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workout\" [level=1]\n- text:  No exercises yet Your trainer hasn’t added exercises to this workout yet."
+  }
+}

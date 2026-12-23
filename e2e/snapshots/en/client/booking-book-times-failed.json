@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Book a session\nTM\nwith ⁨Thandi Mokoena⁩\n45 min\n60 min\n\nCouldn’t load ⁨Thandi⁩’s open times.\nTry again\n⁨Note for ⁨Thandi⁩⁩ (optional)\nPick a time to ask ⁨Thandi⁩\n⁨Thandi⁩ approves it in Voltrix Coach. You’ll see the answer here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text: TM with ⁨Thandi Mokoena⁩\n- button \"45 min\"\n- button \"60 min\"\n- alert:\n  - text:  Couldn’t load ⁨Thandi⁩’s open times.\n  - button \"Try again\"\n- text: ⁨Note for ⁨Thandi⁩⁩ (optional)\n- textbox \"Note for ⁨Thandi⁩\":\n  - /placeholder: Anything to know for this session\n- button \"Pick a time to ask ⁨Thandi⁩\" [disabled]\n- text: ⁨Thandi⁩ approves it in Voltrix Coach. You’ll see the answer here."
+  },
+  "390": {
+    "text": "Book a session\nTM\nwith ⁨Thandi Mokoena⁩\n45 min\n60 min\n\nCouldn’t load ⁨Thandi⁩’s open times.\nTry again\n⁨Note for ⁨Thandi⁩⁩ (optional)\nPick a time to ask ⁨Thandi⁩\n⁨Thandi⁩ approves it in Voltrix Coach. You’ll see the answer here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text: TM with ⁨Thandi Mokoena⁩\n- button \"45 min\"\n- button \"60 min\"\n- alert:\n  - text:  Couldn’t load ⁨Thandi⁩’s open times.\n  - button \"Try again\"\n- text: ⁨Note for ⁨Thandi⁩⁩ (optional)\n- textbox \"Note for ⁨Thandi⁩\":\n  - /placeholder: Anything to know for this session\n- button \"Pick a time to ask ⁨Thandi⁩\" [disabled]\n- text: ⁨Thandi⁩ approves it in Voltrix Coach. You’ll see the answer here."
+  },
+  "1280": {
+    "text": "Book a session\nTM\nwith ⁨Thandi Mokoena⁩\n45 min\n60 min\n\nCouldn’t load ⁨Thandi⁩’s open times.\nTry again\n⁨Note for ⁨Thandi⁩⁩ (optional)\nPick a time to ask ⁨Thandi⁩\n⁨Thandi⁩ approves it in Voltrix Coach. You’ll see the answer here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text: TM with ⁨Thandi Mokoena⁩\n- button \"45 min\"\n- button \"60 min\"\n- alert:\n  - text:  Couldn’t load ⁨Thandi⁩’s open times.\n  - button \"Try again\"\n- text: ⁨Note for ⁨Thandi⁩⁩ (optional)\n- textbox \"Note for ⁨Thandi⁩\":\n  - /placeholder: Anything to know for this session\n- button \"Pick a time to ask ⁨Thandi⁩\" [disabled]\n- text: ⁨Thandi⁩ approves it in Voltrix Coach. You’ll see the answer here."
+  }
+}

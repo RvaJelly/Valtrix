@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nCHECK YOUR EMAIL\nWe sent a link to ⁦nomsa.dube@example.com⁩. Open it to confirm your account, then sign in.\n\nSent again\n⁨Confirmed it?⁩ ⁨Sign in⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: We sent a link to ⁦nomsa.dube@example.com⁩. Open it to confirm your account, then sign in.\n- button \" Sent again\" [disabled]\n- button \"⁨Confirmed it?⁩ ⁨Sign in⁩\""
+  },
+  "390": {
+    "text": "\nCHECK YOUR EMAIL\nWe sent a link to ⁦nomsa.dube@example.com⁩. Open it to confirm your account, then sign in.\n\nSent again\n⁨Confirmed it?⁩ ⁨Sign in⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: We sent a link to ⁦nomsa.dube@example.com⁩. Open it to confirm your account, then sign in.\n- button \" Sent again\" [disabled]\n- button \"⁨Confirmed it?⁩ ⁨Sign in⁩\""
+  },
+  "1280": {
+    "text": "\nCHECK YOUR EMAIL\nWe sent a link to ⁦nomsa.dube@example.com⁩. Open it to confirm your account, then sign in.\n\nSent again\n⁨Confirmed it?⁩ ⁨Sign in⁩",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: We sent a link to ⁦nomsa.dube@example.com⁩. Open it to confirm your account, then sign in.\n- button \" Sent again\" [disabled]\n- button \"⁨Confirmed it?⁩ ⁨Sign in⁩\""
+  }
+}

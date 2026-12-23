@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Habits\n\nCouldn’t load your habits. Check your connection and try again.\nTry again\n\nToday\n\n\nTargets\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Habits\" [level=1]\n- alert:\n  - text:  Couldn’t load your habits. Check your connection and try again.\n  - button \"Try again\"\n- button \"Day before\": \n- heading \"Today\" [level=1]\n- button \"Day after\" [disabled]: \n- button \" Targets\"\n- text: Your trainers can see this."
+  },
+  "390": {
+    "text": "Habits\n\nCouldn’t load your habits. Check your connection and try again.\nTry again\n\nToday\n\n\nTargets\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Habits\" [level=1]\n- alert:\n  - text:  Couldn’t load your habits. Check your connection and try again.\n  - button \"Try again\"\n- button \"Day before\": \n- heading \"Today\" [level=1]\n- button \"Day after\" [disabled]: \n- button \" Targets\"\n- text: Your trainers can see this."
+  },
+  "1280": {
+    "text": "Habits\n\nCouldn’t load your habits. Check your connection and try again.\nTry again\n\nToday\n\n\nTargets\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Habits\" [level=1]\n- alert:\n  - text:  Couldn’t load your habits. Check your connection and try again.\n  - button \"Try again\"\n- button \"Day before\": \n- heading \"Today\" [level=1]\n- button \"Day after\" [disabled]: \n- button \" Targets\"\n- text: Your trainers can see this."
+  }
+}

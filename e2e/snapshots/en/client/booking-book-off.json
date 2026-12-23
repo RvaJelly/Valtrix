@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Book a session\n\n⁨Johan⁩ doesn’t take bookings in the app\nMessage ⁨Johan⁩ to book.\n\nMessage ⁨Johan⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  ⁨Johan⁩ doesn’t take bookings in the app Message ⁨Johan⁩ to book.\n- button \" Message ⁨Johan⁩\""
+  },
+  "390": {
+    "text": "Book a session\n\n⁨Johan⁩ doesn’t take bookings in the app\nMessage ⁨Johan⁩ to book.\n\nMessage ⁨Johan⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  ⁨Johan⁩ doesn’t take bookings in the app Message ⁨Johan⁩ to book.\n- button \" Message ⁨Johan⁩\""
+  },
+  "1280": {
+    "text": "Book a session\n\n⁨Johan⁩ doesn’t take bookings in the app\nMessage ⁨Johan⁩ to book.\n\nMessage ⁨Johan⁩",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  ⁨Johan⁩ doesn’t take bookings in the app Message ⁨Johan⁩ to book.\n- button \" Message ⁨Johan⁩\""
+  }
+}

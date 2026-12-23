@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Book a session\n\nBook with your own trainer\nYou can book with your own trainer only.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  Book with your own trainer You can book with your own trainer only."
+  },
+  "390": {
+    "text": "Book a session\n\nBook with your own trainer\nYou can book with your own trainer only.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  Book with your own trainer You can book with your own trainer only."
+  },
+  "1280": {
+    "text": "Book a session\n\nBook with your own trainer\nYou can book with your own trainer only.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  Book with your own trainer You can book with your own trainer only."
+  }
+}

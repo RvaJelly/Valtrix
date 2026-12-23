@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Trainers\n\n\n\nAll\nStrength\nWeight loss\nIn ⁨Johannesburg⁩\nTM\nThandi Mokoena \n⁨Johannesburg⁩ · 6 years\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n- 'button \"Sort: A to Z\"': \n- 'button \"Town: ⁨Johannesburg⁩\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text: In ⁨Johannesburg⁩\n- button \"⁨Thandi Mokoena⁩, verified trainer, ⁨Johannesburg⁩, 6 years\": TM Thandi Mokoena  ⁨Johannesburg⁩ · 6 years\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  },
+  "390": {
+    "text": "Trainers\n\n\n\nAll\nStrength\nWeight loss\nIn ⁨Johannesburg⁩\nTM\nThandi Mokoena \n⁨Johannesburg⁩ · 6 years\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n- 'button \"Sort: A to Z\"': \n- 'button \"Town: ⁨Johannesburg⁩\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text: In ⁨Johannesburg⁩\n- button \"⁨Thandi Mokoena⁩, verified trainer, ⁨Johannesburg⁩, 6 years\": TM Thandi Mokoena  ⁨Johannesburg⁩ · 6 years\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  },
+  "1280": {
+    "text": "Trainers\n\n\n\nAll\nStrength\nWeight loss\nIn ⁨Johannesburg⁩\nTM\nThandi Mokoena \n⁨Johannesburg⁩ · 6 years\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n- 'button \"Sort: A to Z\"': \n- 'button \"Town: ⁨Johannesburg⁩\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text: In ⁨Johannesburg⁩\n- button \"⁨Thandi Mokoena⁩, verified trainer, ⁨Johannesburg⁩, 6 years\": TM Thandi Mokoena  ⁨Johannesburg⁩ · 6 years\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  }
+}

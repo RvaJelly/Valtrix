@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Recent foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nYour recent foods couldn’t be loaded.\nTry again\nYOUR FOODS\n\nOat porridge\n372 kcal per 100 g\n\n\nProtein bar\n⁨Gym Fuel⁩ · 210 kcal per serving\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Recent foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- alert:\n  - text:  Your recent foods couldn’t be loaded.\n  - button \"Try again\"\n- heading \"Your foods\" [level=1]\n- button \"⁨Oat porridge⁩. 372 kcal per 100 g\":  Oat porridge 372 kcal per 100 g \n- button \"⁨Protein bar⁩, ⁨Gym Fuel⁩. 210 kcal per serving\":  Protein bar ⁨Gym Fuel⁩ · 210 kcal per serving "
+  },
+  "390": {
+    "text": "Recent foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nYour recent foods couldn’t be loaded.\nTry again\nYOUR FOODS\n\nOat porridge\n372 kcal per 100 g\n\n\nProtein bar\n⁨Gym Fuel⁩ · 210 kcal per serving\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Recent foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- alert:\n  - text:  Your recent foods couldn’t be loaded.\n  - button \"Try again\"\n- heading \"Your foods\" [level=1]\n- button \"⁨Oat porridge⁩. 372 kcal per 100 g\":  Oat porridge 372 kcal per 100 g \n- button \"⁨Protein bar⁩, ⁨Gym Fuel⁩. 210 kcal per serving\":  Protein bar ⁨Gym Fuel⁩ · 210 kcal per serving "
+  },
+  "1280": {
+    "text": "Recent foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\n\nYour recent foods couldn’t be loaded.\nTry again\nYOUR FOODS\n\nOat porridge\n372 kcal per 100 g\n\n\nProtein bar\n⁨Gym Fuel⁩ · 210 kcal per serving\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Recent foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- alert:\n  - text:  Your recent foods couldn’t be loaded.\n  - button \"Try again\"\n- heading \"Your foods\" [level=1]\n- button \"⁨Oat porridge⁩. 372 kcal per 100 g\":  Oat porridge 372 kcal per 100 g \n- button \"⁨Protein bar⁩, ⁨Gym Fuel⁩. 210 kcal per serving\":  Protein bar ⁨Gym Fuel⁩ · 210 kcal per serving "
+  }
+}

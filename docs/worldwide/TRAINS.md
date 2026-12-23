@@ -2295,6 +2295,26 @@ sent to M3a or M3b, or the merge step's.
   harness; a state needs a hook there (a query or a fixture flag the web file reads). Both apps'
   `tests/settings-keys.test.ts` check the lock sentences' English meanwhile (K5's report 5).
 
+- Train 4 (FX-a; the sheets' resting position): the coach's `social-comments-report` at 1280 px too. M3a's review
+  saw it in 1 of 40 recordings of one build: the report sheet's scrolled content rests 1 px higher with `ready: true`
+  (4,029 px), the sheet itself settled, so M3a's wait for the slide does not cure it; `english --base` passes it through
+  its second recording, a `sweep --twice` of the state can still fail. If FX-a's rounding does not cover it, round or
+  re-set the sheet scroll view's `scrollTop` before recording, or have the state's act scroll to a fixed end (M3a's
+  review minor 1). M3b's review met it and the `money-sell*` states' differences in its coach English run (Merge step).
+- Train 4 (tooling, the conductor): `english --base` passes two blank builds. When both builds crash at start, every
+  screen compares the same; only the pace, about 25 s a screen, showed it in M3b's thrown-away run. A state blank on both
+  sides and not listed `blank` should fail (the sweep catches it: "not ready", a page error). The cause there was an
+  install copied with `cp -a` from `/home/claude/valtrix`, whose `apps/coach`, `site`, `i18n` and `e2e` installs hold
+  stray `node_modules/node_modules` links that bundle React twice; link those installs, never copy them. An English run
+  killed at the limit leaves its `e2e/.cache/base/<sha>` worktree registered, and the next run stops with a git error
+  until the folder is deleted and `git worktree prune` has run (M3b's report 4, items 6 and 7).
+- Train 4 (tooling, the conductor): a recording whose `ready` is false could be opened once more, as `english` opens a
+  timed-out one now: the reel's spinner stood where "Turn sound on" is in one recording of the coach's
+  `social-share-failed` at 390 px in M3a's full run and did not come back in 48 more (M3a's report 4 and 5).
+- Train 4, before its waves (PLAN.md): a time-range argument in the format core, for M3b's four messages on 12-hour
+  clocks and in `ar-XB`, and the coach's two year tests with `sameYear()` (M3b's report 4, items 1, 2 and 5; the coach
+  item above).
+
 ### Notes on the procedure (Train 3)
 
 - `npm run i18n` in an app while the harness exports that app breaks the export, because Metro rewrites the bundles
@@ -2362,6 +2382,16 @@ sent to M3a or M3b, or the merge step's.
   rebuilt (PLAN.md Train 9, REL-1, "Before it"); the sweep's records stay in the conductor's scratchpad.
 - `npm run i18n` and `literals.mjs --write` after K5 left the client with no literal text to extract: the baseline's
   `no-literal-text`, `no-plural-ternary` and `no-concat-text` are 0 for every file in scope (After K5, below).
+- Pass 2's English comparison (the merge step) showed two things about english-changes entries that the packages'
+  own `english --base` runs cannot show. (1) The accessibility tree writes a no-break space as a plain space, so an
+  entry whose `after` adds CLDR's no-break space ("30 min") must be whole-line (`lines: true`): without it the entry
+  rewrites the `- button "…"` or `- text: …` line of the accessibility tree too, and the comparison fails on a line
+  that reads the same (K3's 18 entries on the Settings row and the reminder sentence; 13 screens, 39 recordings). (2)
+  An entry is written against its package's base, and the files apply in id order (k1 … k5, m1a, m3a, m3b): K5's
+  isolation marks around "30 min" no longer matched once K3's entry had put the no-break space there, so K5's file
+  gained a second entry with the no-break space for the visible text (11 screens). `simulate.py` (the conductor's,
+  `release-c-conductor/`) applies the train's entries to a snapshot and compares with an `en` sweep record, so a fix is
+  checked before the entries are edited.
 
 ### English shown in en-XA by decision, and English changes (Train 3)
 
@@ -2587,3 +2617,90 @@ the publish: `worldwide` fast-forwards to `worldwide-merge-3`. K5 adds nothing m
 `known.json` entry is made above); `english --train` reads k1 to k5, m3a and m3b (no m3c). M3a's and M3b's reports add
 the `routes.mjs:75` stopwatch fix, the English snapshots that change and the `m3a.json` and `m3b.json` entries on the
 two booking screens, recorded at their merge.
+
+### Merge step
+
+- M3a (`worldwide-m3a` at 87f4aff; review: merge, three minors) merged into the after-K5 commit (4098f9a) as 9618f69 on
+  `worldwide-merge-3`, with no conflict: M3a, M3b and the merge branch's own commits change no file in common (checked
+  with `comm` over the three file lists). The review's checks: the 18 files are all in M3a's Owns list or its report and
+  `m3a.json`; the strict gate passed in 24 min 14 s (a real `npm ci` in all five folders); `contract.mjs` passes with 10
+  known differences (the 17 KNOWN rows M3a removes are gone, 151 answers alike, 12 refused alike); the sweeps of
+  `booking*` (954 screens), `workout*,plan*` (549), `food*,nutrition*,notify-food*`, the coach's
+  `programs*,templates*,workouts*` and `money*,calendar*` with `--twice` (519) all passed; the partial English base runs
+  (636 client and 540 coach screens) passed, one coach screen as flaky; and a comparison of the base's harness with
+  M3a's at 390 px found exactly the 7 client screens of `m3a.json` changed and none of the 792 coach states.
+- M3a's items for the conductor and the review's minors, and what became of each:
+  - `e2e/screens/client/routes.mjs:75` (`workout-live`): done at d83351a (pass 2, first part). The state takes
+    `act: (page) => startedAtSetTime(page)` from `fixtures/client-workouts.mjs`, as the `workouts-live` states do, so
+    the stopwatch reads the same on every run; the `en` sweep at 360, 390 and 1280 px reads 00:12 (the snapshot read
+    00:19, 00:18 on a quick run). `m3a.json` gained the entry (`workout-live`, key "", 00:19 → 00:12): the stopwatch
+    is a formatted value, not a message.
+  - `e2e/lib/english.mjs` keeps the evidence of a flaky pass: done at d83351a (`diffEvidence(before, now)` before
+    `bad` is emptied, so the base image and the diff image are written beside the screenshot). e2e tests 126 (1 skipped)
+    pass.
+  - The coach's `social-comments-report` at 1280 px: in 1 of 40 recordings the report sheet's content rests 1 px higher
+    with `ready: true` (4,029 px differ); `english --base` passes it through its second recording, a `sweep --twice` may
+    still fail. Follow-ups FX-a (the sheet's rounding), else round or re-set the sheet scroll view's `scrollTop` before
+    recording, or have the state's act scroll to a fixed end.
+  - The English snapshots of the seven screens of `m3a.json` change and `workouts-live-last-time` is new: pass 2's
+    `english --write` (below).
+  - M3b's waiting-row title on `booking-book-nameless-requested` and `booking-plan-nameless`: reconciled at pass 2
+    (below).
+  - M3c (the app lock state, with a hook in `lib/biometrics.web.ts`): not run (decided at the after-K5 commit); Train 4's
+    harness follow-up.
+  - The reel spinner (the coach's `social-share-failed` once in M3a's full English run, a progress bar where the reel's
+    frame is): open; a recording whose `ready` is false could be opened once more, as a timed-out one is now. Tooling
+    follow-up.
+  - Train 4 FX-a's rounding of the sheet's position is still wanted for phones; the harness no longer depends on it.
+- M3b (`worldwide-m3b` at ca54b7e; review: merge, no issue) merged as 31cc337, with no conflict. The review's checks: the 14 files are all in M3b's Owns list or its report and `m3b.json` (in `k3.json` only the three `client.booking.answer.*` entries went; `booking-keys.test.ts` named no `answerLine`); in `apps/client` `npm run i18n`, `tsc`, `expo lint` (0 errors) and 340 tests, in `apps/coach` the same and 406 tests; the two `lib/format.ts` identical; `check.mjs` (4,304 messages, no error or warning) and `--twins` (153, none differ); `literals.mjs --check`; `provenance.mjs` (5 texts, 5 listed, none in neither); the sweeps of `start*,home*` (477 screens), `workout*,plan*` (540), `booking*,book,sessions,trainer*`, `food*,nutrition*,notify-food*` and the coach's `notify-client-food*,records*,calendar*,earnings*,money*,owner*,chat*` (3,033), each in `en`, `en-XA` and `ar-XB`, all passed; the client English base run passed in two shards (885 + 885 screens the same); the coach English base run had 2,371 of 2,376 the same and five pixel-only differences (`money-sell`, `money-sell-paid-now`, `money-sell-ends` and `money-sell-no-price` at 390 px, 181 to 894 px, and `social-comments-report` at 1280 px, 4,029 px), the sell-pack sheet's fractional rest and the comments sheet's 1 px scroll rest that Train 2's and this train's Follow-ups record: two reruns of those states differed on a different set each time (32 then 34 of 36 the same), and every coach screen was the same at least once over the three runs, with no text or accessibility difference in any; the strict gate passed in 19 min 49 s.
+- M3b's items for the conductor, and what became of each:
+  - On a 12-hour clock the session rows under Plan's waiting row still use `timeRange()` ("10:00 – 11:00 am") while the
+    waiting row reads "10:00 am–11:00 am" (state `booking-plan-12-hour`): a time-range argument in the format core would
+    bring CLDR's interval back into the four messages. A pre-freeze M item; PLAN.md Train 4, "Before its waves".
+  - In `ar-XB`, bare times inside a message follow the right-to-left line (Plan's waiting row draws 08:00–09:00 with the
+    start on the right; the session rows under it, a time range alone, start on the left). The same range argument
+    would settle it. With the item above.
+  - `client.workouts.plan.request.title` is `assembled` with screen "": the two no-name Plan states M3a adds the row to
+    needed `m3b.json` entries (the spoken line's "⁨10:00⁠–⁠11:00⁩" becomes "10:00–11:00"): added at pass 2 (below).
+  - `workout-live`'s clock differing by a second between recordings: settled by M3a's item above.
+  - The coach's `(tabs)/calendar.tsx:193` and `lib/paid.ts:116` can use `sameYear()`: Follow-ups (a coach M item).
+  - `english --base` passes two blank builds (both builds crashing at start compare the same; only the pace, about 25 s
+    a screen, showed it): a tooling follow-up, with the stray `node_modules/node_modules` links in the shared
+    `/home/claude/valtrix` installs of `apps/coach`, `site`, `i18n` and `e2e` (a `cp -a` copy of such an install bundles
+    React twice and the page stays blank), and an English run killed at the limit leaving its `e2e/.cache/base/<sha>`
+    worktree registered (delete it and `git worktree prune`).
+  - The spoken line of the next session says "today" and "tomorrow" in lower case inside the sentence now (M3b's
+    `client.home.next.spoken`), an English change the entries list.
+- Pass 2 on `worldwide-merge-3`:
+  - `m3b.json` gained two entries (56 → 58): M3b's `client.workouts.plan.request.spoken` change on `booking-book-nameless-requested` and `booking-plan-nameless`, whose waiting row M3a adds (M3b's base had no row there, so M3b listed none). `english.mjs` applies the files in id order (k1 to k5, m1a, m3a, m3b), so `m3a.json` inserts the row with its base's spoken times and `m3b.json` rewrites them; M3b's `before` is inside M3a's `after`, checked before the entries were written.
+  - `npm run i18n` in both apps (client 2,291 keys, coach 3,028); `literals.mjs --write` changed no count.
+  - `node e2e/run.mjs english --train --app client --workers 2` (the entries of k1 to k5, m1a, m3a and m3b, the files
+    changed since `snapshots/en` was last committed at ddced7f, Train H's regenerate): 1,956 screens, 831 the same,
+    1,087 new (the states K1 to K5 added, 362 of them), 39 DIFF on 13 screens, no flaky pass (`merge3/english-train-
+    client.log`, 16:02 to 16:48 UTC). The 39 were one finding (Notes on the procedure, above): K3's no-break-space
+    entries on the Settings row (`settings`, `habits-settings-row`) and the reminder sentence (`settings-notifications`
+    and the ten `notify-settings*` states) also rewrote the accessibility lines, where the browser writes a plain
+    space, and K5's isolation-mark entries on the sentence no longer matched the no-break space K3's entry had put
+    there first. Fix in the entries, not the apps: 18 K3 entries are whole-line now (`lines: true`; the same row text
+    on five `booking-code*` states too) and `k5.json` has 11 more entries, the sentence with the no-break space
+    (`client.settings.reminder.onWeb`, 97 entries now). `simulate.py` showed 0 differing fields on the 13 screens, and
+    `english --train --app client --screens <the 18 states>` recorded 39 the same, 0 DIFF, 16 new, Passed.
+  - `node e2e/run.mjs english --train --app coach --workers 2`: 2,376 screens, all the same, no DIFF, no flaky pass,
+    Passed (16:14 to 17:10). M3b's coach change (`lib/format.ts`, the twin) shows no English difference.
+  - `english --write --app client` (16:49 to 17:33): 1,956 screens; `e2e/snapshots/en/client` gained 362 files and
+    73 changed (the screens of the train's entries: `home`, `call`, the `habits*`, `notify-*`, `settings*`, `social-*`
+    states, `workout-live` and the others the k and m files name). `english --write --app coach` (17:11 to 18:04):
+    2,376 screens; `e2e/snapshots/en/coach` is unchanged (no file differs), as the
+    comparison said.
+  - Checks on this tree (`merge3/pass2-static.log`, 16:02 to 16:06 UTC, the test counts read again after): client
+    `tsc` clean, `expo lint --no-cache` 0 errors, 354 tests pass (M3b's `home-answer.test.ts` adds 8); coach `tsc` clean,
+    lint 0 errors, 406 tests pass; `check.mjs` 4,477 English messages with 0 errors and 0 warnings; `check.mjs --twins`
+    153 listed, none differ; `literals.mjs --check` passed; `i18n/tools/build.mjs --site --store --native --check`,
+    `raises.mjs --check` and `--check-map` (454 lookups and renderings agree with the database's sentences) passed;
+    e2e tests 125 pass (1 skipped, of 126); i18n tests 294 pass; scripts tests 35 pass (1 skipped, of 36);
+    `store/check.mjs` passed; `contract.mjs --only functions` passed with its 10 KNOWN differences; the legal build
+    check passed (41 short texts, 8 files, version 2026-10-13). `build.mjs --site --store --native` changed nothing;
+    no server function changed, so `raises.mjs --write` had nothing to write.
+  - This commit (this entry, the entries, the snapshots and PLAN.md's Train 4 list), pushed; the gate below names it.
+- Notes on the procedure: the package commits' trailers name the model that wrote them (Claude Opus 5.6 in M3a's and
+  M3b's), as Train H's merge step records; the conductor's commits carry the thread's trailers.

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "PLAN\nWorkouts\nSessions\n\nRest week\n⁨Back to running⁩ carries on Monday 23 November.\n\nWorkout history\nYour workouts and personal bests\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- text:  Rest week ⁨Back to running⁩ carries on Monday 23 November.\n- button \" Workout history Your workouts and personal bests \"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "PLAN\nWorkouts\nSessions\n\nRest week\n⁨Back to running⁩ carries on Monday 23 November.\n\nWorkout history\nYour workouts and personal bests\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- text:  Rest week ⁨Back to running⁩ carries on Monday 23 November.\n- button \" Workout history Your workouts and personal bests \"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\n\nRest week\n⁨Back to running⁩ carries on Monday 23 November.\n\nWorkout history\nYour workouts and personal bests\n",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- text:  Rest week ⁨Back to running⁩ carries on Monday 23 November.\n- button \" Workout history Your workouts and personal bests \""
+  }
+}

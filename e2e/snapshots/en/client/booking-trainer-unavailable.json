@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nNot taking new clients\nThis trainer isn’t taking new clients right now.\nSee all trainers",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000021\n- heading [level=1]\n- text:  Not taking new clients This trainer isn’t taking new clients right now.\n- button \"See all trainers\""
+  },
+  "390": {
+    "text": "\nNot taking new clients\nThis trainer isn’t taking new clients right now.\nSee all trainers",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000021\n- heading [level=1]\n- text:  Not taking new clients This trainer isn’t taking new clients right now.\n- button \"See all trainers\""
+  },
+  "1280": {
+    "text": "\nNot taking new clients\nThis trainer isn’t taking new clients right now.\nSee all trainers",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000021\n- heading [level=1]\n- text:  Not taking new clients This trainer isn’t taking new clients right now.\n- button \"See all trainers\""
+  }
+}

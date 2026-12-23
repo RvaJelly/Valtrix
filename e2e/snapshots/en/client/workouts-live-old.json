@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Upper body push\n25:20\nToo old to save\nThis workout from Fri 6 Nov is more than a week old, so it can't be saved.\nDiscard",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Upper body push\" [level=1]\n- text: 25:20 Too old to save This workout from Fri 6 Nov is more than a week old, so it can't be saved.\n- button \"Discard\""
+  },
+  "390": {
+    "text": "Upper body push\n25:20\nToo old to save\nThis workout from Fri 6 Nov is more than a week old, so it can't be saved.\nDiscard",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Upper body push\" [level=1]\n- text: 25:20 Too old to save This workout from Fri 6 Nov is more than a week old, so it can't be saved.\n- button \"Discard\""
+  },
+  "1280": {
+    "text": "Upper body push\n25:20\nToo old to save\nThis workout from Fri 6 Nov is more than a week old, so it can't be saved.\nDiscard",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Upper body push\" [level=1]\n- text: 25:20 Too old to save This workout from Fri 6 Nov is more than a week old, so it can't be saved.\n- button \"Discard\""
+  }
+}

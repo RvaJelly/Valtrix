@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "History\nWorkouts\nPersonal bests\n\nNo workouts yet\nStart one from your plan and it shows up here.\nOnly you can see this. When you have a trainer, they’ll see it too.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- text:  No workouts yet Start one from your plan and it shows up here. Only you can see this. When you have a trainer, they’ll see it too."
+  },
+  "390": {
+    "text": "History\nWorkouts\nPersonal bests\n\nNo workouts yet\nStart one from your plan and it shows up here.\nOnly you can see this. When you have a trainer, they’ll see it too.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- text:  No workouts yet Start one from your plan and it shows up here. Only you can see this. When you have a trainer, they’ll see it too."
+  },
+  "1280": {
+    "text": "History\nWorkouts\nPersonal bests\n\nNo workouts yet\nStart one from your plan and it shows up here.\nOnly you can see this. When you have a trainer, they’ll see it too.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- text:  No workouts yet Start one from your plan and it shows up here. Only you can see this. When you have a trainer, they’ll see it too."
+  }
+}

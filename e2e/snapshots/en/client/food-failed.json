@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "MONDAY 16 NOVEMBER\n\n\nTODAY\n\nYour food diary could not be loaded\nCheck your internet connection and try again.\nTry again\n\nPlan from ⁨Thandi Mokoena⁩\n2 400 kcal · P 150 g · C 260 g · F 80 g\n\n\nPlan from ⁨Johan van Wyk⁩\n2 300 kcal · P 160 g\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- text: Monday 16 November\n- button \"Day before\": \n- button \"Day after\": \n- heading \"Today\" [level=1]\n- text:  Your food diary could not be loaded Check your internet connection and try again.\n- button \"Try again\"\n- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"\n- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\" [selected]\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "MONDAY 16 NOVEMBER\n\n\nTODAY\n\nYour food diary could not be loaded\nCheck your internet connection and try again.\nTry again\n\nPlan from ⁨Thandi Mokoena⁩\n2 400 kcal · P 150 g · C 260 g · F 80 g\n\n\nPlan from ⁨Johan van Wyk⁩\n2 300 kcal · P 160 g\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- text: Monday 16 November\n- button \"Day before\": \n- button \"Day after\": \n- heading \"Today\" [level=1]\n- text:  Your food diary could not be loaded Check your internet connection and try again.\n- button \"Try again\"\n- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"\n- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\" [selected]\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nMONDAY 16 NOVEMBER\n\n\nTODAY\n\nYour food diary could not be loaded\nCheck your internet connection and try again.\nTry again\n\nPlan from ⁨Thandi Mokoena⁩\n2 400 kcal · P 150 g · C 260 g · F 80 g\n\n\nPlan from ⁨Johan van Wyk⁩\n2 300 kcal · P 160 g\n",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\" [selected]\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- text: Monday 16 November\n- button \"Day before\": \n- button \"Day after\": \n- heading \"Today\" [level=1]\n- text:  Your food diary could not be loaded Check your internet connection and try again.\n- button \"Try again\"\n- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"\n- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \""
+  }
+}

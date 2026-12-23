@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Book a session\n\nThis isn’t available yet\nBooking in the app arrives with the next update of Voltrix. Message your trainer to book.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  This isn’t available yet Booking in the app arrives with the next update of Voltrix. Message your trainer to book."
+  },
+  "390": {
+    "text": "Book a session\n\nThis isn’t available yet\nBooking in the app arrives with the next update of Voltrix. Message your trainer to book.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  This isn’t available yet Booking in the app arrives with the next update of Voltrix. Message your trainer to book."
+  },
+  "1280": {
+    "text": "Book a session\n\nThis isn’t available yet\nBooking in the app arrives with the next update of Voltrix. Message your trainer to book.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Book a session\" [level=1]\n- text:  This isn’t available yet Booking in the app arrives with the next update of Voltrix. Message your trainer to book."
+  }
+}

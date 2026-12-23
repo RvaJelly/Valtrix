@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "PLAN\nWorkouts\nSessions\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\n\nNothing booked\nSessions ⁨Thandi⁩ books for you show here.\n\nMessage ⁨Thandi⁩\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions ⁨Thandi⁩ books for you show here.\n- button \" Message ⁨Thandi⁩\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "PLAN\nWorkouts\nSessions\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\n\nNothing booked\nSessions ⁨Thandi⁩ books for you show here.\n\nMessage ⁨Thandi⁩\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions ⁨Thandi⁩ books for you show here.\n- button \" Message ⁨Thandi⁩\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\n\nYour pack · 10 of 10 left\nEnds 31 January\nUpcoming\nPast\n\nNothing booked\nSessions ⁨Thandi⁩ books for you show here.\n\nMessage ⁨Thandi⁩",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- text:  Your pack · 10 of 10 left Ends 31 January\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions ⁨Thandi⁩ books for you show here.\n- button \" Message ⁨Thandi⁩\""
+  }
+}

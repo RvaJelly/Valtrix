@@ -1,7 +1,8 @@
 // In a browser, saving downloads the video like any other file.
 export async function saveVideo(url: string, fileName: string): Promise<'saved' | 'denied'> {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(`Download failed (${response.status})`);
+  // The person never reads this error: the screen says the video couldn't be saved.
+  if (!response.ok) throw Object.assign(new Error(String(response.status)), { status: response.status });
   const link = URL.createObjectURL(await response.blob());
   const a = document.createElement('a');
   a.href = link;

@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, ProgressBar, Text } from '@/components/ui';
 import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
+import { minutesSeconds, unitText } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import { LATE_MS, useCountdown } from '@/lib/rest-timer';
 
@@ -20,9 +22,8 @@ type RestTimerProps = {
   onDone: () => void;
 };
 
-function clock(seconds: number) {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-}
+// What +15 s adds to the rest.
+const ADD_SECONDS = 15;
 
 // The rest between sets, fixed above the workout's footer: a calm countdown, a text-coloured bar and
 // two quiet buttons. Nothing here is orange; the screen's one orange button stays below it.
@@ -54,33 +55,34 @@ export function RestTimer({ endsAt, total, sound, onAdd, onSkip, onToggleSound, 
               every tick. The end is announced once, by the screen (announceForAccessibility). */}
           {over ? (
             <Text variant="headline" style={styles.time}>
-              Rest over
+              {t('client.workouts.rest.over')}
             </Text>
           ) : (
             <View style={[styles.time, styles.countdown]}>
               <Text variant="callout" tone="secondary">
-                Rest
+                {t('client.workouts.rest.label')}
               </Text>
+              {/* '1:30' in the format locale's digits and time separator. */}
               <Text style={styles.clock} maxFontSizeMultiplier={1.3}>
-                {clock(left)}
+                {minutesSeconds(left)}
               </Text>
             </View>
           )}
           {over ? null : (
             <>
               <Button
-                title="+15 s"
+                title={unitText(ADD_SECONDS, 'second', 'short', undefined, 'always')}
                 variant="secondary"
                 size="small"
-                accessibilityLabel="Add 15 seconds"
+                accessibilityLabel={t('client.workouts.rest.addSpoken', { seconds: ADD_SECONDS })}
                 testID="rest-add"
                 onPress={onAdd}
               />
               <Button
-                title="Skip"
+                title={t('client.workouts.rest.skip')}
                 variant="secondary"
                 size="small"
-                accessibilityLabel="Skip rest"
+                accessibilityLabel={t('client.workouts.rest.skipSpoken')}
                 testID="rest-skip"
                 onPress={onSkip}
               />
@@ -88,7 +90,7 @@ export function RestTimer({ endsAt, total, sound, onAdd, onSkip, onToggleSound, 
           )}
           <Pressable
             accessibilityRole="switch"
-            accessibilityLabel="Rest sound"
+            accessibilityLabel={t('client.workouts.rest.sound')}
             accessibilityState={{ checked: sound }}
             onPress={onToggleSound}
             style={({ pressed }) => [styles.bell, pressed && { backgroundColor: Colors.tint }]}>

@@ -27,6 +27,7 @@ import {
 } from '@/components/ui';
 import { WaitingSheet } from '@/components/waiting-sheet';
 import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { fmt, T, t, type Key } from '@/i18n';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { firstOf } from '@/lib/book-times';
@@ -39,19 +40,22 @@ import {
   type MyTimeRequest,
 } from '@/lib/booking';
 import { useChatEvents } from '@/lib/chat-live';
-import { ago, dayMonth, longDate, monthYear, shortDate, timeRange } from '@/lib/format';
+import { dayOffset, monthYear, shortDate, timeRange } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import {
-  dateOf,
-  daysLabel,
+  daysArgs,
   dueOn,
+  firstNameOf,
+  isoWeekday,
   loadNextPlanned,
   loadPlan,
+  personArgs,
   programsIn,
   programWeek,
   startOfWeek,
-  trainerLabel,
+  trainerNameOf,
   weekdayItems,
+  weekdayName,
   WEEKDAYS,
   weekProgress,
   type PlanItem,
@@ -60,12 +64,14 @@ import {
 import { addDays, dayKey, endOf, loadSessions, sameDay, type Session } from '@/lib/sessions';
 import { loadTrainers, trainerTitle, type Trainer } from '@/lib/trainers';
 import { useVisits } from '@/lib/visits';
-import { dayFromKey } from '@/lib/zones';
 
 type Tab = 'workouts' | 'sessions';
 type When = 'upcoming' | 'past';
 
-const WHEN: Record<When, string> = { upcoming: 'Upcoming', past: 'Past' };
+const WHEN: Record<When, Key> = {
+  upcoming: 'client.workouts.plan.when.upcoming',
+  past: 'client.workouts.plan.when.past',
+};
 
 // How far ahead and back the session lists reach.
 const DAYS = 180;
@@ -183,13 +189,10 @@ export default function Plan() {
       requests: requests === undefined ? old.requests : (requests ?? []),
       packs: packs === undefined ? old.packs : (packs ?? []),
     }));
-    setError(
-      !items || !list
-        ? 'Could not load your plan. Check your internet connection.'
-        : !linked || !infos || requests === undefined || ahead === undefined
-          ? 'Could not load everything. Check your internet connection.'
-          : null,
-    );
+    if (!items || !list) setError(t('client.workouts.plan.loadFailed'));
+    else if (!linked || !infos || requests === undefined || ahead === undefined) {
+      setError(t('client.workouts.plan.partFailed'));
+    } else setError(null);
     return Boolean(
       items && list && linked && infos && requests !== undefined && packs !== undefined && ahead !== undefined,
     );
@@ -267,11 +270,11 @@ export default function Plan() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />}
         ListHeaderComponent={
           <View style={styles.top}>
-            <PageHeader title="Plan" />
+            <PageHeader title={t('client.workouts.plan.title')} />
             <Segmented
               options={[
-                { value: 'workouts', label: 'Workouts' },
-                { value: 'sessions', label: 'Sessions' },
+                { value: 'workouts', label: t('client.workouts.plan.view.workouts') },
+                { value: 'sessions', label: t('client.workouts.plan.view.sessions') },
               ]}
               value={tab}
               onChange={(v) => router.setParams({ view: v })}
@@ -279,7 +282,9 @@ export default function Plan() {
 
             {/* A web page can't be pulled down to refresh, so there's always a button. */}
             {error ? (
-              <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
+              <Notice
+                tone="danger"
+                action={{ label: t('client.workouts.plan.tryAgain'), onPress: retry, loading: retrying }}>
                 {error}
               </Notice>
             ) : null}
@@ -326,10 +331,21 @@ export default function Plan() {
 }
 
 // The workouts the client logged, with their personal bests: a quiet action beside a section title.
-const HISTORY = { label: 'Workout history', onPress: () => router.push('/workouts/history') };
+function historyAction() {
+  return { label: t('client.workouts.plan.history'), onPress: () => router.push('/workouts/history') };
+}
 
-function firstName(name: string) {
-  return name.split(' ')[0] || name;
+// A trainer's first name for a sentence, or '' when they have none (the sentence then says "your trainer").
+function firstName(trainer: { trainer_name: string | null; business_name: string | null }) {
+  return firstNameOf(trainerNameOf(trainer));
+}
+
+// How long ago a time was asked for, as the messages take it: now (under a minute), older (a week or more: the day
+// is shown) or recent (CLDR's relative time), as lib/format.ts ago() decides.
+function askedAge(d: Date, now = new Date()) {
+  const minutes = Math.floor((now.getTime() - d.getTime()) / 60_000);
+  if (!(minutes >= 1)) return 'now';
+  return dayOffset(d, now) <= -7 ? 'older' : 'recent';
 }
 
 // The empty states' one action: write to the trainer (or pick one of several in Chats), or find
@@ -337,20 +353,28 @@ function firstName(name: string) {
 function TrainerAction({ trainers }: { trainers: Trainer[] | null }) {
   if (!trainers) return null;
   if (!trainers.length) {
-    return <Button title="Find a trainer" size="medium" onPress={() => router.push('/trainers')} />;
+    return (
+      <Button title={t('client.workouts.plan.findTrainer')} size="medium" onPress={() => router.push('/trainers')} />
+    );
   }
   if (trainers.length > 1) {
-    return <Button title="Message your trainers" size="medium" onPress={() => router.navigate('/chats')} />;
+    return (
+      <Button
+        title={t('client.workouts.plan.messageTrainers')}
+        size="medium"
+        onPress={() => router.navigate('/chats')}
+      />
+    );
   }
-  const t = trainers[0];
-  const name = trainerTitle(t);
+  const one = trainers[0];
+  const name = trainerTitle(one);
   return (
     <Button
-      title={`Message ${firstName(name)}`}
+      title={t('client.workouts.plan.messageTrainer', personArgs(firstName(one)))}
       size="medium"
       icon="chatbubble-outline"
       onPress={() =>
-        router.push({ pathname: '/chat/[id]', params: { id: t.client_id, name, avatar: t.trainer_avatar ?? '' } })
+        router.push({ pathname: '/chat/[id]', params: { id: one.client_id, name, avatar: one.trainer_avatar ?? '' } })
       }
     />
   );
@@ -363,16 +387,19 @@ type Ahead = { item: PlanItem; day: string } | null;
 // workout that starts later.
 function WeekAhead({ next, monday }: { next: { item: PlanItem; day: string }; monday: string }) {
   const { item, day } = next;
-  const when = longDate(dateOf(day));
   const running = !!item.program_starts_on && item.program_starts_on < monday;
   return (
     <EmptyState
       icon="calendar-outline"
-      title={running ? 'Rest week' : 'Nothing planned this week'}
+      title={running ? t('client.workouts.plan.ahead.restWeek') : t('client.workouts.plan.ahead.nothing')}
       message={
         running
-          ? `${item.program_name || 'Your program'} carries on ${when}.`
-          : `${item.program_name || item.workout_name} starts ${when}.`
+          ? t('client.workouts.plan.ahead.carriesOn', {
+              named: item.program_name ? 'yes' : 'no',
+              program: item.program_name ?? '',
+              day,
+            })
+          : t('client.workouts.plan.ahead.starts', { name: item.program_name || item.workout_name, day })
       }
       testID="plan-week-ahead"
     />
@@ -393,7 +420,7 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | un
   const programs = programsIn(plan);
 
   if (!plan.length) {
-    const single = trainers?.length === 1 ? firstName(trainerTitle(trainers[0])) : null;
+    const single = trainers?.length === 1 ? firstName(trainers[0]) : '';
     return (
       <View style={{ gap: Spacing.three }}>
         {next ? (
@@ -401,17 +428,18 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | un
         ) : next === undefined ? null : (
           <EmptyState
             icon="barbell-outline"
-            title="No workouts yet"
-            message={`When ${single ?? 'your trainer'} adds workouts to your plan, they show up here, day by day.`}
+            title={t('client.workouts.plan.empty.title')}
+            message={t('client.workouts.plan.empty.message', personArgs(single))}
             action={<TrainerAction trainers={trainers} />}
           />
         )}
         <Group>
           <ListRow
-            title={HISTORY.label}
-            subtitle="Your workouts and personal bests"
+            title={t('client.workouts.plan.history')}
+            subtitle={t('client.workouts.plan.historyLine')}
+            subtitleLines={0}
             leading={<IconTile icon="time-outline" />}
-            onPress={HISTORY.onPress}
+            onPress={historyAction().onPress}
             last
           />
         </Group>
@@ -423,23 +451,21 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | un
   // the day; the others keep it for VoiceOver.
   const rows: {
     key: string;
-    day: string;
-    date: string;
+    kind: 'today' | 'day' | 'any';
+    date: Date | null;
     showDay: boolean;
-    today: boolean;
     item: PlanItem | null;
     done: boolean;
     until?: string | null;
   }[] = [];
   for (const d of WEEKDAYS) {
-    const date = addDays(week, d.day - 1);
+    const date = addDays(week, d - 1);
     const items = weekdayItems(plan, date);
-    const isToday = sameDay(date, today);
-    const base = { day: isToday ? 'Today' : d.short, date: String(date.getDate()), today: isToday };
-    if (!items.length) rows.push({ key: `${d.day}`, ...base, showDay: true, item: null, done: false });
+    const base = { kind: sameDay(date, today) ? 'today' : 'day', date } as const;
+    if (!items.length) rows.push({ key: `${d}`, ...base, showDay: true, item: null, done: false });
     items.forEach((item, i) =>
       rows.push({
-        key: `${d.day}-${item.plan_item_id}`,
+        key: `${d}-${item.plan_item_id}`,
         ...base,
         showDay: i === 0,
         item,
@@ -452,13 +478,12 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | un
   anyDay.forEach((item, i) =>
     rows.push({
       key: `any-${item.plan_item_id}`,
-      day: 'Any',
-      date: 'day',
+      kind: 'any',
+      date: null,
       showDay: i === 0,
-      today: false,
       item,
       done: item.done_on.length > 0,
-      until: item.ends_on && item.ends_on < sunday ? `Until ${shortDate(dateOf(item.ends_on))}` : null,
+      until: item.ends_on && item.ends_on < sunday ? item.ends_on : null,
     }),
   );
 
@@ -472,7 +497,7 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | un
         </View>
       ) : null}
 
-      <Section title={`Today · ${dayMonth(today)}`} action={HISTORY}>
+      <Section title={t('client.workouts.plan.today', { day: today })} action={historyAction()}>
         {due.length ? (
           <View style={{ gap: Spacing.tight }}>
             {due.map((item) => (
@@ -489,8 +514,8 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | un
           <EmptyState
             compact
             icon="cafe-outline"
-            title="Rest day"
-            message="Nothing planned for today. Enjoy your rest day."
+            title={t('client.workouts.plan.restDay.title')}
+            message={t('client.workouts.plan.restDay.message')}
           />
         )}
       </Section>
@@ -498,10 +523,10 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | un
       <View style={{ gap: Spacing.tight }}>
         <View style={styles.weekHeader}>
           <Text variant="label" tone="secondary" accessibilityRole="header" style={{ flex: 1 }}>
-            This week
+            {t('client.workouts.plan.week.title')}
           </Text>
           <Text variant="footnote" tone="secondary" style={Tabular}>
-            {`${progress.done} of ${progress.planned} done`}
+            {t('client.workouts.plan.week.done', { done: progress.done, planned: progress.planned })}
           </Text>
           <View style={styles.weekBar}>
             <ProgressBar progress={progress.planned ? progress.done / progress.planned : 0} color={Colors.text} />
@@ -520,23 +545,31 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | un
 // A program on the plan: where the client is in it. Not pressable: its workouts are the rows below.
 function ProgramCard({ program, today, showTrainer }: { program: PlanProgram; today: string; showTrainer: boolean }) {
   const { week, weeks, last } = programWeek(program, today);
-  const ends = dateOf(program.ends_on);
-  const from = showTrainer ? firstName(trainerLabel(program)) : null;
-  const where = last ? 'Last week' : `Week ${week} of ${weeks}`;
+  const ends = program.ends_on;
+  const name = showTrainer ? firstName(program) : '';
+  const from = showTrainer ? (name ? 'named' : 'unknown') : 'none';
+  const title = program.name || t('client.workouts.program.unnamed');
+  const where = { last: last ? 'yes' : 'no', week, weeks, ends } as const;
   return (
     <Card style={{ gap: Spacing.two }} testID={`plan-program-${program.assignment_id}`}>
       <View
         accessible
-        accessibilityLabel={`Program${from ? ` from ${from}` : ''}: ${program.name}. ${where}, ends ${longDate(ends)}.`}
+        accessibilityLabel={t('client.workouts.plan.program.spoken', {
+          from,
+          name,
+          named: program.name ? 'yes' : 'no',
+          program: program.name,
+          ...where,
+        })}
         style={{ gap: Spacing.one }}>
         <Text variant="label" tone="secondary">
-          {from ? `Program · From ${from}` : 'Program'}
+          {t('client.workouts.plan.program.kicker', { from, name })}
         </Text>
         <Text variant="headline" numberOfLines={2}>
-          {program.name}
+          {title}
         </Text>
         <Text variant="footnote" tone="secondary" style={Tabular}>
-          {`${where} · ends ${shortDate(ends)}`}
+          {t('client.workouts.plan.program.line', where)}
         </Text>
       </View>
       <ProgressBar progress={week / weeks} color={Colors.text} />
@@ -544,14 +577,16 @@ function ProgramCard({ program, today, showTrainer }: { program: PlanProgram; to
   );
 }
 
-// "Strength Base · Week 3" for a workout that came with a program.
-function programLine(item: PlanItem, today: string) {
-  if (!item.assignment_id || !item.program_name || !item.program_starts_on || !item.program_weeks) return null;
+// "Strength Base · Week 3" for a workout that came with a program, as client.workouts.plan.card.details takes it.
+function programArgs(item: PlanItem, today: string) {
+  if (!item.assignment_id || !item.program_name || !item.program_starts_on || !item.program_weeks) {
+    return { program: 'no', programName: '', week: 0 } as const;
+  }
   const { week } = programWeek(
     { starts_on: item.program_starts_on, weeks: item.program_weeks, ends_on: item.program_ends_on },
     today,
   );
-  return `${item.program_name} · Week ${week}`;
+  return { program: 'yes', programName: item.program_name, week } as const;
 }
 
 function WorkoutCard({
@@ -565,25 +600,26 @@ function WorkoutCard({
   main: boolean;
   showTrainer: boolean;
 }) {
-  const details = [
-    item.exercise_count === 1 ? '1 exercise' : `${item.exercise_count} exercises`,
-    showTrainer ? `With ${trainerLabel(item)}` : daysLabel(item.weekdays),
-    programLine(item, dayKey(new Date())),
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const name = trainerNameOf(item);
+  const details = t('client.workouts.plan.card.details', {
+    count: item.exercise_count,
+    with: showTrainer ? (name ? 'named' : 'unknown') : 'days',
+    name,
+    ...daysArgs(item.weekdays),
+    ...programArgs(item, dayKey(new Date())),
+  });
   return (
     <Card
       onPress={() => openWorkout(item)}
-      accessibilityLabel={`${item.workout_name}${done ? ', done today' : ''}`}
+      accessibilityLabel={t('client.workouts.plan.card.spoken', { name: item.workout_name, done: done ? 'yes' : 'no' })}
       footer={
         done ? null : (
           <Button
-            title="Start"
+            title={t('client.workouts.plan.card.start')}
             icon="play"
             size="medium"
             variant={main ? 'primary' : 'secondary'}
-            accessibilityLabel={`Start ${item.workout_name}`}
+            accessibilityLabel={t('client.workouts.startSpoken', { name: item.workout_name })}
             onPress={() => startWorkout(item)}
           />
         )
@@ -593,16 +629,16 @@ function WorkoutCard({
           <Text variant="title" numberOfLines={2}>
             {item.workout_name}
           </Text>
-          <Text variant="footnote" tone="secondary" numberOfLines={2}>
+          <Text variant="footnote" tone="secondary">
             {details}
           </Text>
         </View>
-        {done ? <StatusPill tone="success" label="Done" /> : null}
+        {done ? <StatusPill tone="success" label={t('client.workouts.plan.card.done')} /> : null}
       </View>
       {item.note ? (
         <View style={styles.quote}>
           <Text variant="callout" tone="secondary" numberOfLines={3}>
-            “{item.note}”
+            {t('client.workouts.plan.card.note', { note: item.note })}
           </Text>
         </View>
       ) : null}
@@ -611,19 +647,17 @@ function WorkoutCard({
 }
 
 function WeekRow({
-  day,
+  kind,
   date,
   showDay,
-  today,
   item,
   done,
   until,
   last,
 }: {
-  day: string;
-  date: string;
+  kind: 'today' | 'day' | 'any';
+  date: Date | null;
   showDay: boolean;
-  today: boolean;
   item: PlanItem | null;
   done: boolean;
   until?: string | null;
@@ -631,29 +665,58 @@ function WeekRow({
 }) {
   // The day column grows with the text size, so "Today" never runs into the workout's name.
   const { fontScale } = useWindowDimensions();
+  const today = kind === 'today';
   const leading = (
     <View style={[styles.weekDay, { minWidth: Math.round(44 * Math.min(Math.max(fontScale, 1), 2)) }]}>
-      {showDay ? (
+      {showDay && date ? (
         <>
           <Text variant="footnote" tone={today ? 'primary' : 'secondary'} style={today && styles.today}>
-            {day}
+            {today ? t('client.workouts.plan.week.today') : weekdayName(isoWeekday(date))}
           </Text>
           <Text variant="footnote" tone="tertiary" style={Tabular}>
-            {date}
+            {fmt().number(date.getDate())}
           </Text>
         </>
+      ) : showDay ? (
+        // "Any" over "day", where a weekday stands over its date in the other rows.
+        <Text variant="footnote" tone="secondary">
+          <T
+            k="client.workouts.plan.week.anyDay"
+            tags={{
+              day: (chunk) => chunk,
+              number: (chunk) => (
+                <Text variant="footnote" tone="tertiary" style={Tabular}>
+                  {chunk}
+                </Text>
+              ),
+            }}
+          />
+        </Text>
       ) : null}
     </View>
   );
-  if (!item) return <ListRow compact title="Rest" titleTone="tertiary" leading={leading} last={last} />;
+  if (!item) {
+    return (
+      <ListRow compact title={t('client.workouts.plan.week.rest')} titleTone="tertiary" leading={leading} last={last} />
+    );
+  }
   return (
     <ListRow
       compact
       title={item.workout_name}
-      subtitle={until ?? undefined}
+      subtitle={until ? t('client.workouts.plan.week.until', { day: until }) : undefined}
+      subtitleLines={0}
       leading={leading}
       trailing={done ? <Ionicons name="checkmark-circle" size={22} color={Colors.success} /> : null}
-      accessibilityLabel={`${day === 'Today' ? 'Today' : `${day} ${date}`}: ${item.workout_name}${until ? `, ${until.toLowerCase()}` : ''}${done ? ', done' : ''}`}
+      accessibilityLabel={t('client.workouts.plan.week.spoken', {
+        kind,
+        day: date ?? '',
+        dayNumber: date?.getDate() ?? 0,
+        name: item.workout_name,
+        until: until ? 'yes' : 'no',
+        untilDay: until ?? '',
+        done: done ? 'yes' : 'no',
+      })}
       onPress={() => openWorkout(item)}
       last={last}
     />
@@ -714,18 +777,18 @@ function SessionsTop({
   onRequest: (id: string) => void;
 }) {
   const { months, manyTrainers, waiting, declined, empty } = view;
-  const single = trainers?.length === 1 ? firstName(trainerTitle(trainers[0])) : null;
+  const one = trainers?.length === 1 ? trainers[0] : null;
+  const single = one ? firstName(one) : '';
   // The only trainer paused this person's sessions: they can't book, so the empty state says so.
-  const paused = !!single && booking.infos?.[trainers![0].trainer_id]?.reason === 'paused';
+  const paused = !!one && booking.infos?.[one.trainer_id]?.reason === 'paused';
   // Who books is known once the trainers and what each allows have loaded.
   const known = !!trainers && !!booking.infos;
 
   // The trainers who take bookings in the app from this person, in the order of their links.
-  const bookable = (trainers ?? []).filter((t) => booking.infos?.[t.trainer_id]?.can_book);
+  const bookable = (trainers ?? []).filter((tr) => booking.infos?.[tr.trainer_id]?.can_book);
+  // The one trainer to book with by name, '' when they have none; null for several.
   const bookFirst =
-    bookable.length === 1
-      ? firstOf(booking.infos![bookable[0].trainer_id], firstName(trainerTitle(bookable[0])))
-      : null;
+    bookable.length === 1 ? firstOf(booking.infos![bookable[0].trainer_id], firstName(bookable[0])) : null;
   const openBook = () =>
     router.push(bookable.length === 1 ? { pathname: '/book', params: { trainer: bookable[0].trainer_id } } : '/book');
   const showCard = bookable.length > 0 && !(when === 'upcoming' && empty);
@@ -736,18 +799,33 @@ function SessionsTop({
       <AnswerNotice place="plan" testID="plan-answer" />
       {showCard ? (
         <Card hero testID="plan-book-card" style={{ gap: Spacing.one }}>
-          <Text variant="headline">{bookFirst ? `Book with ${bookFirst}` : 'Book a session'}</Text>
-          <Text variant="callout" tone="secondary">
-            {bookFirst ? 'Pick a time that suits you.' : 'Pick a trainer and a time that suits you.'}
+          <Text variant="headline">
+            {t('client.workouts.plan.book.title', {
+              trainers: bookFirst === null ? 'many' : bookFirst ? 'named' : 'unknown',
+              name: bookFirst ?? '',
+            })}
           </Text>
-          <Button title="Book a session" onPress={openBook} testID="plan-book" style={{ marginTop: Spacing.three }} />
+          <Text variant="callout" tone="secondary">
+            {t('client.workouts.plan.book.subtitle', { trainers: bookFirst === null ? 'many' : 'one' })}
+          </Text>
+          <Button
+            title={t('client.workouts.plan.book.button')}
+            onPress={openBook}
+            testID="plan-book"
+            style={{ marginTop: Spacing.three }}
+          />
         </Card>
       ) : null}
       {packs.length ? <Packs packs={packs} many={new Set(packs.map((p) => p.trainer_id)).size > 1} /> : null}
 
-      <Chips options={WHEN} value={when} onChange={(next) => next && onWhen(next)} />
+      <Chips
+        options={{ upcoming: t(WHEN.upcoming), past: t(WHEN.past) }}
+        value={when}
+        onChange={(next) => next && onWhen(next)}
+        testIDPrefix="plan-when-"
+      />
       {when === 'upcoming' && waiting.length ? (
-        <Section title="Waiting for an answer">
+        <Section title={t('client.workouts.plan.waiting.title')}>
           <Group>
             {waiting.map((r, i) => (
               <WaitingRow
@@ -762,7 +840,7 @@ function SessionsTop({
         </Section>
       ) : null}
       {when === 'past' && declined.length ? (
-        <Section title="Not booked">
+        <Section title={t('client.workouts.plan.declined.title')}>
           <Group>
             {declined.map((r, i) => (
               <WaitingRow
@@ -780,19 +858,19 @@ function SessionsTop({
         empty ? (
           <EmptyState
             icon="calendar-outline"
-            title="Nothing booked"
-            message={
-              paused
-                ? `Your sessions with ${single} are paused. Sessions ${single} books for you show here.`
-                : bookable.length
-                  ? `Sessions you book, or ${single ?? 'your trainer'} books for you, show here.`
-                  : !known
-                    ? 'Your booked sessions show here.'
-                    : `Sessions ${single ?? 'your trainer'} books for you show here.`
-            }
+            title={t('client.workouts.plan.sessions.empty')}
+            message={t('client.workouts.plan.sessions.emptyMessage', {
+              state: paused ? 'paused' : bookable.length ? 'book' : !known ? 'unknown' : 'trainer',
+              ...personArgs(single),
+            })}
             action={
               bookable.length ? (
-                <Button title="Book a session" size="medium" onPress={openBook} testID="plan-book" />
+                <Button
+                  title={t('client.workouts.plan.book.button')}
+                  size="medium"
+                  onPress={openBook}
+                  testID="plan-book"
+                />
               ) : known ? (
                 <TrainerAction trainers={trainers} />
               ) : undefined
@@ -800,7 +878,12 @@ function SessionsTop({
           />
         ) : null
       ) : months.length === 0 && !declined.length ? (
-        <EmptyState compact icon="time-outline" title="No past sessions" message="Finished sessions show up here." />
+        <EmptyState
+          compact
+          icon="time-outline"
+          title={t('client.workouts.plan.past.empty')}
+          message={t('client.workouts.plan.past.emptyMessage')}
+        />
       ) : null}
     </>
   );
@@ -823,22 +906,33 @@ function WaitingRow({
   const end = new Date(start.getTime() + request.duration_minutes * 60_000);
   const expired = request.status === 'expired';
   const declined = request.status === 'declined';
-  const asked = `asked ${ago(new Date(request.created_at))}`;
-  const subtitle = showTrainer ? `With ${firstOf(request)} · ${asked}` : asked.charAt(0).toUpperCase() + asked.slice(1);
-  // When it wraps beside the pill, it breaks after the day ("Mon 19 Oct ·" / "10:00–11:00"), never inside.
-  const title = `${shortDate(start).replace(/ /g, '\u00a0')} · ${timeRange(start, end).replace('–', '\u2060–\u2060')}`;
-  const pill = expired ? 'Expired' : declined ? 'Declined' : 'Waiting';
+  const when = new Date(request.created_at);
+  const name = showTrainer ? firstOf(request, '') : '';
+  const asked = {
+    trainer: showTrainer ? (name ? 'named' : 'unknown') : 'none',
+    name,
+    age: askedAge(when),
+    when,
+  } as const;
+  const status = { status: expired ? 'expired' : declined ? 'declined' : 'waiting' } as const;
+  // When it wraps beside the pill, it breaks after the day ("Mon 19 Oct ·" / "10:00–11:00"), never inside. Dates and
+  // times only, with no words: as the format helpers write them.
+  const times = timeRange(start, end).replace('–', '\u2060–\u2060');
+  const time = `${shortDate(start).replace(/ /g, '\u00a0')} · ${times}`;
+  // As shortDate writes the day: with its year when that is not this year.
+  const year = start.getFullYear() === new Date().getFullYear() ? 'thisYear' : 'otherYear';
   return (
     <ListRow
-      title={title}
+      title={time}
       titleTone={expired || declined ? 'secondary' : undefined}
       titleStyle={Tabular}
       titleLines={2}
-      subtitle={subtitle}
-      status={<StatusPill tone="neutral" label={pill} />}
+      subtitle={t('client.workouts.plan.request.line', asked)}
+      subtitleLines={0}
+      status={<StatusPill tone="neutral" label={t('client.workouts.plan.request.status', status)} />}
       onPress={onPress}
-      accessibilityLabel={`${title}, ${subtitle}, ${pill}`}
-      accessibilityHint="Opens the request"
+      accessibilityLabel={t('client.workouts.plan.request.spoken', { day: start, year, times, ...asked, ...status })}
+      accessibilityHint={t('client.workouts.plan.request.hint')}
       testID={`plan-waiting-${request.id}`}
       last={last}
     />
@@ -850,30 +944,30 @@ function Packs({ packs, many }: { packs: MyPack[]; many: boolean }) {
   return (
     <Group testID="plan-pack">
       {packs.map((p, i) => {
-        const ends = p.expires_on ? dayFromKey(p.expires_on) : null;
-        const title =
-          p.ended && ends
-            ? `Pack ended ${dayMonth(ends)}`
-            : p.sessions_left === 0
-              ? 'Pack used up'
-              : `Your pack · ${p.sessions_left} of ${p.sessions_total} left`;
-        const details = [
-          p.ended ? `${p.used} of ${p.sessions_total} used` : ends ? `ends ${dayMonth(ends)}` : 'no end date',
-          many ? `with ${firstOf(p)}` : null,
-        ]
-          .filter(Boolean)
-          .join(' · ');
+        const ends = p.expires_on ?? '';
+        const name = many ? firstOf(p, '') : '';
+        const pack = {
+          pack: p.ended && ends ? 'ended' : p.sessions_left === 0 ? 'usedUp' : 'left',
+          ends,
+          remaining: p.sessions_left,
+          total: p.sessions_total,
+          shows: p.ended ? 'used' : ends ? 'ends' : 'open',
+          used: p.used,
+          many: many ? (name ? 'named' : 'unknown') : 'none',
+          name,
+        } as const;
         return (
           <ListRow
             key={p.id}
-            title={title}
+            title={t('client.workouts.plan.pack.title', pack)}
             titleTone={p.ended ? 'secondary' : undefined}
+            titleLines={0}
             titleStyle={Tabular}
             leading={<IconTile icon="albums-outline" />}
             subtitle={
               <View style={{ gap: Spacing.two }}>
                 <Text variant="footnote" tone="secondary" style={Tabular}>
-                  {details.charAt(0).toUpperCase() + details.slice(1)}
+                  {t('client.workouts.plan.pack.details', pack)}
                 </Text>
                 {p.ended ? null : (
                   // How much of the pack is used or booked, as the trainer's bar in Voltrix Coach shows it.
@@ -884,7 +978,7 @@ function Packs({ packs, many }: { packs: MyPack[]; many: boolean }) {
                 )}
               </View>
             }
-            accessibilityLabel={`${title}, ${details}`}
+            accessibilityLabel={t('client.workouts.plan.pack.spoken', pack)}
             testID={`plan-pack-${p.id}`}
             last={i === packs.length - 1}
           />

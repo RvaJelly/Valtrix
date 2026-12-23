@@ -79,12 +79,15 @@ export function serialLoad(load: (current: Current) => Promise<boolean>): (now?:
 // Gives up on a request after `ms`. Supabase requests have no time limit of their own, and on a
 // weak gym connection one can hang for minutes; this makes it fail like a dropped connection,
 // so the screen falls back (to the copy on the phone, or "Check your connection").
+const TIMEOUT = 'timeout'; // i18n-ignore: an error code, not language
+
 export function within<T>(request: PromiseLike<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   return Promise.race([
     Promise.resolve(request),
     new Promise<T>((_, reject) => {
-      timer = setTimeout(() => reject(new Error('timeout')), ms);
+      // An error with the app's timeout code, which plainError knows (design-worldwide 7.9), and no words of its own.
+      timer = setTimeout(() => reject(Object.assign(new Error(), { code: TIMEOUT })), ms);
     }),
   ]).finally(() => clearTimeout(timer));
 }

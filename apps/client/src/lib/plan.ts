@@ -1,7 +1,10 @@
+import { t } from '@/i18n/runtime';
+import { dateText, listText } from '@/lib/format';
 import { addDay, firstDayFrom, runsOn, timesThisWeek } from '@/lib/plan-dates';
 import { callRpc } from '@/lib/rpc';
 import { addDays, dayKey, startOfDay } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
+import { LB_PER_KG, type WeightUnit } from '@/lib/units';
 
 export { programWeek, runsOn, timesThisWeek } from '@/lib/plan-dates';
 
@@ -62,6 +65,9 @@ export type PlanExercise = {
   id: string;
   position: number;
   exercise_name: string;
+  // The built-in library's key (design-worldwide 7.7), for showing its name in the reader's language with
+  // exerciseName(). my_plan_workout_v2 doesn't send it yet, so the stored name shows; never matched by name.
+  key?: string | null;
   muscle_group: string;
   equipment: string;
   instructions: string | null;
@@ -75,39 +81,38 @@ export type PlanExercise = {
   video_path: string | null;
 };
 
-// Monday first, like the trainer's calendar.
-export const WEEKDAYS = [
-  { day: 1, short: 'Mon', long: 'Monday' },
-  { day: 2, short: 'Tue', long: 'Tuesday' },
-  { day: 3, short: 'Wed', long: 'Wednesday' },
-  { day: 4, short: 'Thu', long: 'Thursday' },
-  { day: 5, short: 'Fri', long: 'Friday' },
-  { day: 6, short: 'Sat', long: 'Saturday' },
-  { day: 7, short: 'Sun', long: 'Sunday' },
+// Monday first, like the trainer's calendar: ISO weekdays, 1 = Monday to 7 = Sunday.
+export const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
+
+// The muscle groups and equipment of exercises, as the database stores them (codes of the messages
+// client.workouts.workout.kind and client.workouts.muscle.*, client.workouts.equipment.*).
+export const MUSCLE_GROUPS = [
+  'chest',
+  'back',
+  'shoulders',
+  'arms',
+  'legs',
+  'glutes',
+  'core',
+  'full_body',
+  'cardio',
 ] as const;
+export const EQUIPMENT = ['none', 'barbell', 'dumbbell', 'kettlebell', 'machine', 'cable', 'band', 'other'] as const;
+export type MuscleGroup = (typeof MUSCLE_GROUPS)[number];
+export type Equipment = (typeof EQUIPMENT)[number];
 
-export const MUSCLE_GROUPS: Record<string, string> = {
-  chest: 'Chest',
-  back: 'Back',
-  shoulders: 'Shoulders',
-  arms: 'Arms',
-  legs: 'Legs',
-  glutes: 'Glutes',
-  core: 'Core',
-  full_body: 'Full body',
-  cardio: 'Cardio',
-};
-
-export const EQUIPMENT: Record<string, string> = {
-  none: 'Bodyweight',
-  barbell: 'Barbell',
-  dumbbell: 'Dumbbell',
-  kettlebell: 'Kettlebell',
-  machine: 'Machine',
-  cable: 'Cable',
-  band: 'Band',
-  other: 'Other',
-};
+// "Chest · Dumbbell" as client.workouts.workout.kind takes it: what is known of the two, or null when neither is.
+// Equipment 'other' is the code otherKind (a message's select keeps "other" for its fallback).
+export function kindArgs(muscle: string, equipment: string) {
+  const group = (MUSCLE_GROUPS as readonly string[]).includes(muscle) ? (muscle as MuscleGroup) : null;
+  const gear = (EQUIPMENT as readonly string[]).includes(equipment) ? (equipment as Equipment) : null;
+  if (!group && !gear) return null;
+  return {
+    shape: group && gear ? 'both' : group ? 'muscle' : 'equipment',
+    muscle: group ?? 'chest',
+    equipment: gear === 'other' ? 'otherKind' : (gear ?? 'none'),
+  } as const;
+}
 
 // 1 = Monday to 7 = Sunday.
 export function isoWeekday(date: Date) {
@@ -125,16 +130,109 @@ export function dateOf(day: string) {
   return new Date(y, m - 1, d);
 }
 
-// The planned days written out: "Mon and Fri", "Mon, Wed and Fri", "Every day" or "Any day".
-export function daysLabel(weekdays: number[]) {
-  if (!weekdays.length) return 'Any day';
-  if (weekdays.length === 7) return 'Every day';
-  const names = [...weekdays].sort((a, b) => a - b).map((d) => WEEKDAYS[d - 1]?.short ?? '');
-  return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+// A weekday's short name in the person's language ('Mon' for 1): 1 January 2024 was a Monday.
+export function weekdayName(weekday: number): string {
+  return dateText(`2024-01-0${weekday}`, 'weekdayShort');
 }
 
+// The planned days as the messages take them: any (any day, once a week), every (all seven) or list, the short
+// weekdays joined as the language joins a list ("Mon, Wed and Fri"; "Mon, Wed, and Fri" in US English).
+export function daysArgs(weekdays: number[]) {
+  if (!weekdays.length) return { days: 'any', dayList: '' } as const;
+  if (weekdays.length === 7) return { days: 'every', dayList: '' } as const;
+  const names = [...weekdays].sort((a, b) => a - b).map(weekdayName);
+  return { days: 'list', dayList: listText(names, 'and') } as const;
+}
+
+// The planned days written out on their own: "Mon and Fri", "Mon, Wed and Fri", "Every day" or "Any day".
+export function daysLabel(weekdays: number[]) {
+  const { days, dayList } = daysArgs(weekdays);
+  if (days === 'any') return t('client.workouts.days.any');
+  if (days === 'every') return t('client.workouts.days.every');
+  return dayList;
+}
+
+// The trainer's name standing alone (beside their photo): "Your trainer" when they have none.
 export function trainerLabel(item: Pick<PlanItem, 'trainer_name' | 'business_name'>) {
-  return item.trainer_name || item.business_name || 'Your trainer';
+  return trainerNameOf(item) || t('client.workouts.trainer.unnamed');
+}
+
+// The trainer's name for a sentence, or '' when they have none (the sentence then says "your trainer").
+export function trainerNameOf(item: Pick<PlanItem, 'trainer_name' | 'business_name'>) {
+  return item.trainer_name?.trim() || item.business_name?.trim() || '';
+}
+
+// The first word of a name, or '' for none.
+export function firstNameOf(name: string) {
+  return name.trim().split(/\s+/)[0] ?? '';
+}
+
+// A person's name as the messages take it: named, or unknown for '' (a sentence with "your trainer").
+export function personArgs(name: string) {
+  return { person: name ? 'named' : 'unknown', name } as const;
+}
+
+// Reps a trainer typed that are only a number or a range ("10", "8-12", "8–12", "10 reps", "1 rep": the pattern of
+// plannedReps, lib/active-workout.ts, written as the messages write them), as numbers, which each language writes in
+// its own digits; any other reps ("30 s each side", "AMRAP", "8 - 12") as stored. The digits stay ASCII in the
+// database (the live workout reads them).
+const PLAIN_REPS = /^(0|[1-9]\d{0,2})(?:([-–])(0|[1-9]\d{0,2}))?( reps?)?$/;
+
+export function repsArgs(reps: string) {
+  const asTyped = { reps: 'text', repsUnit: 'none', repsCount: 0, repsFrom: 0, repsTo: 0, repsText: reps } as const;
+  const plain = PLAIN_REPS.exec(reps);
+  if (!plain) return asTyped;
+  const last = Number(plain[3] ?? plain[1]);
+  // "1 reps" or "10 rep" read as typed: the message's plural would change the word.
+  if (plain[4] && (last === 1) !== (plain[4] === ' rep')) return asTyped;
+  const repsUnit = plain[4] ? 'word' : 'none';
+  if (!plain[2]) return { ...asTyped, reps: 'number', repsUnit, repsCount: Number(plain[1]), repsText: '' } as const;
+  return {
+    ...asTyped,
+    reps: plain[2] === '-' ? 'hyphen' : 'range',
+    repsUnit,
+    repsFrom: Number(plain[1]),
+    repsTo: last,
+    repsText: '',
+  } as const;
+}
+
+// A trainer's weight as the messages take it. Numbers ("40", "17.5", "20-25") keep the unit they were written in, with
+// about how much that is in the person's unit when the two differ (whole pounds, or kilograms to the nearest half);
+// a plain number as a number, other numbers as written; words ("light band") as written, with no unit.
+const WEIGHT_NUMBERS = /^(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?$/;
+const PLAIN_WEIGHT = /^(0|[1-9]\d{0,2})(\.\d?[1-9])?$/;
+
+export function weightArgs(weight: string | null, written: WeightUnit, mine: WeightUnit) {
+  const none = {
+    weight: 'none',
+    weightNumber: 0,
+    weightText: '',
+    weightUnit: written,
+    about: 'none',
+    aboutLow: 0,
+    aboutHigh: 0,
+    aboutUnit: mine,
+  } as const;
+  if (!weight) return none;
+  const text = weight.trim();
+  const numbers = WEIGHT_NUMBERS.exec(text);
+  if (!numbers) return { ...none, weight: 'text', weightText: weight } as const;
+  const shown = PLAIN_WEIGHT.test(text)
+    ? ({ weight: 'number', weightNumber: Number(text), weightText: '' } as const)
+    : ({ weight: 'written', weightNumber: 0, weightText: text } as const);
+  if (written === mine) return { ...none, ...shown };
+  const convert = (n: string) => {
+    const amount = Number(n.replace(',', '.'));
+    return mine === 'lb' ? Math.round(amount * LB_PER_KG) : Math.round((amount / LB_PER_KG) * 2) / 2;
+  };
+  return {
+    ...none,
+    ...shown,
+    about: numbers[2] ? 'range' : 'one',
+    aboutLow: convert(numbers[1]),
+    aboutHigh: numbers[2] ? convert(numbers[2]) : 0,
+  } as const;
 }
 
 // How many times a workout is planned each week: once per chosen day, or once for "any day".
@@ -194,7 +292,8 @@ export function programsIn(items: PlanItem[]): PlanProgram[] {
     }
     programs.set(item.assignment_id, {
       assignment_id: item.assignment_id,
-      name: item.program_name || 'Program',
+      // '' for a program with no name: its card says "Program".
+      name: item.program_name || '',
       starts_on: item.program_starts_on,
       weeks: item.program_weeks,
       ends_on: item.program_ends_on ?? addDay(item.program_starts_on, item.program_weeks * 7 - 1),

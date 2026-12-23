@@ -35,6 +35,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed, withAlpha } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import {
   canStillSave,
   clearActiveWorkout,
@@ -58,13 +59,12 @@ import {
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
-import { weekdayDayMonth } from '@/lib/days';
 import { saveError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { useGoBack } from '@/lib/nav';
 import { cancelRestAlert, scheduleRestAlert } from '@/lib/notify';
-import { loadPlan, loadPlanWorkout, type PlanExercise, type PlanItem } from '@/lib/plan';
+import { firstNameOf, loadPlan, loadPlanWorkout, personArgs, type PlanExercise, type PlanItem } from '@/lib/plan';
 import {
   buzz,
   LATE_MS,
@@ -78,7 +78,7 @@ import {
 import { within } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
-import { formatNumber, fromKg, type WeightUnit } from '@/lib/units';
+import { fromKg, type WeightUnit } from '@/lib/units';
 import {
   durationLabel,
   finishWorkout,
@@ -383,7 +383,7 @@ export default function LiveWorkout() {
       landed = (await within(loadWorkoutLog(id), CHECK_MS)) !== null;
       if (!landed) setWorkout((w) => (w && w.id === id ? { ...w, finishedAt: null } : w));
     } catch {
-      setProblem('Check your connection and try again.');
+      setProblem(t('client.workouts.live.checkConnection'));
     }
     setChecking(false);
     if (landed) save();
@@ -473,7 +473,7 @@ export default function LiveWorkout() {
   function restDone() {
     buzz();
     if (sound) playRestBeep();
-    AccessibilityInfo.announceForAccessibility('Rest over');
+    AccessibilityInfo.announceForAccessibility(t('client.workouts.rest.over'));
   }
 
   function toggleSound() {
@@ -483,7 +483,11 @@ export default function LiveWorkout() {
 
   async function discard() {
     if (!workout || !userId) return;
-    const sure = await confirm('Discard workout?', 'The sets you ticked won’t be saved.', 'Discard');
+    const sure = await confirm(
+      t('client.workouts.live.discard.title'),
+      t('client.workouts.live.discard.message'),
+      t('client.workouts.live.discard.confirm'),
+    );
     if (!sure) return;
     const id = workout.id;
     setWorkout(null);
@@ -495,7 +499,11 @@ export default function LiveWorkout() {
 
   async function discardAndStart(stored: ActiveWorkout) {
     if (!userId) return;
-    const sure = await confirm('Discard workout?', `The sets you ticked in ${stored.name} won’t be saved.`, 'Discard');
+    const sure = await confirm(
+      t('client.workouts.live.discard.title'),
+      t('client.workouts.live.discard.messageNamed', { name: stored.name }),
+      t('client.workouts.live.discard.confirm'),
+    );
     if (!sure) return;
     await clearActiveWorkout(userId, stored.id);
     setPhase({ kind: 'loading' });
@@ -505,7 +513,7 @@ export default function LiveWorkout() {
   const header = (
     <Stack.Screen
       options={{
-        title: saved?.name ?? workout?.name ?? 'Workout',
+        title: saved?.name ?? workout?.name ?? t('client.workouts.live.title'),
         headerRight: workout && !saved ? () => <ElapsedClock startedAt={workout.startedAt} /> : undefined,
       }}
     />
@@ -520,14 +528,14 @@ export default function LiveWorkout() {
           <View style={styles.bigCheck}>
             <Ionicons name="checkmark" size={36} color={Colors.success} />
           </View>
-          <Text variant="title" accessibilityRole="header" style={{ textAlign: 'center' }}>
-            Workout saved
+          <Text variant="title" accessibilityRole="header" style={{ textAlign: 'center' }} testID="workout-saved">
+            {t('client.workouts.live.saved.title')}
           </Text>
           {saved.ticked ? (
             <View style={styles.tickedRow}>
               <Ionicons name="checkmark-circle-outline" size={18} color={Colors.success} />
               <Text variant="callout" tone="secondary">
-                Ticked off in your plan
+                {t('client.workouts.live.saved.ticked')}
               </Text>
             </View>
           ) : null}
@@ -535,31 +543,34 @@ export default function LiveWorkout() {
         <StatStrip
           items={[
             saved.minutes < 60
-              ? { value: saved.minutes, label: saved.minutes === 1 ? 'Minute' : 'Minutes' }
+              ? { value: saved.minutes, label: t('client.workouts.live.saved.minutes', { count: saved.minutes }) }
               : {
-                  value: `${Math.floor(saved.minutes / 60)}:${String(saved.minutes % 60).padStart(2, '0')}`,
-                  label: 'Hours',
+                  // "1:05": hours and minutes written as fmt().timer writes minutes and seconds, in the
+                  // format locale's digits and time separator.
+                  value: fmt().timer(saved.minutes),
+                  label: t('client.workouts.live.saved.hours'),
                   spoken: durationLabel(new Date(0).toISOString(), new Date(saved.minutes * 60_000).toISOString()),
                 },
-            { value: saved.sets, label: saved.sets === 1 ? 'Set' : 'Sets' },
+            { value: saved.sets, label: t('client.workouts.live.saved.sets', { count: saved.sets }) },
             ...(volume > 0
               ? [
                   {
-                    value: formatNumber(volume),
-                    label: `${unit} lifted`,
-                    spoken: `${formatNumber(volume)} ${unit} lifted`,
+                    value: volume,
+                    label: t('client.workouts.live.saved.lifted', { unit }),
+                    spoken: t('client.workouts.live.saved.liftedSpoken', { amount: volume, unit }),
                   },
                 ]
               : []),
           ]}
         />
         {saved.records.length ? (
-          <Section title="New bests">
+          <Section title={t('client.workouts.live.saved.newBests')}>
             <Group>
               {saved.records.map((r, i) => (
                 <ListRow
                   key={`${r.exercise_name}-${r.kind}`}
                   title={r.exercise_name}
+                  titleLines={0}
                   subtitle={
                     <Text variant="footnote" tone="secondary">
                       {recordLabel(r, unit)}
@@ -572,7 +583,7 @@ export default function LiveWorkout() {
             </Group>
           </Section>
         ) : null}
-        <Button title="Done" onPress={() => goBack('/plan')} />
+        <Button title={t('client.workouts.live.saved.done')} onPress={() => goBack('/plan')} />
       </ScrollView>
     );
   }
@@ -593,19 +604,19 @@ export default function LiveWorkout() {
         {phase.kind === 'empty' ? (
           <EmptyState
             icon="barbell-outline"
-            title="No workout in progress"
-            message="Start one from your plan."
-            action={<Button title="Go to your plan" onPress={() => router.navigate('/plan')} />}
+            title={t('client.workouts.live.empty.title')}
+            message={t('client.workouts.live.empty.message')}
+            action={<Button title={t('client.workouts.live.toPlan')} onPress={() => router.navigate('/plan')} />}
           />
         ) : null}
         {phase.kind === 'error' ? (
           <EmptyState
             icon="cloud-offline-outline"
-            title="Couldn’t load this workout"
-            message="Check your connection and try again."
+            title={t('client.workouts.live.failed.title')}
+            message={t('client.workouts.live.failed.message')}
             action={
               <Button
-                title="Try again"
+                title={t('client.workouts.live.tryAgain')}
                 variant="secondary"
                 onPress={() => {
                   setPhase({ kind: 'loading' });
@@ -618,31 +629,44 @@ export default function LiveWorkout() {
         {phase.kind === 'gone' ? (
           <EmptyState
             icon="calendar-outline"
-            title="Not in your plan any more"
-            message="Your trainer has taken this workout out of your plan."
-            action={<Button title="Go to your plan" variant="secondary" onPress={() => router.navigate('/plan')} />}
+            title={t('client.workouts.live.gone.title')}
+            message={t('client.workouts.live.gone.message')}
+            action={
+              <Button
+                title={t('client.workouts.live.toPlan')}
+                variant="secondary"
+                onPress={() => router.navigate('/plan')}
+              />
+            }
           />
         ) : null}
         {phase.kind === 'noExercises' ? (
           <EmptyState
             icon="barbell-outline"
-            title="No exercises yet"
-            message="Your trainer hasn’t added exercises to this workout yet."
+            title={t('client.workouts.live.noExercises.title')}
+            message={t('client.workouts.live.noExercises.message')}
           />
         ) : null}
         {phase.kind === 'conflict' ? (
           <Card style={{ gap: Spacing.tight }}>
             <Text variant="label" tone="secondary">
-              Workout in progress
+              {t('client.workouts.live.conflict.kicker')}
             </Text>
             <Text variant="headline">{phase.stored.name}</Text>
-            <Body secondary>Finish or discard it before you start another one.</Body>
+            <Body secondary>{t('client.workouts.live.conflict.message')}</Body>
             <View style={{ gap: Spacing.tight, marginTop: Spacing.two }}>
-              <Button title="Continue it" onPress={() => router.setParams({ plan: phase.stored.planItemId ?? '' })} />
               <Button
-                title={`Discard it and start ${phase.nextName ?? 'this workout'}`}
+                title={t('client.workouts.live.conflict.continue')}
+                onPress={() => router.setParams({ plan: phase.stored.planItemId ?? '' })}
+              />
+              <Button
+                title={t('client.workouts.live.conflict.discard', {
+                  named: phase.nextName ? 'yes' : 'no',
+                  name: phase.nextName ?? '',
+                })}
                 variant="secondary"
                 onPress={() => discardAndStart(phase.stored)}
+                testID="live-discard-start"
               />
             </View>
           </Card>
@@ -656,11 +680,14 @@ export default function LiveWorkout() {
       <View style={styles.content}>
         {header}
         <Card style={{ gap: Spacing.tight }}>
-          <Text variant="headline">Too old to save</Text>
-          <Body secondary>
-            This workout from {weekdayDayMonth(workout.day)} is more than a week old, so it can&apos;t be saved.
-          </Body>
-          <Button title="Discard" variant="destructive" onPress={discard} style={{ marginTop: Spacing.two }} />
+          <Text variant="headline">{t('client.workouts.live.old.title')}</Text>
+          <Body secondary>{t('client.workouts.live.old.message', { day: workout.day })}</Body>
+          <Button
+            title={t('client.workouts.live.discard.confirm')}
+            variant="destructive"
+            onPress={discard}
+            style={{ marginTop: Spacing.two }}
+          />
         </Card>
       </View>
     );
@@ -681,13 +708,13 @@ export default function LiveWorkout() {
       <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {fromPhone ? (
           <Text variant="footnote" tone="secondary">
-            Using the copy of this workout saved on this phone.
+            {t('client.workouts.live.fromPhone')}
           </Text>
         ) : null}
         {workout.planNote ? (
           <View style={styles.note}>
             <Text variant="label" tone="secondary">
-              Note from {workout.trainerName ?? 'your trainer'}
+              {t('client.workouts.live.noteFrom', personArgs(workout.trainerName?.trim() ?? ''))}
             </Text>
             <Text variant="callout">{workout.planNote}</Text>
           </View>
@@ -706,7 +733,7 @@ export default function LiveWorkout() {
           />
         ))}
         <Button
-          title="Discard workout"
+          title={t('client.workouts.live.discardWorkout')}
           variant="destructive"
           onPress={discard}
           testID="discard-workout"
@@ -728,17 +755,17 @@ export default function LiveWorkout() {
       <View style={[styles.footer, { paddingBottom: insets.bottom + Spacing.three }]}>
         {locked ? (
           <View style={[styles.footerInner, { gap: Spacing.two }]} testID="workout-not-saved">
-            <Text variant="headline">Your workout isn&apos;t saved yet.</Text>
+            <Text variant="headline">{t('client.workouts.live.notSaved')}</Text>
             <ErrorText>{problem}</ErrorText>
             <Button
-              title="Save workout"
+              title={t('client.workouts.live.save')}
               testID="save-workout-again"
               onPress={() => save()}
               loading={saving}
               disabled={saving || checking}
             />
             <Button
-              title="Keep logging"
+              title={t('client.workouts.live.keepLogging')}
               variant="secondary"
               testID="keep-logging"
               onPress={keepLogging}
@@ -750,7 +777,7 @@ export default function LiveWorkout() {
           <View style={styles.footerInner}>
             {/* Secondary while sets are left (Log set is the orange button), primary once all are ticked. */}
             <Button
-              title="Finish workout"
+              title={t('client.workouts.live.finish')}
               variant={current ? 'secondary' : 'primary'}
               testID="finish-workout"
               onPress={() => {
@@ -764,12 +791,10 @@ export default function LiveWorkout() {
         )}
       </View>
 
-      <Sheet visible={finishing} onClose={() => setFinishing(false)} title="Finish workout">
-        <Body secondary>
-          {done} of {total} sets ticked · {soFar}
-        </Body>
+      <Sheet visible={finishing} onClose={() => setFinishing(false)} title={t('client.workouts.live.finish')}>
+        <Body secondary>{t('client.workouts.live.finishSummary', { done, total, time: soFar })}</Body>
         <TextField
-          label={`Note for ${workout.trainerName?.trim().split(' ')[0] || 'your trainer'} (optional)`}
+          label={t('client.workouts.live.finishNote', personArgs(firstNameOf(workout.trainerName ?? '')))}
           value={workout.note}
           onChangeText={(note) => setWorkout((w) => (w && w.finishedAt === null ? { ...w, note, touched: true } : w))}
           editable={!locked}
@@ -779,16 +804,20 @@ export default function LiveWorkout() {
         />
         {unticked > 0 ? (
           <Text variant="footnote" tone="secondary">
-            {unticked === 1
-              ? '1 set isn’t ticked off. It won’t be saved.'
-              : `${unticked} sets aren’t ticked off. They won’t be saved.`}
+            {t('client.workouts.live.unticked', { count: unticked })}
           </Text>
         ) : null}
         <ErrorText>{problem}</ErrorText>
-        <Button title="Save workout" testID="save-workout" onPress={() => save()} loading={saving} disabled={saving} />
+        <Button
+          title={t('client.workouts.live.save')}
+          testID="save-workout"
+          onPress={() => save()}
+          loading={saving}
+          disabled={saving}
+        />
         {!locked && hasUntickedNumbers(workout) ? (
           <Button
-            title="Tick all and save"
+            title={t('client.workouts.live.tickAll')}
             variant="secondary"
             testID="tick-all-save"
             onPress={() => save(true)}
@@ -805,7 +834,7 @@ function LoadingWorkout() {
   const shown = useDelayed();
   if (!shown) return null;
   return (
-    <View accessible accessibilityLabel="Loading" style={{ gap: Spacing.three }}>
+    <View accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading" style={{ gap: Spacing.three }}>
       {[0, 1].map((i) => (
         <View key={i} style={styles.skeletonCard}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.tight }}>

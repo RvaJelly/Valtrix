@@ -17,13 +17,14 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import { align } from '@/i18n/direction';
 import { confirm } from '@/lib/confirm';
-import { clockTime, weekdayDayMonth } from '@/lib/days';
+import { timeRange } from '@/lib/format';
 import { saveError } from '@/lib/errors';
 import { useGoBack } from '@/lib/nav';
 import { useSettings } from '@/lib/settings';
-import { formatNumber, formatWeight, type WeightUnit } from '@/lib/units';
+import { formatWeight, type WeightUnit } from '@/lib/units';
 import {
   deleteWorkoutLog,
   durationLabel,
@@ -40,9 +41,9 @@ import {
 // "62.5 kg × 8", "15 reps", or ✓ for a set that was just done.
 function setText(set: LoggedSet, unit: WeightUnit) {
   const weight = set.weight_kg !== null && set.weight_kg > 0 ? formatWeight(set.weight_kg, unit) : null;
-  if (weight && set.reps !== null) return `${weight} × ${formatNumber(set.reps)}`;
+  if (weight && set.reps !== null) return t('client.workouts.log.setWeight', { weight, reps: set.reps });
   if (weight) return weight;
-  if (set.reps !== null) return set.reps === 1 ? '1 rep' : `${formatNumber(set.reps)} reps`;
+  if (set.reps !== null) return t('client.workouts.log.setReps', { reps: set.reps });
   return null;
 }
 
@@ -79,9 +80,9 @@ export default function WorkoutLogScreen() {
 
   async function remove() {
     const sure = await confirm(
-      'Delete this workout?',
-      'It’s removed from your history and personal bests. The tick on your plan stays; untick it there if you want.',
-      'Delete',
+      t('client.workouts.log.deleteTitle'),
+      t('client.workouts.log.deleteMessage'),
+      t('client.workouts.log.deleteConfirm'),
     );
     if (!sure) return;
     setDeleting(true);
@@ -90,7 +91,7 @@ export default function WorkoutLogScreen() {
       await deleteWorkoutLog(id);
       goBack('/workouts/history');
     } catch (e) {
-      setProblem(saveError(e, 'That didn’t delete. Check your connection and try again.'));
+      setProblem(saveError(e, t('client.workouts.log.deleteFailed')));
       setDeleting(false);
     }
   }
@@ -98,19 +99,25 @@ export default function WorkoutLogScreen() {
   if (log === undefined || log === null) {
     return (
       <View style={styles.content}>
-        <Stack.Screen options={{ title: 'Workout' }} />
+        <Stack.Screen options={{ title: t('client.workouts.log.title') }} />
         {failed ? (
           <EmptyState
             icon="cloud-offline-outline"
-            title="Couldn’t load this workout"
-            message="Check your connection and try again."
-            action={<Button title="Try again" variant="secondary" onPress={() => setAttempt((a) => a + 1)} />}
+            title={t('client.workouts.log.failed.title')}
+            message={t('client.workouts.log.failed.message')}
+            action={
+              <Button
+                title={t('client.workouts.log.tryAgain')}
+                variant="secondary"
+                onPress={() => setAttempt((a) => a + 1)}
+              />
+            }
           />
         ) : log === null ? (
           <EmptyState
             icon="time-outline"
-            title="Workout not found"
-            message="It may have been deleted. Your other workouts are in your history."
+            title={t('client.workouts.log.missing.title')}
+            message={t('client.workouts.log.missing.message')}
           />
         ) : (
           <Loading />
@@ -131,31 +138,35 @@ export default function WorkoutLogScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Stack.Screen options={{ title: 'Workout' }} />
+      <Stack.Screen options={{ title: t('client.workouts.log.title') }} />
       <View style={{ gap: Spacing.one }}>
         <Text variant="title" accessibilityRole="header">
           {log.workout_name}
         </Text>
         <Text variant="callout" tone="secondary" style={Tabular}>
-          {weekdayDayMonth(log.day)} · {clockTime(log.started_at)}–{clockTime(log.finished_at)} ·{' '}
-          {durationLabel(log.started_at, log.finished_at)}
+          {t('client.workouts.log.line', {
+            day: log.day,
+            times: timeRange(new Date(log.started_at), new Date(log.finished_at)),
+            time: durationLabel(log.started_at, log.finished_at),
+          })}
         </Text>
       </View>
       {log.note ? (
         <View style={styles.note}>
           <Text variant="label" tone="secondary">
-            Your note
+            {t('client.workouts.log.note')}
           </Text>
           <Text variant="callout">{log.note}</Text>
         </View>
       ) : null}
       {best.length ? (
-        <Section title="New bests">
+        <Section title={t('client.workouts.log.newBests')}>
           <Group>
             {best.map((r, i) => (
               <ListRow
                 key={`${r.exercise_name}-${r.kind}`}
                 title={r.exercise_name}
+                titleLines={0}
                 subtitle={
                   <Text variant="footnote" tone="secondary">
                     {recordLabel(r, unit)}
@@ -168,30 +179,32 @@ export default function WorkoutLogScreen() {
           </Group>
         </Section>
       ) : null}
-      <Section title="Sets">
+      <Section title={t('client.workouts.log.sets')}>
         {exercises.map((ex) => (
           <Card key={ex.position} style={{ gap: Spacing.two }}>
             <View style={styles.exerciseHeader}>
               <Text variant="headline" style={{ flex: 1 }}>
                 {ex.name}
               </Text>
-              {withRecord.has(exerciseKey(ex.name)) ? <StatusPill tone="success" label="New best" /> : null}
+              {withRecord.has(exerciseKey(ex.name)) ? (
+                <StatusPill tone="success" label={t('client.workouts.card.newBest')} />
+              ) : null}
             </View>
             {ex.sets.map((set) => {
-              const text = setText(set, unit);
+              const line = setText(set, unit);
               return (
                 <View key={set.set_number} style={styles.setRow}>
-                  {text ? (
+                  {line ? (
                     <>
                       <Text variant="footnote" tone="secondary" style={[styles.setNumber, Tabular]}>
-                        {set.set_number}
+                        {fmt().number(set.set_number)}
                       </Text>
                       <Text variant="callout" style={Tabular}>
-                        {text}
+                        {line}
                       </Text>
                     </>
                   ) : (
-                    <Text variant="callout">Set {set.set_number} ✓</Text>
+                    <Text variant="callout">{t('client.workouts.log.setDone', { number: set.set_number })}</Text>
                   )}
                 </View>
               );
@@ -201,7 +214,13 @@ export default function WorkoutLogScreen() {
       </Section>
       <View style={{ gap: Spacing.tight }}>
         <ErrorText>{problem}</ErrorText>
-        <Button title="Delete workout" variant="destructive" onPress={remove} loading={deleting} />
+        <Button
+          title={t('client.workouts.log.delete')}
+          variant="destructive"
+          onPress={remove}
+          loading={deleting}
+          testID="log-delete"
+        />
       </View>
     </ScrollView>
   );
@@ -212,7 +231,7 @@ function Loading() {
   const shown = useDelayed();
   if (!shown) return null;
   return (
-    <View accessible accessibilityLabel="Loading" style={{ gap: Spacing.three }}>
+    <View accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading" style={{ gap: Spacing.three }}>
       <Skeleton width="60%" height={22} />
       <Skeleton width="80%" height={14} />
       {[0, 1].map((i) => (

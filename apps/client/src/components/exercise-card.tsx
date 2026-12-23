@@ -5,12 +5,14 @@ import { PlanVideo } from '@/components/plan-video';
 import { Sheet } from '@/components/sheet';
 import { Body, Button, IconButton, StatusPill, Text } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t } from '@/i18n';
 import { newId } from '@/lib/chat';
+import { exerciseName } from '@/lib/content';
 import { haptic } from '@/lib/haptics';
-import { dayMonth } from '@/lib/days';
 import { isNewBest, plannedReps, type ActiveExercise, type ActiveSet } from '@/lib/active-workout';
 import { Ionicons } from '@/lib/ionicons';
-import { formatWeight, parseNumber, restLabel, trim, weightLabel, type WeightUnit } from '@/lib/units';
+import { dateOf, repsArgs, weightArgs } from '@/lib/plan';
+import { formatNumber, formatWeight, parseNumber, restLabel, trim, type WeightUnit } from '@/lib/units';
 
 type ExerciseCardProps = {
   exercise: ActiveExercise;
@@ -30,30 +32,35 @@ type ExerciseCardProps = {
 
 const MAX_SETS = 30;
 
-// "57.5 × 8 · 57.5 × 8 · 55 × 7 kg": last time's sets, in the person's unit.
+// "Last time (9 Oct): 57.5 × 8 · 57.5 × 8 · 55 × 7 kg": last time's sets, in the person's unit, as one message. The
+// sets are numbers only (weight × reps, a weight or reps alone, ✓ for a set just done), in the person's digits.
 function lastTimeLine(last: NonNullable<ActiveExercise['last']>, unit: WeightUnit) {
   const anyWeight = last.sets.some((s) => s.weight_kg !== null && s.weight_kg > 0);
   const anyReps = last.sets.some((s) => s.reps !== null);
   const sets = last.sets.map((s) => {
     const weight = s.weight_kg !== null && s.weight_kg > 0 ? formatWeight(s.weight_kg, unit, false) : null;
-    if (weight && s.reps !== null) return `${weight} × ${s.reps}`;
+    if (weight && s.reps !== null) return `${weight} × ${formatNumber(s.reps)}`;
     if (weight) return weight;
-    if (s.reps !== null) return String(s.reps);
+    if (s.reps !== null) return formatNumber(s.reps);
     return '✓';
   });
-  const suffix = anyWeight ? ` ${unit}` : anyReps ? ' reps' : '';
-  return `Last time (${dayMonth(last.day)}): ${sets.join(' · ')}${suffix}`;
+  return t('client.workouts.card.lastTime', {
+    day: dateOf(last.day),
+    sets: sets.join(' · '),
+    unit: anyWeight ? unit : anyReps ? 'reps' : 'none',
+  });
 }
 
+// "4 × 8-12 · 35 lb (≈ 16 kg) · Rest 90 s": what the trainer planned, as one message.
 function targetLine(exercise: ActiveExercise, unit: WeightUnit) {
   const { target } = exercise;
-  const parts = [`${target.sets} × ${target.reps}`];
-  if (target.weight) {
-    const weight = weightLabel(target.weight, target.weightUnit, unit);
-    parts.push(weight.also ? `${weight.value} (${weight.also})` : weight.value);
-  }
-  parts.push(exercise.restSeconds > 0 ? `Rest ${restLabel(exercise.restSeconds)}` : 'No rest');
-  return parts.join(' · ');
+  return t('client.workouts.card.target', {
+    setCount: target.sets,
+    ...repsArgs(target.reps),
+    ...weightArgs(target.weight, target.weightUnit, unit),
+    rest: exercise.restSeconds > 0 ? 'yes' : 'no',
+    restTime: exercise.restSeconds > 0 ? restLabel(exercise.restSeconds) : '',
+  });
 }
 
 // One stepper press: weights move to the next 2.5 kg or 5 lb mark, so 57.5 → 60 and 220.46 → 225.
@@ -78,6 +85,8 @@ function stepReps(text: string, planned: number | null, direction: 1 | -1) {
 function ExerciseCardView({ exercise, index, unit, locked, current, onChange, onTick, onLayoutY }: ExerciseCardProps) {
   const [info, setInfo] = useState(false);
   const { target } = exercise;
+  // The name to show: the library's own in the reader's language when the plan sent its key, else as stored.
+  const name = exerciseName({ name: exercise.name, key: exercise.libraryKey });
   const hasInfo = !!(target.notes || target.instructions || target.videoPath);
   const lastSet = exercise.sets[exercise.sets.length - 1];
   const repsPlaceholder = /^\s*\d+(\s*[-–]\s*\d+)?\s*(reps?)?\s*$/i.test(target.reps) ? '–' : target.reps;
@@ -122,13 +131,14 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
           )}
         </View>
         <Text variant="headline" accessibilityRole="header" style={{ flex: 1 }}>
-          {exercise.name}
+          {name}
         </Text>
         {hasInfo ? (
           <IconButton
             icon="information-circle-outline"
-            label={`How to do ${exercise.name}`}
+            label={t('client.workouts.card.info', { name })}
             onPress={() => setInfo(true)}
+            testID={`exercise-info-${index}`}
             style={{ marginEnd: -Spacing.two }}
           />
         ) : null}
@@ -141,8 +151,8 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
           {exercise.last
             ? lastTimeLine(exercise.last, unit)
             : exercise.lastUnknown
-              ? 'Last time’s numbers couldn’t be loaded.'
-              : 'First time: today sets your baseline.'}
+              ? t('client.workouts.card.lastUnknown')
+              : t('client.workouts.card.firstTime')}
         </Text>
       </View>
 
@@ -150,7 +160,7 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
         {exercise.sets.map((set, setIndex) => {
           const shared = {
             set,
-            name: exercise.name,
+            name,
             number: setIndex + 1,
             unit,
             repsPlaceholder,
@@ -182,32 +192,32 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
         <View style={styles.setButtons}>
           {exercise.sets.length < MAX_SETS ? (
             <Button
-              title="Add set"
+              title={t('client.workouts.card.addSet')}
               icon="add"
               variant="ghost"
               size="small"
-              accessibilityLabel={`Add a set to ${exercise.name}`}
+              accessibilityLabel={t('client.workouts.card.addSetSpoken', { name })}
               testID={`add-set-${index}`}
               onPress={addSet}
             />
           ) : null}
           {exercise.sets.length > 1 && !lastSet?.done ? (
             <Button
-              title="Remove set"
+              title={t('client.workouts.card.removeSet')}
               icon="remove"
               variant="ghost"
               size="small"
-              accessibilityLabel={`Remove the last set of ${exercise.name}`}
+              accessibilityLabel={t('client.workouts.card.removeSetSpoken', { name })}
               onPress={removeSet}
             />
           ) : null}
         </View>
       ) : null}
 
-      <Sheet visible={info} onClose={() => setInfo(false)} title={exercise.name}>
+      <Sheet visible={info} onClose={() => setInfo(false)} title={name}>
         {target.notes ? <Body>{target.notes}</Body> : null}
         {target.instructions ? <Body secondary>{target.instructions}</Body> : null}
-        {target.videoPath ? <PlanVideo path={target.videoPath} label="Demo video" title={exercise.name} /> : null}
+        {target.videoPath ? <PlanVideo path={target.videoPath} kind="demo" title={name} /> : null}
       </Sheet>
     </View>
   );
@@ -218,14 +228,14 @@ function Columns({ unit }: { unit: WeightUnit }) {
   return (
     <View style={styles.columns} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       <Text variant="label" tone="tertiary" style={[styles.columnText, styles.setColumn]}>
-        Set
+        {t('client.workouts.card.column.set')}
       </Text>
       <Text variant="label" tone="tertiary" style={[styles.columnText, styles.weightColumn]}>
-        {unit}
+        {t('client.workouts.card.unit', { unit })}
       </Text>
       <View style={styles.times} />
       <Text variant="label" tone="tertiary" style={[styles.columnText, styles.repsColumn]}>
-        Reps
+        {t('client.workouts.card.column.reps')}
       </Text>
       <View style={styles.tickColumn} />
     </View>
@@ -261,7 +271,7 @@ function inputProps({ set, name, number, unit, repsPlaceholder, testIDPrefix, on
     placeholder: '–',
     returnKeyType: 'next',
     submitBehavior: 'submit',
-    accessibilityLabel: `${name}, set ${number} weight in ${unit}`,
+    accessibilityLabel: t('client.workouts.card.weightField', { name, number, unit }),
     testID: `${testIDPrefix}-weight`,
   };
   const reps: TextInputProps = {
@@ -271,7 +281,7 @@ function inputProps({ set, name, number, unit, repsPlaceholder, testIDPrefix, on
     keyboardType: 'number-pad',
     placeholder: repsPlaceholder,
     returnKeyType: 'done',
-    accessibilityLabel: `${name}, set ${number} reps`,
+    accessibilityLabel: t('client.workouts.card.repsField', { name, number }),
     testID: `${testIDPrefix}-reps`,
   };
   return { weight, reps };
@@ -290,13 +300,13 @@ function CurrentSet({
   return (
     <View style={styles.current}>
       <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
-        Set {number} of {of}
+        {t('client.workouts.card.setOf', { number, of })}
       </Text>
       <Stepper
-        label="Weight"
-        hint={unit}
-        less={`Less weight for set ${number}`}
-        more={`More weight for set ${number}`}
+        label={t('client.workouts.card.weight')}
+        hint={t('client.workouts.card.unit', { unit })}
+        less={t('client.workouts.card.lessWeight', { number })}
+        more={t('client.workouts.card.moreWeight', { number })}
         onStep={onStepWeight}
         canLower={(parseNumber(set.weight) ?? 0) > 0}>
         <TextInput
@@ -307,10 +317,10 @@ function CurrentSet({
         />
       </Stepper>
       <Stepper
-        label="Reps"
+        label={t('client.workouts.card.reps')}
         hint={repsPlaceholder !== '–' ? repsPlaceholder : undefined}
-        less={`One rep fewer for set ${number}`}
-        more={`One rep more for set ${number}`}
+        less={t('client.workouts.card.fewerReps', { number })}
+        more={t('client.workouts.card.moreReps', { number })}
         onStep={onStepReps}
         canLower={/^\d+$/.test(set.reps) && Number(set.reps) > 0}>
         <TextInput
@@ -322,9 +332,9 @@ function CurrentSet({
         />
       </Stepper>
       <Button
-        title="Log set"
+        title={t('client.workouts.card.logSet')}
         icon="checkmark"
-        accessibilityLabel={`Log set ${number} of ${name}`}
+        accessibilityLabel={t('client.workouts.card.logSetSpoken', { number, name })}
         testID={`${testIDPrefix}-tick`}
         onPress={() => onTick(true)}
       />
@@ -431,7 +441,7 @@ function SetRow({ locked, newBest, ...props }: SetProps & { locked: boolean; new
         <Pressable
           accessibilityRole="checkbox"
           accessibilityState={{ checked: set.done, disabled: locked }}
-          accessibilityLabel={`${name}, set ${number} done`}
+          accessibilityLabel={t('client.workouts.card.setDone', { name, number })}
           testID={`${testIDPrefix}-tick`}
           hitSlop={4}
           disabled={locked}
@@ -447,7 +457,7 @@ function SetRow({ locked, newBest, ...props }: SetProps & { locked: boolean; new
       </View>
       {newBest ? (
         <View style={styles.best}>
-          <StatusPill tone="success" label="New best" />
+          <StatusPill tone="success" label={t('client.workouts.card.newBest')} />
         </View>
       ) : null}
     </View>

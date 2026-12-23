@@ -18,6 +18,7 @@ import {
   Text,
   useDelayed,
 } from '@/components/ui';
+import { fmt, t } from '@/i18n';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import {
   isUnderway,
@@ -29,24 +30,29 @@ import {
 } from '@/lib/active-workout';
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
+import { exerciseName } from '@/lib/content';
 import { plainError, saveError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import {
-  daysLabel,
-  EQUIPMENT,
+  daysArgs,
+  firstNameOf,
+  kindArgs,
   loadPlan,
   loadPlanWorkout,
   markDone,
-  MUSCLE_GROUPS,
+  personArgs,
+  repsArgs,
   trainerLabel,
+  trainerNameOf,
   undoDone,
+  weightArgs,
   type PlanExercise,
   type PlanItem,
 } from '@/lib/plan';
 import { within } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
-import { restLabel, weightLabel, type WeightUnit } from '@/lib/units';
+import { restLabel, type WeightUnit } from '@/lib/units';
 import { loadLastSets, loadPersonalBests, loggedOn, type PersonalBest } from '@/lib/workout-log';
 
 // How long Start waits for last time's numbers and the bests before starting without them.
@@ -88,7 +94,7 @@ export default function PlanWorkout() {
           if (!found) {
             setItem(null);
             setExercises(null);
-            return setError('This workout is no longer in your plan.');
+            return setError(t('client.workouts.workout.gone'));
           }
           setItem(found);
           setExercises(list);
@@ -97,7 +103,7 @@ export default function PlanWorkout() {
           if (userId) rememberPlanWorkout(userId, found, list);
         },
         (e: unknown) => {
-          if (alive) setError(plainError(e, 'Could not load this workout.'));
+          if (alive) setError(plainError(e, t('client.workouts.workout.loadFailed')));
         },
       );
       return () => {
@@ -124,7 +130,16 @@ export default function PlanWorkout() {
       within(loadLastSets(names), EXTRAS_MS).catch(() => null),
       within(loadPersonalBests(), EXTRAS_MS).catch((): PersonalBest[] => []),
     ]);
-    await saveActiveWorkout(startWorkout({ userId, item, exercises, last, bests, unit: settings.units }));
+    await saveActiveWorkout(
+      startWorkout({
+        userId,
+        item,
+        exercises,
+        last,
+        bests,
+        unit: settings.units,
+      }),
+    );
     setStarting(false);
     router.push({ pathname: '/workouts/live', params: { plan: id } });
   }
@@ -134,7 +149,15 @@ export default function PlanWorkout() {
     setBusy(true);
     const logged = await loggedOn(id, today).catch(() => false);
     setBusy(false);
-    if (logged && !(await confirm('Undo done today?', 'Your logged workout stays in your history.', 'Undo'))) return;
+    if (
+      logged &&
+      !(await confirm(
+        t('client.workouts.workout.undoTitle'),
+        t('client.workouts.workout.undoMessage'),
+        t('client.workouts.workout.undo'),
+      ))
+    )
+      return;
     await setDone(false);
   }
 
@@ -149,7 +172,7 @@ export default function PlanWorkout() {
     } catch (e) {
       // The database's own sentence when the day is outside the plan's dates ("This workout isn't on
       // your plan that day."), else the connection.
-      setProblem(saveError(e, 'That didn’t save. Check your connection and try again.'));
+      setProblem(saveError(e));
     }
     setBusy(false);
   }
@@ -161,12 +184,23 @@ export default function PlanWorkout() {
         {error ? (
           <EmptyState
             icon="barbell-outline"
-            title="Workout unavailable"
+            title={t('client.workouts.workout.unavailable')}
             message={error}
-            action={<Button title="Back to your plan" variant="secondary" size="medium" onPress={backToPlan} />}
+            action={
+              <Button
+                title={t('client.workouts.workout.back')}
+                variant="secondary"
+                size="medium"
+                onPress={backToPlan}
+              />
+            }
           />
         ) : showSkeleton ? (
-          <View accessible accessibilityLabel="Loading" style={{ gap: Spacing.four }}>
+          <View
+            accessible
+            accessibilityLabel={t('shared.blocks.loading')}
+            testID="loading"
+            style={{ gap: Spacing.four }}>
             <View style={{ gap: Spacing.tight }}>
               <Skeleton width="70%" height={28} />
               <Skeleton width="45%" height={14} radius={7} />
@@ -178,11 +212,11 @@ export default function PlanWorkout() {
     );
   }
 
-  const trainer = trainerLabel(item);
-  const first = trainer.split(' ')[0] || trainer;
+  // The trainer's name in sentences, or '' when they have none: the sentences then say "your trainer".
+  const named = trainerNameOf(item);
+  const first = personArgs(firstNameOf(named));
   // This workout is on the phone, being done or waiting to be saved.
   const resume = !!active && active.planItemId === id && isUnderway(active);
-  const count = exercises.length === 1 ? '1 exercise' : `${exercises.length} exercises`;
   return (
     <View style={styles.screen}>
       {/* The name shows once, big, on the page; the bar above it stays empty. */}
@@ -193,9 +227,12 @@ export default function PlanWorkout() {
             {item.workout_name}
           </Text>
           <View style={styles.meta}>
-            <Avatar url={item.trainer_avatar} name={trainer} size={24} />
+            <Avatar url={item.trainer_avatar} name={trainerLabel(item)} size={24} />
             <Text variant="footnote" tone="secondary" style={{ flex: 1 }}>
-              {`From ${trainer} · ${daysLabel(item.weekdays)}${item.weekdays.length ? '' : ', once a week'}`}
+              {t('client.workouts.workout.from', {
+                ...personArgs(named),
+                ...daysArgs(item.weekdays),
+              })}
             </Text>
           </View>
         </View>
@@ -203,7 +240,7 @@ export default function PlanWorkout() {
         {item.note ? (
           <View style={styles.quote}>
             <Text variant="label" tone="secondary">
-              From {first}
+              {t('client.workouts.workout.noteFrom', first)}
             </Text>
             <Text variant="callout">{item.note}</Text>
           </View>
@@ -212,17 +249,20 @@ export default function PlanWorkout() {
 
         {item.workout_video_path ? (
           <Card style={{ paddingVertical: Spacing.tight }}>
-            <PlanVideo path={item.workout_video_path} label="Workout video" title={item.workout_name} />
+            <PlanVideo path={item.workout_video_path} kind="workout" title={item.workout_name} />
           </Card>
         ) : null}
 
-        <Section title={count}>
+        <Section
+          title={t('client.workouts.workout.count', {
+            count: exercises.length,
+          })}>
           {exercises.length === 0 ? (
             <EmptyState
               compact
               icon="list-outline"
-              title="No exercises yet"
-              message={`${first} hasn’t added exercises to this workout yet.`}
+              title={t('client.workouts.workout.empty.title')}
+              message={t('client.workouts.workout.empty.message', first)}
             />
           ) : (
             <Group>
@@ -246,36 +286,62 @@ export default function PlanWorkout() {
           {problem ? <ErrorText>{problem}</ErrorText> : null}
           {resume ? (
             <Button
-              title="Continue workout"
-              onPress={() => router.push({ pathname: '/workouts/live', params: { plan: id } })}
+              title={t('client.workouts.workout.continue')}
+              onPress={() =>
+                router.push({
+                  pathname: '/workouts/live',
+                  params: { plan: id },
+                })
+              }
               testID="start-workout"
             />
           ) : doneToday ? (
             <View style={styles.done}>
               <Ionicons name="checkmark-circle" size={28} color={Colors.success} />
               <View style={{ flex: 1 }}>
-                <Text variant="headline">Done today</Text>
+                <Text variant="headline">{t('client.workouts.workout.doneToday')}</Text>
                 <Text variant="footnote" tone="secondary">
-                  Nice work. {first} can see it.
+                  {t('client.workouts.workout.niceWork', first)}
                 </Text>
               </View>
-              <Button title="Undo" variant="secondary" size="small" onPress={undo} loading={busy} />
+              <Button
+                title={t('client.workouts.workout.undo')}
+                variant="secondary"
+                size="small"
+                onPress={undo}
+                loading={busy}
+                testID="workout-undo"
+              />
             </View>
           ) : (
             <>
               <Button
-                title="Start workout"
+                title={t('client.workouts.workout.start')}
                 icon="play"
                 onPress={start}
                 loading={starting}
                 testID="start-workout"
-                accessibilityLabel={`Start ${item.workout_name}`}
+                accessibilityLabel={t('client.workouts.startSpoken', {
+                  name: item.workout_name,
+                })}
               />
-              <Button title="Just tick it off" variant="ghost" onPress={() => setDone(true)} loading={busy} />
+              <Button
+                title={t('client.workouts.workout.tickOff')}
+                variant="ghost"
+                onPress={() => setDone(true)}
+                loading={busy}
+                testID="workout-tick-off"
+              />
             </>
           )}
           {doneToday && !resume ? (
-            <Button title="Log your sets" variant="ghost" onPress={start} loading={starting} testID="log-your-sets" />
+            <Button
+              title={t('client.workouts.workout.logSets')}
+              variant="ghost"
+              onPress={start}
+              loading={starting}
+              testID="log-your-sets"
+            />
           ) : null}
         </View>
       </View>
@@ -288,15 +354,16 @@ function backToPlan() {
   else router.replace('/plan');
 }
 
-// "4 × 6–8 · 70 kg · 2 min rest": the whole prescription on one line (two on a small phone).
+// "4 × 6–8 · 70 kg · 2 min rest": the whole prescription as one message, on one line (two on a small phone).
 function prescription(ex: PlanExercise, trainerUnits: WeightUnit, myUnits: WeightUnit) {
-  const parts = [ex.reps ? `${ex.sets} × ${ex.reps}` : ex.sets === 1 ? '1 set' : `${ex.sets} sets`];
-  if (ex.weight) {
-    const w = weightLabel(ex.weight, ex.weight_unit ?? trainerUnits, myUnits);
-    parts.push(w.also ? `${w.value} (${w.also})` : w.value);
-  }
-  if (ex.rest_seconds != null) parts.push(`${restLabel(ex.rest_seconds)} rest`);
-  return parts.join(' · ');
+  return t('client.workouts.workout.line', {
+    sets: ex.reps ? 'reps' : 'none',
+    setCount: ex.sets,
+    ...repsArgs(ex.reps ?? ''),
+    ...weightArgs(ex.weight, ex.weight_unit ?? trainerUnits, myUnits),
+    rest: ex.rest_seconds != null ? 'yes' : 'no',
+    restTime: ex.rest_seconds != null ? restLabel(ex.rest_seconds) : '',
+  });
 }
 
 function ExerciseRow({
@@ -312,19 +379,21 @@ function ExerciseRow({
   myUnits: WeightUnit;
   last: boolean;
 }) {
-  const kind = [MUSCLE_GROUPS[ex.muscle_group], EQUIPMENT[ex.equipment]].filter(Boolean).join(' · ');
+  const kind = kindArgs(ex.muscle_group, ex.equipment);
+  // The library's name in the reader's language when the plan sent its key, else as the trainer wrote it.
+  const name = exerciseName({ name: ex.exercise_name, key: ex.key });
   return (
     <View style={styles.exercise}>
       <View style={styles.thumb}>
         <Text variant="title" tone="secondary" style={Tabular}>
-          {number}
+          {fmt().number(number)}
         </Text>
       </View>
       <View style={[styles.exerciseBody, !last && styles.line]}>
-        <Text variant="rowTitle">{ex.exercise_name}</Text>
+        <Text variant="rowTitle">{name}</Text>
         {kind ? (
           <Text variant="footnote" tone="secondary">
-            {kind}
+            {t('client.workouts.workout.kind', kind)}
           </Text>
         ) : null}
         <Text variant="callout" style={[Tabular, { ...fontOf('textMedium'), marginTop: Spacing.one }]}>
@@ -340,7 +409,7 @@ function ExerciseRow({
             {ex.instructions}
           </Text>
         ) : null}
-        {ex.video_path ? <PlanVideo path={ex.video_path} label="Demo video" title={ex.exercise_name} /> : null}
+        {ex.video_path ? <PlanVideo path={ex.video_path} kind="demo" title={name} /> : null}
       </View>
     </View>
   );

@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { ErrorText, Group, IconTile, ListRow, Text, TextLink } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { removeMyChatPhotos } from '@/lib/chat';
@@ -24,9 +25,9 @@ function useDeleteAccount() {
   async function remove() {
     if (busy) return;
     const sure = await confirm(
-      'Delete your account?',
-      'This permanently deletes your account, your workouts, progress photos and other progress, habits, stories, reels, photos and the messages you sent. It cannot be undone.',
-      'Delete account',
+      t('client.settings.delete.ask.title'),
+      t('client.settings.delete.ask.message'),
+      t('client.settings.delete.ask.confirm'),
     );
     if (!sure) return;
     setError(null);
@@ -37,7 +38,7 @@ function useDeleteAccount() {
       if (userId) await removeProgressPhotoFiles(userId);
     } catch {
       setBusy(false);
-      return setError('Your progress photos couldn’t be removed. Check your connection and try again.');
+      return setError(t('client.settings.delete.photosFailed'));
     }
     await removeMyChatPhotos().catch(() => {});
     if (userId) await removeAllMyFiles(userId).catch(() => {});
@@ -58,20 +59,21 @@ export function DeleteAccount() {
   if (owner) {
     return (
       <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} testID="owner-no-delete">
-        Owner accounts are removed only in the database.
+        {t('client.settings.delete.owner')}
       </Text>
     );
   }
   return (
     <View style={{ gap: Spacing.two }}>
-      <ErrorText>{error}</ErrorText>
+      <ErrorText testID="delete-account-error">{error}</ErrorText>
       <Group>
         <ListRow
-          title={busy ? 'Deleting…' : 'Delete account'}
+          title={busy ? t('client.settings.delete.deleting') : t('client.settings.delete.row')}
           titleTone="danger"
           leading={<IconTile icon="trash-outline" color={Colors.danger} />}
           chevron={false}
           onPress={busy ? undefined : remove}
+          testID="settings-delete-account"
           last
         />
       </Group>
@@ -85,7 +87,12 @@ export function DeleteAccountLink() {
   const { remove, busy, error } = useDeleteAccount();
   return (
     <View style={{ gap: Spacing.two }}>
-      <TextLink label={busy ? 'Deleting…' : 'Delete account'} tone="danger" onPress={remove} testID="delete-account" />
+      <TextLink
+        label={busy ? t('client.settings.delete.deleting') : t('client.settings.delete.row')}
+        tone="danger"
+        onPress={remove}
+        testID="delete-account"
+      />
       <ErrorText>{error}</ErrorText>
     </View>
   );

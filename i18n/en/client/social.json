@@ -1,0 +1,439 @@
+{
+  "chats.title": {
+    "text": "Chats",
+    "note": "Title of the Chats tab, which lists the person’s chats with their trainers.",
+    "fit": "header"
+  },
+  "chats.empty.title": {
+    "text": "No chats yet",
+    "note": "On the Chats tab when the person has no chat yet, above a line that says why.",
+    "fit": "row"
+  },
+  "chats.empty.invites": {
+    "text": "{count, plural, =1 {{who, select, named {{name} has invited you to train with them. Accept on Home to message and call them here.} other {A trainer has invited you to train with them. Accept on Home to message and call them here.}}} one {Trainers have invited you to train with them. Accept on Home to message and call them here.} other {Trainers have invited you to train with them. Accept on Home to message and call them here.}}",
+    "note": "On the Chats tab when the person has no chat yet but trainers’ invites wait on Home. {count} is how many invites wait; with one, {name} is the trainer who sent it (when the trainer gave no name, the other branch says “A trainer”). Keep “Home” as the name of the Home tab.",
+    "fit": "body",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "chats.empty.seeInvites": {
+    "text": "{count, plural, one {See invite} other {See invites}}",
+    "note": "Button on the Chats tab under the line about trainers’ invites: opens Home, where the invites are. {count} is how many invites wait.",
+    "fit": "button"
+  },
+  "chats.empty.withTrainer": {
+    "text": "{who, select, named {Messages and calls with {name} show up here.} other {Messages and calls with your trainer show up here.}}",
+    "note": "On the Chats tab when the person has a trainer but no messages yet. {name} is the trainer’s first name; when the trainer gave no name, the other branch says “your trainer”.",
+    "fit": "body",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "chats.empty.message": {
+    "text": "{who, select, named {Message {name}} other {Message your trainer}}",
+    "note": "Button on the Chats tab when the person has a trainer but no messages yet: opens the chat with them. {name} is the trainer’s first name; when the trainer gave no name, the other branch says “your trainer”.",
+    "fit": "button",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "chats.empty.noTrainer": {
+    "text": "Once you accept your trainer’s invite, you can message and call them here.",
+    "note": "On the Chats tab when the person has no trainer and no invite yet.",
+    "fit": "body"
+  },
+  "chats.empty.findTrainer": {
+    "text": "Find a trainer",
+    "note": "Button on the Chats tab for someone with no trainer: opens the list of trainers on Voltrix.",
+    "fit": "button"
+  },
+  "join.button": {
+    "text": "Join video call",
+    "note": "The main button on Home and on the Sessions page while an online session with a trainer is on: joins its video call.",
+    "fit": "button"
+  },
+  "join.spoken": {
+    "text": "{who, select, named {Join video call with {name}} other {Join video call with your trainer}}",
+    "note": "What screen readers say for the “Join video call” button. {name} is the trainer’s name; when the trainer gave no name, the other branch says “your trainer”.",
+    "fit": "button",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "reels.title": {
+    "text": "Reels",
+    "note": "Title at the top of the Reels tab, white on the video: short videos from people on Voltrix, one per screen.",
+    "fit": "header"
+  },
+  "reels.loadFailed": {
+    "text": "Could not load reels.",
+    "note": "On the Reels tab when the reels couldn’t be loaded and the server gave no reason. A Try again button is under it.",
+    "fit": "body"
+  },
+  "reels.tryAgain": {
+    "text": "Try again",
+    "note": "Button on the Reels tab when the reels couldn’t be loaded.",
+    "fit": "button"
+  },
+  "reels.empty.title": {
+    "text": "No reels yet",
+    "note": "On the Reels tab when nobody on Voltrix has posted a reel yet. A reel is a short video.",
+    "fit": "row"
+  },
+  "reels.empty.message": {
+    "text": "Share a short training video. Everyone on Voltrix will see it.",
+    "note": "Under “No reels yet” on the Reels tab, above the button “Post a reel”.",
+    "fit": "body"
+  },
+  "reels.post": {
+    "text": "Post a reel",
+    "note": "Button on the Reels tab that opens the page to share a new reel (a short video), and the spoken name of the camera button at its top.",
+    "fit": "button"
+  },
+  "reels.refresh": {
+    "text": "Refresh reels",
+    "note": "Spoken name of the refresh button at the top of the Reels tab on a computer: loads the newest reels.",
+    "fit": "button"
+  },
+  "reels.soundOn": {
+    "text": "Turn sound on",
+    "note": "Spoken name of the button at the top of the Reels tab while the reels play without sound.",
+    "fit": "button"
+  },
+  "reels.soundOff": {
+    "text": "Turn sound off",
+    "note": "Spoken name of the button at the top of the Reels tab while the reels play with sound.",
+    "fit": "button"
+  },
+  "reel.title": {
+    "text": "Reel",
+    "note": "Title at the top of the page that shows one reel (a short video) full screen, for example one sent in a chat.",
+    "fit": "header"
+  },
+  "reel.close": {
+    "text": "Close",
+    "note": "Spoken name of the back button at the top of the page that shows one reel.",
+    "fit": "button"
+  },
+  "reel.loadFailed": {
+    "text": "Could not load this reel",
+    "note": "Title on the page of one reel when it couldn’t be loaded, above “Check your internet and try again.”",
+    "fit": "row"
+  },
+  "reel.checkInternet": {
+    "text": "Check your internet and try again.",
+    "note": "Under “Could not load this reel”, above a Try again button.",
+    "fit": "body"
+  },
+  "reel.tryAgain": {
+    "text": "Try again",
+    "note": "Button on the page of one reel when it couldn’t be loaded.",
+    "fit": "button"
+  },
+  "reel.gone": {
+    "text": "This reel is no longer available",
+    "note": "On the page of one reel when it was deleted or can’t be seen any more (for example a reel sent in a chat).",
+    "fit": "row"
+  },
+  "post.title": {
+    "text": "{kind, select, reel {New reel} other {New story}}",
+    "note": "Title of the page where the person shares a new reel (a short video that stays up) or story (a photo or video that lasts 24 hours). {kind} is what is being shared.",
+    "fit": "header",
+    "args": {
+      "kind": {
+        "code": [
+          "reel",
+          "story"
+        ]
+      }
+    }
+  },
+  "post.rules.title": {
+    "text": "Community rules",
+    "note": "Heading on the page for a first story or reel, above Voltrix’s community rules, which the person agrees to before their first post. The name of the rules shown under it.",
+    "fit": "header"
+  },
+  "post.rules.intro": {
+    "text": "Everyone on Voltrix can see what you share. Before your first post, please agree to keep it:",
+    "note": "Under “Community rules”, before the list of rules: the person agrees to keep what they share within these rules. Ends with a colon, followed by the list.",
+    "fit": "body"
+  },
+  "post.agree": {
+    "text": "I agree",
+    "note": "Button under Voltrix’s community rules, before a person’s first story or reel: agrees to the rules.",
+    "fit": "button"
+  },
+  "post.reelIntro": {
+    "text": "{device, select, android {Reels are short videos, about {seconds, plural, one {# second} other {# seconds}}.} ios {Reels are videos up to {max, plural, one {# second} other {# seconds}}.} other {Reels are videos up to {max, plural, one {# second} other {# seconds}} and {mb, number} MB.}} Everyone on Voltrix can watch them.",
+    "note": "On the page for a new reel, above the buttons to film or choose a video. {device} is the kind of device: an Android phone sends videos as filmed, so it says about {seconds} seconds (30); an iPhone up to {max} seconds (60); a computer up to {max} seconds and {mb} megabytes (50). Keep the number and its unit together.",
+    "fit": "body",
+    "args": {
+      "device": {
+        "code": [
+          "android",
+          "ios",
+          "web"
+        ]
+      }
+    }
+  },
+  "post.storyIntro": {
+    "text": "Your story shows on everyone’s Home for {hours, plural, one {# hour} other {# hours}}, then disappears.",
+    "note": "On the page for a new story, above the buttons to take or choose a photo or video. {hours} is how long a story lasts (24). “Home” is the app’s Home tab, where stories show.",
+    "fit": "body"
+  },
+  "post.camera": {
+    "text": "{kind, select, reel {Record a video} other {Take a photo or video}}",
+    "note": "Button on a phone, on the page for a new reel or story: opens the camera. {kind} is what is being shared.",
+    "fit": "button",
+    "args": {
+      "kind": {
+        "code": [
+          "reel",
+          "story"
+        ]
+      }
+    }
+  },
+  "post.library": {
+    "text": "{on, select, web {Choose a file} other {Choose from your phone}}",
+    "note": "Button on the page for a new story or reel: opens the computer’s file picker, or the phone’s photos and videos. {on} is the kind of device.",
+    "fit": "button",
+    "args": {
+      "on": {
+        "code": [
+          "web",
+          "phone"
+        ]
+      }
+    }
+  },
+  "post.openFailed": {
+    "text": "Could not open that. Try another one.",
+    "note": "On the page for a new story or reel when the chosen photo or video couldn’t be opened.",
+    "fit": "body"
+  },
+  "post.photoLabel": {
+    "text": "Your photo",
+    "note": "Spoken name of the preview of the photo chosen for a new story.",
+    "fit": "row"
+  },
+  "post.caption": {
+    "text": "Caption",
+    "note": "Label of the field for the words that go with a new reel. Optional.",
+    "fit": "row"
+  },
+  "post.captionPlaceholder": {
+    "text": "Say something about your video",
+    "note": "Example text in the empty caption field of a new reel.",
+    "fit": "row"
+  },
+  "post.uploading": {
+    "text": "Uploading your video. Keep Voltrix open until it's done.",
+    "note": "Under the preview while a new story or reel’s video uploads.",
+    "fit": "body"
+  },
+  "post.share": {
+    "text": "{kind, select, reel {Share reel} other {Share to your story}}",
+    "note": "Main button on the page for a new reel or story, once a photo or video is chosen. {kind} is what is being shared.",
+    "fit": "button",
+    "args": {
+      "kind": {
+        "code": [
+          "reel",
+          "story"
+        ]
+      }
+    }
+  },
+  "post.shareFailed": {
+    "text": "Could not share it. Try again.",
+    "note": "On the page for a new story or reel when it couldn’t be shared and the server gave no reason.",
+    "fit": "body"
+  },
+  "post.chooseAnother": {
+    "text": "Choose another",
+    "note": "Button under “Share reel” or “Share to your story”: goes back to choose another photo or video.",
+    "fit": "button"
+  },
+  "media.camera": {
+    "text": "Voltrix needs your camera for this. Allow it in your phone settings, then try again.",
+    "note": "When the person wants to film a story or reel but hasn’t let Voltrix use the phone’s camera.",
+    "fit": "body"
+  },
+  "media.reelIsVideo": {
+    "text": "Reels are videos. Pick a video instead.",
+    "note": "When a photo was chosen for a new reel, which must be a video.",
+    "fit": "body"
+  },
+  "media.photoUnreadable": {
+    "text": "Could not read the photo. Try another one.",
+    "note": "When the photo chosen for a new story couldn’t be read.",
+    "fit": "body"
+  },
+  "media.tooLong": {
+    "text": "Videos can be up to {max, plural, one {# second} other {# seconds}}. This one is {seconds, number}.",
+    "note": "When the chosen video is too long. {max} is the longest a video can be (60 seconds), {seconds} how long this one is, in seconds. Keep the number and its unit together.",
+    "fit": "body"
+  },
+  "media.format": {
+    "text": "Please use an MP4 or MOV video, so it plays on every phone.",
+    "note": "When the chosen video is in another format (for example one recorded in a browser). MP4 and MOV are names of video formats: keep them.",
+    "fit": "body"
+  },
+  "media.tooBig": {
+    "text": "{device, select, android {This video is too big to share (over {mb, number} MB). Try a shorter clip, about {seconds, plural, one {# second} other {# seconds}}.} other {This video is too big to share (over {mb, number} MB). Try a shorter clip.}}",
+    "note": "When the chosen video is bigger than the {mb} megabytes (50) a story or reel can be. On an Android phone, which sends videos as filmed, it suggests a clip of about {seconds} seconds (30). {device} is the kind of device. Keep each number and its unit together.",
+    "fit": "body",
+    "args": {
+      "device": {
+        "code": [
+          "android",
+          "ios",
+          "web"
+        ]
+      }
+    }
+  },
+  "stories.ended": {
+    "text": "This story has ended.",
+    "note": "On the full-screen stories viewer when the person’s stories have ended (a story lasts 24 hours).",
+    "fit": "body"
+  },
+  "stories.loadFailed": {
+    "text": "Could not load stories.",
+    "note": "On the full-screen stories viewer when the stories couldn’t be loaded and the server gave no reason.",
+    "fit": "body"
+  },
+  "stories.spoken": {
+    "text": "{who, select, named {Story from {name}} other {Story from Voltrix member}}",
+    "note": "Spoken name of a photo story on the full-screen stories viewer. {name} is the name of who posted it; when they gave no name, the other branch says “Voltrix member”, the app’s words for someone with no name.",
+    "fit": "row",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "stories.next": {
+    "text": "Next story",
+    "note": "Spoken name of the whole full-screen story: tapping it shows the next story (tapping its start third goes back).",
+    "fit": "button"
+  },
+  "stories.profile": {
+    "text": "{who, select, named {See {name}'s profile} other {See Voltrix member's profile}}",
+    "note": "Spoken name of the trainer’s picture and name at the top of their story: opens the trainer’s profile. {name} is the trainer’s name; when they gave no name, the other branch says “Voltrix member”, the app’s words for someone with no name.",
+    "fit": "button",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "stories.header": {
+    "text": "{who, select, mine {Your story} other {Voltrix member}}",
+    "note": "At the top of the full-screen stories viewer, beside the person’s picture, in place of a name: “Your story” on the person’s own stories, “Voltrix member” (the app’s words for someone who gave no name) on the stories of a person with no name. A person with a name shows their name as it is.",
+    "fit": "row",
+    "args": {
+      "who": {
+        "code": [
+          "mine",
+          "unnamed"
+        ]
+      }
+    }
+  },
+  "stories.more": {
+    "text": "More options",
+    "note": "Spoken name of the “…” button at the top of a story: opens Report, Block or Delete.",
+    "fit": "button"
+  },
+  "stories.close": {
+    "text": "Close",
+    "note": "Spoken name of the close button at the top of the stories viewer.",
+    "fit": "button"
+  },
+  "stories.likes": {
+    "text": "{count, plural, one {{count, number, compact} like} other {{count, number, compact} likes}}",
+    "note": "On a small button at the bottom of the person’s own story: how many people liked it, short for large numbers (“1.2K likes”). Tapping it lists who liked it.",
+    "fit": "chip",
+    "args": {
+      "count": "compact"
+    }
+  },
+  "stories.noLikes": {
+    "text": "No likes yet",
+    "note": "On the small button at the bottom of the person’s own story when nobody has liked it yet.",
+    "fit": "chip"
+  },
+  "stories.seeLikes": {
+    "text": "See likes",
+    "note": "On the button at the bottom of the person’s own story while the number of likes is not known yet. Tapping it lists who liked it.",
+    "fit": "chip"
+  },
+  "stories.likesSpoken": {
+    "text": "{count, plural, one {See who liked your story, {count, number} like} other {See who liked your story, {count, number} likes}}",
+    "note": "Spoken name of the button at the bottom of the person’s own story: opens the list of who liked it. {count} is how many people did.",
+    "fit": "button"
+  },
+  "stories.likesSpokenUnknown": {
+    "text": "See who liked your story",
+    "note": "Spoken name of the button at the bottom of the person’s own story while the number of likes is not known yet.",
+    "fit": "button"
+  },
+  "stories.like": {
+    "text": "Like story",
+    "note": "Spoken name of the heart button on someone else’s story, before the person liked it.",
+    "fit": "button"
+  },
+  "stories.unlike": {
+    "text": "Unlike story",
+    "note": "Spoken name of the heart button on someone else’s story the person liked: takes the like back.",
+    "fit": "button"
+  },
+  "ago.now": {
+    "text": "now",
+    "note": "How long ago a story, reel, comment or like was posted, when it was under a minute ago. Very short, in small type beside a name.",
+    "fit": "chip",
+    "max": 8
+  },
+  "ago.days": {
+    "text": "{count, plural, one {#d} other {#d}}",
+    "note": "How long ago a story, reel, comment or like was posted, in whole days, as short as can be: “2d” is two days ago. Minutes and hours use the language’s own shortest unit forms (“5m”, “3h”). Very short, in small type beside a name.",
+    "fit": "chip",
+    "max": 8
+  }
+}

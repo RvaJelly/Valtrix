@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { CalendarLinkPage } from '@/components/calendar-link-page';
 import { ProfileWait, SettingsPage } from '@/components/settings-parts';
 import { Notice } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 
 // Settings › Calendar link: the person's sessions in their own calendar app, as "Training with {first}".
@@ -14,17 +15,14 @@ export default function CalendarLinkSettings() {
   if (!profile)
     return (
       <SettingsPage>
-        <ProfileWait what="Your calendar link" />
+        <ProfileWait message={t('client.settings.wait.calendar')} />
       </SettingsPage>
     );
   if (profile.role === 'trainer') {
     return (
       <SettingsPage>
         <View testID="calendar-in-coach">
-          <Notice>
-            Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a
-            new one or turn it off there, under {'Settings\u00a0›\u00a0Calendar\u00a0link'}.
-          </Notice>
+          <Notice>{t('client.settings.calendar.inCoach')}</Notice>
         </View>
       </SettingsPage>
     );

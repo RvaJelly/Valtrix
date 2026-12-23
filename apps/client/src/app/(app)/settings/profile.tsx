@@ -1,4 +1,5 @@
 import { ProfileForm, ProfilePhoto, ProfileWait, SettingsPage } from '@/components/settings-parts';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 
 // Your photo and name, as trainers and other members see them.
@@ -8,7 +9,7 @@ export default function ProfileSettings() {
   if (!profile)
     return (
       <SettingsPage>
-        <ProfileWait what="Your profile" />
+        <ProfileWait message={t('client.settings.wait.profile')} />
       </SettingsPage>
     );
   return (

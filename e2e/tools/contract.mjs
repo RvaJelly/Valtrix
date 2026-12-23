@@ -1549,33 +1549,18 @@ const NOT_A_UUID = (column, value) => `has ${column} ${JSON.stringify(value)}, w
 const refusedBy = (table, constraint) => `the database refuses it: 23514 new row for relation "${table}" violates check constraint "${constraint}" (left out of the database)`;
 const seedValue = (table, n, difference, why) => ({ file: BASE_FILE, table, row: baseRow(n), difference, why });
 const answer = (fn, as, difference, why, more = {}) => ({ fn, as, ...more, difference, why });
-const NO_EXERCISES = 'the database refuses with 23503 (insert or update on table "workout_exercises" violates foreign key constraint "workout_exercises_exercise_id_fkey")';
 
 const WHY = {
   cancelledBy: 'sessions.cancelled_by is the uuid of the person who cancelled; base.mjs writes "client"',
-  exercises: "exercises.video_path is null or a path in the trainer's own folder (exercises_video_path_check); base.mjs writes '' for every exercise",
   templates: "voltrix_templates.equipment is 'gym' or 'home'; base.mjs writes 'dumbbells' and 'none'",
-  meals: 'nutrition_plans.meals must pass valid_plan_meals(); base.mjs writes {}',
 };
 
 export const KNOWN = [
   seedValue('sessions', 205, NOT_A_UUID('cancelled_by', 'client'), WHY.cancelledBy),
-  seedValue('exercises', 401, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
-  seedValue('exercises', 402, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
-  seedValue('exercises', 403, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
-  seedValue('exercises', 404, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
   seedValue('voltrix_templates', 501, refusedBy('voltrix_templates', 'voltrix_templates_equipment_check'), WHY.templates),
   seedValue('voltrix_templates', 502, refusedBy('voltrix_templates', 'voltrix_templates_equipment_check'), WHY.templates),
-  seedValue('nutrition_plans', 901, refusedBy('nutrition_plans', 'nutrition_plans_meals_check'), WHY.meals),
 
-  answer('assign_program', 'thandi', `${NO_EXERCISES}, the fake answers a string ("fffffff0-0000-4000-8000-000000000001")`, 'follows from the exercises rows: the database cannot copy the workouts without them'),
-  answer('assign_workout', 'thandi', `${NO_EXERCISES}, the fake answers a string ("fffffff0-0000-4000-8000-000000000001")`, 'follows from the exercises rows'),
-  answer('copy_program', 'thandi', `${NO_EXERCISES}, the fake answers null`, 'follows from the exercises rows'),
-  answer('copy_workout', 'thandi', `${NO_EXERCISES}, the fake answers null`, 'follows from the exercises rows'),
   answer('use_voltrix_template', 'thandi', 'the database refuses with 22023 (That template is no longer available.), the fake answers a string ("fffffff0-0000-4000-8000-000000000001")', 'follows from the voltrix_templates rows'),
-  answer('my_plan_workout', 'sipho', 'the database answers no rows, the fake 2 rows', "follows from the exercises rows: the database's join on exercises finds none"),
-  answer('my_plan_workout_v2', 'sipho', 'the database answers no rows, the fake 2 rows', "follows from the exercises rows: the database's join on exercises finds none"),
-  answer('my_nutrition_plans', 'sipho', 'the database answers no rows, the fake 1 row', 'follows from the nutrition_plans row the database refuses'),
   answer(
     'paused_people',
     'thandi',
@@ -1584,9 +1569,6 @@ export const KNOWN = [
   ),
   answer('book_series', 'thandi', '$: the fake leaves out last, first, booked', 'the database answers { booked, first, last }, the fake { made, skipped }'),
   answer('book_series', 'thandi', '$: the fake adds made, skipped, which the database does not answer', 'the database answers { booked, first, last }, the fake { made, skipped }'),
-  answer('book_slot', 'sipho', '$: the fake leaves out kind, starts_at', 'the database answers { kind, starts_at, ... }, the fake { status, ... }'),
-  answer('book_slot', 'sipho', '$: the fake adds status, which the database does not answer', 'the database answers { kind, starts_at, ... }, the fake { status, ... }'),
-  answer('finish_workout', 'sipho', '$: the fake leaves out ticked', 'the fake leaves out ticked'),
   answer(
     'start_my_trial',
     'nomsa',
@@ -1599,18 +1581,6 @@ export const KNOWN = [
     'thandi',
     'the database refuses with 22023 (That repeat booking is no longer available.), the fake answers an array',
     'the fake answers [] for a repeat booking that does not exist; the database refuses',
-  ),
-  answer(
-    'accept_trainer_invite',
-    'kagiso',
-    'the database refuses with 22023 (This invite is no longer available.), the fake answers a number (1)',
-    "the fake accepts an invite made for someone else's email; the database refuses",
-  ),
-  answer(
-    'cancel_my_session',
-    'sipho',
-    'the database refuses with 22023 (Message Johan to cancel.), the fake answers a boolean (true)',
-    'the fake cancels a session with a trainer who has no booking rules; the database says to message the trainer',
   ),
 ];
 

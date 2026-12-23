@@ -8,7 +8,7 @@ import { bidiCheck, fixtureValues } from '../checks/bidi.mjs';
 import { fontsCheck } from '../checks/fonts.mjs';
 import { layoutCheck } from '../checks/layout.mjs';
 import { CLOCK, loadFixtures } from '../fake/server.mjs';
-import { openScreen, settle, waitReady } from './browser.mjs';
+import { openScreen, settle, snapTransforms, waitReady } from './browser.mjs';
 import { exportApp } from './export.mjs';
 import { E2E } from './paths.mjs';
 import { serveDir } from './serve.mjs';
@@ -114,6 +114,9 @@ export async function openState(browser, origin, state, { locale = 'en', width =
     // A reel's spinner still in view gets more time (browser.mjs settle).
     const settled = await settle(s.page, s.fake, { timeout: 5000, quiet: 200 });
     if (!settled.ready) s.ready = { ready: false, ms: s.ready.ms + settled.ms };
+    // The identity transforms left by animations come off, so the same screen draws its text the same on every run
+    // (browser.mjs snapTransforms).
+    await snapTransforms(s.page);
   }
   return s;
 }

@@ -63,6 +63,7 @@ export const workoutIds = {
   // Logs.
   logPush: id(0x501), // Friday 13th, 1 h 05 min, every kind of set, new bests
   logHour: id(0x502), // Saturday 14th, exactly an hour
+  logLastTime: id(0x503), // Sunday 15th, a state's own (lastTimeLog): sets of every shape last time can show
   // Packs and the times Sipho asked for.
   pack: id(0x601),
   packJohan: id(0x602),
@@ -280,6 +281,33 @@ export const storage = {
   [`workout-videos/${ids.thandi}/push-follow-along.mp4`]: { file: 'reel.webm', type: 'video/webm' },
   [`workout-videos/${ids.thandi}/bench-demo.mp4`]: { file: 'reel.webm', type: 'video/webm' },
 };
+
+// ---------- Last time ----------
+
+// A workout Sipho logged on Sunday 15th, for a state to add before the live workout starts (`lastTimeLog(db)`), so each
+// exercise of "Upper body push" has a last time of a different shape (components/exercise-card.tsx lastTimeLine): the
+// bench press with weights, one set without its reps; the landmine press (the long name) with reps only. The side plank
+// is not in it: its last time stays Friday's, a set just done (✓). Names in another case and with spaces around them
+// still match, as last_sets_for matches them.
+export function lastTimeLog(db) {
+  db.rows('workout_logs').push({
+    id: w.logLastTime,
+    user_id: ids.sipho,
+    plan_item_id: null,
+    workout_name: 'Upper body push',
+    day: '2026-11-15',
+    started_at: at('2026-11-15', '16:00'),
+    finished_at: at('2026-11-15', '16:50'),
+    note: null,
+  });
+  db.rows('workout_sets').push(
+    set(0x807, w.logLastTime, 0, 'Dumbbell bench press', 1, 17.5, 8),
+    set(0x808, w.logLastTime, 0, 'Dumbbell bench press', 2, 17.5, 7),
+    set(0x809, w.logLastTime, 0, 'Dumbbell bench press', 3, 15, null),
+    set(0x80a, w.logLastTime, 1, ` ${LONG_NAME.toUpperCase()} `, 1, null, 10),
+    set(0x80b, w.logLastTime, 1, ` ${LONG_NAME.toUpperCase()} `, 2, null, 9),
+  );
+}
 
 // ---------- New bests ----------
 

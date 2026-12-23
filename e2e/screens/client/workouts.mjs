@@ -17,6 +17,7 @@ import {
   dialogShown,
   expectFailed,
   expectShown,
+  lastTimeLog,
   NONE_TICKED,
   NOW,
   ONE_LEFT,
@@ -182,6 +183,14 @@ export default [
   // ---------- The live workout ----------
   // Ready: the first set large, last time's numbers where there are some.
   live(w.planPush, { name: 'workouts-live', act: (page) => startedAtSetTime(page) }),
+  // Last time on every card, in each of its shapes: weights and reps, a weight alone (kg), reps alone, a set just done.
+  live(w.planPush, {
+    name: 'workouts-live-last-time',
+    act: async (page, s) => {
+      lastTimeLog(s.fake.db);
+      await startedAtSetTime(page);
+    },
+  }),
   // Resting between sets, 40 seconds left.
   live(w.planPush, {
     name: 'workouts-live-rest',

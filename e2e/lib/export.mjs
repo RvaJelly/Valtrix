@@ -7,10 +7,14 @@
 // (E2E=1), so the bundle carries the test locales (en-XA, ar-XB); today's apps have none, so that step is skipped.
 // Metro keeps its cache under os.tmpdir(); the build runs with TMPDIR in e2e/.cache, so a cache made for the real
 // project's address is never used for the fake's, and the machine's other builds never share it.
+//
+// An `npm run i18n` of the same app run by hand while Metro builds rewrites the bundles under it and breaks the build
+// (K3's first English run). So the export does not start while one is running (i18nBuildRunning), and a build whose
+// src/i18n/generated changed while Metro read it is dropped with a message saying so (generatedPrint).
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import { FAKE_KEY, FAKE_ORIGIN } from '../fake/server.mjs';
 import { CACHE, REPO, appDir } from './paths.mjs';
@@ -70,6 +74,47 @@ export function inputHash(app, repo = REPO) {
   return h.digest('hex').slice(0, 16);
 }
 
+// A print of the app's generated catalogue (src/i18n/generated): each file's path, size and time of change.
+export function generatedPrint(cwd) {
+  const root = join(cwd, 'src', 'i18n', 'generated');
+  const h = createHash('sha256');
+  const walk = (dir, rel) => {
+    if (!existsSync(dir)) return;
+    for (const name of readdirSync(dir).sort()) {
+      const full = join(dir, name);
+      const st = statSync(full);
+      if (st.isDirectory()) walk(full, `${rel}${name}/`);
+      else h.update(`${rel}${name}\0${st.size}\0${st.mtimeMs}\0`);
+    }
+  };
+  walk(root, '');
+  return h.digest('hex');
+}
+
+// The process id of an `npm run i18n` of this app in this checkout running now (`repo`'s i18n/tools/build.mjs --app
+// <app>), or null. Read from /proc, so only on Linux; elsewhere null.
+export function i18nBuildRunning(app, { repo = REPO, procDir = '/proc' } = {}) {
+  if (!existsSync(procDir)) return null;
+  const want = resolve(repo, 'i18n', 'tools', 'build.mjs');
+  for (const pid of readdirSync(procDir)) {
+    if (!/^\d+$/.test(pid) || Number(pid) === process.pid) continue;
+    let argv;
+    let cwd;
+    try {
+      argv = readFileSync(join(procDir, pid, 'cmdline'), 'utf8').split('\0');
+      cwd = readlinkSync(join(procDir, pid, 'cwd'));
+    } catch {
+      continue;
+    }
+    const tool = argv.findIndex((a) => /(^|\/)build\.mjs$/.test(a) && resolve(cwd, a) === want);
+    if (tool < 0) continue;
+    const rest = argv.slice(tool + 1);
+    const i = rest.indexOf('--app');
+    if ((i >= 0 && rest[i + 1] === app) || rest.includes(`--app=${app}`)) return Number(pid);
+  }
+  return null;
+}
+
 function run(cmd, args, { cwd, env, log }) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -113,13 +158,24 @@ export async function exportApp(app, { repo = REPO, cache = CACHE, force = false
   if (!existsSync(join(cwd, 'node_modules'))) {
     throw new Error(`apps/${app}/node_modules is missing: run npm ci in apps/${app} first`);
   }
+  const busy = i18nBuildRunning(app, { repo });
+  if (busy !== null) {
+    throw new Error(`apps/${app}: npm run i18n is running (process ${busy}) and rewrites src/i18n/generated, which the build reads; export once it has finished`);
+  }
   const tmp = join(cache, 'tmp', app);
   mkdirSync(tmp, { recursive: true });
   const env = { ...process.env, ...BUILD_ENV, TMPDIR: tmp };
   const pkg = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8'));
   if (pkg.scripts?.i18n) await run('npm', ['run', 'i18n'], { cwd, env, log });
   rmSync(dir, { recursive: true, force: true });
+  const before = generatedPrint(cwd);
   await run('npx', ['expo', 'export', '--platform', 'web', '--output-dir', dir, '--clear'], { cwd, env, log });
+  if (generatedPrint(cwd) !== before) {
+    rmSync(dir, { recursive: true, force: true });
+    throw new Error(
+      `apps/${app}/src/i18n/generated changed while Metro built the app (an npm run i18n ran meanwhile): the build is dropped; export again once it has finished`,
+    );
+  }
   writeFileSync(done, `${new Date().toISOString()}\n`);
   pruneBuilds(root, hash);
   return { dir, hash, cached: false };

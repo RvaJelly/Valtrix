@@ -1332,22 +1332,23 @@ export const rpc = {
     rows(ctx, 'plan_items').push(item);
     return item.id;
   },
+  // The copies get new ids (the source's left out, so withDefaults makes one), answered as the database does.
   copy_program: ({ p_program, p_name }, ctx) => {
-    const src = rows(ctx, 'programs').find((p) => p.id === p_program);
-    const copy = ctx.db.withDefaults('programs', { ...src, id: undefined, name: p_name ?? `${src?.name ?? 'Program'} (copy)`, trainer_id: ctx.uid }, ctx);
+    const { id: _source, ...src } = rows(ctx, 'programs').find((p) => p.id === p_program) ?? {};
+    const copy = ctx.db.withDefaults('programs', { ...src, name: p_name ?? `${src.name ?? 'Program'} (copy)`, trainer_id: ctx.uid }, ctx);
     rows(ctx, 'programs').push(copy);
     return copy.id;
   },
   copy_workout: ({ p_workout, p_name, p_program }, ctx) => {
-    const src = rows(ctx, 'workouts').find((w) => w.id === p_workout);
+    const { id: _source, ...src } = rows(ctx, 'workouts').find((w) => w.id === p_workout) ?? {};
     const copy = ctx.db.withDefaults(
       'workouts',
-      { ...src, id: undefined, name: p_name ?? `${src?.name ?? 'Workout'} (copy)`, program_id: p_program ?? null, trainer_id: ctx.uid },
+      { ...src, name: p_name ?? `${src.name ?? 'Workout'} (copy)`, program_id: p_program ?? null, trainer_id: ctx.uid },
       ctx,
     );
     rows(ctx, 'workouts').push(copy);
-    for (const we of rows(ctx, 'workout_exercises').filter((x) => x.workout_id === p_workout)) {
-      rows(ctx, 'workout_exercises').push(ctx.db.withDefaults('workout_exercises', { ...we, id: undefined, workout_id: copy.id }, ctx));
+    for (const { id: _row, ...we } of rows(ctx, 'workout_exercises').filter((x) => x.workout_id === p_workout)) {
+      rows(ctx, 'workout_exercises').push(ctx.db.withDefaults('workout_exercises', { ...we, workout_id: copy.id }, ctx));
     }
     return copy.id;
   },
@@ -1465,11 +1466,31 @@ export const rpc = {
         return { client_id: c.id, trainer_id: c.trainer_id, trainer_name: t?.full_name ?? null, business_name: t?.business_name ?? null, trainer_avatar: t?.avatar_url ?? null, invited_at: c.invited_at };
       });
   },
+  // An invite made for the signed-in person's confirmed email, still waiting: it and the trainer's other waiting
+  // invites for that email are joined, and the answer counts them (client_accepts_trainer.sql:229-271). One that is
+  // theirs already answers 0; any other (another person's email, answered, archived) is refused.
   accept_trainer_invite: ({ p_client }, ctx) => {
-    const c = rows(ctx, 'clients').find((x) => x.id === p_client);
-    if (!c) return 0;
-    Object.assign(c, { user_id: ctx.uid, last_user_id: ctx.uid, invite_status: 'joined', invite_answered_at: nowTs(ctx) });
-    return 1;
+    const me = signedIn(ctx);
+    const user = authUser(ctx, me);
+    const email = user && user.email_confirmed_at !== null && user.email ? user.email.toLowerCase() : null;
+    const open = (c) =>
+      !c.user_id &&
+      c.invite_status === 'waiting' &&
+      c.status !== 'archived' &&
+      email !== null &&
+      (c.email ?? '').toLowerCase() === email &&
+      (!c.last_user_id || c.last_user_id === me);
+    const c = rows(ctx, 'clients').find((x) => x.id === p_client && open(x));
+    if (!c) {
+      if (rows(ctx, 'clients').some((x) => x.id === p_client && x.user_id === me)) return 0;
+      ctx.refuse('inviteNoLongerAvailable');
+    }
+    let linked = 0;
+    for (const x of rows(ctx, 'clients').filter((y) => y.trainer_id === c.trainer_id && open(y))) {
+      Object.assign(x, { user_id: me, invite_status: 'joined', invite_answered_at: nowTs(ctx) });
+      linked += 1;
+    }
+    return linked;
   },
   decline_trainer_invite: ({ p_client }, ctx) => {
     const c = rows(ctx, 'clients').find((x) => x.id === p_client);
@@ -1517,14 +1538,19 @@ export const rpc = {
   my_workout_logs: ({ p_before, p_limit }, ctx) => workoutLogs(ctx, ctx.uid, p_before, p_limit),
   my_personal_bests: (_a, ctx) => personalBests(ctx, ctx.uid),
   my_records: () => [],
+  // public.last_sets_for: each exercise asked for (by name, any case, trimmed; 50 at most) with the sets of the
+  // newest log that has it, keyed by the name in lower case, as the app's exerciseKey() matches them
+  // (training_progress_habits.sql:620-655).
   my_last_sets: ({ p_exercises }, ctx) => {
     const logs = sortBy(rows(ctx, 'workout_logs').filter((l) => l.user_id === ctx.uid), desc((l) => l.finished_at));
+    const keyOf = (name) => String(name ?? '').trim().toLowerCase();
+    const wanted = [...new Set((p_exercises ?? []).slice(0, 50).map(keyOf).filter(Boolean))].sort();
     const out = [];
-    for (const key of p_exercises ?? []) {
+    for (const key of wanted) {
       for (const l of logs) {
-        const sets = rows(ctx, 'workout_sets').filter((s) => s.log_id === l.id && (s.exercise_name ?? '').toLowerCase() === String(key).toLowerCase());
+        const sets = rows(ctx, 'workout_sets').filter((s) => s.log_id === l.id && keyOf(s.exercise_name) === key);
         if (!sets.length) continue;
-        for (const s of sortBy(sets, (x) => x.set_number)) {
+        for (const s of sortBy(sets, (x) => x.position, (x) => x.set_number)) {
           out.push({ exercise_key: key, log_id: l.id, day: l.day, set_number: s.set_number, weight_kg: s.weight_kg ?? null, reps: s.reps ?? null });
         }
         break;
@@ -1719,17 +1745,19 @@ export const rpc = {
     Object.assign(q, { status: 'withdrawn', answered_at: nowTs(ctx) });
     return true;
   },
+  // A session booked straight away (mode 'auto') or a request for the time (mode 'approve'), answered as
+  // { kind, session_id | request_id, starts_at } (round3.sql:1831-1902).
   book_slot: ({ p_trainer, p_starts_at, p_minutes, p_note }, ctx) => {
     const info = bookingInfo(ctx, p_trainer);
     if (!info.can_book) ctx.refuse({ paused: 'trainerPausedSessionsMessage', off: 'trainerDoesntTakeBookings', lapsed: 'trainerCantTakeBookings' }[info.reason] ?? 'bookOwnTrainerOnly');
-    if (info.mode === 'instant') {
+    if (info.mode === 'auto') {
       const s = ctx.db.withDefaults(
         'sessions',
         { trainer_id: p_trainer, client_id: info.client_id, starts_at: p_starts_at, duration_minutes: p_minutes, client_note: p_note ?? null, booked_by: ctx.uid, location: info.location },
         ctx,
       );
       rows(ctx, 'sessions').push(s);
-      return { status: 'booked', session_id: s.id };
+      return { kind: 'booked', session_id: s.id, starts_at: ts(p_starts_at) };
     }
     const q = ctx.db.withDefaults(
       'booking_requests',
@@ -1737,7 +1765,7 @@ export const rpc = {
       ctx,
     );
     rows(ctx, 'booking_requests').push(q);
-    return { status: 'requested', request_id: q.id };
+    return { kind: 'requested', request_id: q.id, starts_at: ts(p_starts_at) };
   },
   withdraw_booking: ({ p_request }, ctx) => {
     const q = rows(ctx, 'booking_requests').find((x) => x.id === p_request && x.user_id === ctx.uid && x.status === 'pending');
@@ -1745,9 +1773,24 @@ export const rpc = {
     Object.assign(q, { status: 'withdrawn', answered_at: nowTs(ctx) });
     return true;
   },
+  // A client cancels in the app only where their trainer's booking rules allow it, up to cancel_minutes before the
+  // start; otherwise the database says to message the trainer, by first name, business name, or "your trainer"
+  // (round3.sql:2048-2095).
   cancel_my_session: ({ p_session }, ctx) => {
+    signedIn(ctx);
     const s = rows(ctx, 'sessions').find((x) => x.id === p_session && myLinks(ctx).some((c) => c.id === x.client_id));
-    if (!s || s.status !== 'scheduled') return false;
+    if (!s) ctx.refuse('sessionNoLongerAvailable');
+    if (s.status === 'cancelled') return false;
+    const link = rows(ctx, 'clients').find((c) => c.id === s.client_id);
+    const p = profileOf(ctx, s.trainer_id);
+    const who = (p?.full_name ?? '').trim().split(' ')[0] || p?.business_name || null;
+    const message = (key) => (who ? ctx.refuse(key, { args: { name: who } }) : ctx.refuse(`${key}NoName`));
+    if (s.status !== 'scheduled') ctx.refuse('sessionMarkedAlready');
+    const r = rows(ctx, 'booking_rules').find((b) => b.trainer_id === s.trainer_id);
+    if (!r || !r.enabled || !link.self_booking || link.status !== 'active' || r.cancel_minutes === null || r.cancel_minutes === undefined) {
+      message('messageCancel');
+    }
+    if (ms(ctx.now) > ms(s.starts_at) - r.cancel_minutes * 60000) message('tooLateCancelIn');
     Object.assign(s, { status: 'cancelled', cancelled_by: 'client', updated_at: nowTs(ctx) });
     return true;
   },
@@ -1810,10 +1853,27 @@ export const rpc = {
     for (const [i, s] of (p_log?.sets ?? []).entries()) {
       rows(ctx, 'workout_sets').push(ctx.db.withDefaults('workout_sets', { ...s, log_id: log.id, user_id: ctx.uid, position: s.position ?? i }, ctx));
     }
-    return { log_id: log.id, records: [] };
+    // The plan workout is ticked off for the log's day when it is the person's own and the day is within a day of
+    // today (UTC), as the database does (training_progress_habits.sql:756-766); `ticked` says whether the tick is there.
+    const utcToday = ts(ctx.now).slice(0, 10);
+    let ticked = false;
+    if (log.plan_item_id && log.day >= addDays(utcToday, -1) && log.day <= addDays(utcToday, 1) && isMyPlanItem(ctx, log.plan_item_id)) {
+      const done = rows(ctx, 'plan_completions');
+      if (!done.some((pc) => pc.plan_item_id === log.plan_item_id && pc.done_on === log.day)) {
+        done.push(ctx.db.withDefaults('plan_completions', { plan_item_id: log.plan_item_id, done_on: log.day, user_id: ctx.uid }, ctx));
+      }
+      ticked = done.some((pc) => pc.plan_item_id === log.plan_item_id && pc.done_on === log.day && pc.user_id === ctx.uid);
+    }
+    return { log_id: log.id, ticked, records: [] };
   },
   delete_my_client_account: () => null,
 };
+
+// public.is_my_plan_item: a plan workout set for the signed-in person by the trainer of one of their links.
+function isMyPlanItem(ctx, item) {
+  const pi = rows(ctx, 'plan_items').find((x) => x.id === item);
+  return Boolean(pi) && myLinks(ctx).some((c) => c.id === pi.client_id && c.trainer_id === pi.trainer_id);
+}
 
 function myChatIds(ctx) {
   return new Set(rows(ctx, 'clients').filter((c) => c.user_id === ctx.uid || c.trainer_id === ctx.uid).map((c) => c.id));

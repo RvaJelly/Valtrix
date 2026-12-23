@@ -356,9 +356,9 @@ export const tables = {
     },
   ],
   exercises: [
-    { id: ids.exerciseSquat, trainer_id: null, name: 'Goblet squat', muscle_group: 'legs', equipment: 'dumbbell', video_path: '' },
-    { id: ids.exercisePushUp, trainer_id: null, name: 'Push-up', muscle_group: 'chest', equipment: 'none', video_path: '' },
-    { id: ids.exerciseRow, trainer_id: null, name: 'Dumbbell row', muscle_group: 'back', equipment: 'dumbbell', video_path: '' },
+    { id: ids.exerciseSquat, trainer_id: null, name: 'Goblet squat', muscle_group: 'legs', equipment: 'dumbbell', video_path: null },
+    { id: ids.exercisePushUp, trainer_id: null, name: 'Push-up', muscle_group: 'chest', equipment: 'none', video_path: null },
+    { id: ids.exerciseRow, trainer_id: null, name: 'Dumbbell row', muscle_group: 'back', equipment: 'dumbbell', video_path: null },
     {
       id: ids.exerciseOwn,
       trainer_id: ids.thandi,
@@ -366,7 +366,7 @@ export const tables = {
       muscle_group: 'full_body',
       equipment: 'none',
       instructions: 'Sprint up the hill for 20 seconds, walk back down.',
-      video_path: '',
+      video_path: null,
     },
   ],
   programs: [
@@ -508,7 +508,7 @@ export const tables = {
     },
   ],
   nutrition_plans: [
-    { id: ids.nutrition, trainer_id: ids.thandi, client_id: ids.linkSipho, kcal: 2400, protein_g: 150, carbs_g: 260, fat_g: 80, meals: {}, notes: 'Protein with every meal.' },
+    { id: ids.nutrition, trainer_id: ids.thandi, client_id: ids.linkSipho, kcal: 2400, protein_g: 150, carbs_g: 260, fat_g: 80, meals: [], notes: 'Protein with every meal.' },
   ],
   check_ins: [
     { id: ids.checkIn, user_id: ids.sipho, week_start: '2026-11-09', rating: 4, energy: 4, sleep: 3, stress: 2, wins: 'Ran 6 km without stopping', struggles: 'Late nights', weight_kg: 78.4, created_at: at(15, '20:10'), updated_at: at(15, '20:10') },

@@ -135,6 +135,41 @@ export async function reelSpinnerInView(page) {
     ), false);
 }
 
+// Watches for a reel's spinner in view while a recording is made. A reel's video loops, and on the web each loop seeks
+// back to the start: the browser says `waiting`, expo-video's player says `loading`, and the reel draws its spinner for
+// a moment, on a clock of the video's own that the page's paused clock does not stop. So a screen that was ready can
+// still be recorded with the spinner in it (M3a's `social-share-failed` and the comments states). The function returned
+// ends the watch and says whether a spinner was in view at any moment of it.
+export async function watchReelSpinner(page) {
+  await bounded(
+    page.evaluate((selector) => {
+      const w = { seen: false };
+      const look = () => {
+        w.seen ||= [...document.querySelectorAll(selector)].some((e) => {
+          if (!e.checkVisibility()) return false;
+          const r = e.getBoundingClientRect();
+          return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+        });
+      };
+      look();
+      w.observer = new MutationObserver(look);
+      w.observer.observe(document.body, { childList: true, subtree: true });
+      window.__e2eSpinner = w;
+    }, REEL_SPINNER),
+    null,
+  );
+  return () =>
+    bounded(
+      page.evaluate(() => {
+        const w = window.__e2eSpinner;
+        w?.observer.disconnect();
+        delete window.__e2eSpinner;
+        return w?.seen ?? false;
+      }),
+      false,
+    );
+}
+
 // A page call that may never answer (a page stuck under load), given up after `ms` with `fallback`, so one call cannot
 // hold a screen until its time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS) and the wait it is part of stays bounded.
 export const PAGE_CALL_MS = 10000;

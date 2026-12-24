@@ -19,8 +19,9 @@
 // would otherwise compare the same on every screen. When the first recordings of one build are all blank
 // (CRASHED_AFTER of them, screens listed `blank` left out), that build crashed, and the run stops and says so.
 //
-// A recording that was not ready (a reel's spinner still in view, M3a's `social-share-failed` at 390 px) is opened
-// once more, as one that ran out of time is, with a line in the log; the second recording counts.
+// A recording that was not ready (a loading placeholder, or a reel's spinner in view each time the screen was recorded,
+// suites/sweep.mjs RECORD_TRIES) is opened once more, as one that ran out of time is, with a line in the log; the
+// second recording counts.
 //
 // Every screen has a time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS): one that runs out on a build is opened once more
 // there (a loaded machine: K2's `legal-signup-read-again` on the base build), and one that runs out again fails as

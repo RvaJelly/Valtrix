@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 
 import { reelSpinnerInView, settle, waitReady } from '../lib/browser.mjs';
 import { pauseClock, RECORD_AFTER_MS } from '../lib/harness.mjs';
-import { sweepOne } from '../suites/sweep.mjs';
+import { RECORD_TRIES, sweepOne } from '../suites/sweep.mjs';
 import { pages } from './helpers.mjs';
 
 // Each page notes when its placeholder or spinner is taken away, after a moment.
@@ -25,6 +25,7 @@ before(async () => {
     'spinner-below.html': '<div style="height:3000px"></div><div data-testid="reel-view" style="height:200px"><div role="progressbar" style="height:36px"></div></div>',
     // A reel whose video takes longer than one settle wait to get ready, and one whose video never does.
     'spinner-slow.html': `<div data-testid="reel-view" style="height:200px"><div role="progressbar" style="height:36px"></div></div>${later('[role="progressbar"]', 2500)}`,
+    'reel.html': '<p>Reel</p><div data-testid="reel-view" style="height:200px"></div>',
     'spinner-stuck.html': '<div data-testid="reel-view" style="height:200px"><div role="progressbar" style="height:36px"></div></div>',
   });
 });
@@ -120,6 +121,47 @@ test("the clock's pause: at the recording moment, ahead of a late page's time, a
   // Any other error, or a race lost every time, still throws.
   p = fakePage([at + 1, at + 2, at + 3], 3);
   await assert.rejects(pauseClock({ page: p.page }, at, { tries: 3 }), /fast-forward to the past/);
+});
+
+test('a reel’s spinner that blinks while the screen is recorded is not in the recording', async () => {
+  // A reel whose video loops: its spinner comes back for a moment while the accessibility tree is taken, `times` times.
+  const blinking = async (times) => {
+    let blinks = 0;
+    const act = async (page) => {
+      const locator = page.locator.bind(page);
+      page.locator = (selector, ...rest) => {
+        const loc = locator(selector, ...rest);
+        if (selector !== 'body') return loc;
+        const snapshot = loc.ariaSnapshot.bind(loc);
+        loc.ariaSnapshot = async () => {
+          if (blinks >= times) return snapshot();
+          blinks += 1;
+          await page.evaluate(() => {
+            const e = document.createElement('div');
+            e.setAttribute('role', 'progressbar');
+            e.style.height = '36px';
+            document.querySelector('[data-testid="reel-view"]').append(e);
+          });
+          const tree = await snapshot();
+          await page.evaluate(() => document.querySelector('[role="progressbar"]').remove());
+          return tree;
+        };
+        return loc;
+      };
+    };
+    const state = { app: 'coach', name: 'reel', route: 'x.tsx', path: '/reel.html', fixtures: [], act };
+    return { ...(await sweepOne(site.browser, site.origin, state, { locale: 'en', width: 360, timeout: 60000 })), blinks };
+  };
+  const twice = await blinking(2);
+  assert.equal(twice.blinks, 2);
+  assert.equal(twice.ready.ready, true);
+  assert.doesNotMatch(twice.aria, /progressbar/);
+  assert.deepEqual(twice.failures, []);
+  // In view every time: the screen is not ready.
+  const always = await blinking(Infinity);
+  assert.equal(always.blinks, RECORD_TRIES);
+  assert.equal(always.ready.ready, false);
+  assert.deepEqual(always.failures.map((f) => f.check), ['ready']);
 });
 
 test('a screen that never finishes, or throws, fails by name, and the next one is swept as usual', async () => {

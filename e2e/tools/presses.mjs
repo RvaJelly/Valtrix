@@ -16,15 +16,19 @@
 //     English too), with each test id it can pass: a string, a template (a hole stands for any text), either side of a
 //     condition or `??`, a constant of the file, or an array's item in a loop over literals. A call inside a step
 //     function that passes its own `testId` on is that function's callers' to answer for;
-//   - the app's test ids: every string in apps/<app>/src with the shape of an id; every template there, such as
-//     `session-row-${id}` or `${testID}-clear`, and every testIDPrefix. A template that starts with a hole matches
-//     only when what the hole would hold is itself an id of the app, and one of holes only (`${testID}-${value}`)
-//     only for the ids given to the component it stands in.
+//   - the app's test ids: every string in apps/<app>/src with the shape of an id; every template that gives a test id
+//     (a `testID` attribute, property, default or variable), such as `session-row-${id}` or `${testID}-clear`, and
+//     every testIDPrefix. Any other template (a React key `p${i}`, a URL, a storage key) is no id: it would answer for
+//     every id that starts alike. A template that starts with a hole matches only when what the hole would hold is
+//     itself an id of the app, and one of holes only (`${testID}-${value}`) only for the ids given to the component it
+//     stands in.
 //
 // A step belongs to the apps whose screens/<app>/*.mjs import its file, directly or through other files. A step that
 // both apps reach is listed only when neither app has the id (a shared step may serve a state of one app only);
-// --verbose also lists those that one app lacks, and each step function. Steps whose id cannot be read are listed as
-// "unread", for a look by hand.
+// --verbose also lists those that one app lacks, those whose id the app has only as a string that gives no test id
+// where it stands ("loose": it may be some other word), and each step function. Steps whose id cannot be read are
+// listed as "unread", for a look by hand. What follows a prefix or fills a hole is not checked: `plan-when-gone`
+// passes where an element has testIDPrefix="plan-when-".
 //
 // Exit 0, whatever is listed; with --check, exit 1 when a step falls back or cannot be read. Exit 2: wrong arguments.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -74,11 +78,11 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const matcher = (text) => new RegExp(`^${text.split(HOLE).map(escape).join('.+')}$`);
 
 // Where a string or template gives a test id: { tag } for `testID=`, `testIDPrefix=` of a JSX element (its name), for a
-// `testID:` property or a parameter's default ({ tag: null }); null anywhere else.
+// `testID:` property, a parameter's default or a variable ({ tag: null }); null anywhere else.
 function testIdPlace(ts, node) {
   for (let n = node.parent; n; n = n.parent) {
     if (ts.isJsxAttribute(n)) return /test_?id/i.test(n.name.getText()) ? { tag: n.parent.parent.tagName.getText() } : null;
-    if (ts.isPropertyAssignment(n) || ts.isBindingElement(n) || ts.isParameter(n)) return /test_?id/i.test(n.name.getText()) ? { tag: null } : null;
+    if (ts.isPropertyAssignment(n) || ts.isBindingElement(n) || ts.isParameter(n) || ts.isVariableDeclaration(n)) return /test_?id/i.test(n.name.getText()) ? { tag: null } : null;
     if (ts.isStatement(n) || ts.isJsxElement(n) || ts.isCallExpression(n)) return null;
   }
   return null;
@@ -95,12 +99,14 @@ function componentOf(ts, node) {
 
 // The ids of an app's source:
 //   plain      every string with the shape of an id;
+//   placed     those of them that stand where a test id is given;
 //   patterns   templates and prefixes with a word at the start (`session-row-${id}`, testIDPrefix="book-length-");
 //   endings    templates that start with a hole and have a word after it (`${testID}-clear`);
-//   values     templates of holes only that give a test id (`${testID}-${option.value}`), by the component they stand in;
+//   values     templates of holes only (`${testID}-${option.value}`), by the component they stand in;
 //   given      the ids given to each component (`<Segmented testID="earnings-range">`): component -> ids.
+// Templates count only where they give a test id.
 export function appIds(ts, dir) {
-  const ids = { plain: new Set(), patterns: [], endings: [], values: [], given: new Map() };
+  const ids = { plain: new Set(), placed: new Set(), patterns: [], endings: [], values: [], given: new Map() };
   const seen = new Set();
   const add = (list, text, more = {}) => {
     const key = `${text}|${more.component ?? ''}`;
@@ -111,21 +117,26 @@ export function appIds(ts, dir) {
   for (const file of filesUnder(dir, /\.tsx?$/)) {
     const walk = (node) => {
       if (ts.isStringLiteralLike(node)) {
-        if (ID.test(node.text)) ids.plain.add(node.text);
         const place = testIdPlace(ts, node);
+        if (ID.test(node.text)) {
+          ids.plain.add(node.text);
+          if (place) ids.placed.add(node.text);
+        }
         if (place && PREFIX.test(node.text)) add(ids.patterns, node.text + HOLE);
         if (place?.tag) {
           if (!ids.given.has(place.tag)) ids.given.set(place.tag, new Set());
           ids.given.get(place.tag).add(node.text);
         }
-      } else if (ts.isTemplateExpression(node)) {
+      } else if (ts.isTemplateExpression(node) && testIdPlace(ts, node)) {
         for (const text of texts(ts, node) ?? []) {
           if (!/^[A-Za-z0-9\u0000.:_-]+$/.test(text)) continue;
           const lead = text.startsWith(HOLE);
-          if (!text.includes(HOLE)) ids.plain.add(text);
-          else if (!lead) add(ids.patterns, text);
+          if (!text.includes(HOLE)) {
+            ids.plain.add(text);
+            ids.placed.add(text);
+          } else if (!lead) add(ids.patterns, text);
           else if (/[A-Za-z]/.test(text)) add(ids.endings, text.slice(1));
-          else if (/[-.:_]/.test(text) && testIdPlace(ts, node)) add(ids.values, text.slice(1), { component: componentOf(ts, node) });
+          else if (/[-.:_]/.test(text)) add(ids.values, text.slice(1), { component: componentOf(ts, node) });
         }
       }
       ts.forEachChild(node, walk);
@@ -135,17 +146,18 @@ export function appIds(ts, dir) {
   return ids;
 }
 
-// Whether the app can give an element this id. `id` may hold holes, each standing for any text.
-export function hasId(ids, id, depth = 0) {
-  if (ids.plain.has(id) || ids.patterns.some(({ re }) => re.test(id))) return true;
+// Whether the app can give an element this id. `id` may hold holes, each standing for any text. `strings`: the strings
+// that count as ids, every one with the shape of an id (ids.plain) or only those that give a test id (ids.placed).
+export function hasId(ids, id, { strings = ids.plain, depth = 0 } = {}) {
+  if (strings.has(id) || ids.patterns.some(({ re }) => re.test(id))) return true;
   if (id.includes(HOLE)) {
     const re = matcher(id);
-    for (const one of ids.plain) if (re.test(one)) return true;
+    for (const one of strings) if (re.test(one)) return true;
   }
   for (let k = 1; k < id.length; k += 1) {
     const [start, rest] = [id.slice(0, k), id.slice(k)];
     // `${testID}-clear`: what comes before is an id of the app too (or any text, where the step's own id has a hole).
-    if (ids.endings.some(({ re }) => re.test(rest)) && (start === HOLE || (depth < 3 && hasId(ids, start, depth + 1)))) return true;
+    if (ids.endings.some(({ re }) => re.test(rest)) && (start === HOLE || (depth < 3 && hasId(ids, start, { strings, depth: depth + 1 })))) return true;
     // `${testID}-${option.value}` in a component: what comes before is an id given to that component.
     if (ids.values.some(({ re, component }) => re.test(rest) && ids.given.get(component)?.has(start))) return true;
   }
@@ -312,13 +324,14 @@ export function harnessSteps(ts, root) {
   return { steps: out, functions: [...files.values()].flatMap((f) => [...f.steps.keys()].map((name) => `${relative(root, f.file)} ${name}`)) };
 }
 
-// The report over a repository: { fallbacks, partial, unread, total, functions }. A fallback has `id` and `lacking`,
-// the apps that reach it and have no such id.
+// The report over a repository: { fallbacks, partial, loose, unread, total, functions }. A fallback has `id` and
+// `lacking`, the apps that reach it and have no such id. A loose one has an id that its apps hold only as a string that
+// gives no test id where it stands.
 export function presses({ root = REPO, apps = APPS } = {}) {
   const ts = typescript();
   const ids = Object.fromEntries(APPS.map((app) => [app, appIds(ts, join(root, 'apps', app, 'src'))]));
   const { steps, functions } = harnessSteps(ts, root);
-  const [fallbacks, partial, unread] = [[], [], []];
+  const [fallbacks, partial, loose, unread] = [[], [], [], []];
   let total = 0;
   for (const s of steps) {
     // A file no app's screens reach (a suite for both) is read against both.
@@ -334,9 +347,10 @@ export function presses({ root = REPO, apps = APPS } = {}) {
       const found = { ...s, id: id.replaceAll(HOLE, '${…}'), lacking };
       if (lacking.length === reached.length) fallbacks.push(found);
       else if (lacking.length) partial.push(found);
+      if (lacking.length < reached.length && !reached.some((app) => hasId(ids[app], id, { strings: ids[app].placed }))) loose.push(found);
     }
   }
-  return { fallbacks, partial, unread, total, functions };
+  return { fallbacks, partial, loose, unread, total, functions };
 }
 
 export function main(argv = process.argv.slice(2), log = console.log, error = console.error, root = REPO) {
@@ -358,9 +372,10 @@ export function main(argv = process.argv.slice(2), log = console.log, error = co
   for (const s of r.unread) log(`unread   ${where(s)}: ${s.step} ${s.source}, else ${s.words}`);
   if (opts.verbose) {
     for (const s of r.partial) log(`partial  ${where(s)}: ${s.step} ${s.id}, else ${s.words}: no such test id in ${s.lacking.map((a) => `apps/${a}/src`).join(' or ')}, which also reaches this step`);
+    for (const s of r.loose) log(`loose    ${where(s)}: ${s.step} ${s.id}, else ${s.words}: only as a string that gives no test id where it stands`);
     for (const f of r.functions) log(`step     ${f}`);
   }
-  log(`presses: ${r.total} steps name a test id and English words; ids no app file has: ${r.fallbacks.length}; ids not read: ${r.unread.length}${r.partial.length ? `; ids only one of the apps reaching the step has: ${r.partial.length} (--verbose)` : ''}`);
+  log(`presses: ${r.total} steps name a test id and English words; ids no app file has: ${r.fallbacks.length}; ids not read: ${r.unread.length}${r.partial.length ? `; ids only one of the apps reaching the step has: ${r.partial.length} (--verbose)` : ''}${r.loose.length ? `; ids held only as a loose string: ${r.loose.length} (--verbose)` : ''}`);
   return opts.check && (r.fallbacks.length || r.unread.length) ? 1 : 0;
 }
 

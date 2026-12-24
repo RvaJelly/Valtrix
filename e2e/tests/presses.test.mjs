@@ -35,6 +35,7 @@ export function Sessions({ rows }) {
       <Field testID="sessions-search" />
       <Notice action={{ label: 'Try again', testID: 'sessions-retry' }} />
       {rows.map((r) => <Row key={r.id} testID={\`session-row-\${r.id}\`} />)}
+      {rows.map((r, i) => <Text key={\`p\${i}\`} onPress={() => open(\`note-\${r.id}\`)}>{TONES['plain-word']}</Text>)}
     </View>
   );
 }
@@ -79,6 +80,12 @@ export default [
   { name: 'loop', act: async (page) => { for (const [id, words] of [['sessions', 'A'], ['sessions-gone', 'B']]) await push(page, id, words); } },
   { name: 'field', act: (page) => typeInField(page, 'sessions-note', 'Note', 'x') },
   { name: 'other-app', act: (page) => push(page, 'home-only-coach', 'Home') },
+  // A React key \`p\${i}\` and a template that is no test id do not answer for the ids that start alike.
+  { name: 'react-key', act: (page) => push(page, 'plan-when-past', 'Past') },
+  { name: 'react-key-hole', act: (page, s) => push(page, \`plan-day-\${s.day}\`, 'Monday') },
+  { name: 'no-test-id', act: (page) => push(page, 'note-new', 'New note') },
+  // A string that is no test id where it stands may still be one: only --verbose says so.
+  { name: 'loose', act: (page) => push(page, 'plain-word', 'Plain') },
   { name: 'unread', act: (page, s) => push(page, s.testIdOf(), 'Something') },
 ];
 `,
@@ -99,9 +106,13 @@ test('a step whose id the app does not have is listed with its file, line, state
       ['loop', 'sessions-gone', 'words'],
       ['field', 'sessions-note', "'Note'"],
       ['other-app', 'home-only-coach', "'Home'"],
+      ['react-key', 'plan-when-past', "'Past'"],
+      ['react-key-hole', 'plan-day-${…}', "'Monday'"],
+      ['no-test-id', 'note-new', "'New note'"],
     ],
   );
-  assert.deepEqual(r.fallbacks.map((s) => s.lacking), Array(7).fill(['client']));
+  assert.deepEqual(r.fallbacks.map((s) => s.lacking), Array(10).fill(['client']));
+  assert.deepEqual(r.loose.map((s) => [s.state, s.id]), [['loose', 'plain-word']]);
   assert.deepEqual(r.unread.map((s) => [s.state, s.source]), [['unread', 's.testIdOf()']]);
 });
 
@@ -114,6 +125,8 @@ test('the command prints the list, takes --app, and fails only with --check', ()
   const all = run();
   assert.equal(all.code, 0);
   assert.match(all.text, /fallback e2e\/screens\/client\/sessions\.mjs:\d+ \(past\): push sessions-past, else 'Past sessions': no such test id in apps\/client\/src/);
+  assert.doesNotMatch(all.text, /^loose/m);
+  assert.match(run('--verbose').text, /^loose +e2e\/screens\/client\/sessions\.mjs:\d+ \(loose\): push plain-word, else 'Plain'/m);
   assert.equal(run('--check').code, 1);
   const coach = run('--app', 'coach', '--check');
   assert.equal(coach.code, 0, coach.text);

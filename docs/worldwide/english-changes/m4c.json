@@ -254,6 +254,15 @@
   {
     "app": "client",
     "screen": "legal-gate-all",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-gate-all",
     "key": "legal.chrome.gate.changedFrom",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -267,6 +276,15 @@
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-gate-other-app",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -291,6 +309,15 @@
     "app": "client",
     "screen": "legal-gate-overdue",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-gate-overdue",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
@@ -300,9 +327,27 @@
     "app": "client",
     "screen": "legal-gate-stuck",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-gate-stuck",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-gate-ticked",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -321,6 +366,15 @@
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-gate",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -470,6 +524,15 @@
   {
     "app": "client",
     "screen": "legal-reader-community",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-reader-community",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -488,6 +551,15 @@
   {
     "app": "client",
     "screen": "legal-reader-health",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-reader-health",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -506,6 +578,15 @@
   {
     "app": "client",
     "screen": "legal-reader-moved",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-reader-moved",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -524,6 +605,15 @@
   {
     "app": "client",
     "screen": "legal-reader-privacy",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-reader-privacy",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -542,6 +632,15 @@
   {
     "app": "client",
     "screen": "legal-reader-terms",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-reader-terms",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -663,6 +762,15 @@
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-signup",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -804,9 +912,27 @@
     "app": "client",
     "screen": "settings.calendar-wait-failed",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.calendar-wait-failed",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.profile-retry",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -822,6 +948,15 @@
     "app": "client",
     "screen": "settings.profile-wait-failed",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.profile-wait-failed",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
@@ -831,9 +966,27 @@
     "app": "client",
     "screen": "sign-up",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "sign-up",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-profile-failed",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -957,9 +1110,27 @@
     "app": "client",
     "screen": "start-sign-up-tick-again",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-sign-up-tick-again",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "terms",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -1001,6 +1172,15 @@
   {
     "app": "coach",
     "screen": "legal-gate-all",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-gate-all",
     "key": "legal.chrome.gate.changedFrom",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -1014,6 +1194,15 @@
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-gate-other-app",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -1038,6 +1227,15 @@
     "app": "coach",
     "screen": "legal-gate-overdue",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-gate-overdue",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
@@ -1047,9 +1245,27 @@
     "app": "coach",
     "screen": "legal-gate-stuck",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-gate-stuck",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-gate-ticked",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -1068,6 +1284,15 @@
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-gate",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -1217,6 +1442,15 @@
   {
     "app": "coach",
     "screen": "legal-reader-community",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-reader-community",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -1235,6 +1469,15 @@
   {
     "app": "coach",
     "screen": "legal-reader-health",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-reader-health",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -1253,6 +1496,15 @@
   {
     "app": "coach",
     "screen": "legal-reader-moved",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-reader-moved",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -1271,6 +1523,15 @@
   {
     "app": "coach",
     "screen": "legal-reader-privacy",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-reader-privacy",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -1289,6 +1550,15 @@
   {
     "app": "coach",
     "screen": "legal-reader-terms",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-reader-terms",
     "key": "legal.chrome.gate.changedFrom, legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
@@ -1410,6 +1680,15 @@
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-signup",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {
@@ -1587,6 +1866,15 @@
     "app": "coach",
     "screen": "sign-up",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "sign-up",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
@@ -1668,9 +1956,27 @@
     "app": "coach",
     "screen": "start-sign-up-tick-again",
     "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "start-sign-up-tick-again",
+    "key": "legal.chrome.version",
     "before": "Tuesday 13 October 2026",
     "after": "13 October 2026",
     "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "terms",
+    "key": "legal.chrome.version",
+    "before": "TUESDAY 13 OCTOBER 2026",
+    "after": "13 OCTOBER 2026",
+    "why": "The date has no weekday again, as before X2 (X5 for Messages from Voltrix): the message takes the new style dayMonthYear in place of full (PLAN M4c). This is the text on screen, which keeps the no-break spaces every date has.",
     "kind": "change"
   },
   {

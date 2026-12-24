@@ -252,9 +252,36 @@ function heldBy(dir) {
   }
 }
 
-// Writes `<dir>.pid` with this process's id in one step, so two runs that start together cannot both take `dir`.
-// False when a run still going has it; a dead run's is replaced.
-function claim(dir) {
+// Removes the `<dir>.pid` of a dead run. Between reading it and removing it, another run may have replaced it with its
+// own, so only the one that makes `<dir>.pid.<dead id>.gone` first may remove that id's file, and it reads the file
+// again before it does. `mine` is a file to link the name to.
+function removeDead(dir, mine) {
+  const id = () => {
+    try {
+      return readFileSync(`${dir}.pid`, 'utf8').trim();
+    } catch {
+      return null;
+    }
+  };
+  const dead = id();
+  if (dead === null) return;
+  const turn = `${dir}.pid.${Number(dead)}.gone`;
+  try {
+    linkSync(mine, turn);
+  } catch (e) {
+    if (e.code === 'EEXIST') return;
+    throw e;
+  }
+  try {
+    if (id() === dead && heldBy(dir) === null) rmSync(`${dir}.pid`, { force: true });
+  } finally {
+    rmSync(turn, { force: true });
+  }
+}
+
+// Writes `<dir>.pid` with this process's id in one step, so two runs that start together cannot both take `dir`, a dead
+// run's file there or not. False when a run still going has it; a dead run's is replaced.
+export function claim(dir) {
   const mine = `${dir}.${process.pid}.tmp`;
   writeFileSync(mine, `${process.pid}\n`);
   try {
@@ -265,7 +292,7 @@ function claim(dir) {
       } catch (e) {
         if (e.code !== 'EEXIST') throw e;
         if (heldBy(dir) !== null) return false;
-        rmSync(`${dir}.pid`, { force: true });
+        removeDead(dir, mine);
       }
     }
     return false;

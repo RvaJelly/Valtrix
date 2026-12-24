@@ -4,12 +4,12 @@
 // a killed run left behind is removed, one a run still going holds is not.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 
-import { compareEnglish, CRASHED_AFTER, crashWatch, english, freshWorktree, openTwice, readChanges } from '../lib/english.mjs';
+import { claim, compareEnglish, CRASHED_AFTER, crashWatch, english, freshWorktree, openTwice, readChanges } from '../lib/english.mjs';
 import { serveDir } from '../lib/serve.mjs';
 
 const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'e2e-english-')));
@@ -217,5 +217,37 @@ test('the worktree of a run still going is left alone, and this run makes its ow
   } finally {
     child.kill();
     other.remove();
+  }
+});
+
+test('runs that start together over a dead run’s process id: one of them takes each folder', async () => {
+  const root = join(tmp, 'claims');
+  mkdirSync(root);
+  const dead = spawnSync(process.execPath, ['-e', '']).pid;
+  const dirs = Array.from({ length: 300 }, (_, i) => join(root, `d${i}`));
+  for (const dir of dirs) writeFileSync(`${dir}.pid`, `${dead}\n`);
+  // Four processes go through the folders in step, each still going until all have finished.
+  const source = `
+    import { claim } from ${JSON.stringify(new URL('../lib/english.mjs', import.meta.url).href)};
+    process.once('message', ({ dirs, at }) => {
+      const won = dirs.filter((dir, i) => {
+        while (Date.now() < at + i * 2);
+        return claim(dir);
+      });
+      process.send(won);
+    });
+    process.send('ready');`;
+  const runs = Array.from({ length: 4 }, () => spawn(process.execPath, ['--input-type=module', '-e', source], { stdio: ['ignore', 'inherit', 'inherit', 'ipc'] }));
+  try {
+    const next = (p) => new Promise((done, fail) => p.once('message', done).once('exit', (code) => fail(new Error(`exit ${code}`))));
+    await Promise.all(runs.map(next));
+    const answers = Promise.all(runs.map(next));
+    for (const p of runs) p.send({ dirs, at: Date.now() + 100 });
+    const won = (await answers).flat();
+    assert.deepEqual(won.sort(), [...dirs].sort());
+    for (const dir of dirs) assert.ok(runs.some((p) => p.pid === Number(readFileSync(`${dir}.pid`, 'utf8'))));
+    assert.deepEqual(readdirSync(root).sort(), dirs.map((dir) => `${dir.slice(root.length + 1)}.pid`).sort());
+  } finally {
+    for (const p of runs) p.kill();
   }
 });

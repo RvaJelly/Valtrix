@@ -308,7 +308,7 @@ test('warning: the owner’s words below; with a day, the sentence about it from
   const dated = noticeWords(notice('warning', WARNING_TITLE, body, { notice_until: until }));
   assert.equal(plain(dated.title), WARNING_TITLE);
   assert.equal(dated.own, said);
-  assert.equal(plain(dated.standard), 'If this continues, your account will be suspended from Sunday 25\u00a0October\u00a02026.');
+  assert.equal(plain(dated.standard), 'If this continues, your account will be suspended from 25\u00a0October\u00a02026.');
   assert.equal(dated.standard, t('shared.notices.warning.until', { until }));
 
   // A message the owner titled themselves (owner_send_notice): as written.
@@ -344,7 +344,7 @@ test('free_access with a day: the title with the day in full, the reason below, 
   const title = ENDS_TITLE_START + sqlDay(ends);
   assert.equal(title, 'Your free access ends on 15 January 2027');
   const withReason = noticeWords(notice('free_access', title, `${reason} ${ENDS_BODY}`, { ends_on: ends }));
-  assert.equal(plain(withReason.title), 'Your free access ends on Friday 15\u00a0January\u00a02027');
+  assert.equal(plain(withReason.title), 'Your free access ends on 15\u00a0January\u00a02027');
   assert.equal(plain(withReason.standard), ENDS_BODY);
   assert.equal(withReason.own, reason);
   const without = noticeWords(notice('free_access', title, ENDS_BODY, { ends_on: ends }));

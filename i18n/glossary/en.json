@@ -15,7 +15,8 @@
       ],
       "differs": [
         "coach.start.plan.headline.back",
-        "client.settings.trainers.title"
+        "client.settings.trainers.title",
+        "coach.start.wrongApp.body"
       ]
     },
     "personalTrainer": {
@@ -257,7 +258,8 @@
         "shared.chat.call.control.decline"
       ],
       "differs": [
-        "coach.records.invite.declined"
+        "coach.records.invite.declined",
+        "errors.server.trainerSaidNoLast"
       ]
     },
     "withdraw": {
@@ -792,6 +794,9 @@
         "coach.start.plan.card.trial",
         "shared.notices.trialEnded.title",
         "legal.short.subscription.trialStart"
+      ],
+      "forms": [
+        "trial"
       ]
     },
     "freeDays": {
@@ -1710,7 +1715,7 @@
     },
     "ghostMode": {
       "word": "ghost mode",
-      "definition": "A setting with which a trainer leaves the Trainers list and is seen only by their own clients. A playful label in words, not a name: translate it if a natural phrase exists, otherwise say “hidden mode”.",
+      "definition": "A setting with which a trainer leaves the Trainers list and only their own clients can open their profile. Their stories and reels still show to everyone. A playful label in words, not a name: translate it if a natural phrase exists, otherwise say “hidden mode”.",
       "shows": [
         "coach.settings.visibility.ghost.title",
         "coach.settings.visibility.ghost.note",
@@ -1887,7 +1892,8 @@
       ],
       "differs": [
         "shared.food.scan.blocked.phone",
-        "shared.food.scan.openSettings"
+        "shared.food.scan.openSettings",
+        "shared.chat.call.control.openSettings"
       ]
     },
     "privacy": {

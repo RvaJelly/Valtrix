@@ -2355,7 +2355,10 @@ Starts from the Train 4 base beside M4a and FZ-g; merged by the conductor before
 - **Checks.** The file parses; every term names at least one key where it shows; `node i18n/tools/check.mjs`.
 - **Push.** `git push origin worldwide-fz-g`.
 
-### Wave 4.1: FZ-a, FZ-b, FZ-c, FZ-s (parallel)
+### Wave 4.1: FZ-a, FZ-b, FZ-c, FZ-s, M4c (parallel)
+
+M4c was added at wave 4.0's merge, from FZ-g's freeze questions and M4a's items for the conductor; its spec closes
+this wave. The message keys it names are M4c's in this wave, not FZ-a's.
 
 #### FZ-a, FZ-b, FZ-c. English review
 
@@ -2373,7 +2376,9 @@ Starts from the Train 4 base beside M4a and FZ-g; merged by the conductor before
   - FZ-c: `i18n/en/client/**`, including the client tab "Food" (client `app/(app)/(tabs)/_layout.tsx:128-142`);
     `docs/worldwide/english-changes/fz-c.json`.
 - **Not.** Any code file; the glossary; the `text` of a `content` message whose English must equal a stored or server
-  value (V2's test; DESIGN 7.7), which gets notes only.
+  value (V2's test; DESIGN 7.7), which gets notes only; for FZ-a, the keys M4c changes in this wave (the eight
+  `server.push` `series.*` and `sessions.*` messages, and the version-date messages of `legal/chrome.json` and
+  `shared/notices.json`), which stay as they are in `fz-a.json`.
 - **Checks.** `node i18n/tools/check.mjs` and `--locale en`; `node e2e/run.mjs english --base <wave base>` lists
   exactly the changes in the package's `english-changes` file; `node scripts/worldwide-gate.mjs --strict`.
 - **Push.** `git push origin worldwide-fz-a` (and `-fz-b`, `-fz-c`).
@@ -2389,6 +2394,59 @@ Starts from the Train 4 base beside M4a and FZ-g; merged by the conductor before
   run, in shards; the report lists the run's totals and times.
 - **Push.** `git push origin worldwide-fz-s`.
 
+#### M4c. Wave 4.1: the freeze questions FZ-g decided (format core, dates, the glossary checker)
+
+Added at the wave-0 merge from FZ-g's report (sections 3 and 5). Starts from wave 4.1's base beside FZ-a, FZ-b, FZ-c
+and FZ-s; merged with them. The core, the CLDR tool and the glossary checker are the conductor's, lent for these items.
+The message keys below are M4c's, not FZ-a's, in this wave.
+
+- **Goal.** On an English 12-hour clock a message's time argument, and M4a's range argument, write 00:00 as
+  `format.app.time.midnight`, as `time24()` and `timeRange()` do in both apps' `lib/format.ts`. A date style with the
+  year when the date is in another year, and a full date without the weekday, exist in the core, and the messages
+  that need them use them. The glossary checker matches a term across a no-break space. The tooling
+  knows M4a's range argument.
+- **Read.** `docs/worldwide/reports/fz-g.md` 3 and 5; TRAINS.md Train 1 "Follow-ups" (the `dayMonthShortOrYear`
+  steps), Train 4; DESIGN 4.3, 13.2, 14; `i18n/core/types.ts:7-9`, `i18n/core/message.ts:47`,
+  `i18n/core/format/index.ts` (`DATE_KEYS`), `i18n/core/format/dates.ts`, `i18n/tools/cldr.mjs` (`:658`, `:883`),
+  `i18n/tools/lib/glossary.mjs` (`hasWord()`), both apps' `lib/format.ts` (`time24()`, `timeRange()`, midnight).
+- **Owns.** `i18n/core/**` (the date styles and midnight only), `i18n/tools/cldr.mjs`, `i18n/data/cldr/*.json` and
+  `i18n/data/coverage.json` (only the date keys `cldr.mjs` regenerates), `i18n/tests/**` (new cases, golden rows),
+  `i18n/tools/lib/glossary.mjs`, `i18n/tools/lib/prune.mjs` (`METHODS`), `i18n/tools/lib/shape.mjs` (the
+  range argument's ends), `docs/worldwide/DESIGN.md` 1.3, 1.5 and 1.7 (the range argument); the `text` and
+  `note` of the eight `server.push` messages `series.new.*`,
+  `series.moved.*`, `sessions.new.*`, `sessions.cancelled.*` (`i18n/en/server/push.json:72-79`) and of the
+  `legal/chrome.json` and `shared/notices.json` messages whose date shows a weekday today (`x2.json` lists the English
+  they changed); the generated `i18n/en/errors/server.json` only through `raises.mjs` if a server text moves;
+  `docs/worldwide/english-changes/m4c.json`, `docs/worldwide/reports/m4c.md`.
+- **Does.**
+  - **Midnight.** The core's `time` argument and the range argument render 00:00 as the `format.app.time.midnight`
+    message on a 12-hour English clock, the way the apps' `time24()` and `timeRange()` do; a test per argument.
+  - **`dayMonthShortOrYear`.** Add the DateStyle (`types.ts:7-9`, `message.ts:47`), map it to `['dayMonthShort',
+    'dayMonthShortYear']` in `format/index.ts` `DATE_KEYS` (fallback `d MMM y`), add `dates.dayMonthShortYear` =
+    `best('yMMMd')` and its pseudo fallback in `cldr.mjs`, regenerate `i18n/data/cldr`, add golden rows; then the
+    eight `server.push` keys use it and their notes say when the year shows. Today's English (a date in this year)
+    does not change; `m4c.json` lists what does.
+  - **A full date without the weekday.** A DateStyle for `yMMMMd` (named to match the others), the same way; the
+    `legal/chrome.json` and `shared/notices.json` messages that show a document version date use it, so "Version
+    13 October 2026" reads as it did before X2 (X2's and X5's english-changes entries for the weekday then describe
+    English that changes back: list every screen in `m4c.json`).
+  - **The range argument's tooling** (M4a's report, for the conductor). `prune.mjs` `METHODS` gains `'timeRange'`,
+    so a server message that uses the argument keeps its interval patterns in the functions' packs (a test that a
+    pack pruned for such a message still formats the range); `shape.mjs` makes a translation whose ends are swapped
+    (`{to, timeRange, from}` against an English `{from, timeRange, to}`) an error, with a test; DESIGN.md 1.3, 1.5
+    and 1.7 describe the argument: compiled form `[8, start, end]`, both ends typed `Date | string`, the range one
+    isolated unit (FSI … PDI) in right-to-left languages.
+  - **The glossary checker.** `hasWord()` folds U+00A0 to a space in both the term and the text, so "Sign in" with a
+    no-break space is checked (54 English messages hold one); a test.
+- **Not.** No other message, no catalogue beyond the keys above (FZ-a's wave), no `e2e/**` (M4b's, merged), no
+  `e2e/known.json`, no app code (the apps' `lib/format.ts` already handle midnight).
+- **Checks.** `node --test 'i18n/tests/**/*.test.*'`; `node i18n/tools/check.mjs`, `--twins`, `--locale en`,
+  `--glossary af` (expected: "no glossary" only); `node i18n/tools/cldr.mjs --check`; `node i18n/tools/build.mjs
+  --functions` and the functions tests (the server packs carry the date data); `npm run i18n`, `npx tsc --noEmit`,
+  `npx expo lint`, `npm test` in both apps; `node e2e/run.mjs english --base <wave base> --id m4c --app client` and
+  `--app coach` (each its own background command) list exactly `m4c.json`; `node scripts/worldwide-gate.mjs --strict`.
+- **Push.** `git push origin worldwide-m4c`.
+
 ### Wave 4.2: FX-a, FX-b, FX-c (parallel)
 
 - **Goal.** Fix the code defects of `docs/worldwide/freeze/defects.md`: text not from a catalogue, text cut short,
@@ -2398,6 +2456,11 @@ Starts from the Train 4 base beside M4a and FZ-g; merged by the conductor before
   `i18n/en/shared/**`; FX-b: the coach files and additions to `i18n/en/coach/**`; FX-c: the client files and
   additions to `i18n/en/client/**`; each also `docs/worldwide/english-changes/fx-<x>.json` (every addition and change
   listed) and the catalogue entries it removes.
+- **Also** (M4b's report, 4). FX-a: `components/reel-view.tsx:79` in both apps keeps `ready` true once the video has
+  played, so the spinner no longer shows at each loop of a reel on the web. FX-c: the client's
+  `components/settings-parts.tsx` ReminderPicker gives its Chips `testIDPrefix="reminder-"`, so
+  `e2e/screens/client/settings.mjs:145` presses by test id and `node e2e/tools/presses.mjs --check` lists no fallback;
+  the conductor then adds that check to `scripts/worldwide-gate.mjs` at FX-c's merge.
 - **Checks.** The extraction checks for the screens it touched; each fixed defect re-run in its locale and width.
 - **Push.** `git push origin worldwide-fx-a` (and `-fx-b`, `-fx-c`).
 

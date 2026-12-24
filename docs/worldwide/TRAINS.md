@@ -2754,9 +2754,10 @@ Started 2026-12-23. The train base is the `worldwide` commit that adds this sect
 published: K1 to K5, M3a and M3b merged). Four waves, each merged by the conductor before the next starts (PLAN.md
 Train 4, DESIGN 14): wave 4.0 FZ-g (the glossary), with the conductor's two pre-wave packages M4a (the time-range
 argument and the coach's year tests) and M4b (the harness and the tools of the freeze) beside it from the same base;
-wave 4.1 FZ-a, FZ-b, FZ-c and FZ-s; wave 4.2 FX-a, FX-b and FX-c, specified from `freeze/defects.md` when FZ-s has
-merged; wave 4.3 FZ-lock. Each package starts on `worldwide-<id>` from its wave's base, reading this section, "Notes for
-Train 4" and every bullet above that names it (Train 2's "Follow-ups" and Train 3's "Follow-ups" above all).
+wave 4.1 FZ-a, FZ-b, FZ-c, FZ-s and M4c (added at wave 4.0's merge); wave 4.2 FX-a, FX-b and FX-c, specified from
+`freeze/defects.md` when FZ-s has merged; wave 4.3 FZ-lock. Each package starts on `worldwide-<id>` from its wave's
+base, reading this section, "Notes for Train 4" and every bullet above that names it (Train 2's "Follow-ups" and
+Train 3's "Follow-ups" above all).
 
 ### Ownership check
 
@@ -2780,6 +2781,10 @@ Train 4" and every bullet above that names it (Train 2's "Follow-ups" and Train 
   both tools families share, `i18n/tests/**`, takes new test files only.
 - FZ-a, FZ-b and FZ-c share one spec heading in PLAN.md ("#### FZ-a, FZ-b, FZ-c. English review"), as FX-a to FX-c
   share wave 4.2's; the launcher's `extra` names it for each.
+- M4c (wave 4.1, added at wave 4.0's merge) owns the core's date styles and midnight, `i18n/tools/cldr.mjs` and the
+  date keys it regenerates, `i18n/tools/lib/{glossary,prune,shape}.mjs`, DESIGN 1.3, 1.5 and 1.7, and named keys in
+  three of FZ-a's files (`server/push.json`, `legal/chrome.json`, `shared/notices.json`): the only files two
+  packages of one wave share; FZ-a's "Not" line leaves those keys to M4c.
 
 ### Notes for Train 4
 
@@ -2789,11 +2794,12 @@ Train 4" and every bullet above that names it (Train 2's "Follow-ups" and Train 
   (Train 3's merge step). Entries apply at the merge in id order (`fx-a`, `fx-b`, `fx-c`, `fz-a`, `fz-b`, `fz-c`,
   `m4a`, `m4b`), each wave's against snapshots the conductor rewrites (`english --write`) when the wave before it
   merged, so a wave's entries are written against its own base.
-- `node e2e/run.mjs english --base <wave base> --id <id> --app <app>` on a detached checkout, one app per background
-  command with a log in the package's scratch folder (a half can take over an hour; `--workers 2`). The strict gate
-  needs `npm ci` in `site/` in a fresh worktree. Installs are linked from `/home/claude/valtrix` (never copied with
-  `cp -a`: its `apps/coach`, `site`, `i18n` and `e2e` installs hold stray `node_modules/node_modules` links); the
-  client's from `/home/claude/wt-merge-h/apps/client/node_modules` (it has `react-native-health-connect`).
+- `node e2e/run.mjs english --base <wave base> --id <id> --app <app> --shard 1/2` and `--shard 2/2` on a detached
+  checkout, each shard its own background command with a log in the package's scratch folder (a whole app took
+  105 to 108 minutes with the machine shared in wave 4.0, close to a command's two-hour limit; `--workers 2`). The
+  strict gate needs `npm ci` in `site/` in a fresh worktree. Installs are linked from `/home/claude/valtrix` (never
+  copied with `cp -a`: its `apps/coach`, `site`, `i18n` and `e2e` installs hold stray `node_modules/node_modules`
+  links); the client's from `/home/claude/wt-merge-h/apps/client/node_modules` (it has `react-native-health-connect`).
 - `e2e/known.json`: only the conductor edits it. The entries that FX-a's fixes clear (the sheets' resting position,
   the Privacy page title, the reel-view author line, the copied-program heading) come out at FX-a's merge.
 - The reviews of wave 4.1 change English only through `english-changes` entries and a reason; a `content` message
@@ -2813,7 +2819,75 @@ Train 4" and every bullet above that names it (Train 2's "Follow-ups" and Train 
 
 | Package | Handover | Report | Review |
 |---|---|---|---|
-| M4a time-range argument, coach year tests | | | |
-| M4b harness and tools of the freeze | | | |
-| FZ-g the English glossary | | | |
+| M4a time-range argument, coach year tests | 0b419cc | 96fa09e | merge on first review, with three minor findings in files M4a does not own (`prune.mjs` `METHODS` without `timeRange`, `shape.mjs` passing swapped range ends, DESIGN 1.3, 1.5 and 1.7 without the argument), all M4c's |
+| M4b harness and tools of the freeze | 5886da2 | 5f266b0 | «M4B REVIEW» |
+| FZ-g the English glossary | 059a1c8 | d14b73c | merge on first review, with five minor findings in the glossary's content (a `differs` key missing on `phoneSettings`, `decline` and `trainer`; `ghostMode`'s definition; `freeTrial` without the form "trial"), applied by the conductor at the merge |
+
+### Wave 4.0 merge
+
+- The three packages change no file in common (`comm` over the three file lists against 215aca9: M4a 13 files, M4b
+  20, FZ-g 2). M4a (`worldwide-m4a` at 96fa09e; review: merge, three minors) merged as 8b4d1e6 and FZ-g
+  (`worldwide-fz-g` at d14b73c; review: merge, five minors) as 119ef28 on `worldwide-merge-4`, while M4b's review
+  still ran; M4b «M4B MERGE».
+- FZ-g's review minors, applied by the conductor to `i18n/glossary/en.json` at the merge (the glossary is the
+  conductor's once FZ-g has merged): `phoneSettings.differs` gains `shared.chat.call.control.openSettings`;
+  `ghostMode`'s definition says what the setting does (a trainer leaves the Trainers list and only their own clients
+  can open their profile; their stories and reels still show to everyone); `freeTrial.forms` gains "trial";
+  `decline.differs` gains `errors.server.trainerSaidNoLast` (generated, stays); `trainer.differs` gains
+  `coach.start.wrongApp.body`. After it: `check.mjs` 4,477 messages, 0 errors; `--twins` 153 listed, 0 differ;
+  `--locale en` 0 errors, 15 digits warnings; `--glossary af` only "this language has no glossary", as expected before
+  Train 5.
+- FZ-g's freeze questions (report 3 and 5), M4a's items (report 4) and M4b's (report 4), and what became of each:
+  - Midnight on an English 12-hour clock for message `time` arguments and M4a's range argument (the session rows write
+    "midnight", M4a's four messages "12:00 am", as the spec asked): yes, in the core → M4c (wave 4.1).
+  - `dayMonthShortOrYear`, a date style with the year when the date is in another year, for the eight `server.push`
+    `series.*` and `sessions.*` messages (Train 1's follow-up): → M4c, with the CLDR data regenerated.
+  - A full date without the weekday (`yMMMMd`) for the version dates of `legal/chrome.json` and `shared/notices.json`
+    (X2's weekday is on 264 screens): → M4c.
+  - `glossary.mjs` `hasWord()` folding U+00A0 (54 English messages hold one): → M4c.
+  - No contract change for `time24()` and the timer text arguments: agreed, nothing to do.
+  - The 28 terms whose wording differs between catalogues (FZ-g's report 2): to FZ-a, FZ-b and FZ-c through the
+    launcher's `extra`; the glossary's word decides, the reviewer of each namespace applies it.
+  - M4a: `prune.mjs:44` `METHODS` without `timeRange` (a server message using the argument would lose its interval
+    patterns without an error), `shape.mjs` passing a translation with swapped range ends, DESIGN 1.3, 1.5 and 1.7
+    without the argument: → M4c, whose Owns list grew by those files. No server message uses the argument today.
+  - M4a: the coach `calendar.tsx` week label's `{year}` still reads `last.getFullYear()` on the phone's clock, a few
+    lines below the changed line (matters only if a format zone is ever set): Follow-ups below.
+  - M4a: the coach English diff's one mismatch (`social-comments` at 1280 px, the base's recording taken while the
+    reel still loaded; three reruns passed): the reel spinner flake, traced and fixed in the harness by M4b.
+  - M4b: the reel spinner flake open since Train 3 (M3a's report 4 and 5): on the web each loop of a reel's video
+    fires `waiting` and the app draws its spinner for a moment, with `ready` true; `record.mjs` now watches for it and
+    `sweep.mjs` records again (5886da2). The spinner shows to real users too: FX-a keeps `ready` true once the video
+    has played (`components/reel-view.tsx:79`, both apps; wave 4.2's block in PLAN.md).
+  - M4b: `presses.mjs` lists one fallback in 204 steps, `e2e/screens/client/settings.mjs:145`
+    (`settings.reminder-blocked`) pressing `reminder-60`, else "1 hour" (ReminderPicker's Chips have no
+    `testIDPrefix`; a real language would break it): FX-c (wave 4.2's block), then `presses.mjs --check` joins the
+    gate at FX-c's merge.
+  - M4b: `m4b.json`'s four entries describe the new `settings.app-lock` state, not wording: FZ-lock leaves them out of
+    `ENGLISH-CHANGES.md` (its `extra` will say so). `english --write` adds the two `settings.app-lock` snapshots at
+    this merge; until then `english --train` reports them as new.
+  - M4b: a coach `english --base` took 105 to 108 minutes with the machine shared, close to a background command's
+    two-hour limit: wave 4.1's packages run each app as `--shard 1/2` and `--shard 2/2`, each its own background
+    command ("Notes for Train 4" updated). Two `english --base` runs in one checkout no longer share or remove each
+    other's base worktree.
+  - M4a and M4b: commits carry the agent's own model trailer: allowed ("Notes for Train 4").
+  - The reviewer of M4a: a browser that closed mid-run marked the 183 remaining client screens `english-error`, and a
+    second run of those passed; `english.mjs` could stop at the first "browser has been closed" error instead:
+    Follow-ups below.
+- M4c's spec went into PLAN.md under wave 4.1, whose heading and FZ-a's "Not" line name it: the eight `server.push`
+  keys and the version-date messages of `legal/chrome.json` and `shared/notices.json` are M4c's in wave 4.1, not
+  FZ-a's; the two packages share those three files, so wave 4.1's merge reads them with care. Wave 4.2's block names
+  the two fixes M4b's report found.
+- «M4B ITEMS»
+- «CHECKS»
+- «ENGLISH»
+- «COMMIT»
+
+### Follow-ups (Train 4, wave 4.0)
+
+- Coach `calendar.tsx`: the week label's `{year}` argument reads `last.getFullYear()` on the phone's clock, where
+  `sameYear()` reads the format zone (M4a's report 4): matters only once a format zone can be set; the package that
+  adds one takes it.
+- `e2e/lib/english.mjs`: when the browser closes mid-run every remaining screen fails as `english-error`; stop the run
+  at the first "Target page, context or browser has been closed" and say so (M4a's review).
 

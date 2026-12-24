@@ -6,6 +6,7 @@
 //   {n, number} {n, number, integer|percent|compact}
 //   {d, date, <named style>} {d, date}       (medium)
 //   {d, time, short} {d, time}
+//   {from, timeRange, to}                    from one time to another, as CLDR writes the interval (both are dates)
 //   {when, relative}
 //   {count, plural, =0 {...} one {...} other {...}}   `#` inside is the formatted number; `other` required
 //   {kind, select, a {...} other {...}}      `other` required
@@ -25,6 +26,7 @@ export type Node =
   | { type: 'number'; name: string; style: NumberStyle; at: number }
   | { type: 'date'; name: string; style: DateStyle; at: number }
   | { type: 'time'; name: string; style: 'short'; at: number }
+  | { type: 'timeRange'; name: string; end: string; at: number }
   | { type: 'relative'; name: string; at: number }
   | { type: 'plural'; name: string; cases: Record<string, Node[]>; at: number }
   | { type: 'select'; name: string; cases: Record<string, Node[]>; at: number }
@@ -251,6 +253,18 @@ class Parser {
       this.expect('}');
       return { type: 'time', name, style: 'short', at };
     }
+    if (type === 'timeRange') {
+      const form = `use {${name}, timeRange, <the argument it ends at>}`;
+      if (this.src[this.i] !== ',') this.fail(`timeRange needs the argument it ends at: ${form}`);
+      this.i += 1;
+      this.ws();
+      const endAt = this.i;
+      const end = this.styleText();
+      if (!NAME_RE.test(end)) this.fail(`timeRange ends at "${end}", which is not an argument name: ${form}`, endAt);
+      if (end === name) this.fail(`timeRange starts and ends at "${name}": ${form}`, endAt);
+      this.expect('}');
+      return { type: 'timeRange', name, end, at };
+    }
     if (type === 'relative') {
       if (this.src[this.i] === ',') this.fail('relative takes no style', this.i);
       this.expect('}');
@@ -361,6 +375,12 @@ export function describe(nodes: Node[]): Shape {
           break;
         case 'time':
           note(n.name, { kind: 'time' });
+          break;
+        case 'timeRange':
+          // Each end is a time the message shows, so what reads the uses (types, shown arguments, DESIGN 1.9) needs
+          // nothing more: a translation may also show the two ends as times of their own.
+          note(n.name, { kind: 'time' });
+          note(n.end, { kind: 'time' });
           break;
         case 'relative':
           note(n.name, { kind: 'relative' });
@@ -484,6 +504,9 @@ function compileList(nodes: Node[], kinds: Record<string, ArgKind>): Part[] {
         break;
       case 'time':
         p = [3, n.name, 'short'];
+        break;
+      case 'timeRange':
+        p = [8, n.name, n.end];
         break;
       case 'relative':
         p = [7, n.name];

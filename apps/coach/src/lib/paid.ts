@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { t, type Key } from '@/i18n/runtime';
+import { sameYear } from '@/lib/format';
 import { callRpc, rpcOrThrow } from '@/lib/rpc';
 import { dayFromKey } from '@/lib/zones';
 
@@ -111,9 +112,10 @@ export function personOf(first: string | null | undefined): 'named' | 'unknown' 
   return first && first.trim() ? 'named' : 'unknown';
 }
 
-// Whether a day is in this year (a date shows without its year) or another (with it).
+// Whether a day is in this year (a date shows without its year) or another (with it), on the calendar dates are shown
+// in (sameYear).
 export function yearOf(d: Date, now = new Date()): 'thisYear' | 'otherYear' {
-  return d.getFullYear() === now.getFullYear() ? 'thisYear' : 'otherYear';
+  return sameYear(d, now) ? 'thisYear' : 'otherYear';
 }
 
 // What a client owes, in the same words on every page: "4 items · since 25 Sep", "Archived · 1 item", or "Owed in

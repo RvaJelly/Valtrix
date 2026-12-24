@@ -1,0 +1,65 @@
+[
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.home.next.spoken",
+    "before": "{soon, select, yes {Next session, {when, relative}, {from, time, short}–{to, time, short} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}} other {Next session, {day, select, today {today} tomorrow {tomorrow} other {{start, date, long}}}, {from, time, short}–{to, time, short} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}}}",
+    "after": "{soon, select, yes {Next session, {when, relative}, {from, timeRange, to} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}} other {Next session, {day, select, today {today} tomorrow {tomorrow} other {{start, date, long}}}, {from, timeRange, to} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}}}",
+    "why": "The times are one time-range argument, {from, timeRange, to}, in place of {from, time, short}–{to, time, short} (PLAN M4a), so the formatters write the range as timeRange() does for the session rows. In region ZA (24-hour) every word is the same, “07:00–08:00”. On a 12-hour clock CLDR’s interval is back: “7:00 – 8:00 am” where the two times read “7:00 am–8:00 am”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.home.waiting.when",
+    "before": "{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}} · {from, time, short}–{to, time, short}",
+    "after": "{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}} · {from, timeRange, to}",
+    "why": "The times are one time-range argument, {from, timeRange, to}, in place of {from, time, short}–{to, time, short} (PLAN M4a), so the formatters write the range as timeRange() does for the session rows. In region ZA (24-hour) every word is the same, “07:00–08:00”. On a 12-hour clock CLDR’s interval is back: “7:00 – 8:00 am” where the two times read “7:00 am–8:00 am”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.request.title",
+    "before": "<nowrap>{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}}</nowrap> · <nowrap>{from, time, short}–{to, time, short}</nowrap>",
+    "after": "<nowrap>{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}}</nowrap> · <nowrap>{from, timeRange, to}</nowrap>",
+    "why": "The times are one time-range argument, {from, timeRange, to}, in place of {from, time, short}–{to, time, short} (PLAN M4a), so the formatters write the range as timeRange() does for the session rows. In region ZA (24-hour) every word is the same, “07:00–08:00”. On a 12-hour clock CLDR’s interval is back: “7:00 – 8:00 am” where the two times read “7:00 am–8:00 am”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}} · {from, time, short}–{to, time, short}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
+    "after": "{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}} · {from, timeRange, to}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
+    "why": "The times are one time-range argument, {from, timeRange, to}, in place of {from, time, short}–{to, time, short} (PLAN M4a), so the formatters write the range as timeRange() does for the session rows. In region ZA (24-hour) every word is the same, “07:00–08:00”. On a 12-hour clock CLDR’s interval is back: “7:00 – 8:00 am” where the two times read “7:00 am–8:00 am”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-12-hour",
+    "key": "client.workouts.plan.request.title",
+    "before": "10:00 am⁠–⁠11:00 am",
+    "after": "10:00 ⁠–⁠ 11:00 am",
+    "why": "On a 12-hour clock the time asked for reads as CLDR’s interval again (“10:00 – 11:00 am”), like the session rows under it, where the message put a dash between two whole times (“10:00 am–11:00 am”) (PLAN M4a). This is the row’s visible title: its spaces are no-break and word joiners hold the dash, so it never breaks inside the times.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-12-hour",
+    "key": "client.workouts.plan.request.title",
+    "before": "10:00 am⁠–⁠11:00 am",
+    "after": "10:00 ⁠–⁠ 11:00 am",
+    "why": "On a 12-hour clock the time asked for reads as CLDR’s interval again (“10:00 – 11:00 am”), like the session rows under it, where the message put a dash between two whole times (“10:00 am–11:00 am”) (PLAN M4a). This is the row’s title in the accessibility tree, which writes every space as a plain one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-12-hour",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "10:00 am–11:00 am",
+    "after": "10:00 – 11:00 am",
+    "why": "On a 12-hour clock the time asked for reads as CLDR’s interval again (“10:00 – 11:00 am”), like the session rows under it, where the message put a dash between two whole times (“10:00 am–11:00 am”) (PLAN M4a). This is what a screen reader says for the row, in the accessibility tree.",
+    "kind": "change"
+  }
+]

@@ -35,7 +35,8 @@ export type Part =
   | [4, string, Record<string, Part[]>, 'compact']
   | [5, string, Record<string, Part[]>]
   | [6, string, Part[]]
-  | [7, string];
+  | [7, string]
+  | [8, string, string];
 export type Compiled = string | Part[];
 export type Sign = 'auto' | 'always' | 'exceptZero';
 export interface Formatters {

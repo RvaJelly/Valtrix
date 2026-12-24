@@ -3,7 +3,8 @@
 - **Package.** M4b (docs/worldwide/PLAN.md "#### M4b." under "## Train 4.", "Rules for every package"; TRAINS.md at
   215aca9: "## Train 4", its "Notes for Train 4" and "Sent to M4a and M4b", and Train 3's "Follow-ups" for Train 4).
 - **Branch.** `worldwide-m4b`, from `worldwide` at `215aca9`.
-- **Handover commit.** `5886da20d0d766fa53081f6a04fb9d3b5642d03a`.
+- **Handover commit.** `c27ebaab5ef88539da7464e901ba47c4f8748504` (after the review; the reviewed one was
+  `5886da20d0d766fa53081f6a04fb9d3b5642d03a`). Section 6 has the review's fixes.
 - **Files.** All on M4b's Owns list. No app screen, message, catalogue, `i18n/core/**` or `e2e/known.json` change.
 
 ## 1. What changed
@@ -43,26 +44,27 @@
 
 ## 2. Checks
 
-On the handover commit, node_modules linked as TRAINS.md says, two workers, another package running for part of the time.
+On the handover commit `c27ebaa`, with real installs (`npm ci` in both apps, `site`, `i18n` and `e2e`) and two workers.
 
 | Check | Result | Time |
 |---|---|---|
-| `node scripts/worldwide-gate.mjs --strict --workers 2` | passed, nothing skipped | 20 min 09 s |
-| in it: `node --test 'e2e/tests/**/*.test.mjs'` | passed (one old test skips itself: snapshots exist) | 1 min 27 s |
-| in it: `node --test 'i18n/tests/**/*.test.*'` | passed, with the planted non-string entry refused | 49 s |
-| in it: `node i18n/tools/check.mjs`, `--twins` | 0 errors, 0 warnings; 153 twins, 0 differ | 4 s |
-| in it: `npx tsc --noEmit`, `npx expo lint`, `npm test`, coach | passed | 20 s, 44 s, 11 s |
-| in it: the same, client | passed | 23 s, 39 s, 9 s |
-| `node e2e/run.mjs sweep --app coach --screens 'settings*' --locale en --locale en-XA --locale ar-XB --workers 2` | 630 ok, the lock state's 9 included | 12 min 09 s |
-| the same, `--app client` | 405 ok, the lock state's 9 included; only `known:` lines from `known.json` | 7 min 23 s |
-| `node e2e/run.mjs english --base 215aca9 --id m4b --app coach --workers 2` | 2,379 same, no DIFF, no flaky | 104 min 35 s |
-| the same, `--app client` | 1,959 same, no DIFF, no flaky | 78 min 06 s |
+| `node scripts/worldwide-gate.mjs --strict --workers 2` | passed, nothing skipped | 17 min 47 s |
+| in it: `node --test 'e2e/tests/**/*.test.mjs'` | passed, with the two new tests' cases | 1 min 14 s |
+| in it: `node --test 'i18n/tests/**/*.test.*'` | passed, with the planted non-string entry refused | 46 s |
+| in it: `node i18n/tools/check.mjs`, `--twins` | passed | 5 s |
+| in it: `npx tsc --noEmit`, `npx expo lint`, `npm test`, coach | passed | 18 s, 33 s, 7 s |
+| in it: the same, client | passed | 16 s, 26 s, 5 s |
+| `node i18n/tools/provenance.mjs --base 215aca9 --files` both apps' `src/lib/biometrics.web.ts` | passed | 4 s |
+| `node e2e/run.mjs sweep --app coach --screens 'settings*' --locale en --locale en-XA --locale ar-XB --workers 2` | 630 ok, the lock state's 9 included | 11 min 04 s |
+| the same, `--app client` | 405 ok, the lock state's 9 included; only `known:` lines from `known.json` | 6 min 54 s |
+| `node e2e/run.mjs english --base 215aca9 --id m4b --app coach --workers 2`, `--shard 1/2` and `2/2` | 2,379 same (1,190 and 1,189), no DIFF, no flaky | 51 min 12 s, 53 min 08 s |
+| the same, `--app client` | 1,959 same (980 and 979), no DIFF, no flaky | 40 min 49 s, 38 min 50 s |
 
-`node i18n/tools/provenance.mjs --base 215aca9 --files apps/coach/src/lib/biometrics.web.ts
-apps/client/src/lib/biometrics.web.ts` ran on `af78245`, the commit before the last (which changed only `e2e/`): no
-catalogue text added, passed (5 s).
+The first coach shard started over a base worktree registered by hand with a dead process id beside it, and removed it
+with its log line.
 
-Both English runs had also run once before the spinner fix (1, item 4): coach 2,379 same (107 min 57 s); client 1,958
+The reviewed commit `5886da2` passed the same checks. Before it, both English runs had also run once before the spinner
+fix (1, item 4): coach 2,379 same (107 min 57 s); client 1,958
 same and one DIFF, the spinner (82 min 51 s). That coach run started with a base worktree left registered by hand, as a
 killed run leaves it, and removed it with its log line. Before that, both apps' runs on the lock state were started at
 the same moment: the second made its own base worktree, and both passed.
@@ -94,3 +96,25 @@ cannot show the lock in a browser, so its recording there is the page under it. 
 
 Nothing of the spec. The steps that carry a hard-coded selector rather than a `testId` argument are not read by
 `presses.mjs`; a one-off look at all 101 `data-testid="…"` selectors in the harness found every id in the apps.
+
+## 6. The review's findings
+
+All three were right and are fixed (`465e0d0`, `c27ebaa`; only `e2e/tools`, `e2e/lib/english.mjs` and `e2e/tests` changed).
+
+1. **Blocking: a React key `p${i}` answered for every id that starts with "p".** `presses.mjs` now takes a template as an
+   id only where it gives a test id (a `testID` attribute, property, default or variable). No template that the apps do
+   use as a test id is lost: those left out are React keys, URLs, storage keys, icon names and the like. The planted app
+   now has the key `p${i}` and a `note-${id}` that is no test id, and three steps that must be listed; the old tool lists
+   none of them. Rerun on the repository: **the same list, one fallback of 204 steps (`reminder-60`), none unread.** With
+   the four `plan-when-past` presses of `booking.mjs` changed to `past-tab-nope`, as the reviewer did, all four are listed.
+   A limit stays, now said in the tool's header: `plan-when-nope` still passes in the client, because
+   `testIDPrefix="plan-when-"` is a real prefix there and what follows a prefix is not checked.
+2. **Minor: the same looseness elsewhere.** The rule above covers every template. A step whose id the apps hold only as a
+   string that gives no test id where it stands is counted in the last line and listed by `--verbose` as `loose`; today
+   there is none.
+3. **Minor: two runs that start over a dead run's `.pid` could both take the base folder.** Reproduced: with four
+   processes going through 300 folders in step, several folders were taken by two to four of them. Moving the file away
+   first would leave a smaller window (a live file is gone until it is put back), so the removal is now exclusive: only
+   the process that makes `<dir>.pid.<dead id>.gone` may remove that id's file, and it reads the file again first. A run
+   killed in that instant leaves the marker, and later runs then make a folder of their own. The new test in
+   `e2e/tests/english-base.test.mjs` is the reproduction.

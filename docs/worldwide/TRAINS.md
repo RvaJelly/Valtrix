@@ -2907,6 +2907,32 @@ Train 3's "Follow-ups" above all).
 - Pass 2 is the commit that carries those three snapshot files, the filled log and this line; the gate ran on it (next
   entry).
 
+### Train 4 wave 4.0 gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on the pass-2 commit 58c63fc, in parts as at Train 3
+  (each part a background command of this thread, at most three at a time), 2026-12-24 18:43 to 22:14 UTC. Part 1
+  (`--only 1 --only 2 --only 3 --only 4` and step 5's `coach-smoke`, `client-smoke`, `suite-language`, `suite-rtl`,
+  `suite-rtl-client`, `suite-rtl-coach`, `suite-scripts` and `coverage`), 42 checks, passed in 18 min 09 s (the two
+  smokes 28.1 s and 28.5 s; the suites 3 min 07 s, 2 min 16 s, 1 min 29 s, 2 min 02 s and 1 min 51 s; `cldr.mjs
+  --check` 40.8 s; the two `expo export`s 22.9 s and 26.1 s; the e2e tests 1 min 18 s, now with M4b's `presses` and
+  `english-base` tests). `english --train`, one command per app: the client all 1,959 screens the same in 41 min 22 s,
+  the coach all 2,379 the same in 52 min 59 s; no DIFF, no new, none flaky (pass 2's `--write` put M4a's and M4b's
+  changes into the snapshots, so every screen compares with its own).
+- The sweep as eight shards (`--shards 8 --only sweep-<i>of8`): all eight passed (36 min 34 s, 35 min 32 s, 35 min 41
+  s, 38 min 17 s, 36 min 54 s, 37 min 53 s, 38 min 23 s and 36 min 02 s), 13,014 screens ok (coach 7,137, client
+  5,877; Train 3's 12,996 plus the `settings.app-lock` state in each app at three widths and three locales, 18
+  screens), no FAIL; 156 failures on those screens matched entries of `e2e/known.json` (14 elements, unchanged this
+  wave; the log prints each as a `known:` line and the screen stays `ok`). `presses.mjs --check` is not in the gate
+  yet: it fails on the one `settings.mjs:145` fallback until FX-c merges (wave 4.2), as pass 2's checks above say.
+
+### Wave 4.0 published
+
+- `worldwide` fast-forwarded from 215aca9 (Train 4 start entry) to the commit that adds this entry (docs only after
+  58c63fc). Wave 4.0 is complete: M4a, M4b (after one fix round) and FZ-g merged; the glossary's five review fixes
+  applied; M4c specified for wave 4.1; the snapshots carry M4a's and M4b's changes. Wave 4.1 (FZ-a, FZ-b, FZ-c, FZ-s
+  and M4c, in parallel) launches from this commit with `train.js`, each package reading this log's "Wave 4.0 merge"
+  and "Follow-ups (Train 4, wave 4.0)" entries and FZ-g's report.
+
 ### Follow-ups (Train 4, wave 4.0)
 
 - Coach `calendar.tsx`: the week label's `{year}` argument reads `last.getFullYear()` on the phone's clock, where

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Calendar link\n\nSee your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\nGet my calendar link\nLOCKED\nUse Face ID to open Voltrix.\n\nUnlock\nSign in with password instead",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  See your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\n- button \"Get my calendar link\"\n- heading \"Locked\" [level=1]\n- text: Use Face ID to open Voltrix.\n- button \"Unlock with Face ID\":  Unlock\n- button \"Sign in with password instead\""
+  },
+  "390": {
+    "text": "Calendar link\n\nSee your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\nGet my calendar link\nLOCKED\nUse Face ID to open Voltrix.\n\nUnlock\nSign in with password instead",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  See your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\n- button \"Get my calendar link\"\n- heading \"Locked\" [level=1]\n- text: Use Face ID to open Voltrix.\n- button \"Unlock with Face ID\":  Unlock\n- button \"Sign in with password instead\""
+  },
+  "1280": {
+    "text": "Calendar link\n\nSee your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\nGet my calendar link\nLOCKED\nUse Face ID to open Voltrix.\n\nUnlock\nSign in with password instead",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  See your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\n- button \"Get my calendar link\"\n- heading \"Locked\" [level=1]\n- text: Use Face ID to open Voltrix.\n- button \"Unlock with Face ID\":  Unlock\n- button \"Sign in with password instead\""
+  }
+}

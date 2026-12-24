@@ -2888,9 +2888,24 @@ Train 3's "Follow-ups" above all).
   their own), reproduced with four processes over 300 folders and kept as a test. The round re-ran the strict gate,
   the `settings*` sweeps, both apps' `english --base` in shards (coach 2,379, client 1,959, all the same) and
   `presses.mjs --verbose`: the fallback list is still the one `settings.mjs:145` step, FX-c's.
-- «CHECKS»
-- «ENGLISH»
-- «COMMIT»
+- Pass 2 checks on 2e1f00d (`npm run i18n`: client 2,291 keys, coach 3,028): `tsc`, `expo lint --no-cache` and `npm
+  test` in both apps (client 355 tests, coach 410); `check.mjs` 4,477 messages, 0 errors; `--twins` 153 listed, 0
+  differ; `--locale en` 0 errors, 15 digits warnings; `--glossary af` only "this language has no glossary"; `literals
+  --check` 514 files in scope, i18n-ignore 82; `provenance.mjs --base 215aca9` over the two changed catalogues with
+  `m4a.json` and `m4b.json`: 4 texts, all listed; `build.mjs --site --store --native --check`, `raises --check` and
+  `--check-map`, `cldr.mjs --check` (105 files match CLDR 48, 99 languages), `node --test` for e2e (141 pass, 1
+  skipped), i18n (307) and scripts (35, 1 skipped), `store/check.mjs`, `contract.mjs --only functions`,
+  `scripts/legal/build.mjs --check` (8 files, 41 short texts): all pass. `presses.mjs` lists the one fallback
+  (`settings.mjs:145`, FX-c's) and `--check` fails on it, as expected until FX-c merges.
+- `english --train` against the snapshots of Train 3's pass 2 (8d22819), both apps as separate background runs: client
+  1,956 screens the same and 3 new, coach 2,376 the same and 3 new (`settings.app-lock` at 360, 390 and 1,280 px in
+  each app, M4b's harness state), 0 differences, 0 flaky; `m4a.json`'s `booking-plan-12-hour` entries applied.
+  `english --write` then wrote 653 client and 793 coach snapshot files: one changed, the client's
+  `booking-plan-12-hour.json` (the 12-hour range now reads "10:00 – 11:00 am" in text and aria at the three widths),
+  and `settings.app-lock.json` was added in each app. The entries of `m4a.json` and `m4b.json` are now in the
+  snapshots, so the gate's `english --train` applies nothing and compares the checkout with them as they are.
+- Pass 2 is the commit that carries those three snapshot files, the filled log and this line; the gate ran on it (next
+  entry).
 
 ### Follow-ups (Train 4, wave 4.0)
 

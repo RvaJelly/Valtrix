@@ -2878,7 +2878,15 @@ Train 3's "Follow-ups" above all).
   keys and the version-date messages of `legal/chrome.json` and `shared/notices.json` are M4c's in wave 4.1, not
   FZ-a's; the two packages share those three files, so wave 4.1's merge reads them with care. Wave 4.2's block names
   the two fixes M4b's report found.
-- «M4B ITEMS»
+- M4b's fix round (handover c27ebaa, report 30d7ee3; files `e2e/tools/presses.mjs`, `e2e/lib/english.mjs` and their
+  two tests): `presses.mjs` counts a template as a test id only where it gives one, and its planted app now holds a
+  React key `p${i}` beside three steps the old tool missed; `--verbose` marks a step `loose` when the apps hold its id
+  only as a plain string (none today); what follows a real `testIDPrefix`, or fills a template's hole, is still not
+  checked, as the tool's header now says. The base-folder race is closed with an exclusive removal through a marker
+  file `<dir>.pid.<dead id>.gone` (a run killed in that instant leaves the marker and later runs make a base folder of
+  their own), reproduced with four processes over 300 folders and kept as a test. The round re-ran the strict gate,
+  the `settings*` sweeps, both apps' `english --base` in shards (coach 2,379, client 1,959, all the same) and
+  `presses.mjs --verbose`: the fallback list is still the one `settings.mjs:145` step, FX-c's.
 - «CHECKS»
 - «ENGLISH»
 - «COMMIT»

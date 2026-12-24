@@ -2820,15 +2820,16 @@ Train 3's "Follow-ups" above all).
 | Package | Handover | Report | Review |
 |---|---|---|---|
 | M4a time-range argument, coach year tests | 0b419cc | 96fa09e | merge on first review, with three minor findings in files M4a does not own (`prune.mjs` `METHODS` without `timeRange`, `shape.mjs` passing swapped range ends, DESIGN 1.3, 1.5 and 1.7 without the argument), all M4c's |
-| M4b harness and tools of the freeze | 5886da2 | 5f266b0 | «M4B REVIEW» |
+| M4b harness and tools of the freeze | 5886da2 | 5f266b0 | fix on first review (one blocking finding: `presses.mjs` took any template with a leading word as a test-id pattern, so the React key `p${i}` of `legal-document.tsx` hid every missing id beginning with "p"; two minors: other loose id matches, and two `english --base` runs racing for a dead run's base folder), fixed in the fix round at c27ebaa (report 30d7ee3); merge on the second review (30d7ee3; its tests, strict gate, `settings*` sweeps and both apps' `english --base` all passed) with one minor finding: a run killed between linking and removing the `.gone` marker leaves it for good, and later runs then say "another run (process null) uses the base worktree" (Follow-ups below) |
 | FZ-g the English glossary | 059a1c8 | d14b73c | merge on first review, with five minor findings in the glossary's content (a `differs` key missing on `phoneSettings`, `decline` and `trainer`; `ghostMode`'s definition; `freeTrial` without the form "trial"), applied by the conductor at the merge |
 
 ### Wave 4.0 merge
 
-- The three packages change no file in common (`comm` over the three file lists against 215aca9: M4a 13 files, M4b
-  20, FZ-g 2). M4a (`worldwide-m4a` at 96fa09e; review: merge, three minors) merged as 8b4d1e6 and FZ-g
-  (`worldwide-fz-g` at d14b73c; review: merge, five minors) as 119ef28 on `worldwide-merge-4`, while M4b's review
-  still ran; M4b «M4B MERGE».
+- The three packages change no file in common (`comm` over the three file lists against 215aca9: M4a 13 files, M4b 20,
+  FZ-g 2). M4a (`worldwide-m4a` at 96fa09e; review: merge, three minors) merged as 8b4d1e6 and FZ-g (`worldwide-fz-g`
+  at d14b73c; review: merge, five minors) as 119ef28 on `worldwide-merge-4`, while M4b's review still ran; M4b
+  (`worldwide-m4b` at 30d7ee3 after its fix round; review: fix, then merge on the second review with one minor
+  finding) merged as 2e1f00d once that verdict was in.
 - FZ-g's review minors, applied by the conductor to `i18n/glossary/en.json` at the merge (the glossary is the
   conductor's once FZ-g has merged): `phoneSettings.differs` gains `shared.chat.call.control.openSettings`;
   `ghostMode`'s definition says what the setting does (a trainer leaves the Trainers list and only their own clients
@@ -2897,5 +2898,11 @@ Train 3's "Follow-ups" above all).
   `sameYear()` reads the format zone (M4a's report 4): matters only once a format zone can be set; the package that
   adds one takes it.
 - `e2e/lib/english.mjs`: when the browser closes mid-run every remaining screen fails as `english-error`; stop the run
-  at the first "Target page, context or browser has been closed" and say so (M4a's review).
+  at the first "Target page, context or browser has been closed" and say so (M4a's review, 183 client screens; again
+  in M4b's second review, 29 client `workouts-*` screens; each time a rerun of those screens passed).
+- `e2e/lib/english.mjs` `removeDead()`: a run killed between linking `<dir>.pid.<dead id>.gone` and removing it leaves
+  the marker for good; `claim()` then gives up on that folder while the same dead id stands in `<dir>.pid`, every
+  later run makes a base folder of its own, and the log says "another run (process null) uses the base worktree"
+  (M4b's second review, found by reading; the window is tiny and the run still works). Read the process id in the
+  marker and remove it when that process is gone, or at least name the leftover file in the log.
 

@@ -17,6 +17,12 @@ export { matchLocale, matchLocales, parseTag, aliasTable } from './locale.ts';
 
 export const BUNDLE_VERSION = 1;
 
+// The word for 00:00 on an English 12-hour clock (DESIGN 4.3): the message of this key, as the apps' time24() writes
+// it. The functions' packs hold server messages only, so the word stands here too (i18n/tests/midnight.test.mjs keeps
+// the two the same); it is English only and never translated.
+export const MIDNIGHT_KEY = 'format.app.time.midnight';
+export const MIDNIGHT = 'midnight';
+
 // A compiled bundle as the build writes it: messages in key order, with the hash of the key list. English
 // (generated/en.ts), peek bundles and the functions' packs carry their key list; a language's .i18n asset does not,
 // and is read with the English key list.
@@ -63,14 +69,17 @@ export function createI18n(o: I18nOptions): I18n {
   const at = new Map<string, number>();
   for (let i = 0; i < keys.length; i++) at.set(keys[i], i);
   const dir = o.dir || dirOf(o.locale);
+  const messages = o.bundle.messages;
+  const midnightAt = at.get(MIDNIGHT_KEY);
+  const midnight = midnightAt === undefined ? MIDNIGHT : messages[midnightAt];
   const env: RenderEnv = {
     locale: o.locale,
     rtl: dir === 'rtl',
     plural: o.plural,
     formatters: o.formatters,
     now: o.now || (() => new Date()),
+    midnight: typeof midnight === 'string' ? midnight : MIDNIGHT,
   };
-  const messages = o.bundle.messages;
   const mark = (i: number) => '⟦' + i + '⟧';
   return {
     locale: o.locale,

@@ -7,6 +7,8 @@
 //
 //   node i18n/tests/fixtures/cldr/record-golden.mjs
 //
+// F5 has changed them, so it no longer runs; vectors added since come from append-golden.mjs (PLAN M4c).
+//
 // It runs today's code in Africa/Johannesburg, the zone today's code was written for (it reads the device clock's
 // zone). format-golden.test.mjs checks the formatters against the file; it never re-records.
 import fs from 'node:fs';

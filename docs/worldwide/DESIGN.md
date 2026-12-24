@@ -196,8 +196,9 @@ ICU MessageFormat, this subset only:
 |---|---|---|
 | Argument | `{name}` | `text` and `name` arguments are isolated (1.7); `ltr` ones are kept left to right |
 | Number | `{n, number}`, `{n, number, integer}`, `{n, number, percent}`, `{n, number, compact}` | formatted with the person's format locale |
-| Date | `{d, date, short}` and the named styles `medium`, `long`, `full`, `dayMonth`, `dayMonthShort`, `weekdayDayMonth`, `monthYear`, `monthYearGenitive`, `weekday`, `weekdayShort` | each name maps to a CLDR skeleton (4.3); no free patterns; a translation may use another named style for the same argument (1.9) |
-| Time | `{d, time, short}` | hour and minute in the person's hour cycle |
+| Date | `{d, date, short}` and the named styles `medium`, `long`, `full`, `dayMonth`, `dayMonthShort`, `dayMonthYear` (a full date without its weekday, `yMMMMd`), `dayMonthShortOrYear` (`MMMd`, `yMMMd` when not this year), `weekdayDayMonth`, `monthYear`, `monthYearGenitive`, `weekday`, `weekdayShort` | each name maps to a CLDR skeleton (4.3); no free patterns; a translation may use another named style for the same argument (1.9) |
+| Time | `{d, time, short}` | hour and minute in the person's hour cycle; on an English 12-hour clock 00:00 is `format.app.time.midnight`, "midnight" (4.3) |
+| Time range | `{from, timeRange, to}` | from one time to another, as CLDR writes the interval ("10:00 – 11:00 am"); both are dates, `to` is the argument it ends at; an end at midnight reads as in the row above; a translation keeps the two ends in this order, or shows them as two times (1.9) |
 | Relative time | `{when, relative}` | "3 days ago", "in 25 min", "yesterday"; placed by the translator and capitalised for its place in the sentence (4.3) |
 | Plural | `{count, plural, =0 {...} one {# client} other {# clients}}` | `#` is the formatted number (compact for a `compact` argument); `other` required; no `offset` |
 | Select | `{kind, select, session {...} call {...} other {...}}` | `other` required; on a `code` argument a translation may add one where English has none (1.9) |
@@ -215,7 +216,8 @@ message to a small JSON tree that `render.ts` interprets. Compiled form: a messa
 string; otherwise an array of parts, each a string or a tuple `[0, arg]` (text or name argument), `[0, arg, 'ltr']`,
 `[1, arg, style]` (number), `[2, arg, style]` (date), `[3, arg, style]` (time), `[4, arg, cases]` (plural, `cases` an
 object of category or `=n` to parts; `[4, arg, cases, 'compact']` for a compact argument), `[5, arg, cases]` (select),
-`[6, tag, parts]` (rich text), `[7, arg]` (relative time). Nesting is allowed. References leave no trace.
+`[6, tag, parts]` (rich text), `[7, arg]` (relative time), `[8, start, end]` (time range: the names of its two
+arguments). Nesting is allowed. References leave no trace.
 
 ### 1.4 Keys and namespaces
 
@@ -243,7 +245,8 @@ No `owner` namespace: the owner centre stays English (decision 19, `DECISIONS.md
 
 - `keys.ts`: `export type Key = 'coach.settings.title' | ...` and `export type Args = { 'coach.clients.count': {
   count: number }; ... }`, from the English catalogues of the namespaces the app uses. Argument types come from the
-  message and `args`: `plural`, `number` and `compact`: `number`; `date`, `time` and `relative`: `Date | string`;
+  message and `args`: `plural`, `number` and `compact`: `number`; `date`, `time`, `relative` and both ends of a
+  `timeRange`: `Date | string`;
   `code`: the union of its values; tags: `Record<tag, (chunk: ReactNode) => ReactNode>`; anything else `string`.
 - `en.ts`: the compiled English bundle, imported statically.
 - `bundles/<locale>.i18n`: every other language's compiled bundle, and `bundles/peek/<locale>.i18n`: its peek
@@ -312,6 +315,8 @@ formatters, which `lib/format.ts` and the other helpers call), `peek()`, `onLang
 - A `code` argument is never shown as it is; it only chooses a `select` branch. A message that shows one bare is a
   check error.
 - Numbers, dates, times and relative times are not wrapped; their CLDR patterns carry the marks they need.
+- A time range (`{from, timeRange, to}`) is one unit: in a right-to-left language it is wrapped whole in FSI and PDI,
+  or its two times and dash would be laid out with the start on the right. Elsewhere it is not wrapped.
 - `t.plain()` adds no isolation marks. In a right-to-left language it puts LRM (U+200E) before and after each `ltr`
   argument, so a phone number with a leading `+` or spaces keeps its order. Use it for text that leaves the app:
   share text, clipboard, WhatsApp links, calendar texts, text input values.

@@ -43,6 +43,8 @@ const DATE_OPTIONS = {
   full: [{ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }],
   dayMonth: [{ month: 'long', day: 'numeric' }],
   dayMonthShort: [{ month: 'short', day: 'numeric' }],
+  dayMonthYear: [{ month: 'long', day: 'numeric', year: 'numeric' }],
+  dayMonthShortOrYear: [{ month: 'short', day: 'numeric' }, { month: 'short', day: 'numeric', year: 'numeric' }],
   monthYear: [{ month: 'long', year: 'numeric' }],
   weekday: [{ weekday: 'long' }],
   weekdayShort: [{ weekday: 'short' }],

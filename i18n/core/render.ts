@@ -15,6 +15,9 @@ export type RenderEnv = {
   plural: PluralFn;
   formatters: MessageFormatters;
   now: () => Date;
+  // What a time and an end of a time range write for 00:00, which the formatters use on an English 12-hour clock only
+  // (DESIGN 4.3); in figures when absent.
+  midnight?: string;
 };
 
 // Rich text for <T>: strings, and a node per tag holding its rendered children.
@@ -85,10 +88,10 @@ function scalar(p: Part, st: State): string {
     case 2:
       return isDateValue(v) ? st.env.formatters.date(v, p[2]) : '';
     case 3:
-      return isDateValue(v) ? st.env.formatters.time(v) : '';
+      return isDateValue(v) ? st.env.formatters.time(v, st.env.midnight) : '';
     case 8: {
       const end = st.values[p[2]];
-      const s = isDateValue(v) && isDateValue(end) ? st.env.formatters.timeRange(v, end) : '';
+      const s = isDateValue(v) && isDateValue(end) ? st.env.formatters.timeRange(v, end, st.env.midnight) : '';
       // Two times and a dash: a right-to-left line would lay "10:00–11:00" out with its start on the right, so there
       // the range is one isolated unit, as a range passed as a text argument is (DESIGN 1.7).
       return st.env.rtl && st.mode !== 'plain' ? isolate(s) : s;

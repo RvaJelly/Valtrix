@@ -7,11 +7,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FSI, LRI, LRM, PDI, RLM } from '../core/bidi.ts';
 import { createFormatters } from '../core/format/index.ts';
+import { serverPrefs } from '../core/format/server.ts';
 import { argProblems, compileText, describe, MessageError, parse } from '../core/message.ts';
 import { pluralCategory } from '../core/plural.ts';
 import { renderRich, renderText } from '../core/render.ts';
 import { loadAll } from '../tools/lib/catalog.mjs';
 import { argTypes } from '../tools/lib/codegen.mjs';
+import { prunePack } from '../tools/lib/prune.mjs';
 import { structuralProblems } from '../tools/lib/shape.mjs';
 import { I18N_DIR } from '../tools/lib/util.mjs';
 import { arXB, enXA } from '../tools/pseudo.mjs';
@@ -66,6 +68,40 @@ test('a translation keeps both ends: as the range, or as two times; never one of
   assert.deepEqual(codes('Kusuka ngo-{from, time} kuya ku-{to, time}.'), []);
   assert.deepEqual(codes('Bespreek {from, time}.'), ['argument {to} is missing']);
   assert.deepEqual(codes('Bespreek {from, timeRange, end}.'), ['argument {end} is not in the English', 'argument {to} is missing']);
+});
+
+test('a translation whose range has its ends swapped is an error, anywhere in the message', () => {
+  const en = parse('<b>{day, date, long}</b> {who, select, a {{from, timeRange, to}} other {{from, timeRange, to} {other, timeRange, to}}}');
+  const found = (text) => structuralProblems(en, parse(text)).filter((p) => /swapped/.test(p.message));
+  const swapped = '{day, date} <b>{who, select, a {{from, timeRange, to}} other {{to, timeRange, from} {other, timeRange, to}}}</b>';
+  assert.deepEqual(found(swapped), [
+    { code: 'args', message: 'the ends of the time range are swapped: {to, timeRange, from} instead of {from, timeRange, to}' },
+  ]);
+  assert.equal(structuralProblems(en, parse(swapped)).length, 1, 'nothing else is wrong with it');
+  assert.deepEqual(found('{day, date} <b>{who, select, a {{from, timeRange, to}} other {{other, timeRange, to} {from, timeRange, to}}}</b>'), []);
+  assert.deepEqual(structuralProblems(parse(MSG), parse('{to, timeRange, from}')).map((p) => p.code), ['args']);
+});
+
+test('a functions pack pruned for a message with a range keeps what the range reads (PLAN M4c)', () => {
+  const messages = [compileText(MSG)];
+  const args = [argTypes({}, parse(MSG)).props].map((m) => new Map([...m].map(([name]) => [name, { type: 'date' }])));
+  for (const code of ['en', 'de', 'ar', 'ja', 'zu']) {
+    const whole = pack(code);
+    const pr = prunePack({ pack: whole, locale: code, dir: 'ltr', messages, args, regions, text: textOps, createFormatters, plural: pluralCategory, serverPrefs });
+    assert.equal(pr.pruned, true, `${code}: ${pr.reason}`);
+    assert.deepEqual(pr.pack.ranges, whole.ranges, `${code}: the interval patterns`);
+    assert.ok(pr.dropped.includes('months'), `${code}: a time needs no month names`);
+    for (const region of ['ZA', 'US', 'GB', whole.region]) {
+      for (const hourCycle of ['h23', 'h12']) {
+        const prefs = { locale: code, region, hourCycle, firstDay: 1, digits: 'latn', timeZone: 'Africa/Johannesburg' };
+        for (const [from, to] of [[FROM, TO], [FROM, AFTERNOON], ['2026-10-19T22:00:00Z', '2026-10-20T05:00:00Z']]) {
+          const show = (p) => renderText(messages[0], { from, to }, { locale: code, rtl: false, plural: pluralCategory, formatters: createFormatters(p, regions, prefs, textOps), now: () => new Date(FROM), midnight: 'midnight' });
+          assert.notEqual(show(whole), 'Booked .');
+          assert.equal(show(pr.pack), show(whole), `${code} ${region} ${hourCycle} ${from}`);
+        }
+      }
+    }
+  }
 });
 
 test('the range is what the formatters write, as strings or Dates; nothing without both ends', () => {

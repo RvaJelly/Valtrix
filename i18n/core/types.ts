@@ -6,6 +6,8 @@ export type PluralFn = (locale: string, n: number | string) => Category;
 export type NumberStyle = 'decimal' | 'integer' | 'percent' | 'compact';
 export type DateStyle =
   | 'short' | 'medium' | 'long' | 'full' | 'dayMonth' | 'dayMonthShort'
+  | 'dayMonthYear' // a full date without its weekday, always with the year: "13 October 2026" (PLAN M4c)
+  | 'dayMonthShortOrYear' // dayMonthShort, with the year when it is another year: "8 Jan", "8 Jan 2027" (PLAN M4c)
   | 'weekdayDayMonth' | 'monthYear' | 'monthYearGenitive' | 'weekday' | 'weekdayShort' | 'weekdayNarrow';
 export type TextContext = 'start' | 'middle' | 'standalone'; // where a relative time sits (DESIGN 4.3)
 export type UnitId =
@@ -43,8 +45,10 @@ export interface Formatters {
   number(n: number, style?: NumberStyle, opts?: { min?: number; max?: number; sign?: Sign }): string;
   operand(n: number, style?: NumberStyle, opts?: { min?: number; max?: number }): string; // DESIGN 1.8
   date(d: Date | string, style: DateStyle): string;
-  time(d: Date | string): string;
-  timeRange(start: Date | string, end: Date | string): string;
+  // midnight: the word that stands for 00:00, on an English 12-hour clock only (DESIGN 4.3, PLAN M4c); without it
+  // every time shows in figures.
+  time(d: Date | string, midnight?: string): string;
+  timeRange(start: Date | string, end: Date | string, midnight?: string): string;
   relative(d: Date | string, now: Date, context?: TextContext): string;
   unit(n: number, unit: UnitId, width?: 'short' | 'long' | 'narrow', opts?: { sign?: Sign }): string;
   duration(seconds: number, width?: 'short' | 'long' | 'narrow'): string;

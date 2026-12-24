@@ -1162,56 +1162,11 @@
   },
   {
     "app": "client",
-    "screen": "chat-call-answer-failed",
-    "key": "client.social.reel.checkInternet",
-    "before": "Check your internet and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "chat-call-dropped",
-    "key": "client.social.reel.checkInternet",
-    "before": "Check your internet and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "chat-call-failed",
-    "key": "client.social.reel.checkInternet",
-    "before": "Check your internet and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "chat-call-start-failed",
-    "key": "client.social.reel.checkInternet",
-    "before": "Check your internet and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
     "screen": "chat-list-failed",
     "key": "client.home.tab.nutrition",
     "before": "\nNutrition",
     "after": "\nFood",
     "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "chat-list-failed",
-    "key": "client.food.diary.loadFailedHint",
-    "before": "Check your internet connection and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
     "kind": "change"
   },
   {
@@ -1293,15 +1248,6 @@
     "before": " Nutrition",
     "after": " Food",
     "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "chat-reload-failed",
-    "key": "client.social.reel.checkInternet",
-    "before": "Check your internet and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
     "kind": "change"
   },
   {
@@ -1469,9 +1415,9 @@
   {
     "app": "client",
     "screen": "food-custom-save-failed",
-    "key": "client.food.diary.loadFailedHint",
-    "before": "Check your internet connection and try again.",
-    "after": "Check your connection and try again.",
+    "key": "client.food.custom.saveFailed",
+    "before": "Could not save your food. Check your internet connection and try again.",
+    "after": "Couldn’t save your food. Check your connection and try again.",
     "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
     "kind": "change"
   },
@@ -1944,15 +1890,6 @@
     "before": "heading \"Community rules\"",
     "after": "heading \"Community Rules\"",
     "why": "The title of the document, as every other place writes it (the glossary).",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "notify-calendar-missing",
-    "key": "client.progress.health.missingTitle",
-    "before": "This isn’t available yet.",
-    "after": "This isn’t available yet",
-    "why": "A title has no full stop, as on the Book screen.",
     "kind": "change"
   },
   {
@@ -2461,33 +2398,6 @@
   },
   {
     "app": "client",
-    "screen": "social-comments-failed",
-    "key": "client.social.reel.checkInternet",
-    "before": "Check your internet and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "social-likers-failed",
-    "key": "client.social.reel.checkInternet",
-    "before": "Check your internet and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "social-share-failed",
-    "key": "client.social.reel.checkInternet",
-    "before": "Check your internet and try again.",
-    "after": "Check your connection and try again.",
-    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
     "screen": "social-stories",
     "key": "client.home.tab.nutrition",
     "before": "\nNutrition",
@@ -2597,7 +2507,7 @@
   {
     "app": "client",
     "screen": "start-home-failed",
-    "key": "client.workouts.plan.partFailed",
+    "key": "client.home.loadFailed",
     "before": "Could not load everything. Check your internet connection.",
     "after": "Couldn’t load everything. Check your connection and try again.",
     "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",

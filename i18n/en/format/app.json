@@ -75,7 +75,7 @@
   },
   "money.spoken": {
     "text": "{amount} {currency}",
-    "args": { "amount": "text", "currency": "name" },
+    "args": { "amount": "text", "currency": "text" },
     "note": "What a screen reader says for an amount of money: {amount} is the number (“1 250”), {currency} the currency's name in the form for that number (“South African rand”, “US dollars”). Put them in your language's order.",
     "fit": "body"
   },
@@ -164,8 +164,8 @@
     "fit": "body"
   },
   "page.kept": {
-    "text": "Kept as before this update. Choose Automatic to follow your phone.",
-    "note": "At the top of Units and formats, for someone who used Voltrix before this update: the formats below were kept as they were. Automatic is the choice of that name below.",
+    "text": "Kept as before this update. Choose {@format.app.page.automatic} to follow your phone.",
+    "note": "At the top of Units and formats, for someone who used Voltrix before this update: the formats below were kept as they were. It quotes the choice Automatic below.",
     "fit": "body"
   },
   "page.region": {
@@ -191,7 +191,7 @@
   },
   "page.automaticRegion": {
     "text": "Automatic ({region})",
-    "args": { "region": "name" },
+    "args": { "region": "text" },
     "note": "The region row in Units and formats while the region follows the phone: {region} is the region it gives now (“South Africa”).",
     "fit": "row"
   },
@@ -247,7 +247,7 @@
   },
   "zone.usePhone": {
     "text": "Use this phone’s time zone ({city})",
-    "args": { "city": "name" },
+    "args": { "city": "text" },
     "note": "First row of the time zone sheet when the phone is in another time zone: chooses it. {city} names the zone (“Johannesburg”).",
     "fit": "row"
   },

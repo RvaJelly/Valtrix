@@ -222,18 +222,18 @@
   },
   "ask.where": {
     "text": "Choose which ones in {@shared.notify.label.settings}, {@shared.notify.label.notifications}. Message text can be hidden there too.",
-    "note": "Under the rows of the sheet asking the person to turn notifications on. It names the Settings tab and its Notifications page.",
+    "note": "Under the rows of the sheet asking the person to turn notifications on. It quotes the names of the Settings page, opened from the settings button on Home, and of its Notifications page.",
     "fit": "body"
   },
   "label.settings": {
     "text": "Settings",
-    "note": "The name of the app's Settings tab, as other sentences quote it (“Choose which ones in Settings, Notifications.”). Use the same word as the tab itself.",
-    "fit": "tab"
+    "note": "The title of the app’s Settings page, which opens from the settings button on Home, and its name where other sentences quote it (“Choose which ones in Settings, Notifications.”). Voltrix’s own page, not the phone’s settings.",
+    "fit": "header"
   },
   "label.notifications": {
     "text": "Notifications",
-    "note": "The name of the Notifications page in Settings, as other sentences quote it. Use the same word as the page's own title.",
-    "fit": "row"
+    "note": "The title of the Notifications page in Settings and of its row there, and its name where other sentences quote it (“Choose which ones in Settings, Notifications.”).",
+    "fit": "header"
   },
   "turnOn": {
     "text": "Turn on notifications",
@@ -377,13 +377,8 @@
     "fit": "row"
   },
   "messageText.off": {
-    "text": "Shows “{@shared.notify.messageText.placeholder}” instead",
-    "note": "Under “Show message text” while it is off: the notification says “New message” in place of the message.",
-    "fit": "row"
-  },
-  "messageText.placeholder": {
-    "text": "New message",
-    "note": "The words a message's notification shows in place of what was written, when Show message text is off. Use the same words as that notification.",
+    "text": "Shows “{@server.push.chat.newMessage}” instead",
+    "note": "Under “Show message text” while it is off: the notification says “New message” in place of the message. It quotes the notification’s own words.",
     "fit": "row"
   },
   "privacy": {
@@ -484,7 +479,7 @@
   },
   "reminder.off": {
     "text": "Reminders stay off. Turn them on any time in {@shared.notify.label.settings}\u00a0›\u00a0{@shared.notify.label.notifications}.",
-    "note": "A short note at the bottom of the screen when the phone did not allow notifications. It names the Settings tab and its Notifications page; the › between them stays on one line with them.",
+    "note": "A short note at the bottom of the screen when the phone did not allow notifications. It quotes the names of the Settings page, opened from the settings button on Home, and of its Notifications page; the › between them stays on one line with them.",
     "fit": "body"
   },
   "row.offPhone": {

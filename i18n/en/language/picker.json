@@ -42,8 +42,8 @@
     "fit": "button"
   },
   "later": {
-    "text": "You can change this later in Settings.",
-    "note": "Under the list on the first screen.",
+    "text": "You can change this later in {@shared.notify.label.settings}.",
+    "note": "Under the list on the first screen. It quotes the name of the app’s Settings page.",
     "fit": "body"
   }
 }

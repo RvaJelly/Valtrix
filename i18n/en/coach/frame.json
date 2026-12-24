@@ -60,8 +60,8 @@
     "fit": "header"
   },
   "title.units": {
-    "text": "Workouts and units",
-    "note": "Title at the top of the Settings page for workout defaults and units of weight and length.",
+    "text": "{@format.app.page.title}",
+    "note": "Title at the top of the Settings page for units of weight and length, dates, times and the region: the same words as the shared title it refers to, and as the row on Settings that opens the page.",
     "fit": "header"
   },
   "title.prices": {
@@ -201,7 +201,7 @@
     "fit": "tab"
   },
   "tab.chat": {
-    "text": "Chat",
+    "text": "Chats",
     "note": "The tab at the bottom of the screen with the trainer's chats, and the title at the top of that tab. One short word.",
     "fit": "tab"
   },
@@ -218,7 +218,7 @@
   "tab.badge": {
     "text": "{shown, select, more {{count, number}+} other {{count, number}}}",
     "args": { "shown": { "code": ["more", "all"] } },
-    "note": "The small round count on the Home tab (requests waiting) and the Chat tab (unread messages). {shown} is more when there are more than {count} (99), as in “99+”, else all, as in “5”. Very little room.",
+    "note": "The small round count on the Home tab (requests waiting) and the Chats tab (unread messages). {shown} is more when there are more than {count} (99), as in “99+”, else all, as in “5”. Very little room.",
     "fit": "chip",
     "max": 4
   },

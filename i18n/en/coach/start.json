@@ -394,7 +394,7 @@
     "fit": "header"
   },
   "wrongApp.body": {
-    "text": "{known, select, yes {{email} is set up as a client.} other {This account is set up as a client.}} Clients use the Voltrix app to see their sessions. To coach clients, sign up here with a different email.",
+    "text": "{known, select, yes {{email} is set up as a client.} other {This account is set up as a client.}} Clients use the Voltrix app to see their sessions. To train clients, sign up here with a different email.",
     "note": "Under “This is a client account”. {email} is the address signed in with; {known} is no when there is none. Voltrix is the clients’ app, Voltrix Coach this one.",
     "args": { "known": { "code": ["yes", "no"] }, "email": "ltr" },
     "fit": "body"
@@ -467,8 +467,8 @@
     "fit": "header"
   },
   "plan.headline.back": {
-    "text": "{who, select, named {Welcome back, {name}} other {Welcome back, coach}}",
-    "note": "Headline of the plan page after the free trial or free days have ended. {name} is the trainer’s first name; {who} is unknown when the account has no name, and then the trainer is called “coach”.",
+    "text": "{who, select, named {Welcome back, {name}} other {Welcome back}}",
+    "note": "Headline of the plan page after the free trial or free days have ended. {name} is the trainer’s first name; {who} is unknown when the account has no name.",
     "args": { "who": { "code": ["named", "unknown"] }, "name": "name" },
     "fit": "header"
   },

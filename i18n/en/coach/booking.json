@@ -23,8 +23,8 @@
     "fit": "body"
   },
   "modeNote.approve": {
-    "text": "Requests wait on Home until you approve them.",
-    "note": "Under the choice of online booking when it is “Ask me first”.",
+    "text": "Requests wait on {@coach.frame.tab.home} until you approve them.",
+    "note": "Under the choice of online booking when it is “Ask me first”. Home is the app’s first tab, quoted by reference.",
     "fit": "body"
   },
   "modeNote.auto": {
@@ -33,13 +33,13 @@
     "fit": "body"
   },
   "onHome": {
-    "text": "New bookings and requests show on Home.",
-    "note": "Under the choice of online booking when it is on.",
+    "text": "New bookings and requests show on {@coach.frame.tab.home}.",
+    "note": "Under the choice of online booking when it is on. Home is the app’s first tab, quoted by reference.",
     "fit": "body"
   },
   "offExplain": {
-    "text": "Clients you train pick a time you’re free in Voltrix. With Ask me first, you approve each one.",
-    "note": "Under the choice of online booking when it is off: what turning it on does. “Ask me first” is the name of one of the choices.",
+    "text": "Clients you train pick a time you’re free in Voltrix. With {@coach.booking.mode.approve}, you approve each one.",
+    "note": "Under the choice of online booking when it is off: what turning it on does. “Ask me first” is the name of one of the choices, quoted by reference.",
     "fit": "body"
   },
   "loadFailed": {

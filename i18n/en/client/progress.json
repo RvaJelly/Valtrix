@@ -39,7 +39,7 @@
         ]
       }
     },
-    "note": "The big figure on the Water card of the Habits screen (“750 / 2 500 ml”): {amount} is what the person drank that day, then, in smaller type (the <goal> part), their daily target, in millilitres or fluid ounces ({unit}).",
+    "note": "The big figure on the Water card of the Habits screen (“750 / 2 500 ml”): {amount} is what the person drank that day, then, in smaller type (the <goal> part), their daily target ({target}), in millilitres or fluid ounces ({unit}).",
     "fit": "header"
   },
   "habits.waterLabel": {
@@ -85,12 +85,12 @@
         ]
       }
     },
-    "note": "What screen readers say for the small buttons on the Water card of the Habits screen (“+250 ml”, “−250 ml”): each adds that much water to the day, or takes it off ({action} is takeOff).",
+    "note": "What screen readers say for the small buttons on the Water card of the Habits screen (“+250 ml”, “−250 ml”): each adds that much water ({amount}, in millilitres or fluid ounces: {unit}) to the day, or takes it off ({action} is takeOff).",
     "fit": "row"
   },
   "habits.stepsValue": {
     "text": "{steps, number}<goal> / {target, number}</goal>",
-    "note": "The big figure on the Steps card of the Habits screen (“6 200 / 8 000”): the steps that day, then, in smaller type (the <goal> part), the person’s daily target.",
+    "note": "The big figure on the Steps card of the Habits screen (“6 200 / 8 000”): the steps that day ({steps}), then, in smaller type (the <goal> part), the person’s daily target ({target}).",
     "fit": "header"
   },
   "habits.stepsLabel": {
@@ -114,7 +114,7 @@
       "sleep": "text",
       "target": "text"
     },
-    "note": "The big figure on the Sleep card of the Habits screen (“7 h 30 min / 8 h”): last night’s sleep ({sleep}, or “Not logged”), then, in smaller type (the <goal> part), the person’s target for a night. Both come written already.",
+    "note": "The big figure on the Sleep card of the Habits screen (“7 h 30 min / 8 h”): last night’s sleep ({sleep}, or “Not logged”), then, in smaller type (the <goal> part), the person’s target for a night ({target}). Both come written already.",
     "fit": "header"
   },
   "habits.sleepLabel": {
@@ -159,7 +159,7 @@
     "fit": "chip"
   },
   "habits.weekNone": {
-    "text": "{habit, select, water {Water} steps {Steps} other {Sleep}}, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, nothing logged",
+    "text": "{habit, select, water {Water} steps {Steps} other {Sleep}}, last {days, plural, one {# day} other {# days}}: on target {met, number} of {days, plural, one {# day} other {# days}}, nothing logged",
     "args": {
       "habit": {
         "code": [
@@ -169,11 +169,11 @@
         ]
       }
     },
-    "note": "What screen readers say for a bar chart under “Last 7 days” on the Habits screen ({habit}: water, steps or sleep) when nothing was logged: the person reached their target on {met} of the {days} days.",
+    "note": "What screen readers say for a bar chart under “Last 7 days” on the Habits screen ({habit}: water, steps or sleep) when nothing was logged: the person reached their target on {met} of the {days} days. {days} is how many days the chart shows, always 7.",
     "fit": "row"
   },
   "habits.weekWater": {
-    "text": "Water, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}",
+    "text": "Water, last {days, plural, one {# day} other {# days}}: on target {met, number} of {days, plural, one {# day} other {# days}}, average {unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}",
     "args": {
       "unit": {
         "code": [
@@ -183,17 +183,17 @@
         ]
       }
     },
-    "note": "What screen readers say for the water bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and drank {amount} on average, in fluid ounces, millilitres or litres ({unit}).",
+    "note": "What screen readers say for the water bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and drank {amount} on average, in fluid ounces, millilitres or litres ({unit}). {days} is how many days the chart shows, always 7.",
     "fit": "row"
   },
   "habits.weekSteps": {
-    "text": "Steps, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {steps, plural, one {# step} other {# steps}}",
-    "note": "What screen readers say for the steps bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and walked {steps} steps on average.",
+    "text": "Steps, last {days, plural, one {# day} other {# days}}: on target {met, number} of {days, plural, one {# day} other {# days}}, average {steps, plural, one {# step} other {# steps}}",
+    "note": "What screen readers say for the steps bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and walked {steps} steps on average. {days} is how many days the chart shows, always 7.",
     "fit": "row"
   },
   "habits.weekSleep": {
-    "text": "Sleep, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {hours, plural, =0 {{minutes, plural, one {# minute} other {# minutes}}} one {# hour{minutes, plural, =0 {} one { # minute} other { # minutes}}} other {# hours{minutes, plural, =0 {} one { # minute} other { # minutes}}}}",
-    "note": "What screen readers say for the sleep bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and slept {hours} hours and {minutes} minutes on average (a part that is 0 is left out, unless both are).",
+    "text": "Sleep, last {days, plural, one {# day} other {# days}}: on target {met, number} of {days, plural, one {# day} other {# days}}, average {hours, plural, =0 {{minutes, plural, one {# minute} other {# minutes}}} one {# hour{minutes, plural, =0 {} one { # minute} other { # minutes}}} other {# hours{minutes, plural, =0 {} one { # minute} other { # minutes}}}}",
+    "note": "What screen readers say for the sleep bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and slept {hours} hours and {minutes} minutes on average (a part that is 0 is left out, unless both are). {days} is how many days the chart shows, always 7.",
     "fit": "row"
   },
   "habits.targets": {
@@ -230,7 +230,7 @@
     "fit": "button"
   },
   "habits.stepsRange": {
-    "text": "Enter steps between {min, number}–{max, number}.",
+    "text": "Enter steps between {min, number} and {max, number}.",
     "note": "An error under the steps field of the Habits screen when the steps typed aren’t a number from {min} to {max}.",
     "fit": "body"
   },
@@ -291,13 +291,13 @@
     "fit": "body"
   },
   "health.missingTitle": {
-    "text": "This isn’t available yet.",
+    "text": "This isn’t available yet",
     "note": "The title of the health form screen when the database doesn’t have the health form yet (an older server).",
     "fit": "header"
   },
   "health.missingBody": {
     "text": "The health form arrives with the next update of Voltrix.",
-    "note": "Under “This isn’t available yet.” on the health form screen, when the database doesn’t have the health form yet. Voltrix is the app’s name.",
+    "note": "Under “This isn’t available yet” on the health form screen, when the database doesn’t have the health form yet. Voltrix is the app’s name.",
     "fit": "body"
   },
   "health.size": {
@@ -315,7 +315,7 @@
     "args": {
       "name": "name"
     },
-    "note": "At the top of the health form once the person has signed it: the name they typed as their signature, and the day they signed.",
+    "note": "At the top of the health form once the person has signed it: the name they typed as their signature ({name}), and the day they signed ({date}).",
     "fit": "row"
   },
   "health.inEnglish": {
@@ -325,7 +325,7 @@
   },
   "health.question": {
     "text": "Question {number, number}",
-    "note": "What screen readers say for the No and Yes choice under each question of the health form: the question’s number. While the questions show in English this is in English too.",
+    "note": "What screen readers say for the No and Yes choice under each question of the health form: the question’s number ({number}). While the questions show in English this is in English too.",
     "fit": "row"
   },
   "health.no": {
@@ -351,7 +351,7 @@
       },
       "name": "name"
     },
-    "note": "A warning on the health form when the person answered yes to a question about their health: they should see their doctor first and tell their trainer (by first name, {name}, when they have one trainer with a name) what the doctor said.",
+    "note": "A warning on the health form when the person answered yes to a question about their health: they should see their doctor first and tell their trainer (by first name, {name}, when they have one trainer with a name) what the doctor said. {who} is named for one trainer with a name; every other case says “your trainer”.",
     "fit": "body"
   },
   "health.details": {
@@ -683,7 +683,7 @@
     "fit": "body"
   },
   "photos.unreadable": {
-    "text": "Could not read that photo. Try another one.",
+    "text": "Couldn’t read that photo. Try another one.",
     "note": "An error on the progress photos screen when the photo the person picked couldn’t be read.",
     "fit": "body"
   },
@@ -703,7 +703,7 @@
     "fit": "body"
   },
   "photos.profileUnreadable": {
-    "text": "Could not read the photo.",
+    "text": "Couldn’t read the photo.",
     "note": "An error in Settings when the profile photo the person picked couldn’t be read.",
     "fit": "body"
   },
@@ -733,7 +733,7 @@
         ]
       }
     },
-    "note": "The title over a progress photo shown full screen: the pose (Front, Side or Back) and the day it was taken.",
+    "note": "The title over a progress photo shown full screen: the pose (Front, Side or Back) and the day it was taken. {pose} is the pose and {day} the day.",
     "fit": "header"
   },
   "photos.photoOf": {
@@ -747,11 +747,11 @@
         ]
       }
     },
-    "note": "What screen readers say for a progress photo: the pose (front, side or back) and the day it was taken.",
+    "note": "What screen readers say for a progress photo: the pose (front, side or back) and the day it was taken. {pose} is the pose and {day} the day.",
     "fit": "row"
   },
   "photos.viewFailed": {
-    "text": "The photo could not be loaded. Check your connection.",
+    "text": "The photo couldn’t be loaded. Check your connection.",
     "note": "In place of a progress photo shown full screen, when it couldn’t be loaded.",
     "fit": "body"
   },
@@ -797,7 +797,7 @@
         ]
       }
     },
-    "note": "Under the person’s latest body weight on the Progress screen: how much it changed since about {days} days ago ({change}, with its sign, in kg or lb), and the day of the latest weight. With no weight from then ({changed} is no), the day alone.",
+    "note": "Under the person’s latest body weight on the Progress screen: how much it changed since about {days} days ago ({change}, with its sign, in kg or lb), and the day of the latest weight ({day}). {unit} is the unit. With no weight from then ({changed} is no), the day alone.",
     "fit": "row"
   },
   "weight.empty": {
@@ -830,7 +830,7 @@
         ]
       }
     },
-    "note": "What screen readers say for the body weight chart of the Progress screen: the first and the last weight it shows, in kg or lb.",
+    "note": "What screen readers say for the body weight chart of the Progress screen: the first ({from}) and the last weight ({to}) it shows, in kg or lb ({unit}).",
     "fit": "row"
   },
   "weight.chartNone": {
@@ -850,7 +850,7 @@
   },
   "weight.remove": {
     "text": "Remove the weight from {day, date, dayMonthShort}",
-    "note": "What screen readers say for the bin button beside a body weight in the list of recent weights on the Progress screen.",
+    "note": "What screen readers say for the bin button beside a body weight in the list of recent weights on the Progress screen; {day} is the day of that weight.",
     "fit": "row"
   },
   "weight.removeTitle": {
@@ -860,7 +860,7 @@
   },
   "weight.removeBody": {
     "text": "The weight from {day, date, dayMonthShort} will be removed.",
-    "note": "Under “Remove this weight?”, before the person removes the body weight they logged that day.",
+    "note": "Under “Remove this weight?”, before the person removes the body weight they logged that day ({day}).",
     "fit": "body"
   },
   "weight.removeAction": {
@@ -874,7 +874,7 @@
     "fit": "body"
   },
   "weight.range": {
-    "text": "Enter a weight between {min, number}–{max, number}\u00a0{unit, select, kg {kg} other {lb}}.",
+    "text": "Enter a weight between {min, number} and {max, number}\u00a0{unit, select, kg {kg} other {lb}}.",
     "args": {
       "unit": {
         "code": [
@@ -883,7 +883,7 @@
         ]
       }
     },
-    "note": "An error in the sheet where the person logs their body weight, when the weight typed isn’t from {min} to {max} kg or lb.",
+    "note": "An error in the sheet where the person logs their body weight, when the weight typed isn’t from {min} to {max} kg or lb ({unit}).",
     "fit": "body"
   },
   "weight.field": {
@@ -896,7 +896,7 @@
         ]
       }
     },
-    "note": "The label of the field where the person types their body weight, in kg or lb.",
+    "note": "The label of the field where the person types their body weight, in kg or lb ({unit}).",
     "fit": "chip"
   },
   "weight.replaces": {
@@ -923,7 +923,7 @@
         ]
       }
     },
-    "note": "Under a body measurement on the Progress screen: how much it changed since the first one logged ({change}, with its sign), in cm or inches. Keep it short.",
+    "note": "Under a body measurement on the Progress screen: how much it changed since the first one logged ({change}, with its sign), in cm or inches ({unit}). Keep it short.",
     "fit": "chip"
   },
   "measure.chart": {
@@ -945,7 +945,7 @@
         ]
       }
     },
-    "note": "What screen readers say for the chart of one body measurement ({measure}) on the Progress screen: the first and the last value it shows, in cm or inches.",
+    "note": "What screen readers say for the chart of one body measurement ({measure}) on the Progress screen: the first ({from}) and the last value ({to}) it shows, in cm or inches ({unit}).",
     "fit": "row"
   },
   "measure.chartNone": {
@@ -993,7 +993,7 @@
         ]
       }
     },
-    "note": "An error in the measurements sheet when a measurement typed ({measure}) isn’t from {min} to {max} cm or inches.",
+    "note": "An error in the measurements sheet when a measurement typed ({measure}) isn’t from {min} to {max} cm or inches ({unit}).",
     "fit": "body"
   },
   "measure.none": {
@@ -1020,7 +1020,7 @@
         ]
       }
     },
-    "note": "The label of the field for one body measurement ({measure}) in the measurements sheet, in cm or inches.",
+    "note": "The label of the field for one body measurement ({measure}) in the measurements sheet, in cm or inches ({unit}).",
     "fit": "chip"
   },
   "measure.replaces": {
@@ -1044,7 +1044,7 @@
         ]
       }
     },
-    "note": "What screen readers say for an empty place for a progress photo of a pose (front, side or back): adds one.",
+    "note": "What screen readers say for an empty place for a progress photo of a pose ({pose}: front, side or back): adds one.",
     "fit": "row"
   },
   "photos.seeAll": {
@@ -1053,7 +1053,7 @@
     "fit": "button"
   },
   "photos.empty": {
-    "text": "Photos from the front, side and back show changes the scale can't.",
+    "text": "Photos from the front, side and back show changes the scale can’t.",
     "note": "On the Progress screen before the person has added a progress photo.",
     "fit": "body"
   },
@@ -1104,7 +1104,7 @@
       "name": "name",
       "body": "text"
     },
-    "note": "A trainer’s reply to the person’s check-in: the trainer’s name in bold (the <who> part), then what they wrote ({body}, as they wrote it). A trainer with no name shows as “Your trainer”.",
+    "note": "A trainer’s reply to the person’s check-in: the trainer’s name ({name}) in bold (the <who> part), then what they wrote ({body}, as they wrote it). A trainer with no name ({who} is trainer) shows as “Your trainer”.",
     "fit": "body"
   },
   "checkIn.seeAll": {
@@ -1119,7 +1119,7 @@
   },
   "checkIn.title": {
     "text": "Your week of {week, date, dayMonthShort}",
-    "note": "The title of the weekly check-in form: the week it is about, by the Monday it starts.",
+    "note": "The title of the weekly check-in form: the week it is about, by the Monday it starts ({week}).",
     "fit": "header"
   },
   "checkIn.sent": {
@@ -1191,7 +1191,7 @@
         ]
       }
     },
-    "note": "The label of the field on the weekly check-in form where the person may type their body weight, in kg or lb.",
+    "note": "The label of the field on the weekly check-in form where the person may type their body weight, in kg or lb ({unit}).",
     "fit": "row"
   },
   "checkIn.send": {
@@ -1209,7 +1209,7 @@
   },
   "checkIn.week": {
     "text": "Week of {week, date, dayMonthShort}",
-    "note": "The title of a past check-in on the weekly check-in screen: the week it was about, by the Monday it starts.",
+    "note": "The title of a past check-in on the weekly check-in screen: the week it was about, by the Monday it starts ({week}).",
     "fit": "header"
   },
   "checkIn.pastAnswer": {
@@ -1224,7 +1224,7 @@
         ]
       }
     },
-    "note": "One answer of a past check-in (“Energy: High”): the question’s short name in quieter type (the <label> part, with its colon and space), then the answer the person picked, {n} from 1 to 5.",
+    "note": "One answer of a past check-in (“Energy: High”): the short name of the question ({question}) in quieter type (the <label> part, with its colon and space), then the answer the person picked, {n} from 1 to 5.",
     "fit": "row"
   },
   "checkIn.pastWeight": {
@@ -1232,7 +1232,7 @@
     "args": {
       "weight": "text"
     },
-    "note": "The body weight in a past check-in: the word in quieter type (the <label> part), then the weight, written with its unit.",
+    "note": "The body weight in a past check-in: the word in quieter type (the <label> part), then the weight, already written with its unit ({weight}).",
     "fit": "row"
   },
   "checkIn.pastWins": {
@@ -1240,7 +1240,7 @@
     "args": {
       "text": "text"
     },
-    "note": "What went well, in a past check-in: the word in quieter type (the <label> part), then what the person wrote.",
+    "note": "What went well, in a past check-in: the word in quieter type (the <label> part), then what the person wrote ({text}).",
     "fit": "body"
   },
   "checkIn.pastStruggles": {
@@ -1248,7 +1248,7 @@
     "args": {
       "text": "text"
     },
-    "note": "What was hard, in a past check-in: the word in quieter type (the <label> part), then what the person wrote.",
+    "note": "What was hard, in a past check-in: the word in quieter type (the <label> part), then what the person wrote ({text}).",
     "fit": "body"
   },
   "checkIn.replyFrom": {
@@ -1268,7 +1268,7 @@
       },
       "name": "name"
     },
-    "note": "Over a trainer’s reply to a past check-in: the trainer’s name (“Your trainer” for one with no name), then, in quieter type (the <when> part), the day they replied.",
+    "note": "Over a trainer’s reply to a past check-in: the trainer’s name ({name}; “Your trainer” for one with no name, when {who} is trainer), then, in quieter type (the <when> part), the day they replied ({day}; left out when {dated} is no).",
     "fit": "row"
   },
   "photos.loadFailed": {
@@ -1302,7 +1302,7 @@
         ]
       }
     },
-    "note": "Under “Delete this photo?”, before the person deletes their progress photo of a pose (front, side or back) from that day.",
+    "note": "Under “Delete this photo?”, before the person deletes their progress photo of a pose (front, side or back: {pose}) from that day ({day}).",
     "fit": "body"
   },
   "photos.deleteFailed": {
@@ -1335,7 +1335,7 @@
         ]
       }
     },
-    "note": "Under a photo under “Compare” on the progress photos screen: the person’s first or latest photo of a pose ({which}), and its day.",
+    "note": "Under a photo under “Compare” on the progress photos screen: the person’s first or latest photo of a pose ({which}), and its day ({day}).",
     "fit": "chip"
   },
   "photos.addAnother": {
@@ -1349,7 +1349,7 @@
         ]
       }
     },
-    "note": "Under “Compare” on the progress photos screen when the person has only one photo of the pose chosen (front, side or back).",
+    "note": "Under “Compare” on the progress photos screen when the person has only one photo of the pose chosen ({pose}: front, side or back).",
     "fit": "body"
   },
   "photos.none": {
@@ -1363,7 +1363,7 @@
         ]
       }
     },
-    "note": "Under “Compare” on the progress photos screen when the person has no photo of the pose chosen (front, side or back).",
+    "note": "Under “Compare” on the progress photos screen when the person has no photo of the pose chosen ({pose}: front, side or back).",
     "fit": "body"
   },
   "photos.earlier": {
@@ -1387,7 +1387,7 @@
         ]
       }
     },
-    "note": "The title of the sheet that adds a progress photo of a pose (front, side or back): take one or choose one.",
+    "note": "The title of the sheet that adds a progress photo of a pose ({pose}: front, side or back): take one or choose one.",
     "fit": "header"
   },
   "photos.takePhoto": {

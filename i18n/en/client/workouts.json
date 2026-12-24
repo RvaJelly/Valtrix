@@ -21,7 +21,7 @@
   },
   "muscle.back": {
     "text": "Back",
-    "note": "A muscle group an exercise works: back. Part of an exercise’s line in a workout of the plan (“Back · Dumbbell”).",
+    "note": "A muscle group an exercise works: the back, the part of the body (not the button that goes back). Part of an exercise’s line in a workout of the plan (“Back · Dumbbell”).",
     "fit": "chip"
   },
   "muscle.shoulders": {
@@ -46,7 +46,7 @@
   },
   "muscle.core": {
     "text": "Core",
-    "note": "A muscle group an exercise works: core. Part of an exercise’s line in a workout of the plan (“Core · Dumbbell”).",
+    "note": "A muscle group an exercise works: the core, the muscles of the belly, sides and lower back. Part of an exercise’s line in a workout of the plan (“Core · Dumbbell”).",
     "fit": "chip"
   },
   "muscle.fullBody": {
@@ -81,17 +81,17 @@
   },
   "equipment.machine": {
     "text": "Machine",
-    "note": "Equipment an exercise needs: machine. Part of an exercise’s line in a workout of the plan (“Chest · Machine”).",
+    "note": "Equipment an exercise needs: a weight machine in a gym. Part of an exercise’s line in a workout of the plan (“Chest · Machine”).",
     "fit": "chip"
   },
   "equipment.cable": {
     "text": "Cable",
-    "note": "Equipment an exercise needs: cable. Part of an exercise’s line in a workout of the plan (“Chest · Cable”).",
+    "note": "Equipment an exercise needs: a cable machine, the gym machine whose weight you pull on a cable. Part of an exercise’s line in a workout of the plan (“Chest · Cable”).",
     "fit": "chip"
   },
   "equipment.band": {
     "text": "Band",
-    "note": "Equipment an exercise needs: band. Part of an exercise’s line in a workout of the plan (“Chest · Band”).",
+    "note": "Equipment an exercise needs: a stretchy resistance band. Part of an exercise’s line in a workout of the plan (“Chest · Band”).",
     "fit": "chip"
   },
   "equipment.other": {
@@ -128,12 +128,12 @@
     "fit": "chip"
   },
   "plan.loadFailed": {
-    "text": "Could not load your plan. Check your internet connection.",
+    "text": "Couldn’t load your plan. Check your connection and try again.",
     "note": "Shown in red on the Plan tab when the plan or the sessions couldn’t be loaded.",
     "fit": "body"
   },
   "plan.partFailed": {
-    "text": "Could not load everything. Check your internet connection.",
+    "text": "Couldn’t load everything. Check your connection and try again.",
     "note": "Shown in red on the Plan tab when some of it (the trainers, what they allow, the times asked for) couldn’t be loaded.",
     "fit": "body"
   },
@@ -317,8 +317,8 @@
     "fit": "row"
   },
   "plan.program.line": {
-    "text": "{last, select, yes {Last week} other {Week {week, number} of {weeks, number}}} · ends {ends, date, medium}",
-    "note": "Under a program’s name on its card on the Plan tab: which week of the program this is ({week} of {weeks}; {last} is yes in its last week) and its last day ({ends}).",
+    "text": "{last, select, yes {Final week} other {Week {week, number} of {weeks, number}}} · ends {ends, date, medium}",
+    "note": "Under a program’s name on its card on the Plan tab: which week of the program this is ({week} of {weeks}; {last} is yes in its final week, the week the program ends) and its last day ({ends}).",
     "args": {
       "last": {
         "code": [
@@ -330,8 +330,8 @@
     "fit": "row"
   },
   "plan.program.spoken": {
-    "text": "{from, select, named {Program from {name}} unknown {Program from your trainer} other {Program}}: {named, select, yes {{program}} other {{@client.workouts.program.unnamed}}}. {last, select, yes {Last week} other {Week {week, number} of {weeks, number}}}, ends {ends, date, long}.",
-    "note": "What screen readers say for a program’s card on the Plan tab: whose program it is ({from} and {name} as in “client.workouts.plan.program.kicker”), its name ({program}; {named} is no when it has none, and it says “Program” instead), which week this is ({week} of {weeks}; {last} is yes in its last week) and its last day ({ends}).",
+    "text": "{from, select, named {Program from {name}} unknown {Program from your trainer} other {Program}}: {named, select, yes {{program}} other {{@client.workouts.program.unnamed}}}. {last, select, yes {Final week} other {Week {week, number} of {weeks, number}}}, ends {ends, date, long}.",
+    "note": "What screen readers say for a program’s card on the Plan tab: whose program it is ({from} and {name} as in “client.workouts.plan.program.kicker”), its name ({program}; {named} is no when it has none, and it says “Program” instead), which week this is ({week} of {weeks}; {last} is yes in its final week, the week the program ends) and its last day ({ends}).",
     "args": {
       "from": {
         "code": [
@@ -505,8 +505,8 @@
     "fit": "row"
   },
   "plan.past.emptyMessage": {
-    "text": "Finished sessions show up here.",
-    "note": "Under “No past sessions” on the Plan tab’s Sessions.",
+    "text": "Past sessions show up here.",
+    "note": "Under “No past sessions” on the Plan tab’s Sessions. Past sessions are the ones whose time is over: done, missed or cancelled.",
     "fit": "body"
   },
   "plan.request.title": {
@@ -546,7 +546,7 @@
   },
   "plan.request.status": {
     "text": "{status, select, expired {Expired} declined {Declined} other {Waiting}}",
-    "note": "A small label beside a time the person asked a trainer for, on the Plan tab’s Sessions: waiting for the trainer’s answer, expired (the time passed first) or declined (the trainer couldn’t take it).",
+    "note": "A small label beside a time the person asked a trainer for, on the Plan tab’s Sessions, by {status}: waiting for the trainer’s answer, expired (the time passed first) or declined (the trainer couldn’t take it).",
     "args": {
       "status": {
         "code": [
@@ -560,7 +560,7 @@
   },
   "plan.request.spoken": {
     "text": "{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}} · {from, timeRange, to}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
-    "note": "What screen readers say for a time the person asked a trainer for, on the Plan tab’s Sessions: the day and time as the row shows them: the day ({day}, with its year when {year} is otherYear) and the time from its start ({from}) to its end ({to}), when they asked and of whom, as under it (“client.workouts.plan.request.line”), and its state as its label says it (“client.workouts.plan.request.status”). {from, timeRange, to} writes both times and what stands between them as the language does (“10:00–11:00”, “10:00 – 11:00 am”), so keep it whole and add no dash.",
+    "note": "What screen readers say for a time the person asked a trainer for, on the Plan tab’s Sessions: the day and time as the row shows them: the day ({day}, with its year when {year} is otherYear) and the time from its start ({from}) to its end ({to}), when they asked and of whom, as under it ({trainer}, {name}, {age} and {when} as in “client.workouts.plan.request.line”), and its state as its label says it ({status}, as in “client.workouts.plan.request.status”). {from, timeRange, to} writes both times and what stands between them as the language does (“10:00–11:00”, “10:00 – 11:00 am”), so keep it whole and add no dash.",
     "args": {
       "year": {
         "code": [
@@ -636,7 +636,7 @@
   },
   "plan.pack.spoken": {
     "text": "{pack, select, ended {Pack ended {ends, date, dayMonth}} usedUp {Pack used up} other {Your pack · {remaining, number} of {total, number} left}}, {shows, select, used {{used, number} of {total, number} used} ends {ends {ends, date, dayMonth}} other {no end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
-    "note": "What screen readers say for a pack of sessions on the Plan tab’s Sessions: the title and the line under it, as “client.workouts.plan.pack.title” and “client.workouts.plan.pack.details” say them, with the line’s first word in lower case.",
+    "note": "What screen readers say for a pack of sessions on the Plan tab’s Sessions: the title and the line under it, as “client.workouts.plan.pack.title” and “client.workouts.plan.pack.details” say them, with the line’s first word in lower case. The arguments are those of the two messages: {pack}, {ends}, {remaining} and {total} for the title; {shows}, {used}, {total}, {ends}, {many} and {name} for the line.",
     "args": {
       "pack": {
         "code": [
@@ -669,7 +669,7 @@
     "fit": "body"
   },
   "workout.loadFailed": {
-    "text": "Could not load this workout.",
+    "text": "Couldn’t load this workout.",
     "note": "Under “Workout unavailable” when a workout of the plan couldn’t be loaded and nothing more is known.",
     "fit": "body"
   },
@@ -700,7 +700,7 @@
   },
   "workout.count": {
     "text": "{count, plural, one {# exercise} other {# exercises}}",
-    "note": "Title over the exercises of a workout of the plan: how many it has.",
+    "note": "Title over the exercises of a workout of the plan: how many it has ({count}).",
     "fit": "row"
   },
   "workout.from": {
@@ -987,12 +987,12 @@
     "fit": "body"
   },
   "video.saveFailed": {
-    "text": "The video could not be saved. Check your connection and try again.",
+    "text": "The video couldn’t be saved. Check your connection and try again.",
     "note": "Under a video when saving or downloading it failed.",
     "fit": "body"
   },
   "video.loadFailed": {
-    "text": "This video could not be loaded. Try again in a moment.",
+    "text": "This video couldn’t be loaded. Try again in a moment.",
     "note": "Shown where a video the trainer added should play, when it couldn’t be loaded.",
     "fit": "body"
   },
@@ -1195,7 +1195,7 @@
     "fit": "row"
   },
   "live.old.message": {
-    "text": "This workout from {day, date, weekdayDayMonth} is more than a week old, so it can't be saved.",
+    "text": "This workout from {day, date, weekdayDayMonth} is more than a week old, so it can’t be saved.",
     "note": "Under “Too old to save”: the day the workout was started ({day}).",
     "fit": "body"
   },
@@ -1224,7 +1224,7 @@
     "fit": "button"
   },
   "live.notSaved": {
-    "text": "Your workout isn't saved yet.",
+    "text": "Your workout isn’t saved yet.",
     "note": "At the bottom of the live workout after a save that didn’t go through.",
     "fit": "row"
   },

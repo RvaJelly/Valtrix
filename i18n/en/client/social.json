@@ -10,8 +10,8 @@
     "fit": "row"
   },
   "chats.empty.invites": {
-    "text": "{count, plural, =1 {{who, select, named {{name} has invited you to train with them. Accept on Home to message and call them here.} other {A trainer has invited you to train with them. Accept on Home to message and call them here.}}} one {Trainers have invited you to train with them. Accept on Home to message and call them here.} other {Trainers have invited you to train with them. Accept on Home to message and call them here.}}",
-    "note": "On the Chats tab when the person has no chat yet but trainers’ invites wait on Home. {count} is how many invites wait; with one, {name} is the trainer who sent it (when the trainer gave no name, the other branch says “A trainer”). Keep “Home” as the name of the Home tab.",
+    "text": "{count, plural, =1 {{who, select, named {{name} has invited you to train with them. Accept on {@client.home.tab.home} to message and call them here.} other {A trainer has invited you to train with them. Accept on {@client.home.tab.home} to message and call them here.}}} one {Trainers have invited you to train with them. Accept on {@client.home.tab.home} to message and call them here.} other {Trainers have invited you to train with them. Accept on {@client.home.tab.home} to message and call them here.}}",
+    "note": "On the Chats tab when the person has no chat yet but trainers’ invites wait on Home. {count} is how many invites wait; with one, {name} is the trainer who sent it (when the trainer gave no name, the other branch says “A trainer”). {@client.home.tab.home} is the name of the app’s first tab, filled in from the tab’s own label: leave the reference as it is.",
     "fit": "body",
     "args": {
       "who": {
@@ -91,7 +91,7 @@
     "fit": "header"
   },
   "reels.loadFailed": {
-    "text": "Could not load reels.",
+    "text": "Couldn’t load reels.",
     "note": "On the Reels tab when the reels couldn’t be loaded and the server gave no reason. A Try again button is under it.",
     "fit": "body"
   },
@@ -141,13 +141,13 @@
     "fit": "button"
   },
   "reel.loadFailed": {
-    "text": "Could not load this reel",
-    "note": "Title on the page of one reel when it couldn’t be loaded, above “Check your internet and try again.”",
+    "text": "Couldn’t load this reel",
+    "note": "Title on the page of one reel when it couldn’t be loaded, above “Check your connection and try again.”",
     "fit": "row"
   },
   "reel.checkInternet": {
-    "text": "Check your internet and try again.",
-    "note": "Under “Could not load this reel”, above a Try again button.",
+    "text": "Check your connection and try again.",
+    "note": "Under “Couldn’t load this reel”, above a Try again button.",
     "fit": "body"
   },
   "reel.tryAgain": {
@@ -174,18 +174,18 @@
     }
   },
   "post.rules.title": {
-    "text": "Community rules",
-    "note": "Heading on the page for a first story or reel, above Voltrix’s community rules, which the person agrees to before their first post. The name of the rules shown under it.",
+    "text": "{@legal.chrome.doc.community}",
+    "note": "Heading on the page for a first story or reel, above Voltrix’s Community Rules, which the person agrees to before their first post. The title of the document with those rules, filled in from its own label: leave the reference as it is.",
     "fit": "header"
   },
   "post.rules.intro": {
     "text": "Everyone on Voltrix can see what you share. Before your first post, please agree to keep it:",
-    "note": "Under “Community rules”, before the list of rules: the person agrees to keep what they share within these rules. Ends with a colon, followed by the list.",
+    "note": "Under “Community Rules”, before the list of rules: the person agrees to keep what they share within these rules. Ends with a colon, followed by the list.",
     "fit": "body"
   },
   "post.agree": {
     "text": "I agree",
-    "note": "Button under Voltrix’s community rules, before a person’s first story or reel: agrees to the rules.",
+    "note": "Button under Voltrix’s Community Rules, before a person’s first story or reel: agrees to the rules.",
     "fit": "button"
   },
   "post.reelIntro": {
@@ -203,8 +203,8 @@
     }
   },
   "post.storyIntro": {
-    "text": "Your story shows on everyone’s Home for {hours, plural, one {# hour} other {# hours}}, then disappears.",
-    "note": "On the page for a new story, above the buttons to take or choose a photo or video. {hours} is how long a story lasts (24). “Home” is the app’s Home tab, where stories show.",
+    "text": "Your story shows on everyone’s {@client.home.tab.home} for {hours, plural, one {# hour} other {# hours}}, then disappears.",
+    "note": "On the page for a new story, above the buttons to take or choose a photo or video. {hours} is how long a story lasts (24). {@client.home.tab.home} is the name of the app’s first tab, where stories show, filled in from the tab’s own label: leave the reference as it is.",
     "fit": "body"
   },
   "post.camera": {
@@ -234,7 +234,7 @@
     }
   },
   "post.openFailed": {
-    "text": "Could not open that. Try another one.",
+    "text": "Couldn’t open that. Try another one.",
     "note": "On the page for a new story or reel when the chosen photo or video couldn’t be opened.",
     "fit": "body"
   },
@@ -254,7 +254,7 @@
     "fit": "row"
   },
   "post.uploading": {
-    "text": "Uploading your video. Keep Voltrix open until it's done.",
+    "text": "Uploading your video. Keep Voltrix open until it’s done.",
     "note": "Under the preview while a new story or reel’s video uploads.",
     "fit": "body"
   },
@@ -272,7 +272,7 @@
     }
   },
   "post.shareFailed": {
-    "text": "Could not share it. Try again.",
+    "text": "Couldn’t share it. Try again.",
     "note": "On the page for a new story or reel when it couldn’t be shared and the server gave no reason.",
     "fit": "body"
   },
@@ -292,7 +292,7 @@
     "fit": "body"
   },
   "media.photoUnreadable": {
-    "text": "Could not read the photo. Try another one.",
+    "text": "Couldn’t read the photo. Try another one.",
     "note": "When the photo chosen for a new story couldn’t be read.",
     "fit": "body"
   },
@@ -326,7 +326,7 @@
     "fit": "body"
   },
   "stories.loadFailed": {
-    "text": "Could not load stories.",
+    "text": "Couldn’t load stories.",
     "note": "On the full-screen stories viewer when the stories couldn’t be loaded and the server gave no reason.",
     "fit": "body"
   },
@@ -388,7 +388,7 @@
   },
   "stories.likes": {
     "text": "{count, plural, one {{count, number, compact} like} other {{count, number, compact} likes}}",
-    "note": "On a small button at the bottom of the person’s own story: how many people liked it, short for large numbers (“1.2K likes”). Tapping it lists who liked it.",
+    "note": "On a small button at the bottom of the person’s own story: how many people liked it ({count}), short for large numbers (“1.2K likes”). Tapping it lists who liked it.",
     "fit": "chip",
     "args": {
       "count": "compact"
@@ -432,7 +432,7 @@
   },
   "ago.days": {
     "text": "{count, plural, one {#d} other {#d}}",
-    "note": "How long ago a story, reel, comment or like was posted, in whole days, as short as can be: “2d” is two days ago. Minutes and hours use the language’s own shortest unit forms (“5m”, “3h”). Very short, in small type beside a name.",
+    "note": "How long ago a story, reel, comment or like was posted, in whole days ({count}), as short as can be: “2d” is two days ago. Minutes and hours use the language’s own shortest unit forms (“5m”, “3h”). Very short, in small type beside a name.",
     "fit": "chip",
     "max": 8
   }

@@ -19,13 +19,13 @@
     }
   },
   "trainers.title": {
-    "text": "My trainers",
+    "text": "Your trainers",
     "note": "Heading on Settings over the list of the person’s trainers.",
     "fit": "header"
   },
   "trainers.archivedLine": {
     "text": "Archived you for now",
-    "note": "Under a trainer’s name on Settings when that trainer has archived the person: the trainer stopped training them for now and can make them active again.",
+    "note": "Under a trainer’s name on Settings when that trainer has archived the person: the trainer stopped training them for now and can restore them later.",
     "fit": "row"
   },
   "trainers.archived": {
@@ -49,22 +49,22 @@
   },
   "trainers.none.title": {
     "text": "No trainer yet",
-    "note": "Row on Settings under “My trainers” when the person has no trainer.",
+    "note": "Row on Settings under “Your trainers” when the person has no trainer.",
     "fit": "row"
   },
   "trainers.none.message": {
-    "text": "You haven't joined a trainer. When a trainer invites you, the invite shows on Home.",
-    "note": "Under “No trainer yet” on Settings. “Home” is the app’s Home tab.",
+    "text": "You haven’t joined a trainer. When a trainer invites you, the invite shows on {@client.home.tab.home}.",
+    "note": "Under “No trainer yet” on Settings. {@client.home.tab.home} is the name of the app’s first tab, filled in from the tab’s own label: leave the reference as it is.",
     "fit": "body"
   },
   "trainers.loadFailed": {
-    "text": "Your trainers could not be loaded. Check your connection.",
-    "note": "On Settings under “My trainers” when the list of trainers couldn’t be loaded.",
+    "text": "Your trainers couldn’t be loaded. Check your connection.",
+    "note": "On Settings under “Your trainers” when the list of trainers couldn’t be loaded.",
     "fit": "body"
   },
   "trainers.code.title": {
     "text": "Join a trainer with a code",
-    "note": "Row at the end of “My trainers” on Settings: opens a sheet to type the invite code a trainer sent.",
+    "note": "Row at the end of “Your trainers” on Settings: opens a sheet to type the invite code a trainer sent.",
     "fit": "row"
   },
   "trainers.code.subtitle": {
@@ -78,13 +78,13 @@
     "fit": "body"
   },
   "profileRetry.message": {
-    "text": "Your account details could not be loaded. Check your connection.",
+    "text": "Your account details couldn’t be loaded. Check your connection.",
     "note": "At the top of Settings when the person’s account details couldn’t be loaded. A Try again button is beside it.",
     "fit": "body"
   },
   "profileRetry.tryAgain": {
     "text": "Try again",
-    "note": "Button beside “Your account details could not be loaded.” on Settings.",
+    "note": "Button beside “Your account details couldn’t be loaded.” on Settings.",
     "fit": "button"
   },
   "rows.health.title": {
@@ -94,7 +94,7 @@
   },
   "rows.health.signed": {
     "text": "Signed {date, date, dayMonth}",
-    "note": "Under “Health form” on Settings: the day the person last signed their health form, for example “Signed 10 November”.",
+    "note": "Under “Health form” on Settings: the day the person last signed their health form ({date}), for example “Signed 10 November”.",
     "fit": "row"
   },
   "rows.health.notFilled": {
@@ -134,7 +134,7 @@
   },
   "rows.messages.unseen": {
     "text": "{count, plural, one {# new} other {# new}}",
-    "note": "Under “Messages from Voltrix” on Settings: how many messages the person hasn’t seen yet.",
+    "note": "Under “Messages from Voltrix” on Settings: how many messages the person hasn’t seen yet ({count}).",
     "fit": "row"
   },
   "rows.messages.subtitle": {
@@ -149,7 +149,7 @@
   },
   "rows.units.subtitle": {
     "text": "{weights, select, kg {{@format.app.units.kg}} other {{@format.app.units.lb}}} · {lengths, select, cm {{@format.app.lengths.cm}} other {{@format.app.lengths.in}}}",
-    "note": "Under the units row on Settings: the weight unit and the length unit the person chose, joined by a middle dot.",
+    "note": "Under the units row on Settings: the weight unit ({weights}) and the length unit ({lengths}) the person chose, joined by a middle dot.",
     "fit": "row",
     "args": {
       "weights": {
@@ -173,7 +173,7 @@
   },
   "rows.appearance.subtitle": {
     "text": "{theme, select, dark {{@client.settings.theme.dark}} light {{@client.settings.theme.light}} other {{@client.settings.theme.system}}} · {accent, select, orange {{@client.settings.accent.orange}} blue {{@client.settings.accent.blue}} green {{@client.settings.accent.green}} teal {{@client.settings.accent.teal}} purple {{@client.settings.accent.purple}} pink {{@client.settings.accent.pink}} red {{@client.settings.accent.red}} other {{@client.settings.accent.yellow}}}",
-    "note": "Under “Appearance” on Settings: the theme and the button colour the person chose, joined by a middle dot.",
+    "note": "Under “Appearance” on Settings: the theme ({theme}) and the button colour ({accent}) the person chose, joined by a middle dot.",
     "fit": "row",
     "args": {
       "theme": {
@@ -395,7 +395,7 @@
   },
   "accent.note": {
     "text": "{accent, select, orange {{@client.settings.accent.orange}, for the main button on each screen.} blue {{@client.settings.accent.blue}, for the main button on each screen.} green {{@client.settings.accent.green}, for the main button on each screen.} teal {{@client.settings.accent.teal}, for the main button on each screen.} purple {{@client.settings.accent.purple}, for the main button on each screen.} pink {{@client.settings.accent.pink}, for the main button on each screen.} red {{@client.settings.accent.red}, for the main button on each screen.} other {{@client.settings.accent.yellow}, for the main button on each screen.}}",
-    "note": "Under the colours on the Appearance page: the colour chosen, and what it is for.",
+    "note": "Under the colours on the Appearance page: the colour chosen ({accent}), and what it is for.",
     "fit": "body",
     "args": {
       "accent": {
@@ -456,7 +456,7 @@
     }
   },
   "blocked.unblockFailed": {
-    "text": "Could not unblock. Try again.",
+    "text": "Couldn’t unblock. Try again.",
     "note": "On the privacy page when a person couldn’t be unblocked and the server gave no reason.",
     "fit": "body"
   },
@@ -571,8 +571,8 @@
     "fit": "chip"
   },
   "calendar.inCoach": {
-    "text": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under {@shared.notify.label.settings} › Calendar link.",
-    "note": "On the calendar link page when a trainer is signed in: their link is managed in Voltrix Coach, the trainers’ app. “Settings › Calendar link” is where it is in Voltrix Coach: use the names of those pages in Voltrix Coach in your language.",
+    "text": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under {@shared.notify.label.settings}\u00a0›\u00a0{@coach.frame.title.calendarLink}.",
+    "note": "On the calendar link page when a trainer is signed in: their link is managed in Voltrix Coach, the trainers’ app. “Settings › Calendar link” is where it is in Voltrix Coach: both names are filled in from the labels there, so leave the references as they are.",
     "fit": "body"
   },
   "help.terms": {
@@ -607,7 +607,7 @@
   },
   "version": {
     "text": "Voltrix {version}",
-    "note": "At the bottom of the help page: the app’s name and its version number, for example “Voltrix 1.4.0”.",
+    "note": "At the bottom of the help page: the app’s name and its version number ({version}), for example “Voltrix 1.4.0”.",
     "fit": "row",
     "args": {
       "version": "ltr"
@@ -675,7 +675,7 @@
     "fit": "chip"
   },
   "profile.photo.failed": {
-    "text": "The photo could not be saved.",
+    "text": "The photo couldn’t be saved.",
     "note": "On the profile page when the new photo couldn’t be saved and the server gave no reason.",
     "fit": "body"
   },

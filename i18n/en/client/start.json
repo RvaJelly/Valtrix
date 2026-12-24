@@ -71,12 +71,12 @@
   },
   "welcome.trainer.lead": {
     "text": "Personal trainer?",
-    "note": "Words before the link “Sign in with your Coach login” at the bottom of the first screen of Voltrix, for a trainer who opened the clients’ app.",
+    "note": "Words before the link “Sign in with your Voltrix Coach account” at the bottom of the first screen of Voltrix, for a trainer who opened the clients’ app.",
     "fit": "row"
   },
   "welcome.trainer.link": {
-    "text": "Sign in with your Coach login",
-    "note": "A link at the bottom of the first screen of Voltrix, after “Personal trainer?”: opens Sign in. Trainers use the same email and password as in Voltrix Coach, the trainers’ app (“Coach” is short for that app’s name).",
+    "text": "Sign in with your Voltrix Coach account",
+    "note": "A link at the bottom of the first screen of Voltrix, after “Personal trainer?”: opens Sign in. Trainers use the same email and password as in Voltrix Coach, the trainers’ app.",
     "fit": "button"
   },
   "invite.broken": {
@@ -271,8 +271,8 @@
     "fit": "button"
   },
   "signUp.existing": {
-    "text": "This email already has a Voltrix account. Sign in with it instead, including a Voltrix Coach login.",
-    "note": "Under the email field on Create your account, when the address already has an account in Voltrix or in Voltrix Coach, the trainers’ app (both use the same login).",
+    "text": "This email already has a Voltrix or Voltrix Coach account. Sign in with it instead.",
+    "note": "Under the email field on Create your account, when the address already has an account in Voltrix or in Voltrix Coach, the trainers’ app (the same account opens both apps).",
     "fit": "body"
   },
   "signUp.tickAgain": {

@@ -35,8 +35,8 @@
     "fit": "header"
   },
   "frame.title.units": {
-    "text": "Workouts and units",
-    "note": "Title at the top of the Settings page for workout defaults and units of weight and length.",
+    "text": "{@format.app.page.title}",
+    "note": "Title at the top of the Settings page for units of weight and length, the clock and the region: the same words as the row in Settings that opens it.",
     "fit": "header"
   },
   "frame.title.appearance": {
@@ -45,8 +45,8 @@
     "fit": "header"
   },
   "frame.title.privacy": {
-    "text": "Privacy and blocked people",
-    "note": "Title at the top of the Settings page for privacy choices and the people the client has blocked.",
+    "text": "{@client.settings.rows.privacy.title}",
+    "note": "Title at the top of the Settings page for privacy choices and the people the client has blocked: the same word as the row in Settings that opens it.",
     "fit": "header"
   },
   "frame.title.account": {
@@ -125,8 +125,8 @@
     "fit": "tab"
   },
   "tab.nutrition": {
-    "text": "Nutrition",
-    "note": "The tab at the bottom of the screen with the client’s food diary and food plan. One short word.",
+    "text": "Food",
+    "note": "The tab at the bottom of the screen with the client’s food diary and nutrition plan. The same word as the food people eat and log. One short word.",
     "fit": "tab"
   },
   "tab.chats": {
@@ -163,17 +163,17 @@
     "fit": "button"
   },
   "loadFailed": {
-    "text": "Could not load everything. Check your internet connection.",
+    "text": "Couldn’t load everything. Check your connection and try again.",
     "note": "A note on Home when part of it couldn’t be loaded. The button beside it is “Try again”.",
     "fit": "body"
   },
   "profileFailed": {
-    "text": "Your account details could not be loaded. Check your connection.",
+    "text": "Your account details couldn’t be loaded. Check your connection.",
     "note": "A note on Home when the client’s own account (name, photo) couldn’t be loaded. The button beside it is “Try again”.",
     "fit": "body"
   },
   "sessionsFailed": {
-    "text": "Your sessions could not be loaded.",
+    "text": "Your sessions couldn’t be loaded.",
     "note": "A note on Home in place of the next session, when the client’s sessions couldn’t be loaded. The button beside it is “Try again”.",
     "fit": "body"
   },
@@ -183,7 +183,7 @@
     "fit": "row"
   },
   "trainerAccount.title": {
-    "text": "You're in with your trainer account",
+    "text": "You’re in with your trainer account",
     "note": "Title of the card on Home for a trainer who signed in to Voltrix, the clients’ app, with their trainer account.",
     "fit": "row"
   },
@@ -354,7 +354,7 @@
   },
   "waiting.when": {
     "text": "{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}} · {from, timeRange, to}",
-    "note": "A time the client asked a trainer for, in the list “Waiting for …” on Home: its day (“Fri 9 Oct”; with the year when {year} is another, not this year), then the time from its start ({from}) to its end ({to}): “Fri 9 Oct · 10:00–11:00”. {from, timeRange, to} writes both times and what stands between them as the language does (“10:00–11:00”, “10:00 – 11:00 am”), so keep it whole and add no dash.",
+    "note": "A time the client asked a trainer for, in the list “Waiting for …” on Home: its day ({start}, “Fri 9 Oct”; with the year when {year} is another, not this year), then the time from its start ({from}) to its end ({to}): “Fri 9 Oct · 10:00–11:00”. {from, timeRange, to} writes both times and what stands between them as the language does (“10:00–11:00”, “10:00 – 11:00 am”), so keep it whole and add no dash.",
     "args": { "year": {"code": ["this", "another"]} },
     "fit": "row"
   },
@@ -445,13 +445,13 @@
   },
   "answer.time": {
     "text": "{outcome, select, approved {{person, select, named {{name} approved {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}.} other {Your trainer approved {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}.}}} other {{person, select, named {{name} can’t do {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}. Pick another time.} other {Your trainer can’t do {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}. Pick another time.}}}}",
-    "note": "A note on Home or Plan › Sessions, shown once, when a trainer answered a time the client asked for: approved (the session is booked) or declined. {at} is the time asked for, written as a day and a time; {known} is no when it isn’t known (“that time”). {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "note": "A note on Home or Plan › Sessions, shown once, when a trainer answered a time the client asked for ({outcome}): approved (the session is booked) or declined. {at} is the time asked for, written as a day and a time (with the year when {year} is another, not this year); {known} is no when it isn’t known (“that time”). {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
     "args": { "outcome": {"code": ["approved", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "known": {"code": ["yes", "no"]}, "year": {"code": ["this", "another"]} },
     "fit": "body"
   },
   "answer.training": {
     "text": "{outcome, select, accepted {{person, select, named {{name} accepted your request. You’re connected.} other {Your trainer accepted your request. You’re connected.}}} other {{person, select, named {{name} can’t take you on right now. You can ask another trainer.} other {Your trainer can’t take you on right now. You can ask another trainer.}}}}",
-    "note": "A note on Home, shown once, when a trainer answered the client’s request to train with them: accepted (they are now connected) or declined. {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "note": "A note on Home, shown once, when a trainer answered the client’s request to train with them ({outcome}): accepted (they are now connected) or declined. {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
     "args": { "outcome": {"code": ["accepted", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name" },
     "fit": "body"
   },
@@ -476,7 +476,7 @@
     "fit": "row"
   },
   "today.workoutsFailed": {
-    "text": "Couldn't load today's workouts.",
+    "text": "Couldn’t load today’s workouts.",
     "note": "A note on the Today card on Home when today’s workouts couldn’t be loaded.",
     "fit": "body"
   },
@@ -529,7 +529,7 @@
   },
   "today.kcal": {
     "text": "{state, select, over {{amount, number} kcal over} other {{amount, number} kcal left}}",
-    "note": "On the Today card on Home: the calories the client may still eat today ({state} left) or has eaten past the trainer’s daily target ({state} over). kcal is the short word for kilocalories.",
+    "note": "On the Today card on Home: the calories the client may still eat today ({state} left) or has eaten past the trainer’s daily target ({state} over). kcal is the short word for kilocalories. {amount} is how many.",
     "args": { "state": {"code": ["left", "over"]} },
     "fit": "row"
   },
@@ -540,7 +540,7 @@
   },
   "today.kcalSpoken": {
     "text": "{state, select, over {Calories: {amount, number} kcal over of {target, number}} other {Calories: {amount, number} kcal left of {target, number}}}",
-    "note": "What screen readers say for the calories on the Today card on Home, which opens the Nutrition tab: {amount} calories left ({state} left) or past the trainer’s daily target ({state} over), and the target ({target}).",
+    "note": "What screen readers say for the calories on the Today card on Home, which opens the Food tab: {amount} calories left ({state} left) or past the trainer’s daily target ({state} over), and the target ({target}).",
     "args": { "state": {"code": ["left", "over"]} },
     "fit": "body"
   },
@@ -551,7 +551,7 @@
   },
   "today.water.goal": {
     "text": "{amount, number} {unit, select, oz {oz} other {ml}}",
-    "note": "The client’s daily water target, under the amount drunk on the water tile of the Today card (after a slash: “/ 2 000 ml”). {unit} is oz (fluid ounces) for someone who uses pounds, else ml (millilitres).",
+    "note": "The client’s daily water target ({amount}), under the amount drunk on the water tile of the Today card (after a slash: “/ 2 000 ml”). {unit} is oz (fluid ounces) for someone who uses pounds, else ml (millilitres).",
     "args": { "unit": {"code": ["ml", "oz"]} },
     "fit": "chip"
   },
@@ -563,13 +563,13 @@
   },
   "today.water.add": {
     "text": "+{amount, number} {unit, select, oz {oz} other {ml}}",
-    "note": "Small button under the water tile on the Today card: adds a glass of water ({amount}: 250 ml, or 8 oz for someone who uses pounds) to today.",
+    "note": "Small button under the water tile on the Today card: adds a glass of water ({amount}: 250 ml, or 8 oz for someone who uses pounds) to today. {unit} is oz (fluid ounces) or ml (millilitres).",
     "args": { "unit": {"code": ["ml", "oz"]} },
     "fit": "chip"
   },
   "today.water.addSpoken": {
     "text": "Add {amount, number} {unit, select, oz {oz} other {ml}} of water",
-    "note": "What screen readers say for the small button under the water tile: adds a glass of water ({amount}: 250 ml, or 8 oz for someone who uses pounds) to today.",
+    "note": "What screen readers say for the small button under the water tile: adds a glass of water ({amount}: 250 ml, or 8 oz for someone who uses pounds) to today. {unit} is oz (fluid ounces) or ml (millilitres).",
     "args": { "unit": {"code": ["ml", "oz"]} },
     "fit": "button"
   },

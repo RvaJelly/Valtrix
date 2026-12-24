@@ -1,0 +1,3488 @@
+[
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-older",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-older",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-expired",
+    "key": "client.start.welcome.trainer.link",
+    "before": "Sign in with your Coach login",
+    "after": "Sign in with your Voltrix Coach account",
+    "why": "The glossary says “account”, not “login”, and names the app in full.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-failed",
+    "key": "client.start.welcome.trainer.link",
+    "before": "Sign in with your Coach login",
+    "after": "Sign in with your Voltrix Coach account",
+    "why": "The glossary says “account”, not “login”, and names the app in full.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-switch",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-switch",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-verified",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-verified",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-verified",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-booked",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-booked",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-requested",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-requested",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-code-invite",
+    "key": "client.settings.trainers.none.message",
+    "before": "You haven't joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "after": "You haven’t joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-code-no-match",
+    "key": "client.settings.trainers.none.message",
+    "before": "You haven't joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "after": "You haven’t joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-code",
+    "key": "client.settings.trainers.none.message",
+    "before": "You haven't joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "after": "You haven’t joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled-two",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled-two",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-accept-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-accept-failed",
+    "key": "client.trainers.invite.acceptFailed",
+    "before": "Could not accept. Check your connection and try again.",
+    "after": "Couldn’t accept. Check your connection and try again.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-accept-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-decline",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-decline",
+    "key": "client.trainers.invite.declineBody",
+    "before": "won’t be linked to you",
+    "after": "won’t be connected to you",
+    "why": "The glossary’s word is “connected”, not “linked”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-decline",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-12-hour",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-12-hour",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-cancel-ask",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-cancel-ask",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-cancelled",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-cancelled",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-declined",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-declined",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-done",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-done",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-missed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-missed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-on-pack",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-on-pack",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-online",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-online",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-past",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-past",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-repeat",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-repeat",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-sessions-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-sessions-failed",
+    "key": "client.workouts.plan.loadFailed",
+    "before": "Could not load your plan. Check your internet connection.",
+    "after": "Couldn’t load your plan. Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-sessions-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-too-late",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-too-late",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-waiting",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-waiting",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-withdraw-ask",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-withdraw-ask",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-settings-trainer-archived",
+    "key": "client.trainers.settings.archived",
+    "before": "if they make you active",
+    "after": "if they restore you",
+    "why": "The glossary’s word: an archived client is restored; “active” ends a pause.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-settings-trainer-gone",
+    "key": "client.trainers.settings.goneMessage",
+    "before": "no longer linked to",
+    "after": "no longer connected to",
+    "why": "The glossary’s word is “connected”, not “linked”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-failed",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-failed",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-failed",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-not-taking",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-not-taking",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-not-taking",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-phone",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-phone",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-phone",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-declined",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-declined",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-declined",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-johan",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-johan",
+    "key": "client.trainers.page.facts",
+    "before": "12 years experience",
+    "after": "12 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-johan",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-more",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-more",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-more",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-not-taking",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-not-taking",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-not-taking",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-pending",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-pending",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-pending",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-sent",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-sent",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-sent",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-unconfirmed",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-unconfirmed",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-unconfirmed",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-waiting",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-waiting",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-waiting",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-withdraw-ask",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-withdraw-ask",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-withdraw-ask",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-experience",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-failed",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-in-town",
+    "key": "client.trainers.list.townSpoken",
+    "before": "Town: ⁨",
+    "after": "City: ⁨",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-nearest-denied",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-nearest-failed",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-nearest-miles",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-nearest",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-not-taking",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-search-none",
+    "key": "client.trainers.list.empty",
+    "before": "name, town or",
+    "after": "name, city or",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-search-none",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-sort",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-specialty",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-towns",
+    "key": "client.trainers.list.allTowns",
+    "before": "All towns",
+    "after": "All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-towns",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-towns",
+    "key": "client.trainers.list.townTitle",
+    "before": "Choose a town",
+    "after": "Choose a city",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "call",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "call",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-answer-failed",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-dropped",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-failed",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-start-failed",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-failed",
+    "key": "client.food.diary.loadFailedHint",
+    "before": "Check your internet connection and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-no-match",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-no-match",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-reel",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-reel",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-search",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-search",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-reload-failed",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-invite-nameless",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-invite-nameless",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-invite",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-invite",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-invites",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-invites",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-home",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-home",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-sessions",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-sessions",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-none",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-none",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-add-sheet",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-add-sheet",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-save-failed",
+    "key": "client.food.diary.loadFailedHint",
+    "before": "Check your internet connection and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-day",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-day",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-edit-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-edit-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-edit",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-edit",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-failed",
+    "key": "client.food.diary.loadFailedHint",
+    "before": "Check your internet connection and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-failed",
+    "key": "client.food.diary.loadFailed",
+    "before": "Your food diary could not be loaded",
+    "after": "Your food diary couldn’t be loaded",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-no-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-no-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-one-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-one-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-plans-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-plans-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-plans-open",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-plans-open",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-refresh-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-refresh-failed",
+    "key": "client.food.diary.refreshFailed",
+    "before": "Could not refresh your food diary.",
+    "after": "Couldn’t refresh your food diary.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-refresh-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-remove-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-remove-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-tomorrow",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-tomorrow",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-yesterday",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-yesterday",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-gone",
+    "key": "client.health.page.problem.missing",
+    "before": "The last try could not read your steps: Health Connect is not on this phone any more.",
+    "after": "The last try couldn’t read your steps: Health Connect is not on this phone any more.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-refused",
+    "key": "client.health.card.refused",
+    "before": "You can allow it later in Settings > Health",
+    "after": "You can allow it later in Settings › Health",
+    "why": "The path is written with “›” and no-break spaces, as in the notifications text; the whole path stays together.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-refused",
+    "key": "client.health.card.refused",
+    "before": "You can allow it later in Settings > Health",
+    "after": "You can allow it later in Settings › Health",
+    "why": "The path is written with “›” and no-break spaces, as in the notifications text; the whole path stays together.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-bad",
+    "key": "client.progress.habits.stepsRange",
+    "before": "Enter steps between 0–200 000.",
+    "after": "Enter steps between 0 and 200 000.",
+    "why": "“Between … and …” instead of “between …–…”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-bad",
+    "key": "client.progress.habits.stepsRange",
+    "before": "Enter steps between 0–200 000.",
+    "after": "Enter steps between 0 and 200 000.",
+    "why": "“Between … and …” instead of “between …–…”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-consent",
+    "key": "client.health.consent.seen",
+    "before": "trainers you are linked to see",
+    "after": "trainers you are connected to see",
+    "why": "The glossary’s word is “connected”, not “linked”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-consent",
+    "key": "client.health.consent.stop",
+    "before": "It is stored on Voltrix’s servers, and you can stop any time in Settings > Health.",
+    "after": "It is stored on Voltrix’s servers, and you can stop any time in Settings › Health.",
+    "why": "The path is written with “›” and no-break spaces, as in the notifications text; the whole path stays together.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-consent",
+    "key": "client.health.consent.stop",
+    "before": "you can stop any time in Settings > Health",
+    "after": "you can stop any time in Settings › Health",
+    "why": "The path is written with “›” and no-break spaces, as in the notifications text; the whole path stays together.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-failed",
+    "key": "client.health.card.failed",
+    "before": "Could not read your steps, last update",
+    "after": "Couldn’t read your steps, last update",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-gone",
+    "key": "client.health.card.failed",
+    "before": "Could not read your steps, last update",
+    "after": "Couldn’t read your steps, last update",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-refused",
+    "key": "client.health.card.refused",
+    "before": "You can allow it later in Settings > Health",
+    "after": "You can allow it later in Settings › Health",
+    "why": "The path is written with “›” and no-break spaces, as in the notifications text; the whole path stays together.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-refused",
+    "key": "client.health.card.refused",
+    "before": "You can allow it later in Settings > Health",
+    "after": "You can allow it later in Settings › Health",
+    "why": "The path is written with “›” and no-break spaces, as in the notifications text; the whole path stays together.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-missing",
+    "key": "client.progress.health.missingTitle",
+    "before": "This isn’t available yet.",
+    "after": "This isn’t available yet",
+    "why": "A title has no full stop, as on the Book screen.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved-older",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved-older",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home-no-language-columns",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home-no-language-columns",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "invite-link-cut",
+    "key": "client.start.welcome.trainer.link",
+    "before": "Sign in with your Coach login",
+    "after": "Sign in with your Voltrix Coach account",
+    "why": "The glossary says “account”, not “login”, and names the app in full.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "invite-link",
+    "key": "client.start.welcome.trainer.link",
+    "before": "Sign in with your Coach login",
+    "after": "Sign in with your Voltrix Coach account",
+    "why": "The glossary says “account”, not “login”, and names the app in full.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-post-rules-full",
+    "key": "client.social.post.rules.title",
+    "before": "heading \"Community rules\"",
+    "after": "heading \"Community Rules\"",
+    "why": "The title of the document, as every other place writes it (the glossary).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "legal-post-rules",
+    "key": "client.social.post.rules.title",
+    "before": "heading \"Community rules\"",
+    "after": "heading \"Community Rules\"",
+    "why": "The title of the document, as every other place writes it (the glossary).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-calendar-missing",
+    "key": "client.progress.health.missingTitle",
+    "before": "This isn’t available yet.",
+    "after": "This isn’t available yet",
+    "why": "A title has no full stop, as on the Book screen.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-chart-empty",
+    "key": "client.progress.photos.empty",
+    "before": "Photos from the front, side and back show changes the scale can't.",
+    "after": "Photos from the front, side and back show changes the scale can’t.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-chart",
+    "key": "client.progress.photos.empty",
+    "before": "Photos from the front, side and back show changes the scale can't.",
+    "after": "Photos from the front, side and back show changes the scale can’t.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-no-target",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-no-target",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-over",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-over",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-home",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-home",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "plan",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "plan",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "post-new-story-failed",
+    "key": "client.social.post.shareFailed",
+    "before": "Could not share it. Try again.",
+    "after": "Couldn’t share it. Try again.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "post-new-story-rules",
+    "key": "client.social.post.rules.title",
+    "before": "heading \"Community rules\"",
+    "after": "heading \"Community Rules\"",
+    "why": "The title of the document, as every other place writes it (the glossary).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "post-new-story-unreadable",
+    "key": "client.social.post.openFailed",
+    "before": "Could not open that. Try another one.",
+    "after": "Couldn’t open that. Try another one.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "post-new",
+    "key": "client.social.post.rules.title",
+    "before": "heading \"Community rules\"",
+    "after": "heading \"Community Rules\"",
+    "why": "The title of the document, as every other place writes it (the glossary).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress-check-in-bad-weight",
+    "key": "client.progress.weight.range",
+    "before": "Enter a weight between 20–400 kg.",
+    "after": "Enter a weight between 20 and 400 kg.",
+    "why": "“Between … and …” instead of “between …–…”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress-check-in-bad-weight",
+    "key": "client.progress.weight.range",
+    "before": "Enter a weight between 20–400 kg.",
+    "after": "Enter a weight between 20 and 400 kg.",
+    "why": "“Between … and …” instead of “between …–…”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress-empty",
+    "key": "client.progress.photos.empty",
+    "before": "Photos from the front, side and back show changes the scale can't.",
+    "after": "Photos from the front, side and back show changes the scale can’t.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress-measure-empty",
+    "key": "client.progress.photos.empty",
+    "before": "Photos from the front, side and back show changes the scale can't.",
+    "after": "Photos from the front, side and back show changes the scale can’t.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress-photos-no-link",
+    "key": "client.progress.photos.viewFailed",
+    "before": "The photo could not be loaded. Check your connection.",
+    "after": "The photo couldn’t be loaded. Check your connection.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress-weight-bad",
+    "key": "client.progress.weight.range",
+    "before": "Enter a weight between 20–400 kg.",
+    "after": "Enter a weight between 20 and 400 kg.",
+    "why": "“Between … and …” instead of “between …–…”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress-weight-bad",
+    "key": "client.progress.weight.range",
+    "before": "Enter a weight between 20–400 kg.",
+    "after": "Enter a weight between 20 and 400 kg.",
+    "why": "“Between … and …” instead of “between …–…”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress",
+    "key": "client.progress.photos.empty",
+    "before": "Photos from the front, side and back show changes the scale can't.",
+    "after": "Photos from the front, side and back show changes the scale can’t.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reel-failed",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reel-failed",
+    "key": "client.social.reel.loadFailed",
+    "before": "Could not load this reel",
+    "after": "Couldn’t load this reel",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels-empty",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels-empty",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels-failed",
+    "key": "client.social.reels.loadFailed",
+    "before": "Could not load reels.",
+    "after": "Couldn’t load reels.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels-offline",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels-offline",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "reels",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "sessions",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "sessions",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-privacy",
+    "key": "client.home.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "Short header title, the same as the row that opens the page (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.calendar-trainer",
+    "key": "client.settings.calendar.inCoach",
+    "before": "Calendar link.",
+    "after": "Calendar link.",
+    "why": "The name of the page is now the label itself, by reference, with a plain space.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.no-trainer",
+    "key": "client.settings.trainers.none.message",
+    "before": "You haven't joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "after": "You haven’t joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-blocked-failed",
+    "key": "client.home.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "Short header title, the same as the row that opens the page (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-blocked",
+    "key": "client.home.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "Short header title, the same as the row that opens the page (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-no-trainer",
+    "key": "client.home.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "Short header title, the same as the row that opens the page (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-unblock-failed",
+    "key": "client.home.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "Short header title, the same as the row that opens the page (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-unblock-failed",
+    "key": "client.settings.blocked.unblockFailed",
+    "before": "Could not unblock. Try again.",
+    "after": "Couldn’t unblock. Try again.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-unblocked-nameless",
+    "key": "client.home.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "Short header title, the same as the row that opens the page (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-unblocked",
+    "key": "client.home.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "Short header title, the same as the row that opens the page (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.profile-photo-failed",
+    "key": "client.settings.profile.photo.failed",
+    "before": "The photo could not be saved.",
+    "after": "The photo couldn’t be saved.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.trainer",
+    "key": "client.settings.trainers.none.message",
+    "before": "You haven't joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "after": "You haven’t joined a trainer. When a trainer invites you, the invite shows on Home.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings.trainers-failed",
+    "key": "client.settings.trainers.loadFailed",
+    "before": "Your trainers could not be loaded. Check your connection.",
+    "after": "Your trainers couldn’t be loaded. Check your connection.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-failed",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-likers-failed",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-failed",
+    "key": "client.social.reel.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-video-failed",
+    "key": "client.workouts.video.loadFailed",
+    "before": "This video could not be loaded. Try again in a moment.",
+    "after": "This video couldn’t be loaded. Try again in a moment.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-afternoon",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-afternoon",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-code",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-code",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-email-copied",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-email-copied",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-evening",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-evening",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-failed",
+    "key": "client.workouts.plan.partFailed",
+    "before": "Could not load everything. Check your internet connection.",
+    "after": "Couldn’t load everything. Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-invited",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-invited",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-lerato",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-lerato",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-long-email",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-long-email",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-new",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-new",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-no-names",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-no-names",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-nothing-booked",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-nothing-booked",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-pounds",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-pounds",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-answered",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-answered",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-withdraw",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-withdraw",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-sessions-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-sessions-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-today-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-today-failed",
+    "key": "client.home.today.workoutsFailed",
+    "before": "Couldn't load today's workouts.",
+    "after": "Couldn’t load today’s workouts.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-today-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-account",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-account",
+    "key": "client.home.trainerAccount.title",
+    "before": "You're in with your trainer account",
+    "after": "You’re in with your trainer account",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-account",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-books",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-books",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting-two",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting-two",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-discard",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-discard",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-going",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-going",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-old",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-old",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-unsaved",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-unsaved",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-sign-up-existing",
+    "key": "client.start.signUp.existing",
+    "before": "This email already has a Voltrix account. Sign in with it instead, including a Voltrix Coach login.",
+    "after": "This email already has a Voltrix or Voltrix Coach account. Sign in with it instead.",
+    "why": "The glossary says “account”, not “login”; one plain sentence covers both apps.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-welcome-invite",
+    "key": "client.start.welcome.trainer.link",
+    "before": "Sign in with your Coach login",
+    "after": "Sign in with your Voltrix Coach account",
+    "why": "The glossary says “account”, not “login”, and names the app in full.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-welcome-paste-empty",
+    "key": "client.start.welcome.trainer.link",
+    "before": "Sign in with your Coach login",
+    "after": "Sign in with your Voltrix Coach account",
+    "why": "The glossary says “account”, not “login”, and names the app in full.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "stories-failed",
+    "key": "client.social.stories.loadFailed",
+    "before": "Could not load stories.",
+    "after": "Couldn’t load stories.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainer",
+    "key": "client.trainers.page.specialises",
+    "before": "SPECIALISES IN",
+    "after": "SPECIALTIES",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainer",
+    "key": "client.trainers.page.facts",
+    "before": "6 years experience",
+    "after": "6 years of experience",
+    "why": "“5 years of experience” (DECISIONS).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainer",
+    "key": "client.trainers.page.specialises",
+    "before": "Specialises in",
+    "after": "Specialties",
+    "why": "The glossary’s word, a short heading.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainers",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "Town: All towns",
+    "after": "City: All cities",
+    "why": "The glossary’s word is “city”, as the trainer’s profile and the search field on the same screen say.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "welcome-language-saved",
+    "key": "client.start.welcome.trainer.link",
+    "before": "Sign in with your Coach login",
+    "after": "Sign in with your Voltrix Coach account",
+    "why": "The glossary says “account”, not “login”, and names the app in full.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "welcome",
+    "key": "client.start.welcome.trainer.link",
+    "before": "Sign in with your Coach login",
+    "after": "Sign in with your Voltrix Coach account",
+    "why": "The glossary says “account”, not “login”, and names the app in full.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-locked",
+    "key": "client.workouts.live.notSaved",
+    "before": "Your workout isn't saved yet.",
+    "after": "Your workout isn’t saved yet.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-old",
+    "key": "client.workouts.live.old.message",
+    "before": "old, so it can't be saved.",
+    "after": "old, so it can’t be saved.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-empty-two",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-empty-two",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-empty",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-empty",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-failed",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-failed",
+    "key": "client.workouts.plan.loadFailed",
+    "before": "Could not load your plan. Check your internet connection.",
+    "after": "Couldn’t load your plan. Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-failed",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-no-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-no-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-partial",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-partial",
+    "key": "client.workouts.plan.program.line",
+    "before": "Last week · ends",
+    "after": "Final week · ends",
+    "why": "“Final week” (DECISIONS): “last week” can also mean the week before this one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-partial",
+    "key": "client.workouts.plan.partFailed",
+    "before": "Could not load everything. Check your internet connection.",
+    "after": "Couldn’t load everything. Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-partial",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-rest-day",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-rest-day",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-rest-week",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-rest-week",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-starts",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-starts",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-tuesday",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-tuesday",
+    "key": "client.workouts.plan.program.line",
+    "before": "Last week · ends",
+    "after": "Final week · ends",
+    "why": "“Final week” (DECISIONS): “last week” can also mean the week before this one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-tuesday",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan",
+    "key": "client.workouts.plan.program.line",
+    "before": "Last week · ends",
+    "after": "Final week · ends",
+    "why": "“Final week” (DECISIONS): “last week” can also mean the week before this one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-empty-off",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-empty-off",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-empty",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-empty",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-no-past",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-no-past",
+    "key": "client.workouts.plan.past.emptyMessage",
+    "before": "Finished sessions show up here.",
+    "after": "Past sessions show up here.",
+    "why": "The title above says “No past sessions”; the glossary’s word for a session that took place is “done”, not “finished”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-no-past",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-no-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-no-trainer",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-past",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-past",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-paused",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-paused",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-unknown",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-unknown",
+    "key": "client.workouts.plan.partFailed",
+    "before": "Could not load everything. Check your internet connection.",
+    "after": "Couldn’t load everything. Check your connection and try again.",
+    "why": "The glossary’s one wording for a failed connection (“Check your connection and try again.”), and “couldn’t” as the client’s other messages write it.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-unknown",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions",
+    "key": "client.home.tab.nutrition",
+    "before": "\nNutrition",
+    "after": "\nFood",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions",
+    "key": "client.home.tab.nutrition",
+    "before": " Nutrition",
+    "after": " Food",
+    "why": "The tab is called “Food” (DECISIONS, wording defaults; DESIGN 14).",
+    "kind": "change"
+  }
+]

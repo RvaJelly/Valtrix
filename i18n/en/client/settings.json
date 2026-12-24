@@ -19,8 +19,8 @@
     }
   },
   "trainers.title": {
-    "text": "Your trainers",
-    "note": "Heading on Settings over the list of the person’s trainers.",
+    "text": "My trainers",
+    "note": "Heading on Settings over the list of the person’s trainers. The Terms of Service send people to this heading by its English name (“in Settings under My trainers”).",
     "fit": "header"
   },
   "trainers.archivedLine": {
@@ -49,7 +49,7 @@
   },
   "trainers.none.title": {
     "text": "No trainer yet",
-    "note": "Row on Settings under “Your trainers” when the person has no trainer.",
+    "note": "Row on Settings under “My trainers” when the person has no trainer.",
     "fit": "row"
   },
   "trainers.none.message": {
@@ -59,12 +59,12 @@
   },
   "trainers.loadFailed": {
     "text": "Your trainers couldn’t be loaded. Check your connection.",
-    "note": "On Settings under “Your trainers” when the list of trainers couldn’t be loaded.",
+    "note": "On Settings under “My trainers” when the list of trainers couldn’t be loaded.",
     "fit": "body"
   },
   "trainers.code.title": {
     "text": "Join a trainer with a code",
-    "note": "Row at the end of “Your trainers” on Settings: opens a sheet to type the invite code a trainer sent.",
+    "note": "Row at the end of “My trainers” on Settings: opens a sheet to type the invite code a trainer sent.",
     "fit": "row"
   },
   "trainers.code.subtitle": {

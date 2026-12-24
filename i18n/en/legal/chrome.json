@@ -130,8 +130,8 @@
     "fit": "body"
   },
   "version": {
-    "text": "Version {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}",
-    "note": "Under a legal document’s introduction and at the top of the acceptance screen: which version of the documents this is. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "text": "Version {lettered, select, yes {{version, date, dayMonthYear} ({letter})} other {{version, date, dayMonthYear}}}",
+    "note": "Under a legal document’s introduction and at the top of the acceptance screen: which version of the documents this is. {version} is the day that version of the documents took effect (“13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “13 October 2026 (b)”.",
     "fit": "body",
     "args": {
       "lettered": {
@@ -184,8 +184,8 @@
     }
   },
   "gate.changedFrom": {
-    "text": "In effect from {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}.",
-    "note": "At the end of the card that says what changed in the Terms: when this version takes effect. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "text": "In effect from {lettered, select, yes {{version, date, dayMonthYear} ({letter})} other {{version, date, dayMonthYear}}}.",
+    "note": "At the end of the card that says what changed in the Terms: when this version takes effect. {version} is the day that version of the documents took effect (“13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “13 October 2026 (b)”.",
     "fit": "body",
     "args": {
       "lettered": {
@@ -291,8 +291,8 @@
     "fit": "button"
   },
   "notes.acceptedAtSignUp": {
-    "text": "You accepted the Terms, the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}. <link>Read them again</link>",
-    "note": "On the sign-up form, after the acceptance screen. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”. <link> opens the Terms of Service.",
+    "text": "You accepted the Terms, the version of {lettered, select, yes {{version, date, dayMonthYear} ({letter})} other {{version, date, dayMonthYear}}}. <link>Read them again</link>",
+    "note": "On the sign-up form, after the acceptance screen. {version} is the day that version of the documents took effect (“13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “13 October 2026 (b)”. <link> opens the Terms of Service.",
     "fit": "body",
     "args": {
       "lettered": {
@@ -305,8 +305,8 @@
     }
   },
   "notes.accepted": {
-    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}.",
-    "note": "In Settings › Help: which version of the documents the person accepted, and the day they accepted it ({day}). {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "text": "You accepted the version of {lettered, select, yes {{version, date, dayMonthYear} ({letter})} other {{version, date, dayMonthYear}}} on {day, date, dayMonthYear}.",
+    "note": "In Settings › Help: which version of the documents the person accepted, and the day they accepted it ({day}). {version} is the day that version of the documents took effect (“13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “13 October 2026 (b)”.",
     "fit": "body",
     "args": {
       "lettered": {
@@ -319,8 +319,8 @@
     }
   },
   "notes.acceptedEarly": {
-    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}. It’s saved on this phone and added to your account once that version takes effect.",
-    "note": "In Settings › Help when the version the person accepted takes effect later: it waits on the phone until then. {day} is the day they accepted it. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "text": "You accepted the version of {lettered, select, yes {{version, date, dayMonthYear} ({letter})} other {{version, date, dayMonthYear}}} on {day, date, dayMonthYear}. It’s saved on this phone and added to your account once that version takes effect.",
+    "note": "In Settings › Help when the version the person accepted takes effect later: it waits on the phone until then. {day} is the day they accepted it. {version} is the day that version of the documents took effect (“13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “13 October 2026 (b)”.",
     "fit": "body",
     "args": {
       "lettered": {
@@ -333,8 +333,8 @@
     }
   },
   "notes.acceptedWaiting": {
-    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}. It’s saved on this phone and added to your account the next time you’re online.",
-    "note": "In Settings › Help when what the person accepted has not reached the server yet: it waits on the phone for a connection. {day} is the day they accepted it. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "text": "You accepted the version of {lettered, select, yes {{version, date, dayMonthYear} ({letter})} other {{version, date, dayMonthYear}}} on {day, date, dayMonthYear}. It’s saved on this phone and added to your account the next time you’re online.",
+    "note": "In Settings › Help when what the person accepted has not reached the server yet: it waits on the phone for a connection. {day} is the day they accepted it. {version} is the day that version of the documents took effect (“13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “13 October 2026 (b)”.",
     "fit": "body",
     "args": {
       "lettered": {
@@ -355,8 +355,8 @@
     }
   },
   "update.intro": {
-    "text": "Our Terms were updated on {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}. This version of {app} can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.",
-    "note": "Under the heading of the update screen. {app} is the app’s name, Voltrix or Voltrix Coach. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "text": "Our Terms were updated on {lettered, select, yes {{version, date, dayMonthYear} ({letter})} other {{version, date, dayMonthYear}}}. This version of {app} can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.",
+    "note": "Under the heading of the update screen. {app} is the app’s name, Voltrix or Voltrix Coach. {version} is the day that version of the documents took effect (“13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “13 October 2026 (b)”.",
     "fit": "body",
     "args": {
       "lettered": {

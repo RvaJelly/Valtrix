@@ -190,8 +190,8 @@
     "fit": "header"
   },
   "warning.until": {
-    "text": "If this continues, your account will be suspended from {until, date, full}.",
-    "note": "In a warning from Voltrix, above the owner's own words: the day from which Voltrix may suspend the account. {until} is that day.",
+    "text": "If this continues, your account will be suspended from {until, date, dayMonthYear}.",
+    "note": "In a warning from Voltrix, above the owner's own words: the day from which Voltrix may suspend the account. {until} is that day (“25 November 2026”).",
     "fit": "body"
   },
   "listingHidden.title": {
@@ -265,8 +265,8 @@
     "fit": "body"
   },
   "freeAccess.ends.title": {
-    "text": "Your free access ends on {ends, date, full}",
-    "note": "Title of a message from Voltrix to a trainer whose free use of Voltrix Coach ends on a day it chose, at least 30 days ahead. {ends} is that day. Voltrix's reason may follow below, in English as the owner wrote it.",
+    "text": "Your free access ends on {ends, date, dayMonthYear}",
+    "note": "Title of a message from Voltrix to a trainer whose free use of Voltrix Coach ends on a day it chose, at least 30 days ahead. {ends} is that day (“20 December 2026”). Voltrix's reason may follow below, in English as the owner wrote it.",
     "fit": "header"
   },
   "freeAccess.ends.body": {

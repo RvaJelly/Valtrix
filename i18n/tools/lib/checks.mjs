@@ -20,6 +20,7 @@
 //   lock              (once English is locked) English changed without an i18n/en-changes.json entry (DESIGN 14)
 //   unused            (once English is locked) a key no code uses, in the namespaces of DESIGN 10.3
 //   groups, glossary  i18n/groups.json or a glossary is malformed
+//   english-changes   a docs/worldwide/english-changes file is not a list of entries in the shape of DESIGN 12.1
 // Warnings (DESIGN 13.3; a reviewer clears each one or records why it stands):
 //   length, long-word, script, same-as-english, glossary, name-touch, punctuation; on English: digits (an error
 //   once English is locked), unused (before the lock), dynamic (a `dynamic` file that does not exist), args (a
@@ -538,7 +539,67 @@ function keyFilter(ctx, group) {
   return keys;
 }
 
-// The default run: every catalogue (DESIGN 1.2 to 1.4, 1.8, 1.9), and once English is locked DESIGN 14.
+// ---------- The packages' english-changes files (DESIGN 12.1) ----------
+
+export const ENGLISH_CHANGES_DIR = 'docs/worldwide/english-changes';
+// `pixels` and `blank` entries change no text (e2e/lib/english.mjs), so their `before` and `after` may be left out.
+export const CHANGE_KINDS = ['change', 'pixels', 'assembled', 'blank'];
+const TEXTLESS_KINDS = ['pixels', 'blank'];
+
+const typeName = (v) => (v === undefined ? 'missing' : v === null ? 'null' : Array.isArray(v) ? 'a list' : typeof v === 'object' ? 'an object' : `a ${typeof v}`);
+
+// What is wrong with an entry's `before` and `after`: the check provenance.mjs and e2e/lib/english.mjs also make on
+// the files they read, since an entry whose text is not a string explains nothing and would pass unread.
+export function changeTextProblems(entry) {
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return [`${typeName(entry)}, not an entry { "app", "screen", "key", "before", "after", "why", "kind" }`];
+  const out = [];
+  for (const field of ['before', 'after']) {
+    const v = entry[field];
+    if (typeof v === 'string' || (v === undefined && TEXTLESS_KINDS.includes(entry.kind))) continue;
+    out.push(`"${field}" is ${typeName(v)}, not a string`);
+  }
+  return out;
+}
+
+// Everything wrong with one entry's shape.
+export function changeEntryProblems(entry) {
+  const out = changeTextProblems(entry);
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return out;
+  for (const field of ['app', 'screen', 'key', 'why', 'kind']) {
+    if (typeof entry[field] !== 'string') out.push(`"${field}" is ${typeName(entry[field])}, not a string`);
+  }
+  if (typeof entry.kind === 'string' && !CHANGE_KINDS.includes(entry.kind)) out.push(`"kind" is ${JSON.stringify(entry.kind)}, not one of ${CHANGE_KINDS.join(', ')}`);
+  if (entry.lines !== undefined && typeof entry.lines !== 'boolean') out.push(`"lines" is ${typeName(entry.lines)}, not true or false`);
+  return out;
+}
+
+// Every docs/worldwide/english-changes/*.json: a list of entries, each problem named by its file and the entry's
+// index in the list (from 0).
+export function checkEnglishChanges(root, P) {
+  const dir = join(root, ENGLISH_CHANGES_DIR);
+  if (!isDir(dir)) return;
+  for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+    const file = `${ENGLISH_CHANGES_DIR}/${name}`;
+    let list;
+    try {
+      list = JSON.parse(readFileSync(join(dir, name), 'utf8'));
+    } catch (e) {
+      P.error(file, null, `not valid JSON: ${e.message}`, { code: 'english-changes' });
+      continue;
+    }
+    if (!Array.isArray(list)) {
+      P.error(file, null, `${typeName(list)}, not a list of entries (DESIGN 12.1)`, { code: 'english-changes' });
+      continue;
+    }
+    list.forEach((entry, i) => {
+      const key = typeof entry?.key === 'string' && entry.key ? ` (${entry.key})` : '';
+      for (const m of changeEntryProblems(entry)) P.error(file, `[${i}]`, `${m}${key}`, { code: 'english-changes' });
+    });
+  }
+}
+
+// The default run: every catalogue (DESIGN 1.2 to 1.4, 1.8, 1.9), and once English is locked DESIGN 14. The
+// packages' english-changes files too.
 export function checkAll(ctx, { group = null, locked = !!ctx.lock } = {}) {
   const P = new Problems();
   const only = keyFilter(ctx, group);
@@ -558,6 +619,7 @@ export function checkAll(ctx, { group = null, locked = !!ctx.lock } = {}) {
     }
   }
   if (locked) checkLock(ctx, P);
+  if (ctx.root && !only) checkEnglishChanges(ctx.root, P);
   if (ctx.root && !only) {
     for (const key of unusedKeys(ctx)) {
       const e = ctx.catalog.en.get(key);

@@ -3,6 +3,8 @@
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
+import { watchReelSpinner } from './browser.mjs';
+
 // Regions never compared: a video or camera picture, and the state's own list.
 export const DEFAULT_MASKS = ['video', 'canvas'];
 
@@ -49,14 +51,17 @@ export async function screenshot(page, { masks = [] } = {}) {
 }
 
 // Visible text, dialogs, accessibility tree and screenshot of the page as it is now; the viewport is put back.
+// `spinner`: a reel's spinner was in view while they were taken (browser.mjs watchReelSpinner).
 export async function record(page, seen, { masks = [], settle } = {}) {
   const base = page.viewportSize();
   const height = await growToContent(page, { settle });
+  const spinnerSeen = await watchReelSpinner(page);
   const text = await page.evaluate(() => document.body.innerText.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim());
   const aria = await page.locator('body').ariaSnapshot().catch((e) => `(no accessibility tree: ${e.message.split('\n')[0]})`);
   const png = await screenshot(page, { masks });
+  const spinner = await spinnerSeen();
   if (height !== base.height) await page.setViewportSize(base);
-  return { text, aria, dialogs: seen.dialogs.map((d) => ({ ...d })), png, height };
+  return { text, aria, dialogs: seen.dialogs.map((d) => ({ ...d })), png, height, spinner };
 }
 
 // Compares two PNG screenshots at pixelmatch threshold 0.1: { same, pixels, total, diff (a PNG of the differences) }.

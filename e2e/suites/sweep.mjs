@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { launch, waitReady } from '../lib/browser.mjs';
+import { launch, settle, waitReady } from '../lib/browser.mjs';
 import { checkScreen, isKnown, loadStates, openState, pool, serveApp, shard } from '../lib/harness.mjs';
 import { comparePng, record } from '../lib/record.mjs';
 import { writeReport } from '../lib/report.mjs';
@@ -20,6 +20,9 @@ export const WIDTHS = [360, 390, 1280];
 // on two such screens. A screen past its time fails by name (check `timeout`), its context is closed, and the run
 // goes on.
 export const SCREEN_TIMEOUT_MS = 180000;
+
+// How many times a screen is recorded before a reel's spinner that was in view each time is taken as what it shows.
+export const RECORD_TRIES = 5;
 
 // The result of a screen that ran out of time (or, with `error`, threw: an act step that could not be done): no
 // recording, one failure naming the step it was on.
@@ -86,7 +89,19 @@ async function sweepWork(browser, origin, state, { locale, width }, watch) {
     watch.step('checking it');
     const failures = await checkScreen(s, state, { locale });
     watch.step('recording it');
-    const rec = await record(s.page, s.seen, { masks: state.masks ?? [], settle: () => waitReady(s.page, s.fake, { timeout: 5000, quiet: 200 }) });
+    // A reel's spinner that blinked while the recording was made (record.mjs `spinner`) is not what the screen shows:
+    // it is recorded again. One in view every time leaves the screen not ready, which the English diff opens once more.
+    let rec;
+    for (let i = 1; ; i += 1) {
+      rec = await record(s.page, s.seen, { masks: state.masks ?? [], settle: () => waitReady(s.page, s.fake, { timeout: 5000, quiet: 200 }) });
+      if (!rec.spinner) break;
+      if (i >= RECORD_TRIES) {
+        if (s.ready.ready) failures.push({ check: 'ready', element: 'page', detail: `a reel's spinner in view in ${i} recordings` });
+        s.ready = { ready: false, ms: s.ready.ms };
+        break;
+      }
+      await settle(s.page, s.fake, { timeout: 5000, quiet: 200 });
+    }
     watch.step('closing it');
     return {
       app: state.app,

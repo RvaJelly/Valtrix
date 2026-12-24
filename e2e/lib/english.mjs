@@ -12,6 +12,17 @@
 // a change entry cannot turn "" into a screen), and an act step the blank base could not do (english-error below) is
 // not held against it either. Once the base shows the screen, the entry explains nothing.
 //
+// An entry whose `before` or `after` is not a string (a `pixels` or `blank` entry may leave them out) stops the run,
+// naming the file and the entry's index; `node i18n/tools/check.mjs` checks the whole shape of every file.
+//
+// A screen blank on both builds and not listed `blank` fails as english-blank: two builds that crash at the start
+// would otherwise compare the same on every screen. When the first recordings of one build are all blank
+// (CRASHED_AFTER of them, screens listed `blank` left out), that build crashed, and the run stops and says so.
+//
+// A recording that was not ready (a loading placeholder, or a reel's spinner in view each time the screen was recorded,
+// suites/sweep.mjs RECORD_TRIES) is opened once more, as one that ran out of time is, with a line in the log; the
+// second recording counts.
+//
 // Every screen has a time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS): one that runs out on a build is opened once more
 // there (a loaded machine: K2's `legal-signup-read-again` on the base build), and one that runs out again fails as
 // english-timeout; one that throws there (an act step that could not be done) fails as english-error, and the run goes
@@ -23,7 +34,8 @@
 //   --base <commit>   exports the base commit (a git worktree in e2e/.cache/base; node_modules hard-linked from this
 //                     checkout when the app's package-lock.json is the same, `npm ci` otherwise), sweeps the same
 //                     screens (this checkout's states and fixtures) in en on both builds, and compares the visible
-//                     text, dialogs, accessibility tree and screenshots. Reads the english-changes file of --id (from
+//                     text, dialogs, accessibility tree and screenshots. A base worktree left by a run that was
+//                     killed is removed first, with a line in the log. Reads the english-changes file of --id (from
 //                     the branch name worldwide-<id> when left out; a detached checkout needs --id).
 //   --train [ids]     sweeps this checkout and compares text, dialogs and accessibility tree with snapshots/en, with
 //                     the english-changes files of those packages; with no ids, the packages whose english-changes
@@ -32,9 +44,10 @@
 //                     this train) is reported as new, and `--write` adds it.
 //   --write           writes snapshots/en/<app>/<screen>.json from this checkout (the conductor only).
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, linkSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
+import { changeTextProblems } from '../../i18n/tools/lib/checks.mjs';
 import { launch } from './browser.mjs';
 import { loadStates, pool, serveApp, shard } from './harness.mjs';
 import { CACHE, E2E, OUT, REPO, appDir } from './paths.mjs';
@@ -77,14 +90,18 @@ export function trainIds() {
   return { ids: [...ids].sort(), since };
 }
 
-export function readChanges(ids) {
+export function readChanges(ids, dir = CHANGES) {
   const out = [];
   for (const id of ids) {
-    const file = join(CHANGES, `${id}.json`);
+    const file = join(dir, `${id}.json`);
     if (!existsSync(file)) continue;
     const list = JSON.parse(readFileSync(file, 'utf8'));
     if (!Array.isArray(list)) throw new Error(`${file} is not a list`);
-    for (const c of list) out.push({ ...c, from: id });
+    list.forEach((c, i) => {
+      const wrong = changeTextProblems(c);
+      if (wrong.length) throw new Error(`${file}[${i}]: ${wrong.join('; ')} (DESIGN 12.1)`);
+      out.push({ ...c, from: id });
+    });
   }
   return out;
 }
@@ -94,7 +111,7 @@ export function readChanges(ids) {
 export function applied(before, changes) {
   let text = before;
   for (const c of changes) {
-    if (c.kind === 'pixels' || c.kind === 'blank' || typeof c.before !== 'string' || typeof c.after !== 'string' || !c.before) continue;
+    if (c.kind === 'pixels' || c.kind === 'blank' || !c.before) continue;
     text = c.lines === true ? replaceLines(text, c.before, c.after) : text.split(c.before).join(c.after);
   }
   return text;
@@ -151,6 +168,8 @@ export function compareEnglish(was, now, changes, { pixels = true } = {}) {
   const out = [];
   // A screen listed as blank on the base, and blank there: nothing to compare with.
   if (mine.some((c) => c.kind === 'blank') && isBlank(was)) return out;
+  // Blank on both and not listed: nothing was compared (two builds that crash alike).
+  if (isBlank(was) && isBlank(now)) return [{ check: 'english-blank', element: now.name, detail: 'no text and no dialog on either build, and no `blank` entry names it' }];
   const parts = [
     ['text', was.text, now.text],
     ['dialogs', dialogsText(was.dialogs ?? []), dialogsText(now.dialogs ?? [])],
@@ -174,6 +193,33 @@ export function isBlank(rec) {
   return !(rec.text ?? '').trim() && !(rec.dialogs ?? []).length;
 }
 
+// How many recordings of one build, from the first, must all be blank before the run takes it that the build crashed.
+export const CRASHED_AFTER = 5;
+
+// Watches a build's first recordings: call it with each; it answers true once the first `after` were all blank (a
+// screen that ran out of time or threw shows nothing either). One that shows something ends the watch.
+export function crashWatch(after = CRASHED_AFTER) {
+  let blank = 0;
+  let alive = false;
+  return (rec) => {
+    if (alive) return false;
+    if (!isBlank(rec)) alive = true;
+    else blank += 1;
+    return !alive && blank >= after;
+  };
+}
+
+// Opens a recording with `record`, and once more when it ran out of time or was not ready; the second one counts. One
+// that threw (an act step that could not be done) is not opened again.
+export async function openTwice(record, { again = () => {} } = {}) {
+  const first = await record();
+  if (first.error || (!first.timedOut && first.ready?.ready !== false)) return first;
+  const why = first.timedOut ? 'ran out of time' : `not ready after ${first.ready.ms} ms`;
+  const second = await record();
+  again(`${why}, opened once more: ${second.timedOut ? 'ran out of time again' : second.error ? 'it threw' : second.ready?.ready === false ? 'still not ready' : 'ready'}`);
+  return second;
+}
+
 // The failure of a screen that ran out of time on either build (sweep.mjs `timedOut`), or threw there (`error`, an
 // act step that could not be done), or none.
 export function timeoutFailures(name, recordings) {
@@ -194,14 +240,112 @@ export function diffEvidence(was, now) {
   return { base: was.png, diff: cmp?.diff ?? null };
 }
 
-// The base commit checked out in e2e/.cache/base/<sha>. `modules(app)` gives an app its node_modules, needed only
-// when its build is not cached already (the same inputs as this checkout's make the same build).
-function baseCheckout(sha, log) {
-  const dir = join(CACHE, 'base', sha.slice(0, 12));
-  if (!existsSync(join(dir, '.git'))) {
-    rmSync(dir, { recursive: true, force: true });
-    git(['worktree', 'add', '--detach', dir, sha]);
+// The run that holds the base folder `dir`: the process id in `<dir>.pid` while that process is going, or null.
+function heldBy(dir) {
+  try {
+    const pid = Number(readFileSync(`${dir}.pid`, 'utf8'));
+    if (!Number.isInteger(pid) || pid <= 0 || pid === process.pid) return null;
+    process.kill(pid, 0);
+    return pid;
+  } catch (e) {
+    return e.code === 'EPERM' ? Number(readFileSync(`${dir}.pid`, 'utf8')) : null;
   }
+}
+
+// Removes the `<dir>.pid` of a dead run. Between reading it and removing it, another run may have replaced it with its
+// own, so only the one that makes `<dir>.pid.<dead id>.gone` first may remove that id's file, and it reads the file
+// again before it does. `mine` is a file to link the name to.
+function removeDead(dir, mine) {
+  const id = () => {
+    try {
+      return readFileSync(`${dir}.pid`, 'utf8').trim();
+    } catch {
+      return null;
+    }
+  };
+  const dead = id();
+  if (dead === null) return;
+  const turn = `${dir}.pid.${Number(dead)}.gone`;
+  try {
+    linkSync(mine, turn);
+  } catch (e) {
+    if (e.code === 'EEXIST') return;
+    throw e;
+  }
+  try {
+    if (id() === dead && heldBy(dir) === null) rmSync(`${dir}.pid`, { force: true });
+  } finally {
+    rmSync(turn, { force: true });
+  }
+}
+
+// Writes `<dir>.pid` with this process's id in one step, so two runs that start together cannot both take `dir`, a dead
+// run's file there or not. False when a run still going has it; a dead run's is replaced.
+export function claim(dir) {
+  const mine = `${dir}.${process.pid}.tmp`;
+  writeFileSync(mine, `${process.pid}\n`);
+  try {
+    for (let i = 0; i < 10; i += 1) {
+      try {
+        linkSync(mine, `${dir}.pid`);
+        return true;
+      } catch (e) {
+        if (e.code !== 'EEXIST') throw e;
+        if (heldBy(dir) !== null) return false;
+        removeDead(dir, mine);
+      }
+    }
+    return false;
+  } finally {
+    rmSync(mine, { force: true });
+  }
+}
+
+// The worktree folders git has registered for `repo`, whether or not the folders are still there.
+const registered = (repo) =>
+  git(['worktree', 'list', '--porcelain'], { cwd: repo })
+    .split('\n')
+    .filter((l) => l.startsWith('worktree '))
+    .map((l) => l.slice('worktree '.length));
+
+// Takes the worktree at `dir` away: its registration, its folder and its process id.
+function dropWorktree(dir, repo) {
+  spawnSync('git', ['worktree', 'remove', '--force', dir], { cwd: repo });
+  rmSync(dir, { recursive: true, force: true });
+  spawnSync('git', ['worktree', 'prune'], { cwd: repo });
+  rmSync(`${dir}.pid`, { force: true });
+}
+
+// A fresh worktree of `sha` in `root`. A run that is killed leaves its worktree behind, folder and registration, and
+// `git worktree add` then refuses the path: everything in `root` that no run still going holds is removed first, each
+// with a line in the log. A path that a run still going holds (the other app's, beside this one) is left alone, and
+// this run takes a path of its own beside it.
+export function freshWorktree(sha, { repo = REPO, root = join(CACHE, 'base'), log = () => {} } = {}) {
+  mkdirSync(root, { recursive: true });
+  const top = realpathSync(root);
+  const left = new Set([
+    ...readdirSync(top, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => join(top, e.name)),
+    ...registered(repo).filter((d) => dirname(d) === top),
+  ]);
+  for (const old of left) {
+    if (!claim(old)) continue;
+    log(`english: removed the stale base worktree ${old} (left by a run that was stopped)`);
+    dropWorktree(old, repo);
+  }
+  let dir = join(top, sha.slice(0, 12));
+  if (!claim(dir)) {
+    log(`english: another run (process ${heldBy(dir)}) uses the base worktree ${dir}; this one makes its own`);
+    dir = `${dir}-${process.pid}`;
+    claim(dir);
+  }
+  git(['worktree', 'add', '--detach', dir, sha], { cwd: repo });
+  return { dir, remove: () => dropWorktree(dir, repo) };
+}
+
+// The base commit checked out in e2e/.cache/base/<sha> (freshWorktree). `modules(app)` gives an app its node_modules,
+// needed only when its build is not cached already (the same inputs as this checkout's make the same build).
+function baseCheckout(sha, log) {
+  const { dir, remove } = freshWorktree(sha, { log });
   const modules = (app) => {
     if (existsSync(join(CACHE, 'export', app, inputHash(app, dir), '.done'))) return;
     const mine = appDir(app);
@@ -222,27 +366,21 @@ function baseCheckout(sha, log) {
       if (r.status !== 0) throw new Error(`npm ci failed in ${theirs}`);
     }
   };
-  return {
-    dir,
-    modules,
-    remove() {
-      spawnSync('git', ['worktree', 'remove', '--force', dir], { cwd: REPO });
-      rmSync(dir, { recursive: true, force: true });
-      spawnSync('git', ['worktree', 'prune'], { cwd: REPO });
-    },
-  };
+  return { dir, modules, remove };
 }
 
 function snapshotFile(app, screen) {
   return join(SNAPSHOTS, app, `${screen}.json`);
 }
 
-export async function english(h) {
+// `parts`: stand-ins for what the harness's own tests cannot make (an app's build, the base checkout, the states).
+export async function english(h, parts = {}) {
+  const { serve, checkout, statesOf } = { serve: serveApp, checkout: baseCheckout, statesOf: loadStates, ...parts };
   const widths = h.widths ?? WIDTHS;
   const modes = [h.base ? 'base' : null, h.train ? 'train' : null, h.write ? 'write' : null].filter(Boolean);
   if (modes.length !== 1) throw new Error('english takes one of --base <commit>, --train [ids] or --write');
   const mode = modes[0];
-  const out = join(OUT, `english-${mode}`);
+  const out = join(parts.out ?? OUT, `english-${mode}`);
   let train = h.train ?? [];
   if (mode === 'train' && !train.length) {
     const found = trainIds();
@@ -256,11 +394,13 @@ export async function english(h) {
   if (mode === 'base') {
     const sha = git(['rev-parse', '--verify', `${h.base}^{commit}`]);
     h.log(`english: base ${sha}, changes from ${changes.length ? [...new Set(changes.map((c) => c.from))].join(', ') : 'no english-changes file'}`);
-    base = baseCheckout(sha, h.log);
+    base = checkout(sha, h.log);
   }
   const failures = [];
   const results = [];
   const flaky = [];
+  // Why the run stopped early, once a build has shown nothing on its first screens.
+  let crashed = null;
   const apps = h.apps.filter((app) => {
     if (mode !== 'train' || existsSync(join(SNAPSHOTS, app))) return true;
     h.log(`${app}: no snapshots yet: run english --write (nothing to compare with)`);
@@ -269,35 +409,45 @@ export async function english(h) {
   const browser = apps.length ? await launch() : null;
   try {
     for (const app of apps) {
-      const states = await loadStates(app, { screens: h.screens });
+      if (crashed) break;
+      const states = await statesOf(app, { screens: h.screens });
       const jobs = shard(states.flatMap((state) => widths.map((width) => ({ state, width }))), h.shard);
       if (!jobs.length) continue;
-      const head = await serveApp(app, { log: h.verbose ? h.log : null });
+      const head = await serve(app, { log: h.verbose ? h.log : null });
       if (base) base.modules(app);
-      const was = base ? await serveApp(app, { repo: base.dir, log: h.verbose ? h.log : null }) : null;
+      const was = base ? await serve(app, { repo: base.dir, log: h.verbose ? h.log : null }) : null;
       h.log(`${app}: ${jobs.length} screens; this checkout ${head.hash}${was ? `, base ${was.hash}${was.hash === head.hash ? ' (the same inputs)' : ''}` : ''}`);
       const written = new Map();
       const fresh = [];
       try {
-        // A screen of one build, opened once more when it runs out of time.
-        const open = async (origin, state, width) => {
-          const r = await sweepOne(browser, origin, state, { locale: 'en', width });
-          return r.timedOut ? sweepOne(browser, origin, state, { locale: 'en', width }) : r;
-        };
+        // A screen of one build, opened once more when it runs out of time or is not ready.
+        const open = (side, state, width) =>
+          openTwice(() => sweepOne(browser, side.origin, state, { locale: 'en', width }), {
+            again: (what) => h.log(`  again ${app} ${state.name} ${width}, ${side === was ? 'the base' : 'this checkout'}: ${what}`),
+          });
+        const watches = { 'this checkout': crashWatch(), 'the base': crashWatch() };
         await pool(jobs, h.workers ?? 2, async ({ state, width }) => {
-          const now = await open(head.origin, state, width);
+          if (crashed) return;
+          const now = await open(head, state, width);
           let bad = [];
           let isNew = false;
           let evidence = null;
           if (mode === 'base') {
-            const before = await open(was.origin, state, width);
+            const listedBlank = changes.some((c) => c.app === app && c.screen === state.name && c.kind === 'blank');
+            const before = await open(was, state, width);
             // A screen listed blank on the base, and blank there: the base's act step failing is what blank means.
-            const blankBase = isBlank(before) && changes.some((c) => c.app === app && c.screen === state.name && c.kind === 'blank');
+            const blankBase = isBlank(before) && listedBlank;
+            for (const [which, rec] of [['this checkout', now], ['the base', before]]) {
+              if (which === 'the base' && listedBlank) continue;
+              if (!watches[which](rec) || crashed) continue;
+              const said = rec.failures.find((f) => /pageerror/.test(f.detail)) ?? rec.failures[0];
+              crashed = { which, build: (which === 'the base' ? was : head).hash, detail: said?.detail };
+            }
             bad = timeoutFailures(state.name, blankBase ? [['this checkout', now]] : [['this checkout', now], ['the base', before]]);
             if (!bad.length) bad = compareEnglish(before, now, changes);
             if (bad.length && bad.every((f) => f.check === 'english-pixels')) {
-              const nowAgain = await open(head.origin, state, width);
-              const beforeAgain = await open(was.origin, state, width);
+              const nowAgain = await open(head, state, width);
+              const beforeAgain = await open(was, state, width);
               if (matchesOnce([before, beforeAgain], [now, nowAgain], changes)) {
                 h.log(`  flaky ${app} ${state.name} ${width}: ${bad[0].detail} once; a second recording matched`);
                 flaky.push({ app, screen: state.name, width, detail: bad[0].detail });
@@ -332,6 +482,11 @@ export async function english(h) {
       } finally {
         await head.close();
         if (was) await was.close();
+      }
+      if (crashed) {
+        const detail = `the first ${CRASHED_AFTER} screens of ${app} show nothing on ${crashed.which} (build ${crashed.build}), so that build crashes at the start and nothing was compared${crashed.detail ? `; its last screen: ${crashed.detail}` : ''}. Open the build (node e2e/lib/peek.mjs --app ${app} --dist e2e/.cache/export/${app}/${crashed.build}), and check that its node_modules were linked or installed, not copied (a second React)`;
+        h.log(`english: stopped: ${detail}`);
+        failures.push({ app, check: 'english-crashed', element: crashed.which, detail });
       }
       if (fresh.length) h.log(`  new (no snapshot yet; english --write adds it): ${app} ${fresh.sort().join(', ')}`);
       if (mode === 'write') {

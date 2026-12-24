@@ -23,6 +23,9 @@
 // next option. --changes defaults to the files under docs/worldwide/english-changes/ that differ from the base.
 // Exit 0: every added text found or listed. Exit 1: a text neither found nor listed. Exit 2: wrong arguments.
 //
+// An english-changes entry whose `before` or `after` is not a string stops the run (exit 2), naming the file and the
+// entry's index, instead of explaining nothing.
+//
 // Uses no packages besides the apps' TypeScript: Node's own modules only.
 
 import fs from 'node:fs';
@@ -30,6 +33,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+
+import { changeTextProblems } from './lib/checks.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -509,7 +514,11 @@ function readChanges(root, files, head) {
       throw new Error(`${f}: not JSON (${e.message})`);
     }
     if (!Array.isArray(json)) throw new Error(`${f}: an english-changes file is a list of entries (DESIGN 12.1)`);
-    for (const e of json) if (e && typeof e === 'object') entries.push({ ...e, file: f });
+    json.forEach((e, i) => {
+      const wrong = changeTextProblems(e);
+      if (wrong.length) throw new Error(`${f}[${i}]: ${wrong.join('; ')} (DESIGN 12.1)`);
+      entries.push({ ...e, file: f });
+    });
   }
   return entries;
 }
@@ -541,7 +550,7 @@ export function check({ root = REPO_ROOT, base, head = null, files = [], changes
   const listedKeys = new Set(entries.map((e) => e.key).filter((k) => typeof k === 'string'));
   const listedTexts = new Set();
   for (const e of entries) {
-    if (typeof e.after !== 'string') continue;
+    if (e.after === undefined) continue; // a `pixels` or `blank` entry without its texts
     listedTexts.add(normalize(e.after));
     try {
       for (const part of partsOf(e.after, resolve)) for (const r of part) listedTexts.add(r);

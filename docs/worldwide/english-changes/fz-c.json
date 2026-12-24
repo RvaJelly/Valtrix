@@ -1,6 +1,321 @@
 [
   {
     "app": "client",
+    "screen": "",
+    "key": "client.trainers.ask.shares",
+    "before": "{person, select, unknown {If this trainer accepts, they can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.} other {If {name} accepts, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.}}",
+    "after": "{person, select, unknown {If this trainer accepts, they can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in {@shared.notify.label.settings}.} other {If {name} accepts, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in {@shared.notify.label.settings}.}}",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.invite.shares",
+    "before": "{person, select, unknown {If you accept, this trainer can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.} other {If you accept, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.}}",
+    "after": "{person, select, unknown {If you accept, this trainer can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in {@shared.notify.label.settings}.} other {If you accept, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in {@shared.notify.label.settings}.}}",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.social.chats.empty.invites",
+    "before": "{count, plural, =1 {{who, select, named {{name} has invited you to train with them. Accept on Home to message and call them here.} other {A trainer has invited you to train with them. Accept on Home to message and call them here.}}} one {Trainers have invited you to train with them. Accept on Home to message and call them here.} other {Trainers have invited you to train with them. Accept on Home to message and call them here.}}",
+    "after": "{count, plural, =1 {{who, select, named {{name} has invited you to train with them. Accept on {@client.home.tab.home} to message and call them here.} other {A trainer has invited you to train with them. Accept on {@client.home.tab.home} to message and call them here.}}} one {Trainers have invited you to train with them. Accept on {@client.home.tab.home} to message and call them here.} other {Trainers have invited you to train with them. Accept on {@client.home.tab.home} to message and call them here.}}",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.progress.habits.weekSleep",
+    "before": "Sleep, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {hours, plural, =0 {{minutes, plural, one {# minute} other {# minutes}}} one {# hour{minutes, plural, =0 {} one { # minute} other { # minutes}}} other {# hours{minutes, plural, =0 {} one { # minute} other { # minutes}}}}",
+    "after": "Sleep, last {days, plural, one {# day} other {# days}}: on target {met, number} of {days, plural, one {# day} other {# days}}, average {hours, plural, =0 {{minutes, plural, one {# minute} other {# minutes}}} one {# hour{minutes, plural, =0 {} one { # minute} other { # minutes}}} other {# hours{minutes, plural, =0 {} one { # minute} other { # minutes}}}}",
+    "why": "The number of days is an argument (DESIGN 4.4), the {days} the message already had. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.progress.habits.weekWater",
+    "before": "Water, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}",
+    "after": "Water, last {days, plural, one {# day} other {# days}}: on target {met, number} of {days, plural, one {# day} other {# days}}, average {unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}",
+    "why": "The number of days is an argument (DESIGN 4.4), the {days} the message already had. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.program.spoken",
+    "before": "{from, select, named {Program from {name}} unknown {Program from your trainer} other {Program}}: {named, select, yes {{program}} other {{@client.workouts.program.unnamed}}}. {last, select, yes {Last week} other {Week {week, number} of {weeks, number}}}, ends {ends, date, long}.",
+    "after": "{from, select, named {Program from {name}} unknown {Program from your trainer} other {Program}}: {named, select, yes {{program}} other {{@client.workouts.program.unnamed}}}. {last, select, yes {Final week} other {Week {week, number} of {weeks, number}}}, ends {ends, date, long}.",
+    "why": "“Final week” (DECISIONS): “last week” can also mean the week before this one.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.health.card.labelFailed",
+    "before": "{age, select, now {Steps, {steps, number} of {target, number}. Could not read your steps, last update just now} other {Steps, {steps, number} of {target, number}. Could not read your steps, last update {when, relative}}}",
+    "after": "{age, select, now {Steps, {steps, number} of {target, number}. Couldn’t read your steps, last update just now} other {Steps, {steps, number} of {target, number}. Couldn’t read your steps, last update {when, relative}}}",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.hasTrainer",
+    "before": "{person, select, unknown {You train with your trainer. To find someone new, leave your trainer in Settings first.} other {You train with {name}. To find someone new, leave {name} in Settings first.}}",
+    "after": "{person, select, unknown {You train with your trainer. To find someone new, leave your trainer in {@shared.notify.label.settings} first.} other {You train with {name}. To find someone new, leave {name} in {@shared.notify.label.settings} first.}}",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.hasTrainer",
+    "before": "{person, select, unknown {You train with your trainer. To ask someone new, leave your trainer in Settings first.} other {You train with {name}. To ask someone new, leave {name} in Settings first.}}",
+    "after": "{person, select, unknown {You train with your trainer. To ask someone new, leave your trainer in {@shared.notify.label.settings} first.} other {You train with {name}. To ask someone new, leave {name} in {@shared.notify.label.settings} first.}}",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.progress.habits.weekNone",
+    "before": "{habit, select, water {Water} steps {Steps} other {Sleep}}, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, nothing logged",
+    "after": "{habit, select, water {Water} steps {Steps} other {Sleep}}, last {days, plural, one {# day} other {# days}}: on target {met, number} of {days, plural, one {# day} other {# days}}, nothing logged",
+    "why": "The number of days is an argument (DESIGN 4.4), the {days} the message already had. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.progress.habits.weekSteps",
+    "before": "Steps, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {steps, plural, one {# step} other {# steps}}",
+    "after": "Steps, last {days, plural, one {# day} other {# days}}: on target {met, number} of {days, plural, one {# day} other {# days}}, average {steps, plural, one {# step} other {# steps}}",
+    "why": "The number of days is an argument (DESIGN 4.4), the {days} the message already had. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.social.post.storyIntro",
+    "before": "Your story shows on everyone’s Home for {hours, plural, one {# hour} other {# hours}}, then disappears.",
+    "after": "Your story shows on everyone’s {@client.home.tab.home} for {hours, plural, one {# hour} other {# hours}}, then disappears.",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.sortSpoken",
+    "before": "{sort, select, nearest {Sort: Nearest to me} experience {Sort: Most experience} other {Sort: A to Z}}",
+    "after": "{sort, select, nearest {Sort: {@client.trainers.list.sort.nearest}} experience {Sort: {@client.trainers.list.sort.experience}} other {Sort: {@client.trainers.list.sort.az}}}",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.health.page.problem.permission",
+    "before": "The last try could not read your steps: Voltrix is no longer allowed to read them in Health Connect.",
+    "after": "The last try couldn’t read your steps: Voltrix is no longer allowed to read them in Health Connect.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.isMe",
+    "before": "This is how clients see you. Change it in Voltrix Coach under Settings › Profile.",
+    "after": "This is how clients see you. Change it in Voltrix Coach under {@shared.notify.label.settings} › {@coach.frame.title.profile}.",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.health.page.problem.read",
+    "before": "The last try could not read your steps: Health Connect did not answer.",
+    "after": "The last try couldn’t read your steps: Health Connect did not answer.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.health.card.labelFailedNever",
+    "before": "Steps, {steps, number} of {target, number}. Could not read your steps",
+    "after": "Steps, {steps, number} of {target, number}. Couldn’t read your steps",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.video.saveFailed",
+    "before": "The video could not be saved. Check your connection and try again.",
+    "after": "The video couldn’t be saved. Check your connection and try again.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.food.custom.savedNote",
+    "before": "It’s saved to your foods, so you can find it in Search next time.",
+    "after": "It’s saved to your foods, so you can find it in {@client.food.add.search} next time.",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.home.profileFailed",
+    "before": "Your account details could not be loaded. Check your connection.",
+    "after": "Your account details couldn’t be loaded. Check your connection.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.settings.profileRetry.message",
+    "before": "Your account details could not be loaded. Check your connection.",
+    "after": "Your account details couldn’t be loaded. Check your connection.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.health.page.problem.save",
+    "before": "The last try could not save your steps. Check your connection.",
+    "after": "The last try couldn’t save your steps. Check your connection.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.failed",
+    "before": "Your trainers could not be loaded. Check your connection.",
+    "after": "Your trainers couldn’t be loaded. Check your connection.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.social.post.uploading",
+    "before": "Uploading your video. Keep Voltrix open until it's done.",
+    "after": "Uploading your video. Keep Voltrix open until it’s done.",
+    "why": "Curly apostrophe (DECISIONS, wording defaults).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.invite.declineFailed",
+    "before": "Could not decline. Check your connection and try again.",
+    "after": "Couldn’t decline. Check your connection and try again.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.leaveFailed",
+    "before": "Could not leave. Check your connection and try again.",
+    "after": "Couldn’t leave. Check your connection and try again.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.progress.photos.unreadable",
+    "before": "Could not read that photo. Try another one.",
+    "after": "Couldn’t read that photo. Try another one.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.social.media.photoUnreadable",
+    "before": "Could not read the photo. Try another one.",
+    "after": "Couldn’t read the photo. Try another one.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.home.sessionsFailed",
+    "before": "Your sessions could not be loaded.",
+    "after": "Your sessions couldn’t be loaded.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.workout.loadFailed",
+    "before": "Could not load this workout.",
+    "after": "Couldn’t load this workout.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.progress.photos.profileUnreadable",
+    "before": "Could not read the photo.",
+    "after": "Couldn’t read the photo.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.health.card.failedNever",
+    "before": "Could not read your steps",
+    "after": "Couldn’t read your steps",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.failed",
+    "before": "Could not load trainers.",
+    "after": "Couldn’t load trainers.",
+    "why": "“Couldn’t” for “could not”: one style through the client’s messages (FZ-g’s report 2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.home.frame.title.units",
+    "before": "Workouts and units",
+    "after": "{@format.app.page.title}",
+    "why": "The title says what the row that opens the page says (the glossary).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.health.page.privacy",
+    "before": "Privacy Policy",
+    "after": "{@legal.chrome.doc.privacy}",
+    "why": "The label the sentence quotes is now a reference ({@key}), so every language quotes it as the app shows it. The English on screen does not change.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
     "screen": "announcements-home-arabic",
     "key": "client.home.tab.nutrition",
     "before": "\nNutrition",

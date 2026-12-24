@@ -1605,29 +1605,29 @@
   "log.failed": {
     "text": "Couldn’t load {first}’s workouts. Check your connection and try again.",
     "args": { "first": "name" },
-    "note": "In place of a client's workout log when it couldn't be loaded, beside Try again. {first} is the client's first name.",
+    "note": "In place of a client's workout history when it couldn't be loaded, beside Try again. {first} is the client's first name.",
     "fit": "body"
   },
   "log.moreFailed": {
     "text": "Couldn’t load more workouts. Check your connection and try again.",
-    "note": "Under “Show more” in a client's workout log when the older workouts couldn't be loaded.",
+    "note": "Under “Show more” in a client's workout history when the older workouts couldn't be loaded.",
     "fit": "body"
   },
   "log.empty": {
     "text": "No workouts logged yet. When {first} finishes a workout in Voltrix, it shows here.",
     "args": { "first": "name" },
-    "note": "In place of a client's workout log before the client has finished a workout. {first} is the client's first name.",
+    "note": "In place of a client's workout history before the client has finished a workout. {first} is the client's first name.",
     "fit": "body"
   },
   "log.showMore": {
     "text": "Show more",
-    "note": "A button under a client's workout log: show older workouts.",
+    "note": "A button under a client's workout history: show older workouts.",
     "fit": "button"
   },
   "log.showMoreLabel": {
     "text": "Show more of {first}’s workouts",
     "args": { "first": "name" },
-    "note": "What screen readers say for “Show more” under a client's workout log. {first} is the client's first name.",
+    "note": "What screen readers say for “Show more” under a client's workout history. {first} is the client's first name.",
     "fit": "row"
   },
   "log.newBests": {
@@ -1681,19 +1681,19 @@
   "log.note": {
     "text": "“{note}”",
     "args": { "note": "text" },
-    "note": "A client's own note on a workout they logged, in quotation marks under its sets in the workout log. {note} is the note as the client typed it, in their own language. Use your language's quotation marks.",
+    "note": "A client's own note on a workout they logged, in quotation marks under its sets in the workout history. {note} is the note as the client typed it, in their own language. Use your language's quotation marks.",
     "fit": "body"
   },
   "log.summary": {
     "text": "{day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}",
     "args": { "duration": "text" },
-    "note": "Under the name of a workout in a client's workout log: the day it was done, how long it took ({duration}, like “48 min”) and how many sets the client logged.",
+    "note": "Under the name of a workout in a client's workout history: the day it was done, how long it took ({duration}, like “48 min”) and how many sets the client logged.",
     "fit": "row"
   },
   "log.cardSpoken": {
     "text": "{name}, {day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}{bests, plural, =0 {} one {, # new best} other {, # new bests}}. {open, select, yes {Hide the sets} other {Show the sets}}",
     "args": { "name": "text", "duration": "text", "open": {"code": ["yes", "no"]} },
-    "note": "What screen readers say for a workout in a client's workout log, which opens to show its sets: the workout's name ({name}), the day, how long it took ({duration}), how many sets, how many new personal bests ({bests}; nothing when none), and what pressing does: hide the sets when they show ({open} is yes), else show them.",
+    "note": "What screen readers say for a workout in a client's workout history, which opens to show its sets: the workout's name ({name}), the day, how long it took ({duration}), how many sets, how many new personal bests ({bests}; nothing when none), and what pressing does: hide the sets when they show ({open} is yes), else show them.",
     "fit": "long"
   },
   "log.yourPlan": {

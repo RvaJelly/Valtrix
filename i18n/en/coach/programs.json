@@ -570,12 +570,12 @@
   },
   "program.later.title": {
     "text": "After the program ends",
-    "note": "Heading over the workouts of a program that start after its last week, on the program’s page.",
+    "note": "Heading over the workouts of a program that start after its final week, on the program’s page.",
     "fit": "row"
   },
   "program.later.message": {
     "text": "These start after week {weeks, number}, so clients don’t get them. Add weeks or change their weeks.",
-    "note": "Under the workouts that start after a program ends: {weeks} is the program’s last week.",
+    "note": "Under the workouts that start after a program ends: {weeks} is the program’s final week.",
     "fit": "body"
   },
   "program.give": {
@@ -770,7 +770,7 @@
   },
   "program.slot.to.spokenEnd": {
     "text": "{@coach.programs.program.slot.to.label}: The end of the program, week {weeks, number}",
-    "note": "What screen readers say beside “To week” when the workout runs to the end of the program: {weeks} is the program’s last week.",
+    "note": "What screen readers say beside “To week” when the workout runs to the end of the program: {weeks} is the program’s final week.",
     "fit": "row"
   },
   "program.slot.to.spoken": {
@@ -780,7 +780,7 @@
   },
   "program.slot.afterEnd": {
     "text": "Week {from, number} is after the program ends (week {weeks, number}).",
-    "note": "Under the From week and To week buttons when the first week picked is after the program’s last week ({weeks}): clients won’t get it.",
+    "note": "Under the From week and To week buttons when the first week picked is after the program’s final week ({weeks}): clients won’t get it.",
     "fit": "body"
   },
   "program.slot.weeksOf": {

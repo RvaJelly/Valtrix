@@ -778,7 +778,7 @@
   },
   "chats.empty.clients": {
     "text": "Go to clients",
-    "note": "Button under “No chats yet” on the Chat tab: opens the Clients tab.",
+    "note": "Button under “No chats yet” on the Chats tab: opens the Clients tab.",
     "fit": "button"
   },
   "join.notOnApp": {

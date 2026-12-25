@@ -8,14 +8,13 @@ text of a page and by looking at screenshots.
 - **Widths.** 360 unless a line says otherwise. A fault named at 360 is gone at 1280 unless it says so.
 - **Locale.** `en-XA` faults come from length: they will meet German, French and others. `ar-XB` ones will meet Arabic,
   Hebrew, Persian and Urdu.
-- **Screens.** These are names of harness states. The command under this list opens one again. Its screenshot is then
+- **Screens.** These are names of harness states. The command below opens one again. Its screenshot is then
   `e2e/out/sweep/<app>/<locale>/<width>/<state>.png`. The sweep passes: look at the picture.
+- **To open one.** `node e2e/run.mjs sweep --app coach --screens home-needs-you --locale en-XA --width 360`
 - **"Found in".** At 360 in `en-XA` a list covers all 793 coach and 653 client states, but leaves out states that show
   the fault only behind an open sheet or a playing video, unless it says so. `ar-XB` lists are complete for a
   hand-picked third of the pages (179 coach and 159 client states) that covers every route.
 - **Lines** are those of 617f8d6. Files named without an app are the same in both.
-
-``` node e2e/run.mjs sweep --app coach --screens home-needs-you --locale en-XA --width 360 ```
 
 | Package | Defects |
 |---|---|

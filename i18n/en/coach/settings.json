@@ -287,18 +287,18 @@
     "fit": "row"
   },
   "visibility.ghost.on": {
-    "text": "Ghost mode on. You’re out of the Trainers list.",
-    "note": "Shown briefly when the trainer turns Ghost mode on, and the spoken name of the note on Home while it is on (which opens Settings).",
+    "text": "{@coach.settings.visibility.ghost.title} on. You’re out of the Trainers list.",
+    "note": "Shown briefly when the trainer turns Ghost mode on, and the spoken name of the note on Home while it is on (which opens Settings). Ghost mode is the switch’s name, quoted by reference.",
     "fit": "body"
   },
   "visibility.ghost.off": {
-    "text": "Ghost mode off.",
-    "note": "Shown briefly when the trainer turns Ghost mode off.",
+    "text": "{@coach.settings.visibility.ghost.title} off.",
+    "note": "Shown briefly when the trainer turns Ghost mode off. Ghost mode is the switch’s name, quoted by reference.",
     "fit": "body"
   },
   "visibility.ghost.note": {
-    "text": "<b>Ghost mode on.</b> You’re out of the Trainers list.",
-    "note": "A small note on Home while Ghost mode is on; tapping it opens Settings, where it turns off. The words in <b> are drawn heavier: keep the tags around the same words.",
+    "text": "<b>{@coach.settings.visibility.ghost.title} on.</b> You’re out of the Trainers list.",
+    "note": "A small note on Home while Ghost mode is on; tapping it opens Settings, where it turns off. Ghost mode is the switch’s name, quoted by reference. The words in <b> are drawn heavier: keep the tags around the same words.",
     "fit": "body"
   },
   "visibility.ghost.noteHint": {
@@ -509,8 +509,8 @@
     "fit": "button"
   },
   "blocked.unblockSpoken": {
-    "text": "{who, select, named {Unblock {name}} other {Unblock Voltrix member}}",
-    "note": "Spoken name of the Unblock button beside a blocked person on Settings › Privacy. {name} is their name; “Voltrix member” when they gave none.",
+    "text": "{who, select, named {Unblock {name}} other {Unblock {@coach.settings.blocked.member}}}",
+    "note": "Spoken name of the Unblock button beside a blocked person on Settings › Privacy. {name} is their name; “Voltrix member” (quoted by reference) when they gave none.",
     "fit": "button",
     "args": {
       "who": {
@@ -523,8 +523,8 @@
     }
   },
   "blocked.unblocked": {
-    "text": "{who, select, named {{name} unblocked} other {Voltrix member unblocked}}",
-    "note": "Shown briefly when the trainer unblocks someone on Settings › Privacy. {name} is their name; “Voltrix member” when they gave none.",
+    "text": "{who, select, named {{name} unblocked} other {{@coach.settings.blocked.member} unblocked}}",
+    "note": "Shown briefly when the trainer unblocks someone on Settings › Privacy. {name} is their name; “Voltrix member” (quoted by reference) when they gave none.",
     "fit": "body",
     "args": {
       "who": {

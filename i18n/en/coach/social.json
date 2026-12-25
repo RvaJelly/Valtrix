@@ -245,8 +245,8 @@
     "fit": "body"
   },
   "stories.spoken": {
-    "text": "{who, select, named {Story from {name}} other {Story from Voltrix member}}",
-    "note": "Spoken name of a photo story on the full-screen stories viewer. {name} is the name of who posted it; when they gave no name, the other branch says “Voltrix member”, the app’s words for someone with no name.",
+    "text": "{who, select, named {Story from {name}} other {Story from {@coach.settings.blocked.member}}}",
+    "note": "Spoken name of a photo story on the full-screen stories viewer. {name} is the name of who posted it; when they gave no name, the other branch says “Voltrix member” (quoted by reference), the app’s words for someone with no name.",
     "fit": "row",
     "args": {
       "who": {

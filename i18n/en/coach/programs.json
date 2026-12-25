@@ -1880,8 +1880,8 @@
     "fit": "body"
   },
   "give.alongside": {
-    "text": "{program} from {start, date, medium} stays on {name}’s plan and runs alongside this one. Take it off on their Plan tab if this replaces it.",
-    "note": "Above the Give button, for each program already on the client’s plan ({name}, their first name) that starts on or after the new one: it stays. {program} is its name, {start} the day it starts.",
+    "text": "{program} from {start, date, medium} stays on {name}’s plan and runs alongside this one. Take it off on their {@coach.records.tab.plan} tab if this replaces it.",
+    "note": "Above the Give button, for each program already on the client’s plan ({name}, their first name) that starts on or after the new one: it stays. {program} is its name, {start} the day it starts. Plan is a tab of the client’s page, quoted by reference.",
     "args": {
       "name": "name"
     },

@@ -4479,5 +4479,68 @@
     "after": "Your story shows on {@coach.frame.tab.home} for everyone on Voltrix for {hours, plural, one {# hour} other {# hours}}, then disappears.",
     "why": "The English a reader sees is the same for the numbers in use: a real plural in place of a fixed plural word, so that every language can agree with the number. The tab’s name is a reference.",
     "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.give.alongside",
+    "before": "{program} from {start, date, medium} stays on {name}’s plan and runs alongside this one. Take it off on their Plan tab if this replaces it.",
+    "after": "{program} from {start, date, medium} stays on {name}’s plan and runs alongside this one. Take it off on their {@coach.records.tab.plan} tab if this replaces it.",
+    "why": "The English a reader sees is the same: the sentence takes the label it quotes from the label’s own message, by reference (DESIGN 12.1 and the review’s rule for quoted labels).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.visibility.ghost.on",
+    "before": "Ghost mode on. You’re out of the Trainers list.",
+    "after": "{@coach.settings.visibility.ghost.title} on. You’re out of the Trainers list.",
+    "why": "The English a reader sees is the same: the sentence takes the label it quotes from the label’s own message, by reference (DESIGN 12.1 and the review’s rule for quoted labels).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.visibility.ghost.off",
+    "before": "Ghost mode off.",
+    "after": "{@coach.settings.visibility.ghost.title} off.",
+    "why": "The English a reader sees is the same: the sentence takes the label it quotes from the label’s own message, by reference (DESIGN 12.1 and the review’s rule for quoted labels).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.visibility.ghost.note",
+    "before": "<b>Ghost mode on.</b> You’re out of the Trainers list.",
+    "after": "<b>{@coach.settings.visibility.ghost.title} on.</b> You’re out of the Trainers list.",
+    "why": "The English a reader sees is the same: the sentence takes the label it quotes from the label’s own message, by reference (DESIGN 12.1 and the review’s rule for quoted labels).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.blocked.unblockSpoken",
+    "before": "{who, select, named {Unblock {name}} other {Unblock Voltrix member}}",
+    "after": "{who, select, named {Unblock {name}} other {Unblock {@coach.settings.blocked.member}}}",
+    "why": "The English a reader sees is the same: the sentence takes the label it quotes from the label’s own message, by reference (DESIGN 12.1 and the review’s rule for quoted labels).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.blocked.unblocked",
+    "before": "{who, select, named {{name} unblocked} other {Voltrix member unblocked}}",
+    "after": "{who, select, named {{name} unblocked} other {{@coach.settings.blocked.member} unblocked}}",
+    "why": "The English a reader sees is the same: the sentence takes the label it quotes from the label’s own message, by reference (DESIGN 12.1 and the review’s rule for quoted labels).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.social.stories.spoken",
+    "before": "{who, select, named {Story from {name}} other {Story from Voltrix member}}",
+    "after": "{who, select, named {Story from {name}} other {Story from {@coach.settings.blocked.member}}}",
+    "why": "The English a reader sees is the same: the sentence takes the label it quotes from the label’s own message, by reference (DESIGN 12.1 and the review’s rule for quoted labels).",
+    "kind": "assembled"
   }
 ]

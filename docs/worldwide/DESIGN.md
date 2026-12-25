@@ -845,6 +845,8 @@ Named date styles inside messages (1.3) use the same skeletons:
 | `long` | as `longDate` | Friday 9 October |
 | `full` | `yMMMMEEEEd` | Friday 9 October 2026 |
 | `dayMonth`, `dayMonthShort` | `MMMMd`, `MMMd` | 18 October, 18 Oct |
+| `dayMonthYear` | `yMMMMd`: a full date without its weekday (the version dates of the legal texts, M4c) | 9 October 2026 |
+| `dayMonthShortOrYear` | `MMMd`, `yMMMd` when the date is not in this year (the `server.push` series and session lines, M4c) | 9 Oct, 8 Jan 2027 |
 | `weekdayDayMonth` | `MMMEd`, as `weekdayDayMonth` (`lib/days.ts:14-17`) | Thu 9 Oct |
 | `monthYear` | `yMMMM`, stand-alone month | October 2026 |
 | `monthYearGenitive` | `yMMMM` with the format-context month (genitive in Russian, Polish, Ukrainian, Czech) | October 2026 |

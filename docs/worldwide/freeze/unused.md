@@ -1,38 +1,39 @@
 # Catalogue keys that no screen showed
 
-FZ-s, on `worldwide` at 617f8d6. The sweeps opened every state of both apps (793 in Voltrix Coach, 653 in Voltrix) with
-each message drawn as its number (793 and 653 states at 360, and 179 and 159 of them again at 1280), so the list of
-keys is that of what the harness can open.
+FZ-s, on `worldwide` at 617f8d6. Every state of both apps (793 in Voltrix Coach, 653 in Voltrix) was opened with each
+message drawn as its number, at 360, and 179 and 159 of them again at 1280. A key counts as shown when it is on the page
+at the moment the sweep records it, with no request out: in the text, a dialog, a spoken label or a field's example.
 
 - **4,477 keys** in the English catalogue.
-- **3,224** showed on a screen, **81** more inside a message that quotes them.
+- **3,185** showed on a screen, **81** more inside a message that quotes them.
 - **26** more showed in `en-XA`, where a numbered page can't tell: listed below.
-- **1,134** showed nowhere and are **used off screen**: each is below with its place.
+- **1,173** are in no recording and are **used off screen**: each is below with its place. 39 of them were drawn for a
+  moment while a state opened.
 - **12** are **unused**: only code that nothing calls refers to them.
 
-"Used off screen" means that code which runs refers to the key. For "In a state that no harness state opens" it also means
-that nobody has seen that text in a pseudo-locale yet, so its layout is unproven. Lines are those of 617f8d6; a place
-without a path before it is in `apps/<app>/src/`.
+"Used off screen" means that code which runs refers to the key. For the first two sections under it and for "In a state
+that no harness state opens" it also means that nobody has seen that text in a pseudo-locale yet, so its layout is
+unproven. Lines are those of 617f8d6; a place without a path before it is in `apps/<app>/src/`.
 
 ## Unused (12)
 
-No other message quotes these, and nothing in either app calls the function named. Delete the key and the function together,
-with the function's tests where it has some.
+No other message quotes these, and nothing in either app calls the function named. Delete the key and the function
+together, with the function's tests where it has some.
 
-| Key | Only used by |
+| Key | Only used by, at the line of its `t()` |
 |---|---|
-| `coach.money.owed.items` | `itemCount`, `apps/coach/src/lib/paid.ts:149` |
-| `coach.money.owed.since` | `owedWords`, `apps/coach/src/lib/paid.ts:137` |
-| `coach.programs.weeks` | `weeksLabel`, `apps/coach/src/lib/programs.ts:106` |
-| `coach.programs.daysPerWeek` | `daysLabelShort`, `apps/coach/src/lib/programs.ts:111` |
-| `coach.records.plan.everyDay` | `daysLabel`, `apps/coach/src/lib/plans.ts:47` |
-| `coach.records.plan.dayList.separator` | `daysLabel`, `apps/coach/src/lib/plans.ts:47` |
-| `coach.start.plan.trialLeft` | `trialLeft`, `apps/coach/src/lib/access.ts:63` |
-| `format.app.weight.written` | `weightLabel`, `apps/client/src/lib/units.ts:170` |
-| `format.app.weight.about` | `weightLabel`, `apps/client/src/lib/units.ts:170` |
-| `format.app.weight.aboutRange` | `weightLabel`, `apps/client/src/lib/units.ts:170` |
-| `format.app.hours.closedEveryDay` | `hoursSummary`, `apps/coach/src/lib/hours.ts:105` |
-| `shared.food.servings` | `formatAmount`, `apps/coach/src/lib/food.ts:246` and `apps/client/src/lib/food.ts:246` |
+| `coach.money.owed.items` | `itemCount`, `apps/coach/src/lib/paid.ts:150` |
+| `coach.money.owed.since` | `owedWords`, `apps/coach/src/lib/paid.ts:140` |
+| `coach.programs.weeks` | `weeksLabel`, `apps/coach/src/lib/programs.ts:107` |
+| `coach.programs.daysPerWeek` | `daysLabelShort`, `apps/coach/src/lib/programs.ts:112` |
+| `coach.records.plan.everyDay` | `daysLabel`, `apps/coach/src/lib/plans.ts:49` |
+| `coach.records.plan.dayList.separator` | `daysLabel`, `apps/coach/src/lib/plans.ts:53` |
+| `coach.start.plan.trialLeft` | `trialLeft`, `apps/coach/src/lib/access.ts:64` |
+| `format.app.weight.written` | `weightLabel`, `apps/client/src/lib/units.ts:179` |
+| `format.app.weight.about` | `weightLabel`, `apps/client/src/lib/units.ts:189` |
+| `format.app.weight.aboutRange` | `weightLabel`, `apps/client/src/lib/units.ts:188` |
+| `format.app.hours.closedEveryDay` | `hoursSummary`, `apps/coach/src/lib/hours.ts:123` |
+| `shared.food.servings` | `formatAmount`, `apps/coach/src/lib/food.ts:247` and `apps/client/src/lib/food.ts:247` |
 
 ## Shown, where a numbered page can't tell (26)
 
@@ -65,7 +66,60 @@ with the function's tests where it has some.
 | `legal.chrome.short.shownInEnglish` | only when the language is not English | coach and client `legal-gate-all` |
 | `format.app.sleep.notLogged` | an argument of another message | client `habits-empty-day` |
 
-# Used off screen (1,134)
+# Used off screen (1,173)
+
+## Only while a request is out (30)
+
+A sweep records a page once no request is out, so none of these is in a recording: a busy button, a line that says what
+is being done, or what stands in for an answer that has not come. The keys named “loading” are spoken labels of an empty
+placeholder.
+
+| Key | Place |
+|---|---|
+| `client.health.row.off` | client `lib/health/settings-row.ts:17` |
+| `client.settings.delete.deleting` | client `components/delete-account.tsx:71` |
+| `client.trainers.list.locating` | client `app/(app)/trainers/index.tsx:303` |
+| `client.workouts.video.downloading` | client `components/plan-video.tsx:90` |
+| `coach.calendar.form.clash.checking` | coach `components/session-form.tsx:566` |
+| `coach.calendar.form.until.day` | coach `components/session-form.tsx:433` |
+| `coach.clients.invite.loading` | coach `components/invite-sheet.tsx:307` |
+| `coach.clients.invite.sending` | coach `components/invite-sheet.tsx:364` |
+| `coach.home.loading` | coach `app/(app)/(tabs)/index.tsx:809` |
+| `coach.money.earnings.loading` | coach `app/(app)/earnings.tsx:286` |
+| `coach.programs.give.addingToPrograms` | coach `components/give-program-sheet.tsx:223` |
+| `coach.programs.give.loading` | coach `components/give-program-sheet.tsx:544` |
+| `coach.records.loading` | coach `app/(app)/clients/[id]/index.tsx:728` |
+| `coach.records.stat.week` | coach `components/client-overview.tsx:869` |
+| `coach.records.stat.weekSpoken` | coach `components/client-overview.tsx:870` |
+| `coach.settings.rows.booking.subtitle` | coach `lib/settings-rows.ts:147` |
+| `coach.settings.rows.calendar.subtitle` | coach `lib/settings-rows.ts:164` |
+| `shared.account.code.sending` | both apps `components/email-code.tsx:302` |
+| `shared.account.signOutOthers.busy` | both apps `components/sign-out-others.tsx:43` |
+| `shared.blocks.loading` | coach `app/(app)/sessions/[id].tsx:1072`, coach `app/(app)/settings/privacy.tsx:32`, 15 more |
+| `shared.chat.bubble.mine.reelPlain` | both apps `app/(app)/chat/[id].tsx:786` |
+| `shared.chat.bubble.theirs.reelPlain` | both apps `app/(app)/chat/[id].tsx:787` |
+| `shared.chat.call.status.calling` | both apps `app/(app)/call.tsx:736` |
+| `shared.chat.call.status.connecting` | both apps `app/(app)/call.tsx:742` |
+| `shared.chat.chat.loading` | both apps `app/(app)/chat/[id].tsx:680` |
+| `shared.chat.line.spoken` | both apps `app/(app)/chat/[id].tsx:816` |
+| `shared.chat.person.chat` | both apps `lib/chat.ts:203` |
+| `shared.social.comments.loading` | both apps `components/comments-sheet.tsx:390` |
+| `shared.social.comments.posting` | both apps `components/comments-sheet.tsx:643` |
+| `shared.social.share.opening` | both apps `components/share-sheet.tsx:22` |
+
+## Drawn for a moment, and gone before the recording (9)
+
+| Key | Place | Why no recording has it |
+|---|---|---|
+| `client.home.email.copied` | client `app/(app)/(tabs)/index.tsx:1137` | in place of “Copy”, for some seconds after a press |
+| `client.home.email.copiedSpoken` | client `app/(app)/(tabs)/index.tsx:1141` | spoken, for some seconds after a press |
+| `client.workouts.video.fileName` | client `lib/workout-videos.ts:30` | never on the page: the name of the downloaded file |
+| `coach.clients.invite.title` | coach `components/invite-sheet.tsx:73` | the sheet’s title, in states that go on to close it |
+| `coach.frame.title.allTrainers` | coach `app/(app)/_layout.tsx:120` | the page sends the person on at once |
+| `coach.records.booking.paused` | coach `components/client-overview.tsx:689` | until the client is unpaused, which the state does |
+| `coach.settings.saved` | coach `components/settings-parts.tsx:156` | a short message |
+| `shared.account.code.resend` | both apps `components/email-code.tsx:313` | after the countdown; the state presses it |
+| `shared.food.scan.title` | both apps `components/barcode-scanner.tsx:118` | before the number is typed, which the states do |
 
 ## The answer to an action: an error, a refusal or a short message (119)
 
@@ -196,7 +250,8 @@ such an answer; none gets these.
 
 ## Questions with buttons (44)
 
-Buttons and texts of a system question (`Alert.alert`). The harness browser answers the question itself, so its button labels are never drawn.
+Buttons and texts of a system question (`Alert.alert`). The harness browser answers the question itself, so its button
+labels are never drawn.
 
 | Key | Place |
 |---|---|
@@ -329,7 +384,8 @@ Notifications that the app schedules itself.
 
 ## Notifications on the phone: channels, questions and the rest timer (18)
 
-Shown in the phone's settings, in a notification, or in the question before the phone's own. The browser build has none of them.
+Shown in the phone's settings, in a notification, or in the question before the phone's own. The browser build has none
+of them.
 
 | Key | Place |
 |---|---|
@@ -365,7 +421,8 @@ The words around Face ID, a fingerprint or the phone's code.
 
 ## In a state that no harness state opens (400)
 
-On a screen, but the condition for them (an empty or changed answer, an older record, a phone feature, a rare choice) is in none of the 1,446 states. The place is where the code shows them.
+On a screen, but the condition for them (an empty or changed answer, an older record, a phone feature, a rare choice) is
+in none of the 1,446 states. The place is where the code shows them.
 
 | Key | Place |
 |---|---|
@@ -772,7 +829,9 @@ On a screen, but the condition for them (an empty or changed answer, an older re
 
 ## Refusals from the database (123)
 
-Shown when a request is refused, through `i18n/data/error-map.json` and `apps/*/src/lib/error-lookup.ts`, or by the hint the database sends (`language.invalid`). The harness recordings refuse only a few requests. The place is the database function that raises it.
+Shown when a request is refused, through `i18n/data/error-map.json` and `apps/*/src/lib/error-lookup.ts`, or by the hint
+the database sends (`language.invalid`). The harness recordings refuse only a few requests. The place is the database
+function that raises it.
 
 | Key | Place |
 |---|---|
@@ -902,7 +961,8 @@ Shown when a request is refused, through `i18n/data/error-map.json` and `apps/*/
 
 ## Phone notifications, sent by the server (96)
 
-Written by the database into each notification and worded by `supabase/functions/send-push/localize.ts` or by the phone itself.
+Written by the database into each notification and worded by `supabase/functions/send-push/localize.ts` or by the phone
+itself.
 
 | Key | Place |
 |---|---|
@@ -1079,7 +1139,8 @@ Written by the database into each notification and worded by `supabase/functions
 
 ## The website's invite page (24)
 
-`i18n/tools/lib/targets/site.mjs` writes them to `site/src/i/l/<code>.json`; the page `site/src/invite.js` reads them. `quote.*` are quoted by the others.
+`i18n/tools/lib/targets/site.mjs` writes them to `site/src/i/l/<code>.json`; the page `site/src/invite.js` reads them.
+`quote.*` are quoted by the others.
 
 | Key | Place |
 |---|---|
@@ -1144,7 +1205,8 @@ Written by the database into each notification and worded by `supabase/functions
 
 ## Date words for languages that the standard data lacks (90)
 
-`i18n/tools/lib/sources.mjs:81` puts them in the formats of a language whose pack lists a gap. English, `en-XA` and `ar-XB` have none, so no sweep can show them.
+`i18n/tools/lib/sources.mjs:81` puts them in the formats of a language whose pack lists a gap. English, `en-XA` and
+`ar-XB` have none, so no sweep can show them.
 
 | Key | Place |
 |---|---|
@@ -1241,7 +1303,8 @@ Written by the database into each notification and worded by `supabase/functions
 
 ## Exercises and templates of the library (82)
 
-`apps/*/src/lib/content.ts`: the names and notes of built-in exercises and templates. They show on the library and template pages; no harness state holds these ones.
+`apps/*/src/lib/content.ts`: the names and notes of built-in exercises and templates. They show on the library and
+template pages; no harness state holds these ones.
 
 | Key | Place |
 |---|---|

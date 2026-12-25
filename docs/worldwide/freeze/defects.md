@@ -15,7 +15,7 @@ text of a page and by looking at screenshots.
 
 | Package | Defects |
 |---|---|
-| FX-a, files identical in both apps | A1 to A14 |
+| FX-a, files identical in both apps | A1 to A15 |
 | FX-b, coach files | B1 to B11 |
 | FX-c, client files | C1 to C8 |
 
@@ -28,8 +28,8 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
 - **Where.** `components/ui.tsx:807-863`, `Notice`: `stacked` is only for `fontScale > 1.15`.
 - **What.** The button takes the width and the words get what is left: 61 px and 6 lines on Earnings, 73 px and 7 to 8
   lines on Home. `en-XA`, 360 and 390.
-- **Found in.** Coach: `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `home-request-busy`,
-  `money-earnings-fill`, `money-owed-mark-failed`, `notify-home`, `records-plan-refresh-failed`,
+- **Found in.** Coach: `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `home-money-failed`,
+  `home-request-busy`, `money-earnings-fill`, `money-owed-mark-failed`, `notify-home`, `records-plan-refresh-failed`,
   `records-progress-failed`, `start-sign-in-unconfirmed-link`. Client: `invite-link-cut`, `notify-home`,
   `start-home-nothing-booked`, `start-home-waiting`, `workouts-plan-partial`.
 - **Fix.** Put the button under the words when the words would get less than about 160 px (or when the label is long),
@@ -93,12 +93,12 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
   - "New" in Updates (88 px, 7 lines; 113 px at 390), coach `components/update-row.tsx:69-83`: `home-news`
   - "Made by machine" beside a language, `components/language-list.tsx` (52 to 69 px): coach `start-invite-language`;
     client `language-invite`
-  - session rows, `components/session-row.tsx`: coach `client`, `client-sessions`, `records-client-gone`,
-    `records-client-left`, `records-client-unpause`; client `workouts-sessions-past`
+  - session rows, `components/session-row.tsx`: coach `calendar-client-done`, `client`, `client-sessions`,
+    `records-client-gone`, `records-client-left`, `records-client-unpause`; client `workouts-sessions-past`
   - who booked it, client `components/session-sheet.tsx`: `booking-plan-nameless`, `booking-plan-online`,
     `booking-plan-repeat`
   - "Yours" in the library: `exercises`, `money-exercises`
-  - the payment of a session: `calendar-session-cancelled`
+  - the payment of a session: `calendar-session-cancelled`, `calendar-session-done`
   - "Owed in another currency": `records-client-unpause`
   - a workout in the client's history: `workouts-history`
 - **Fix.** Move the status under the subtitle when the words would get less than half the row.
@@ -189,6 +189,16 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
   `chats-join-home`, all widths. It ends in "…" at 72 px in any longer language.
 - **A trailing icon joins the row's spoken name**, `components/ui.tsx:1055`.
 
+### A15. "You" is cut on a person's own reel
+
+- **Where.** `components/reel-view.tsx`, the line with the author's name, one line beside the buttons.
+- **What.** 177 px in 164, `en-XA`, 360. The checker finds it and `e2e/known.json` holds it: coach `reel`, `reels`,
+  `social-comments`, `social-comments-block`, `social-comments-counter`, `social-comments-counter-one`,
+  `social-comments-delete`, `social-comments-failed`, `social-comments-options`, `social-comments-owner`,
+  `social-comments-report`, `social-comments-reported`, `social-comments-unsent`, `social-menu-delete`,
+  `social-reel-mine`; client `social-menu-delete`, `social-reel-mine`.
+- **Fix.** Let the line take the row's width, or wrap.
+
 ## FX-b: coach files
 
 All in `apps/coach/src/`. `en-XA` unless a line says otherwise.
@@ -207,7 +217,7 @@ All in `apps/coach/src/`. `en-XA` unless a line says otherwise.
   and the row's words lie under the placed button. Used by `components/needs-you-row.tsx:36`,
   `components/request-rows.tsx:79`, `app/(app)/owed.tsx:105`.
 - **What.** "Owes R900, 2 sessions since 12 Oct" is 113 px wide, and "Mark paid" lies on its end. 360 and 390.
-- **Found in.** `home-needs-you`, `owed`, `requests`.
+- **Found in.** `home-needs-you`, `home-requests`, `home-requests-empty`, `home-requests-failed`, `owed`, `requests`.
 - **Fix.** Put the button under the words when the row is narrow.
 
 ### B3. The page title "Requests" runs under the "Updates" button
@@ -221,15 +231,18 @@ All in `apps/coach/src/`. `en-XA` unless a line says otherwise.
 
 - **Where.** `app/(app)/(tabs)/calendar.tsx:242`, `numberOfLines={1}`.
 - **What.** "3 sessions · 1 done" needs 256.9 px of 256.0 and ends in "…". With no-shows it is longer still.
-- **Found in.** `calendar`.
+- **Found in.** `calendar`, `calendar-12-hour`, `calendar-book-repeat-booked`, `calendar-day`, `calendar-new-year`,
+  `calendar-phone-clock`, `calendar-region-week`, `calendar-tomorrow`, `calendar-wednesday`.
 - **Fix.** Two lines, or no cap.
 
 ### B5. Home's five shortcuts collide
 
 - **Where.** `app/(app)/(tabs)/index.tsx:1055-1085` and `:1178-1200`: five columns of a fifth of the page each.
 - **What.** "Session" and "Workout" touch their neighbours, and long words break in two. 360 and 390.
-- **Found in.** `announcements-home-arabic`, `announcements-home-older`, `announcements-home-zulu`, `home`,
-  `home-last-day`, `home-new-trainer`, `notify-home`, `home-live-call`.
+- **Found in.** `announcements-home-arabic`, `announcements-home-older`, `announcements-home-zulu`,
+  `blocks-link-switch`, `home`, `home-day-failed`, `home-full`, `home-last-day`, `home-live-booked`, `home-live-call`,
+  `home-live-cancelled`, `home-live-requested`, `home-live-training`, `home-money-failed`, `home-new-trainer`,
+  `home-request-approved`, `home-request-declined`, `home-updates-clear-failed`, `notify-home`, `home-live-call`.
 - **Fix.** Let the row scroll sideways, or three and two.
 
 ### B6. A clash question's words get 103 px
@@ -251,8 +264,8 @@ All in `apps/coach/src/`. `en-XA` unless a line says otherwise.
 | `app/(app)/programs/[id].tsx:710` | 583, 250 | `programs-program-slot-after` |
 | `app/(app)/programs/new.tsx:48` | 367, 252 | `program-new`, `programs-new-unnamed` |
 | `app/(app)/workouts/new.tsx:59` | 359, 252 | `programs-workout-new-unnamed`, `workout-new` |
-| `components/session-form.tsx:750` | 305, 262 | `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `calendar-book-until` |
-| `components/session-form.tsx:803` | 302, 252 | `calendar-book-picker-none`, `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `calendar-book-until`, `session-new` |
+| `components/session-form.tsx:750` | 305, 262 | `calendar-book-12-hour`, `calendar-book-clash`, `calendar-book-client`, `calendar-book-repeat`, `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `calendar-book-repeat-from`, `calendar-book-repeat-unchecked`, `calendar-book-repeat-zone`, `calendar-book-until`, `calendar-book-until-day`, `calendar-book-until-weeks` |
+| `components/session-form.tsx:803` | 302, 252 | `calendar-book-12-hour`, `calendar-book-blocked`, `calendar-book-clash`, `calendar-book-client`, `calendar-book-errors`, `calendar-book-own-price`, `calendar-book-pack`, `calendar-book-picker`, `calendar-book-picker-none`, `calendar-book-picker-search`, `calendar-book-repeat`, `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `calendar-book-repeat-unchecked`, `calendar-book-repeat-zone`, `calendar-book-until`, `calendar-book-until-day`, `calendar-book-until-weeks`, `session-new` |
 | `components/client-nutrition.tsx:237` | 234, 212 | `records-nutrition-nothing` |
 
 All but the last are cut at 390 too. `app/(app)/nutrition/check.tsx:69`, beside its button, and the two fields of more
@@ -339,6 +352,29 @@ All are cut at 390 too. In `ar-XB`, which is no longer than English, `custom.tsx
 
 - **Where.** `components/answer-notice.tsx:157`, `components/cancelled-notice.tsx:78`, `app/(auth)/index.tsx:153`,
   `app/(app)/(tabs)/index.tsx:661`. Goes with A1; no change of its own once `Notice` is fixed.
+
+## What the layout check found, and `e2e/known.json` already holds
+
+The sweeps reported 116 matches of entries in `e2e/known.json` and no other failure that lasted. The list is unchanged.
+
+| App | Text | States | Locale and width | What to do |
+|---|---|---|---|---|
+| client | "Thandi Mokoena" | `chat`, `chat-calls`, `chat-empty`, `chat-typing`, `notify-push-ask`, `settings.archived`, `social-person-menu`, `social-person-not-ready`, `social-person-owner`, `social-person-report`, `social-person-thanks`, `social-reel-card` | `en-XA`, `ar-XB`; 360, 390 | A person's name in the chat's header: may stay (A10) |
+| client | "Yes, by the boathouse. Bring water." | `chats` | `en-XA`, `ar-XB`; 360 | A message preview: stays |
+| client | "[Privacy and blocked people one two th]" | `settings-privacy`, `settings.privacy-blocked`, `settings.privacy-blocked-failed`, `settings.privacy-no-trainer`, `settings.privacy-unblock-failed`, `settings.privacy-unblocked`, `settings.privacy-unblocked-nameless` | `en-XA`; 360, 390 | A10 |
+| client | "[You one two three four ]" | `social-menu-delete`, `social-reel-mine` | `en-XA`; 360 | A15 |
+| coach | "Yes, by the boathouse. Bring water." | `messages` | `en-XA`, `ar-XB`; 360, 390 | A message preview: stays |
+| coach | "Can we move Thursday to 6?" | `chat-list`, `chat-list-reel`, `messages` | `en-XA`, `ar-XB`; 360 | A message preview: stays |
+| coach | "Home Strength", order marks | `programs-program-copied` | `ar-XB`; 360, 390, 1280 | The name was saved in the pseudo-locale's marks: not a defect |
+| coach | "Single-arm landmine press with a pause a" | `programs-workout-row-menu`, `programs-workout-sets` | `en-XA`, `ar-XB`; 360 | A11 |
+| coach | "Sipho Ndlovu" | `chat`, `notify-push-ask`, `social-person-menu`, `social-person-not-ready`, `social-person-owner`, `social-person-report`, `social-person-thanks`, `social-reel-card` | `en-XA`, `ar-XB`; 360 | A person's name in the chat's header: may stay (A10) |
+| coach | warning: expo-audio, volume | `call` | `en-XA`, `ar-XB`; 390 | The browser's own warning: stays |
+| coach | "[You one two three four ]" | `reel`, `reels`, `social-comments`, `social-comments-block`, `social-comments-counter`, `social-comments-counter-one`, `social-comments-delete`, `social-comments-failed`, `social-comments-options`, `social-comments-owner`, `social-comments-report`, `social-comments-reported`, `social-comments-unsent`, `social-menu-delete`, `social-reel-mine` | `en-XA`; 360 | A15 |
+| coach | "[Home Strength (copy) one two three f]" | `programs-program-copied` | `en-XA`; 360 | A11 |
+
+Two entries can't match a pseudo-locale, because they hold English texts of the catalogue: "Photo and specialties for
+your clients" and "Strong in 4 weeks · Week 2 of 4". The English sweep after the FX packages will tell whether they
+still hold.
 
 ## Looked at, and not defects
 

@@ -1,0 +1,350 @@
+# Pseudo-locale defects
+
+FZ-s, on `worldwide` at 617f8d6: every state of both apps in `en-XA` (longer text) and `ar-XB` (right to left) at 360,
+390 and 1280. The harness's own layout check passes; these are the faults it does not measure, found by measuring every
+text of a page and by looking at screenshots.
+
+- **Order.** Those that touch most screens come first within each package.
+- **Widths.** 360 unless a line says otherwise. A fault named at 360 is gone at 1280 unless it says so.
+- **Locale.** `en-XA` faults come from length: they will meet German, French and others. `ar-XB` ones will meet Arabic,
+  Hebrew, Persian and Urdu.
+- **Screens.** These are names of harness states: `node e2e/run.mjs shot --app coach --screens <state> --locale en-XA`.
+  A "Found in" list is complete for the 793 coach and 653 client states at 360 in `en-XA`; `ar-XB` lists are complete
+  for a hand-picked third of the pages (179 coach and 159 client states) that covers every route.
+- **Lines** are those of 617f8d6. Files named without an app are the same in both.
+
+| Package | Defects |
+|---|---|
+| FX-a, files identical in both apps | A1 to A14 |
+| FX-b, coach files | B1 to B11 |
+| FX-c, client files | C1 to C8 |
+
+## FX-a: files identical in both apps
+
+All in `apps/coach/src/` and `apps/client/src/` alike.
+
+### A1. A notice's words are squeezed beside its button
+
+- **Where.** `components/ui.tsx:807-863`, `Notice`: `stacked` is only for `fontScale > 1.15`.
+- **What.** The button takes the width and the words get what is left: 61 px and 6 lines on Earnings, 73 px and 7 to 8
+  lines on Home. `en-XA`, 360 and 390.
+- **Found in.** Coach: `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `home-request-busy`,
+  `money-earnings-fill`, `money-owed-mark-failed`, `notify-home`, `records-plan-refresh-failed`,
+  `records-progress-failed`, `start-sign-in-unconfirmed-link`. Client: `invite-link-cut`, `notify-home`,
+  `start-home-nothing-booked`, `start-home-waiting`, `workouts-plan-partial`.
+- **Fix.** Put the button under the words when the words would get less than about 160 px (or when the label is long),
+  not only at large text sizes. Then remove the workaround at `components/report-sheet.tsx:189-190`.
+- **Also reaches** every other `Notice` with a button; most show only after a failed load, which few states open:
+  - both apps (10): `app/(app)/chat/[id].tsx:530`; `components/calendar-link-page.tsx:139, 142`;
+    `components/legal/legal-document.tsx:82, 85`; `components/notices-list.tsx:63, 144`;
+    `components/notification-settings.tsx:77`; `components/report-sheet.tsx:187`; `components/share-sheet.tsx:125`
+  - coach (53): `app/(app)/(tabs)/clients.tsx:135`; `app/(app)/(tabs)/index.tsx:706, 912`;
+    `app/(app)/(tabs)/programs.tsx:273`; `app/(app)/clients/[id]/health.tsx:121, 172`;
+    `app/(app)/clients/[id]/money.tsx:179, 224`; `app/(app)/clients/[id]/sessions.tsx:177`; `app/(app)/earnings.tsx:274,
+    420`; `app/(app)/exercises/index.tsx:182`; `app/(app)/needs-you.tsx:73`; `app/(app)/news.tsx:183, 224`;
+    `app/(app)/owed.tsx:68`; `app/(app)/programs/[id].tsx:316, 492`; `app/(app)/requests.tsx:175`;
+    `app/(app)/settings/booking.tsx:237`; `app/(app)/settings/prices.tsx:268`; `app/(app)/settings/privacy.tsx:18`;
+    `app/(app)/templates/[slug].tsx:179`; `app/(app)/workouts/[id].tsx:365`; `app/(auth)/sign-in.tsx:127, 130`;
+    `components/add-to-plan-sheet.tsx:289`; `components/booking-preview-sheet.tsx:88`;
+    `components/client-habits.tsx:125`; `components/client-nutrition.tsx:216`; `components/client-overview.tsx:310,
+    478`; `components/client-plan.tsx:307, 332`; `components/client-progress.tsx:119`;
+    `components/client-training-log.tsx:105`; `components/exercise-usage-sheet.tsx:95`;
+    `components/give-program-sheet.tsx:172, 295, 525`; `components/invite-sheet.tsx:244`;
+    `components/mark-paid-sheet.tsx:196`; `components/request-sheet.tsx:152`; `components/scope-sheet.tsx:55`;
+    `components/sell-pack-sheet.tsx:344`; `components/session-form.tsx:501, 549, 625, 710, 759, 1101`;
+    `components/settings-parts.tsx:128, 314`
+  - client (30): `app/(app)/(tabs)/index.tsx:661, 667, 761`; `app/(app)/(tabs)/nutrition.tsx:256, 261`;
+    `app/(app)/(tabs)/plan.tsx:285`; `app/(app)/book.tsx:288, 426, 431`; `app/(app)/habits.tsx:265`;
+    `app/(app)/health.tsx:156`; `app/(app)/nutrition/search.tsx:133`; `app/(app)/progress/check-in.tsx:128`;
+    `app/(app)/progress/index.tsx:159`; `app/(app)/progress/photos.tsx:241, 320`; `app/(app)/settings/index.tsx:245`;
+    `app/(app)/trainers/[id].tsx:182, 478`; `app/(app)/workouts/history.tsx:133`; `app/(auth)/index.tsx:153`;
+    `app/(auth)/sign-in.tsx:135, 138`; `components/answer-notice.tsx:157`; `components/cancelled-notice.tsx:78`;
+    `components/link-invite.tsx:48`; `components/settings-parts.tsx:108, 546`; `components/trainer-week.tsx:189, 317`
+
+### A2. Words of an app message lie at the wrong edge, or in the wrong order, on a page of the other direction
+
+- **Where.** `components/ui.tsx:200-255`, `Text`. On the web react-native-web gives each text `dir="auto"`, so the first
+  strong letter decides; `LTR_PARAGRAPH` acts only inside `LtrOnly`.
+- **What, `ar-XB`.** A text with no right-to-left letter is laid out left to right and sits at the left, away from its
+  neighbours: names, times, "0", "/ 8 h", "R450", workout and food names, emails, dates. On 49 of 122 client pages
+  measured at 360, 289 texts lie more than 12 px from their edge. The order suffers too: the Water tile of the client's
+  Home says "/ 8 000" where the Steps tile beside it says "8 000 /".
+- **What, left-to-right locales.** A message that starts with an Arabic or Hebrew name turns round as a whole:
+  `home-news`, `home-request-clash` (title), `calendar-to-mark-done`, `calendar-asked`, `notify-client-food-over`. In
+  lists the Arabic name sits at the far edge: `messages`, `owed`, `home`.
+- **Widths.** All three.
+- **Fix.** Give a text that comes from a message the app's direction. A person's own words keep their own direction, but
+  align to the page's start edge.
+
+### A3. Empty text fields read left to right in a right-to-left language
+
+- **Where.** `components/ui.tsx:494` (`TextField`) and `:572` (`SearchField`); fields of their own at
+  `components/comments-sheet.tsx:452`, `components/food-sheet.tsx:202`, `app/(app)/chat/[id].tsx:618`, and the client's
+  `components/exercise-card.tsx:312, 326, 423, 432` (FX-c).
+- **What.** `dir="auto"` on an empty field means left to right: the placeholder sits at the left, its words in the wrong
+  order. A typed number sits away from the start edge, so on the food sheet the amount touches its unit
+  (`notify-food-edit`, `notify-food-add-too-little`: "g150"). `ar-XB`, all widths, every page with a field.
+- **Fix.** Use the app's direction while a field is empty and for number fields.
+
+### A4. A row's words are squeezed by its status or trailing text
+
+- **Where.** `components/ui.tsx:978-1070`, `ListRow`: the status column takes its full width first.
+- **What.** Words of 52 to 116 px over 4 to 7 lines. `en-XA`, 360; some at 390. Narrowest first:
+  - "New" in Updates (88 px, 7 lines; 113 px at 390), coach `components/update-row.tsx:69-83`: `home-news`
+  - "Made by machine" beside a language, `components/language-list.tsx` (52 to 69 px): coach `start-invite-language`;
+    client `language-invite`
+  - session rows, `components/session-row.tsx`: coach `client`, `client-sessions`, `records-client-gone`,
+    `records-client-left`, `records-client-unpause`; client `workouts-sessions-past`
+  - who booked it, client `components/session-sheet.tsx`: `booking-plan-nameless`, `booking-plan-online`,
+    `booking-plan-repeat`
+  - "Yours" in the library: `exercises`, `money-exercises`
+  - the payment of a session: `calendar-session-cancelled`
+  - "Owed in another currency": `records-client-unpause`
+  - a workout in the client's history: `workouts-history`
+- **Fix.** Move the status under the subtitle when the words would get less than half the row.
+
+### A5. A status pill lies over the row's title
+
+- **Where.** `components/ui.tsx:978-1070` with a long pill; the row is coach `components/client-overview.tsx:397-420`.
+- **What.** "Health form" runs 4 px under "Check with a doctor" at 360, 38 px at 390. `en-XA`.
+- **Found in.** `records-client-archive-plain`.
+- **Fix.** Goes with A4. If the title may not shrink there, the row's own `titleLines={0}` is FX-b's.
+
+### A6. The label of a one-line button leaves the button
+
+- **Where.** `components/ui.tsx:347-357` and `buttonInner` at `:1639`: on the web `adjustsFontSizeToFit` does nothing,
+  and the row has no `maxWidth`, so the text keeps its width. The button is client `components/today-card.tsx:125-133`
+  (`water-quick-add`).
+- **What.** "+250 ml" is 121 px wide in a button of 83 px (93 px at 390) and runs out on both sides. `en-XA`, 360 and
+  390.
+- **Found in.** Every Home with water: `booking-home-invite-decline`, `call`, `chats-join-home`, `home`, `notify-home`,
+  `start-home-no-names`, `start-home-nothing-booked`, `start-home-request-withdraw`, `start-home-trainer-account`,
+  `start-home-trainer-books`, `start-home-waiting`, `start-home-waiting-two`, `start-home-workout-discard`,
+  `start-home-workout-unsaved`.
+- **Fix.** `maxWidth: '100%'` and `minWidth: 0` on `buttonInner`, and wrap to two lines where the text can't shrink.
+
+### A7. The date in the message list takes three lines
+
+- **Where.** `components/chat-list.tsx:154-161`, `styles.when`.
+- **What.** "Yesterday" wraps to three lines beside a long name. `en-XA`, 360 and 390.
+- **Found in.** Coach `messages`, `chat-list-reel`; client `chats`.
+- **Fix.** No wrap for the date; the name gives way.
+
+### A8. A person without a name gets letters from a stand-in word
+
+- **Where.** `components/avatar.tsx:10`, `initialsOf`, which is given words such as "Your trainer" or "Someone":
+  `components/comments-sheet.tsx:638, 655`, `components/reel-card.tsx:23, 38`, `components/reel-view.tsx:73, 141`,
+  `components/stories-row.tsx:82`, `components/share-sheet.tsx:211-222`, and callers in both apps.
+- **What.** The circle shows "[O", "[T" or "[M" in both pseudo-locales. A real language shows the first letters of its
+  own stand-in, which is nobody's name. All widths.
+- **Found in.** `booking-plan-nameless`, `start-home-no-names`, `booking-trainer-mine-nameless`, `chat-call-*-no-name`,
+  `chat-call-over`, `home-requests-sheet`, `start-person-no-name`.
+- **Fix.** Pass `null` for a person with no name, so that the circle shows its plain "V" or an icon.
+
+### A9. Placeholders are cut
+
+- **Where.** `components/barcode-scanner.tsx:306` (319 px in 252); `TextField` for all others, which are listed as B8
+  and C2 with their own lines.
+- **What.** A one-line field cuts its example with no ellipsis. `en-XA`, 360 and 390: `nutrition-scan`.
+- **Fix.** Either shorter messages with a `max`, or a hint under the field. A field can't wrap a placeholder.
+
+### A10. A page title in the phone-style header is cut
+
+- **Where.** `app/(app)/_layout.tsx` in both apps, the `Stack`'s title.
+- **What.** "Privacy and blocked people" needs 329 px and has 292 (322 at 390). `en-XA`: `settings-privacy`. The chat's
+  name "Thandi Mokoena" is cut as well (134 px in 100), which is a person's name and may stay cut.
+- **Fix.** A smaller size for long titles, or the short titles of DESIGN 14 with a `max`.
+
+### A11. Caps on shared parts that hold a message to a line count
+
+- **Where.** `components/ui.tsx:1153` (`PageHeader`'s title, two lines), `:1181` (its small line, one line), `:1351`
+  (`StatStrip`'s label, two lines), `:1603` and `:1606` (compact `EmptyState`), `:1046` (`subtitleLines`),
+  `components/sheet.tsx:94` (a sheet's title, two lines: 83 px high in 68 on `programs-workout-sets`).
+- **What.** Pages work around them, so little is cut today: a copied program's name (`programs-program-copied`, 98 px
+  high in 64; the "(copy)" is a message) and a sheet's title. When the caps lift, these can go back to the shared part:
+  `RoomyEmpty` in the coach's `(tabs)/index.tsx`, the client's `(tabs)/index.tsx:771-775`, the row of its own in the
+  coach's `exercises/index.tsx`, the coach's `templates/[slug].tsx:278-283`, and `max` 18 on four `coach.home.stats`
+  keys.
+- **Fix.** Two lines for the small line, three for a stat, none for an empty state and a page's title.
+
+### A12. The compact empty state leaves its words 116 px
+
+- **Where.** `components/ui.tsx:1590-1620`, compact `EmptyState`, words beside the button.
+- **Found in.** `booking-trainers-search-none`. `en-XA`, 360.
+- **Fix.** As A1.
+
+### A13. A reel's spinner comes back at each loop
+
+- **Where.** `components/reel-view.tsx:79`: `setReady(status === 'readyToPlay')` turns false whenever the video buffers.
+- **What.** Seen once as the only failure of the sweeps (`client social-comments ar-XB 390`; it passed when run again).
+- **Fix.** Once ready, stay ready until the reel changes.
+
+### A14. Sheets and small parts
+
+- **Sheets rest at a fraction of a pixel**, so their hairlines blur: `components/sheet.tsx`; seen on
+  `social-comments-report` at 1280.
+- **`Notice` takes no `testID`**, so pages wrap it: coach `app/connecting.tsx`, `app/update-pending.tsx`,
+  `(auth)/sign-in.tsx`.
+- **A story by a person with no name** shows "[Member o]" 2 px past its circle: `components/stories-row.tsx:88`,
+  `chats-join-home`, all widths. It ends in "…" at 72 px in any longer language.
+- **A trailing icon joins the row's spoken name**, `components/ui.tsx:1055`.
+
+## FX-b: coach files
+
+All in `apps/coach/src/`. `en-XA` unless a line says otherwise.
+
+### B1. A workout video's words break into single letters
+
+- **Where.** `components/workout-video.tsx:122-160`: the play button's words share a row with two buttons.
+- **What.** 34 px wide: "Single-arm landmine press with a pause at the bottom" takes 16 lines, "Workout video" 8, broken
+  mid-word. 64 px and 8 lines at 390. The worst single page.
+- **Found in.** `programs-workout-videos`.
+- **Fix.** Put the buttons on a row of their own under the name.
+
+### B2. A row's button covers its subtitle
+
+- **Where.** `components/row-action.tsx:26-90`. The gap kept for the button is measured before the label's real width,
+  and the row's words lie under the placed button. Used by `components/needs-you-row.tsx:36`,
+  `components/request-rows.tsx:79`, `app/(app)/owed.tsx:105`.
+- **What.** "Owes R900, 2 sessions since 12 Oct" is 113 px wide, and "Mark paid" lies on its end. 360 and 390.
+- **Found in.** `home-needs-you`, `owed`, `requests`.
+- **Fix.** Put the button under the words when the row is narrow.
+
+### B3. The page title "Requests" runs under the "Updates" button
+
+- **Where.** `app/(app)/requests.tsx:157-168`, `headerRight`.
+- **Found in.** `home-requests-sheet`, `start-person-withdrawn`, `start-person-no-name`, `start-person-no-name-decline`,
+  `start-person-decline`. 360.
+- **Fix.** An icon button below 390, or a title that shrinks.
+
+### B4. The calendar's week summary is cut
+
+- **Where.** `app/(app)/(tabs)/calendar.tsx:242`, `numberOfLines={1}`.
+- **What.** "3 sessions · 1 done" needs 256.9 px of 256.0 and ends in "…". With no-shows it is longer still.
+- **Found in.** `calendar`.
+- **Fix.** Two lines, or no cap.
+
+### B5. Home's five shortcuts collide
+
+- **Where.** `app/(app)/(tabs)/index.tsx:1055-1085` and `:1178-1200`: five columns of a fifth of the page each.
+- **What.** "Session" and "Workout" touch their neighbours, and long words break in two. 360 and 390.
+- **Found in.** `announcements-home-arabic`, `announcements-home-older`, `announcements-home-zulu`, `home`,
+  `home-last-day`, `home-new-trainer`, `notify-home`, `home-live-call`.
+- **Fix.** Let the row scroll sideways, or three and two.
+
+### B6. A clash question's words get 103 px
+
+- **Where.** `components/session-form.tsx:501`. Goes with A1; it stays FX-b's only if `Notice` is not changed.
+
+### B7. Fields side by side stop lining up when one label wraps
+
+- **Where.** `components/client-nutrition.tsx` (targets) and the leave-plan sheet.
+- **Found in.** `records-nutrition-nothing`, `records-client-leave-plan`. 360.
+- **Fix.** Align the row to its end, so the boxes share a line.
+
+### B8. Placeholders are cut
+
+| File and line | Needs, has at 360 (px) | Found in |
+|---|---|---|
+| `app/(setup)/index.tsx:69` | 460, 252 | `setup`, `start-setup-empty` |
+| `components/client-form.tsx:188` | 426, 252 | `client-new`, `start-client-new-archived` |
+| `app/(app)/programs/[id].tsx:710` | 583, 250 | `programs-program-slot-after` |
+| `app/(app)/programs/new.tsx:48` | 367, 252 | `program-new`, `programs-new-unnamed` |
+| `app/(app)/workouts/new.tsx:59` | 359, 252 | `programs-workout-new-unnamed`, `workout-new` |
+| `components/session-form.tsx:750` | 305, 262 | `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `calendar-book-until` |
+| `components/session-form.tsx:803` | 302, 252 | `calendar-book-picker-none`, `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `calendar-book-until`, `session-new` |
+| `components/client-nutrition.tsx:237` | 234, 212 | `records-nutrition-nothing` |
+
+All but the last are cut at 390 too. `app/(app)/nutrition/check.tsx:69`, beside its button, and the two fields of more
+than one line at `components/client-nutrition.tsx:296, 319` are tight as well.
+
+### B9. A phone number breaks across lines in the health form
+
+- **Where.** `app/(app)/clients/[id]/health.tsx`, the emergency contact.
+- **What.** The number wraps at its spaces and its parts swap sides. `ar-XB`, 360: `records-health-clear`.
+- **Fix.** No-break spaces, or a line of its own.
+
+### B10. Small spills of 3 to 4 px
+
+- `components/client-habits.tsx`, "On target 3 of 7 days": `notify-client-chart`, `records-progress-photos`,
+  `records-progress-pounds`.
+- `components/client-training-log.tsx`, "Best one-rep max (estimated)": `records-progress-photos`.
+- `components/to-mark-sheet.tsx`, the day and time: `calendar-to-mark-done`.
+- **Fix.** `flexShrink: 1` on the text. 360 only.
+
+### B11. Goes with A1, A4 and A8
+
+The coach's rows and notices that A1, A4 and A8 list need no change of their own once the shared part is fixed. Look at
+`home-news`, `start-clients-archived`, `records-client-gone` and `money-earnings-fill` again after it.
+
+## FX-c: client files
+
+All in `apps/client/src/`. `en-XA` unless a line says otherwise.
+
+### C1. "+250 ml" turns round in a right-to-left language
+
+- **Where.** `components/today-card.tsx:126`, message `client.home.today.water.add` ("+{amount} {unit}").
+- **What.** It shows "250+". `ar-XB`, all widths, every Home with water.
+- **Fix.** One signed argument, as `client.progress.habits.waterChange` has.
+
+### C2. Placeholders are cut
+
+| File and line | Needs, has at 360 (px) | Found in |
+|---|---|---|
+| `app/(app)/nutrition/search.tsx:179` | 373, 270 | `food-search-add`, `notify-food-add-too-little`, `nutrition-search` |
+| `app/(app)/nutrition/custom.tsx:188` | 364, 252 | `nutrition-custom` |
+| `app/(app)/nutrition/custom.tsx:197` | 334, 252 | `nutrition-custom` |
+| `app/(app)/nutrition/custom.tsx:213` | 413, 252 | `nutrition-custom` |
+| `app/(app)/nutrition/custom.tsx:248, 334` | 224, 112 | `nutrition-custom` |
+| `app/(app)/trainers/index.tsx:255` | 313, 166 | `booking-trainers-nearest-miles`, `booking-trainers-sort`, `booking-trainers-towns`, `trainers` |
+| `app/new-password.tsx:45`, `app/(auth)/sign-up.tsx:240` | 277, 240 | `new-password` |
+
+All are cut at 390 too. In `ar-XB`, which is no longer than English, `custom.tsx:248` (127 in 112) and
+`trainers/index.tsx:255` (173 in 166) are cut as well, so English nearly is.
+
+### C3. A trainer's circle cuts the specialty
+
+- **Where.** `components/trainer-circle.tsx:73`, `numberOfLines={1}` in 88 px.
+- **What.** "Strength" ends in "…", as does a business name ("Lindiwe Active", 89.4 px in 88). 360, 390 and 1280.
+- **Found in.** `booking-home-invite-decline`, `start-home-request-withdraw`, `start-home-trainer-account`.
+- **Fix.** Two lines, as the name above it has.
+
+### C4. The "Set" column is 34 px wide
+
+- **Where.** `components/exercise-card.tsx:231`, `styles.setColumn`.
+- **What.** The heading wraps in the middle of the word, so the headings no longer share a line. 360 and 390, live
+  workouts. A trainer's "30 s each side" as the reps' placeholder is cut too (119 px in 54), which is a trainer's own
+  text: `workouts-live-finish-none`.
+- **Fix.** Let the headings shrink to fit, or `minWidth` in place of a width.
+
+### C5. "Today" pushes its row out of line
+
+- **Where.** `app/(app)/(tabs)/plan.tsx:670-675`: `minWidth` 44 for the day column.
+- **What.** The column grows for "Today" alone, so that day's workout starts further in than the others. 360 and 390,
+  every plan with a week.
+- **Fix.** Measure the widest day, or put the same width on all rows.
+
+### C6. The protein, carbs and fat fields stop lining up
+
+- **Where.** `app/(app)/nutrition/custom.tsx`, three fields in a row, when one label wraps.
+- **Found in.** `nutrition-custom`. 360 and 390.
+- **Fix.** As B7.
+
+### C7. Small spills of 2 to 3 px
+
+- Photo captions, `app/(app)/progress/photos.tsx` ("Side · 3 Nov"): `progress-pounds`. 360.
+- "Workout video", `workouts-workout-video-saved` at 390.
+
+### C8. Notices on Home and the welcome page
+
+- **Where.** `components/answer-notice.tsx:157`, `components/cancelled-notice.tsx:78`, `app/(auth)/index.tsx:153`,
+  `app/(app)/(tabs)/index.tsx:661`. Goes with A1; no change of its own once `Notice` is fixed.
+
+## Looked at, and not defects
+
+- **English by design:** the legal texts, the Community Rules, the health questions, the Owner centre and the languages'
+  own names. The pseudo-locales leave dates and units in their real form, and names and people's words stay as typed.
+- **Artefacts of the pseudo-locale:** "[ one two three four]" under a program with no facts (a real language leaves the
+  line out), and plural tags such as "[few]" in `ar-XB`.
+- **A short message (toast) over text.** It goes after a few seconds.
+- **The preview of a last chat message** ends in "…" on purpose.

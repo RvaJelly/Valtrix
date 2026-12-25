@@ -244,7 +244,7 @@ export default [
       await press(page, 'profile-photo-change', 'Add a photo');
       const picker = await chooser;
       if (picker) await picker.setFiles(STORY_PNG).catch(() => {});
-      await expectShown(page, 'profile-photo-error', 'The photo could not be saved.');
+      await expectShown(page, 'profile-photo-error', 'The photo couldn’t be saved.');
     },
   },
 

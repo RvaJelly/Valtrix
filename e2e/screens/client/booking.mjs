@@ -364,10 +364,10 @@ export default [
   // ---- Finding a trainer.
   trainers(''),
   trainers('sort', { act: (page) => press(page, 'trainers-sort', 'Sort: A to Z') }),
-  trainers('towns', { act: (page) => press(page, 'trainers-town', 'Town: All towns') }),
+  trainers('towns', { act: (page) => press(page, 'trainers-town', 'City: All cities') }),
   trainers('in-town', {
     act: async (page) => {
-      await press(page, 'trainers-town', 'Town: All towns');
+      await press(page, 'trainers-town', 'City: All cities');
       await press(page, 'picker-johannesburg', 'Johannesburg');
     },
   }),

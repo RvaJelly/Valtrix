@@ -28,7 +28,7 @@ FIRST SCREEN AFTER SIGN-IN
 WHERE TO FIND THINGS
 - Home: today's workout (tap Start), habits, the weekly check-in, and shortcuts to Progress, Habits and History. The gear at the top opens Settings.
 - Plan tab: Workouts (the trainer's program, and Workout history) and Sessions (tap "Book a session").
-- Nutrition tab: the food diary. Scan a barcode, search, or add your own food. Food data comes from Open Food Facts.
+- Food tab: the food diary. Scan a barcode, search, or add your own food. Food data comes from Open Food Facts.
 - Chats tab: chat with the trainer. The video and voice call buttons are at the top of a chat. A call connects only when the other person answers, so testing one needs the demo trainer signed in to Voltrix Coach on a second device.
 - Reels tab: stories and reels from everyone on Voltrix. Posts, comments and people can be reported and blocked.
 - Settings: Health form, Calendar link, Notifications, Appearance, Privacy, Help (Terms and Privacy Policy) and "Join a trainer with a code".

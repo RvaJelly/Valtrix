@@ -1,0 +1,29 @@
+[
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.social.stories.profile",
+    "before": "{who, select, named {See {name}'s profile} other {See Voltrix member's profile}}",
+    "after": "{who, select, named {See {name}’s profile} other {See Voltrix member’s profile}}",
+    "why": "FZ-c's review (wave 4.1): the catalogue's curly apostrophe in the spoken name of the trainer's picture at the top of a story. No harness state opens a story full screen, so no screen shows it. apps/client/tests/settings-keys.test.ts:121 changes with it (the conductor's edit, TRAINS.md Loans (wave 4.1)).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.settings.biometric.failed",
+    "before": "{kind, select, faceId {Face ID didn’t work, so it is still off.} touchId {Touch ID didn’t work, so it is still off.} face {face unlock didn’t work, so it is still off.} fingerprint {fingerprint didn’t work, so it is still off.} other {biometrics didn’t work, so it is still off.}}",
+    "after": "{kind, select, faceId {Face ID didn’t work, so it is still off.} touchId {Touch ID didn’t work, so it is still off.} face {Face unlock didn’t work, so it is still off.} fingerprint {Fingerprint didn’t work, so it is still off.} other {Biometrics didn’t work, so it is still off.}}",
+    "why": "FZ-c's review (wave 4.1): each branch is a whole sentence under the app lock row, so the Android kinds start with a capital letter as Face ID and Touch ID do; FZ-b made the coach app's message the same. No harness state fails the phone's check, so no screen shows it. apps/client/tests/settings-keys.test.ts:75 changes with it (the conductor's edit, TRAINS.md Loans (wave 4.1)).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.openSettings",
+    "before": "Open Settings",
+    "after": "Open {@shared.notify.label.settings}",
+    "why": "FZ-c's review (wave 4.1): the sentence above the button (client.trainers.list.hasTrainer) quotes the Settings page's name through the same reference, so a translation names the page one way. The English on booking-trainers-has-trainer does not change.",
+    "kind": "change"
+  }
+]

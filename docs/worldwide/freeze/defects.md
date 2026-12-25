@@ -57,16 +57,16 @@ file that is not the same in both apps, that work has its own entry under FX-b o
 - **Fix.** Put the button under the words when the words would get less than about 160 px (or when the label is long),
   not only at large text sizes. Then remove the workaround at `components/report-sheet.tsx:189-190`.
 - **Every `Notice` with a button**, for a look after the fix:
-  - both apps (10): `app/(app)/chat/[id].tsx:530`; `components/calendar-link-page.tsx:139, 142`;
-    `components/legal/legal-document.tsx:82, 85`; `components/notices-list.tsx:63, 144`;
+  - both apps (8): `app/(app)/chat/[id].tsx:530`; `components/calendar-link-page.tsx:142`;
+    `components/legal/legal-document.tsx:85`; `components/notices-list.tsx:63, 144`;
     `components/notification-settings.tsx:77`; `components/report-sheet.tsx:187`; `components/share-sheet.tsx:125`
-  - coach (53): `app/(app)/(tabs)/clients.tsx:135`; `app/(app)/(tabs)/index.tsx:706, 912`;
+  - coach (50): `app/(app)/(tabs)/index.tsx:706, 912`;
     `app/(app)/(tabs)/programs.tsx:273`; `app/(app)/clients/[id]/health.tsx:121, 172`;
     `app/(app)/clients/[id]/money.tsx:179, 224`; `app/(app)/clients/[id]/sessions.tsx:177`; `app/(app)/earnings.tsx:274,
     420`; `app/(app)/exercises/index.tsx:182`; `app/(app)/needs-you.tsx:73`; `app/(app)/news.tsx:183, 224`;
     `app/(app)/owed.tsx:68`; `app/(app)/programs/[id].tsx:316, 492`; `app/(app)/requests.tsx:175`;
     `app/(app)/settings/booking.tsx:237`; `app/(app)/settings/prices.tsx:268`; `app/(app)/settings/privacy.tsx:18`;
-    `app/(app)/templates/[slug].tsx:179`; `app/(app)/workouts/[id].tsx:365`; `app/(auth)/sign-in.tsx:127, 130`;
+    `app/(app)/templates/[slug].tsx:179`; `app/(auth)/sign-in.tsx:130`;
     `components/add-to-plan-sheet.tsx:289`; `components/booking-preview-sheet.tsx:88`;
     `components/client-habits.tsx:125`; `components/client-nutrition.tsx:216`; `components/client-overview.tsx:310,
     478`; `components/client-plan.tsx:307, 332`; `components/client-progress.tsx:119`;
@@ -75,12 +75,12 @@ file that is not the same in both apps, that work has its own entry under FX-b o
     `components/mark-paid-sheet.tsx:196`; `components/request-sheet.tsx:152`; `components/scope-sheet.tsx:55`;
     `components/sell-pack-sheet.tsx:344`; `components/session-form.tsx:501, 549, 625, 710, 759, 1101`;
     `components/settings-parts.tsx:128, 314`
-  - client (30): `app/(app)/(tabs)/index.tsx:661, 667, 761`; `app/(app)/(tabs)/nutrition.tsx:256, 261`;
-    `app/(app)/(tabs)/plan.tsx:285`; `app/(app)/book.tsx:288, 426, 431`; `app/(app)/habits.tsx:265`;
+  - client (28): `app/(app)/(tabs)/index.tsx:661, 667, 761`; `app/(app)/(tabs)/nutrition.tsx:256, 261`;
+    `app/(app)/(tabs)/plan.tsx:285`; `app/(app)/book.tsx:288, 431`; `app/(app)/habits.tsx:265`;
     `app/(app)/health.tsx:156`; `app/(app)/nutrition/search.tsx:133`; `app/(app)/progress/check-in.tsx:128`;
     `app/(app)/progress/index.tsx:159`; `app/(app)/progress/photos.tsx:241, 320`; `app/(app)/settings/index.tsx:245`;
     `app/(app)/trainers/[id].tsx:182, 478`; `app/(app)/workouts/history.tsx:133`; `app/(auth)/index.tsx:153`;
-    `app/(auth)/sign-in.tsx:135, 138`; `components/answer-notice.tsx:157`; `components/cancelled-notice.tsx:78`;
+    `app/(auth)/sign-in.tsx:138`; `components/answer-notice.tsx:157`; `components/cancelled-notice.tsx:78`;
     `components/link-invite.tsx:48`; `components/settings-parts.tsx:108, 546`; `components/trainer-week.tsx:189, 317`
 
 ### A2. Words of an app message lie at the wrong edge, or in the wrong order, on a page of the other direction
@@ -168,7 +168,8 @@ file that is not the same in both apps, that work has its own entry under FX-b o
 
 - **Where.** `components/chat-list.tsx:154-161`, `styles.when`.
 - **What.** "Yesterday" wraps to three lines beside a long name. `en-XA`, 360 and 390.
-- **Found in.** Coach `messages`, `chat-list-reel`; client `chats`.
+- **Found in.** Coach `messages`, `chat-list-reel`. The client's `chats` shows no "Yesterday" (its rows read 07:45 and
+  Saturday), but the fix is in the shared `chat-list.tsx` and serves both apps.
 - **Fix.** No wrap for the date; the name gives way.
 
 ### A8. A person without a name gets letters from a stand-in word
@@ -214,7 +215,9 @@ file that is not the same in both apps, that work has its own entry under FX-b o
 - **What.** Pages work around them, so little is cut today: a copied program's name (`programs-program-copied`, 98 px
   high in 64; the "(copy)" is a message) and a sheet's title. What can go back to the shared part when the caps lift is
   B12 for the coach and C14 for the client.
-- **Fix.** Two lines for the small line, three for a stat, none for an empty state and a page's title.
+- **Fix.** Two lines for the small line, three for a stat, none for an empty state and a page's title. Let
+  `subtitleLines={0}` mean unlimited: ListRow raises it to at least 2 at large text (`:1046`), so 0 cannot mean that
+  today.
 
 ### A12. The compact empty state leaves its words 116 px
 
@@ -377,6 +380,13 @@ letter by letter, only the space where the line wraps hangs past the edge, which
 - `app/(app)/templates/[slug].tsx:278-290`, `PageHeader`'s small line and title drawn by the page.
 - `i18n/en/coach/home.json:209, 215, 226, 243` (`stats.activeClients`, `stats.thisWeek`, `stats.earned`,
   `stats.workouts`): `max` 18, once a stat may take three lines.
+- C2's second lines of the account, needs-you, person, request and answered-request rows, drawn as a `Text` with no
+  limit (`components/needs-you-row.tsx:40, 71`, `components/request-rows.tsx`, for example): back to `subtitle` once
+  `subtitleLines={0}` means unlimited (TRAINS.md, Train 2 follow-ups).
+- The rows that cap their second line at four (`subtitleLines={4}`, C7's and later ones):
+  `app/(app)/settings/help.tsx:26, 35, 44, 53`, `settings/index.tsx:160`, `settings/privacy.tsx:51`,
+  `settings/booking.tsx:313`, `clients/[id]/money.tsx:332`, `owed.tsx:110`, `components/push-ask.tsx:78`,
+  `components/profile-editor.tsx:339`, `components/sell-pack-sheet.tsx:311`, `components/owner/reports.tsx:492`.
 
 ### B13. Wrappers that only give a notice its test id
 

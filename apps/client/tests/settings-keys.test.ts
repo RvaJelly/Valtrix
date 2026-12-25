@@ -72,11 +72,14 @@ test('the app lock’s sentences give today’s English for each kind of unlock'
   for (const [kind, name] of Object.entries(names) as [keyof typeof names, string][]) {
     assert.equal(t('client.settings.biometric.title', { kind }), `Unlock with ${name}`);
     assert.equal(t('client.settings.biometric.reason', { kind }), `Turn on ${name} for Voltrix`);
-    assert.equal(t('client.settings.biometric.failed', { kind }), `${name} didn’t work, so it is still off.`);
+    // The name starts this sentence, so it has a capital here.
+    const first = name.charAt(0).toUpperCase() + name.slice(1);
+    assert.equal(t('client.settings.biometric.failed', { kind }), `${first} didn’t work, so it is still off.`);
   }
   // The phone's `other` (lib/biometrics.ts) takes the messages' other branch, "biometrics".
   const other = 'other' as unknown as 'face';
   assert.equal(t('client.settings.biometric.title', { kind: other }), 'Unlock with biometrics');
+  assert.equal(t('client.settings.biometric.failed', { kind: other }), 'Biometrics didn’t work, so it is still off.');
 });
 
 test('the Settings rows and the colour line give today’s English', () => {
@@ -118,7 +121,7 @@ test('a person with no name has a whole sentence of their own', () => {
   assert.equal(t('client.settings.blocked.unblockSpoken', { who: 'unnamed', name: '' }), 'Unblock Voltrix member');
   assert.equal(t('client.settings.blocked.unblocked', { who: 'unnamed', name: '' }), 'Voltrix member unblocked');
   assert.equal(t('client.social.stories.spoken', { who: 'unnamed', name: '' }), 'Story from Voltrix member');
-  assert.equal(t('client.social.stories.profile', { who: 'named', name: 'Thandi' }), `See ${isolated('Thandi')}'s profile`);
+  assert.equal(t('client.social.stories.profile', { who: 'named', name: 'Thandi' }), `See ${isolated('Thandi')}’s profile`);
   assert.equal(
     t('client.settings.trainers.archivedSpoken', { who: 'named', name: 'Thandi Mokoena' }),
     `${isolated('Thandi Mokoena')}, archived you for now`,

@@ -589,8 +589,8 @@
     "fit": "body"
   },
   "list.openSettings": {
-    "text": "Open Settings",
-    "note": "Button under “You have a trainer” on the Trainers screen: opens Settings.",
+    "text": "Open {@shared.notify.label.settings}",
+    "note": "Button under “You have a trainer” on the Trainers screen: opens Settings. The reference is the name of the Settings screen, filled in from its own label: leave it as it is.",
     "fit": "button"
   },
   "list.mine": {

@@ -350,7 +350,7 @@
     "fit": "button"
   },
   "stories.profile": {
-    "text": "{who, select, named {See {name}'s profile} other {See Voltrix member's profile}}",
+    "text": "{who, select, named {See {name}’s profile} other {See Voltrix member’s profile}}",
     "note": "Spoken name of the trainer’s picture and name at the top of their story: opens the trainer’s profile. {name} is the trainer’s name; when they gave no name, the other branch says “Voltrix member”, the app’s words for someone with no name.",
     "fit": "button",
     "args": {

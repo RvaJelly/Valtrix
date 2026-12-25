@@ -516,8 +516,8 @@
     }
   },
   "biometric.failed": {
-    "text": "{kind, select, faceId {Face ID didn’t work, so it is still off.} touchId {Touch ID didn’t work, so it is still off.} face {face unlock didn’t work, so it is still off.} fingerprint {fingerprint didn’t work, so it is still off.} other {biometrics didn’t work, so it is still off.}}",
-    "note": "Under the app lock row when the face or fingerprint check failed, so the lock stays off. {kind} is the phone’s kind: Face ID and Touch ID are Apple’s names; face unlock, fingerprint and biometrics are an Android phone’s. You may start the sentence with a capital letter where your language needs one.",
+    "text": "{kind, select, faceId {Face ID didn’t work, so it is still off.} touchId {Touch ID didn’t work, so it is still off.} face {Face unlock didn’t work, so it is still off.} fingerprint {Fingerprint didn’t work, so it is still off.} other {Biometrics didn’t work, so it is still off.}}",
+    "note": "Under the app lock row when the face or fingerprint check failed, so the lock stays off. {kind} is the phone’s kind: Face ID and Touch ID are Apple’s names; face unlock, fingerprint and biometrics are an Android phone’s. Each branch is a whole sentence and starts with a capital letter.",
     "fit": "body",
     "args": {
       "kind": {

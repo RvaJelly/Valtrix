@@ -5,9 +5,9 @@ message drawn as its number, at 360, and 179 and 159 of them again at 1280. A ke
 at the moment the sweep records it, with no request out: in the text, a dialog, a spoken label or a field's example.
 
 - **4,477 keys** in the English catalogue.
-- **3,185** showed on a screen, **81** more inside a message that quotes them.
+- **3,185** showed on a screen, **78** more inside a message that quotes them.
 - **26** more showed in `en-XA`, where a numbered page can't tell: listed below.
-- **1,173** are in no recording and are **used off screen**: each is below with its place. 39 of them were drawn for a
+- **1,176** are in no recording and are **used off screen**: each is below with its place. 39 of them were drawn for a
   moment while a state opened.
 - **12** are **unused**: only code that nothing calls refers to them.
 
@@ -66,7 +66,7 @@ together, with the function's tests where it has some.
 | `legal.chrome.short.shownInEnglish` | only when the language is not English | coach and client `legal-gate-all` |
 | `format.app.sleep.notLogged` | an argument of another message | client `habits-empty-day` |
 
-# Used off screen (1,173)
+# Used off screen (1,176)
 
 ## Only while a request is out (30)
 
@@ -419,7 +419,7 @@ The words around Face ID, a fingerprint or the phone's code.
 | `client.start.lock.reason` | client `components/app-lock.tsx:49` |
 | `coach.start.lock.reason` | coach `components/app-lock.tsx:46` |
 
-## In a state that no harness state opens (400)
+## In a state that no harness state opens (403)
 
 On a screen, but the condition for them (an empty or changed answer, an older record, a phone feature, a rare choice) is
 in none of the 1,446 states. The place is where the code shows them.
@@ -540,6 +540,7 @@ in none of the 1,446 states. The place is where the code shows them.
 | `coach.calendar.form.client.noneActive` | coach `components/session-form.tsx:638` |
 | `coach.calendar.form.dayFailed` | coach `components/session-form.tsx:721` |
 | `coach.calendar.form.where.placeholderOnline` | coach `components/session-form.tsx:805` |
+| `coach.calendar.form.currentClient` | coach `components/session-form.tsx:303`, and the `current` branch of `coach.calendar.form.client.spoken` at `:587` |
 | `coach.clients.status.active` | coach `lib/clients.ts:63` |
 | `coach.clients.invite.share` | coach `components/invite-sheet.tsx:354` |
 | `coach.clients.invite.numberNotSaved` | coach `components/invite-sheet.tsx:201` |
@@ -590,6 +591,7 @@ in none of the 1,446 states. The place is where the code shows them.
 | `coach.programs.template.headerTitle` | coach `app/(app)/templates/[slug].tsx:177` |
 | `coach.programs.template.showExercises` | coach `app/(app)/templates/[slug].tsx:261` |
 | `coach.programs.template.hideExercises` | coach `app/(app)/templates/[slug].tsx:261` |
+| `coach.programs.level.advanced` | the `advanced` branch of `coach.programs.templateLine.workout` and `.program`: `levelCode`, `apps/coach/src/lib/templates.ts:47` |
 | `coach.programs.template.addedWorkout` | coach `app/(app)/templates/[slug].tsx:109` |
 | `coach.programs.template.addedProgramShort` | coach `app/(app)/templates/[slug].tsx:147` |
 | `coach.programs.workout.checkFailed.title` | coach `app/(app)/workouts/[id].tsx:217` |
@@ -664,6 +666,7 @@ in none of the 1,446 states. The place is where the code shows them.
 | `coach.start.plan.card.free` | coach `components/subscribe-view.tsx:167` |
 | `coach.start.plan.card.duringEarlyAccess` | coach `components/subscribe-view.tsx:170` |
 | `coach.start.plan.notice.earlyAccessTrial` | coach `components/subscribe-view.tsx:205` |
+| `errors.app.store.coachNotActive` | the `store` branch of `coach.start.save.notActive`: coach `lib/save-error.ts:11`, in a store build |
 | `format.app.time.midnight` | both apps `lib/format.ts:51` |
 | `format.app.ago.onDay` | both apps `lib/format.ts:134` |
 | `format.app.money.tooMuch` | coach `lib/money.ts:136` |

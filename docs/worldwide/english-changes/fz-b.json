@@ -1798,8 +1798,8 @@
     "app": "coach",
     "screen": "money-pay-no-show",
     "key": "coach.money.pay.methodSpoken",
-    "before": "\"Paid by Other\"",
-    "after": "\"Other: paid another way\"",
+    "before": "button \"Paid by Other\"",
+    "after": "'button \"Other: paid another way\"'",
     "why": "DECISIONS.md, wording defaults: “Paid in cash”, “Paid by card” and “Bank transfer” instead of the South African “EFT”. The sentence is written out for each way instead of quoting the label (“Paid by Cash”). The spoken name keeps the word on the button.",
     "kind": "change"
   },
@@ -1915,8 +1915,8 @@
     "app": "coach",
     "screen": "money-pay-pick-day",
     "key": "coach.money.pay.methodSpoken",
-    "before": "\"Paid by Other\"",
-    "after": "\"Other: paid another way\"",
+    "before": "button \"Paid by Other\"",
+    "after": "'button \"Other: paid another way\"'",
     "why": "DECISIONS.md, wording defaults: “Paid in cash”, “Paid by card” and “Bank transfer” instead of the South African “EFT”. The sentence is written out for each way instead of quoting the label (“Paid by Cash”). The spoken name keeps the word on the button.",
     "kind": "change"
   },
@@ -2014,8 +2014,8 @@
     "app": "coach",
     "screen": "money-pay",
     "key": "coach.money.pay.methodSpoken",
-    "before": "\"Paid by Other\"",
-    "after": "\"Other: paid another way\"",
+    "before": "button \"Paid by Other\"",
+    "after": "'button \"Other: paid another way\"'",
     "why": "DECISIONS.md, wording defaults: “Paid in cash”, “Paid by card” and “Bank transfer” instead of the South African “EFT”. The sentence is written out for each way instead of quoting the label (“Paid by Cash”). The spoken name keeps the word on the button.",
     "kind": "change"
   },

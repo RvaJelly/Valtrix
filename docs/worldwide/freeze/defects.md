@@ -17,7 +17,7 @@ text of a page and by looking at screenshots.
 |---|---|
 | FX-a, files identical in both apps | A1 to A15 |
 | FX-b, coach files | B1 to B11 |
-| FX-c, client files | C1 to C8 |
+| FX-c, client files | C1 to C10 |
 
 ## FX-a: files identical in both apps
 
@@ -26,7 +26,7 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
 ### A1. A notice's words are squeezed beside its button
 
 - **Where.** `components/ui.tsx:807-863`, `Notice`: `stacked` is only for `fontScale > 1.15`.
-- **What.** The button takes the width and the words get what is left: 61 px and 6 lines on Earnings, 73 px and 7 to 8
+- **What.** The button takes the width and the words get what is left: 61 px and 6 lines on Earnings, 73 px and 8 to 11
   lines on Home. `en-XA`, 360 and 390.
 - **Found in.** Coach: `calendar-book-repeat-anyway`, `calendar-book-repeat-clashes`, `calendar-book-repeat-unchecked`,
   `calendar-booking-failed`, `calendar-client-failed`, `chat-load-failed`, `home-day-failed`, `home-money-failed`,
@@ -41,8 +41,15 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
   `records-client-sessions-failed`, `records-health-failed`, `records-health-refresh-failed`,
   `records-nutrition-failed`, `records-plan-failed`, `records-plan-refresh-failed`, `records-progress-failed`,
   `settings.privacy-blocked-failed`, `settings.privacy-failed`, `settings.profile-wait-failed`, `start-invite-failed`,
-  `start-sign-in-unconfirmed`, `start-sign-in-unconfirmed-link`. Client: `invite-link-cut`, `notify-home`,
-  `start-home-nothing-booked`, `start-home-waiting`, `workouts-plan-partial`.
+  `start-sign-in-unconfirmed`, `start-sign-in-unconfirmed-link`. Client: `booking-book-failed`,
+  `booking-book-times-failed`, `booking-home-cancelled`, `booking-home-cancelled-two`, `booking-plan-sessions-failed`,
+  `booking-trainer-failed`, `chat-load-failed`, `food-plans-failed`, `food-refresh-failed`, `food-search-recent-failed`,
+  `habits-failed`, `health-failed`, `invite-link-cut`, `notify-calendar-failed`, `notify-food-target-failed`,
+  `notify-home`, `notify-notices-failed`, `notify-settings-failed`, `progress-check-in-failed`, `progress-failed`,
+  `progress-photos-failed`, `progress-photos-first-failed`, `settings.privacy-blocked-failed`, `start-home-failed`,
+  `start-home-long-email`, `start-home-nothing-booked`, `start-home-waiting`, `start-sign-in-unconfirmed`,
+  `start-sign-in-unconfirmed-link`, `workouts-history-failed`, `workouts-plan-failed`, `workouts-plan-partial`,
+  `workouts-sessions-unknown`.
 - **Fix.** Put the button under the words when the words would get less than about 160 px (or when the label is long),
   not only at large text sizes. Then remove the workaround at `components/report-sheet.tsx:189-190`.
 - **Every `Notice` with a button**, for a look after the fix:
@@ -102,14 +109,19 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
 - **What.** Words of 52 to 116 px over 4 to 7 lines. `en-XA`, 360; some at 390. Narrowest first:
   - "New" in Updates (88 px, 7 lines; 113 px at 390), coach `components/update-row.tsx:69-83`: `home-news`
   - "Made by machine" beside a language, `components/language-list.tsx` (52 to 69 px): coach `language`,
-    `language-settings`, `start-invite-language`; client `language-invite`
+    `language-settings`, `start-invite-language`; client `language`, `language-invite`, `language-settings`
   - session rows, `components/session-row.tsx`: coach `calendar-client-done`, `client`, `client-sessions`,
     `records-client`, `records-client-archive`, `records-client-archive-failed`, `records-client-gone`,
     `records-client-left`, `records-client-money-failed`, `records-client-money-missing`, `records-client-pause`,
     `records-client-paused`, `records-client-row-missing`, `records-client-self-booking`,
-    `records-client-self-booking-failed`, `records-client-unpause`; client `workouts-sessions-past`
-  - who booked it, client `components/session-sheet.tsx`: `booking-plan-nameless`, `booking-plan-online`,
-    `booking-plan-repeat`
+    `records-client-self-booking-failed`, `records-client-unpause`; client `booking-book-booked`,
+    `booking-book-nameless-requested`, `booking-book-requested`, `booking-plan`, `booking-plan-12-hour`,
+    `booking-plan-past`, `workouts-sessions-past`
+  - who booked, cancelled or marked it, client `components/session-sheet.tsx`: `booking-plan-cancel-ask`,
+    `booking-plan-cancelled`, `booking-plan-done`, `booking-plan-missed`, `booking-plan-nameless`,
+    `booking-plan-on-pack`, `booking-plan-online`, `booking-plan-repeat`, `booking-plan-too-late`
+  - "Archived" beside a trainer, client `app/(app)/settings/index.tsx:112-122`, which cuts the trainer's name too:
+    `settings.archived`
   - "Yours" in the library: `exercises`, `money-exercises`
   - the payment of a session: `calendar-session-cancelled`, `calendar-session-done`
   - "Owed in another currency": `records-client`, `records-client-archive`, `records-client-archive-failed`,
@@ -136,10 +148,15 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
 - **What.** "+250 ml" is 121 px wide in a button of 83 px (93 px at 390) and runs out on both sides. `en-XA`, 360 and
   390.
 - **Found in.** Every Home with water: `announcements-home-arabic`, `announcements-home-older`,
-  `announcements-home-zulu`, `booking-home-invite-decline`, `call`, `chats-join-home`, `home`, `notify-home`,
-  `start-home-no-names`, `start-home-nothing-booked`, `start-home-request-withdraw`, `start-home-trainer-account`,
-  `start-home-trainer-books`, `start-home-waiting`, `start-home-waiting-two`, `start-home-workout-discard`,
-  `start-home-workout-unsaved`.
+  `announcements-home-zulu`, `blocks-link-switch`, `booking-home-cancelled`, `booking-home-cancelled-two`,
+  `booking-home-invite`, `booking-home-invite-accept-failed`, `booking-home-invite-decline`, `call`, `chats-join-home`,
+  `health-saved`, `health-saved-older`, `home`, `home-no-language-columns`, `notify-home`, `social-stories`,
+  `start-home-afternoon`, `start-home-email-copied`, `start-home-evening`, `start-home-failed`, `start-home-invited`,
+  `start-home-lerato`, `start-home-long-email`, `start-home-new`, `start-home-no-names`, `start-home-nothing-booked`,
+  `start-home-pounds`, `start-home-request`, `start-home-request-answered`, `start-home-request-withdraw`,
+  `start-home-sessions-failed`, `start-home-today-failed`, `start-home-trainer-account`, `start-home-trainer-books`,
+  `start-home-waiting`, `start-home-waiting-two`, `start-home-workout-discard`, `start-home-workout-going`,
+  `start-home-workout-old`, `start-home-workout-unsaved`.
 - **Fix.** `maxWidth: '100%'` and `minWidth: 0` on `buttonInner`, and wrap to two lines where the text can't shrink.
 
 ### A7. The date in the message list takes three lines
@@ -170,7 +187,9 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
 ### A10. A page title in the phone-style header is cut
 
 - **Where.** `app/(app)/_layout.tsx` in both apps, the `Stack`'s title.
-- **What.** "Privacy and blocked people" needs 329 px and has 292 (322 at 390). `en-XA`: `settings-privacy`. The chat's
+- **What.** "Privacy and blocked people" needs 329 px and has 292 (322 at 390). `en-XA`: `settings-privacy`,
+  `settings.privacy-blocked`, `settings.privacy-blocked-failed`, `settings.privacy-no-trainer`,
+  `settings.privacy-unblock-failed`, `settings.privacy-unblocked`, `settings.privacy-unblocked-nameless`. The chat's
   name "Thandi Mokoena" is cut as well (134 px in 100), which is a person's name and may stay cut.
 - **Fix.** A smaller size for long titles, or the short titles of DESIGN 14 with a `max`.
 
@@ -205,7 +224,7 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
 - **`Notice` takes no `testID`**, so pages wrap it: coach `app/connecting.tsx`, `app/update-pending.tsx`,
   `(auth)/sign-in.tsx`.
 - **A story by a person with no name** shows "[Member o]" 2 px past its circle: `components/stories-row.tsx:88`,
-  `chats-join-home`, all widths. It ends in "…" at 72 px in any longer language.
+  `chats-join-home`, `social-stories`, all widths. It ends in "…" at 72 px in any longer language.
 - **A trailing icon joins the row's spoken name**, `components/ui.tsx:1055`.
 
 ### A15. "You" is cut on a person's own reel
@@ -344,13 +363,13 @@ All in `apps/client/src/`. `en-XA` unless a line says otherwise.
 
 | File and line | Needs, has at 360 (px) | Found in |
 |---|---|---|
-| `app/(app)/nutrition/search.tsx:179` | 373, 270 | `food-search-add`, `notify-food-add-too-little`, `nutrition-search` |
-| `app/(app)/nutrition/custom.tsx:188` | 364, 252 | `nutrition-custom` |
-| `app/(app)/nutrition/custom.tsx:197` | 334, 252 | `nutrition-custom` |
-| `app/(app)/nutrition/custom.tsx:213` | 413, 252 | `nutrition-custom` |
-| `app/(app)/nutrition/custom.tsx:248, 334` | 224, 112 | `nutrition-custom` |
-| `app/(app)/trainers/index.tsx:255` | 313, 166 | `booking-trainers-nearest-miles`, `booking-trainers-sort`, `booking-trainers-towns`, `trainers` |
-| `app/new-password.tsx:45`, `app/(auth)/sign-up.tsx:240` | 277, 240 | `new-password` |
+| `app/(app)/nutrition/search.tsx:179` | 373, 270 | `food-search`, `food-search-add`, `food-search-recent-empty`, `food-search-recent-failed`, `notify-food-add`, `notify-food-add-failed`, `notify-food-add-serving`, `notify-food-add-too-little`, `notify-food-recent`, `nutrition-search` |
+| `app/(app)/nutrition/custom.tsx:188` | 364, 252 | `food-custom-barcode`, `food-custom-kj`, `food-custom-no-name`, `food-scan-unknown`, `food-scan-unnamed`, `nutrition-custom` |
+| `app/(app)/nutrition/custom.tsx:197` | 334, 252 | `food-custom-bad-barcode`, `food-custom-bad-macros`, `food-custom-bad-serving`, `food-custom-barcode`, `food-custom-kj`, `food-custom-no-energy`, `food-custom-no-name`, `food-custom-save-failed`, `food-custom-saved`, `food-custom-too-much`, `food-custom-way-too-much`, `food-scan-unknown`, `nutrition-custom` |
+| `app/(app)/nutrition/custom.tsx:213` | 413, 252 | `food-custom-bad-macros`, `food-custom-bad-serving`, `food-custom-kj`, `food-custom-no-energy`, `food-custom-no-name`, `food-custom-save-failed`, `food-custom-saved`, `food-custom-too-much`, `food-custom-way-too-much`, `nutrition-custom` |
+| `app/(app)/nutrition/custom.tsx:248, 334` | 224, 112 | `food-custom-bad-barcode`, `food-custom-barcode`, `food-custom-no-calories`, `food-custom-no-energy`, `food-custom-no-name`, `food-scan-no-calories`, `food-scan-unknown`, `food-scan-unnamed`, `nutrition-custom` |
+| `app/(app)/trainers/index.tsx:255` | 313, 166 | `booking-trainers`, `booking-trainers-experience`, `booking-trainers-failed`, `booking-trainers-in-town`, `booking-trainers-nearest`, `booking-trainers-nearest-denied`, `booking-trainers-nearest-failed`, `booking-trainers-nearest-miles`, `booking-trainers-not-taking`, `booking-trainers-sort`, `booking-trainers-specialty`, `booking-trainers-towns`, `trainers` |
+| `app/new-password.tsx:45`, `app/(auth)/sign-up.tsx:240` | 277, 240 | `legal-signup-accepted`, `legal-signup-read-again`, `new-password`, `start-sign-up-empty`, `start-sign-up-form`, `start-sign-up-invite` |
 
 All are cut at 390 too. In `ar-XB`, which is no longer than English, `custom.tsx:248` (127 in 112) and
 `trainers/index.tsx:255` (173 in 166) are cut as well, so English nearly is.
@@ -360,7 +379,9 @@ All are cut at 390 too. In `ar-XB`, which is no longer than English, `custom.tsx
 - **Where.** `components/trainer-circle.tsx:73`, `numberOfLines={1}` in 88 px.
 - **What.** "Strength" ends in "…", as does a business name ("Lindiwe Active", 89.4 px in 88). 360, 390 and 1280.
 - **Found in.** `announcements-home-arabic`, `announcements-home-older`, `announcements-home-zulu`,
-  `booking-home-invite-decline`, `start-home-request-withdraw`, `start-home-trainer-account`.
+  `booking-home-invite`, `booking-home-invite-accept-failed`, `booking-home-invite-decline`, `start-home-email-copied`,
+  `start-home-invited`, `start-home-long-email`, `start-home-new`, `start-home-request`, `start-home-request-answered`,
+  `start-home-request-withdraw`, `start-home-trainer-account`.
 - **Fix.** Two lines, as the name above it has.
 
 ### C4. The "Set" column is 34 px wide
@@ -368,7 +389,9 @@ All are cut at 390 too. In `ar-XB`, which is no longer than English, `custom.tsx
 - **Where.** `components/exercise-card.tsx:231`, `styles.setColumn`.
 - **What.** The heading wraps in the middle of the word, so the headings no longer share a line. 360 and 390, live
   workouts. A trainer's "30 s each side" as the reps' placeholder is cut too (119 px in 54), which is a trainer's own
-  text: `workouts-live-finish-none`.
+  text: `workouts-live`, `workouts-live-discard`, `workouts-live-finish`, `workouts-live-finish-none`,
+  `workouts-live-finish-one`, `workouts-live-info`, `workouts-live-last-time`, `workouts-live-locked`,
+  `workouts-live-phone-copy`, `workouts-live-rest`, `workouts-live-rest-over`.
 - **Fix.** Let the headings shrink to fit, or `minWidth` in place of a width.
 
 ### C5. "Today" pushes its row out of line
@@ -386,13 +409,28 @@ All are cut at 390 too. In `ar-XB`, which is no longer than English, `custom.tsx
 
 ### C7. Small spills of 2 to 3 px
 
-- Photo captions, `app/(app)/progress/photos.tsx` ("Side · 3 Nov"): `progress-pounds`. 360.
+- Photo captions, `app/(app)/progress/photos.tsx` ("Side · 3 Nov"): `progress-failed`, `progress-full`, `progress-hips`,
+  `progress-pounds`, `progress-weight-remove-asked`, `progress-weight-remove-failed`, `progress-year`. 360.
 - "Workout video", `workouts-workout-video-saved` at 390.
 
 ### C8. Notices on Home and the welcome page
 
 - **Where.** `components/answer-notice.tsx:157`, `components/cancelled-notice.tsx:78`, `app/(auth)/index.tsx:153`,
   `app/(app)/(tabs)/index.tsx:661`. Goes with A1; no change of its own once `Notice` is fixed.
+
+### C9. "Not taking new clients" is cut at both ends
+
+- **Where.** `app/(app)/trainers/index.tsx:441-447`: the pill is wider than its card and the card cuts it.
+- **What.** 186 px in 154 on a card of half the page. `en-XA`, 360: `booking-trainers-not-taking`.
+- **Fix.** `alignItems` and `maxWidth: '100%'` around the pill, with its label on two lines; if `StatusPill` can't wrap,
+  that part is FX-a's (`components/ui.tsx`).
+
+### C10. A free time in a trainer's week gets 61 px
+
+- **Where.** `components/trainer-week.tsx:407-430`: the words share the row with "Book".
+- **What.** "Free" takes 4 lines and "Until 07:00" 4 more. `en-XA`, 360: `booking-trainer-mine-week-day`,
+  `booking-trainer-mine-week-next`.
+- **Fix.** Put "Book" under the words, or give it its own line when the row is narrow.
 
 ## What the layout check found, and `e2e/known.json` already holds
 

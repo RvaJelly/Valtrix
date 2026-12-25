@@ -2447,22 +2447,88 @@ The message keys below are M4c's, not FZ-a's, in this wave.
   `--app coach` (each its own background command) list exactly `m4c.json`; `node scripts/worldwide-gate.mjs --strict`.
 - **Push.** `git push origin worldwide-m4c`.
 
-### Wave 4.2: FX-a, FX-b, FX-c (parallel)
+### Wave 4.2: FX-a, then FX-b and FX-c (parallel)
 
-- **Goal.** Fix the code defects of `docs/worldwide/freeze/defects.md`: text not from a catalogue, text cut short,
-  layouts that do not stretch to the `en-XA` budgets, sides that do not mirror, arguments not isolated; remove the keys
-  marked "unused".
-- **Owns.** FX-a: the identical files `defects.md` assigns to it (both copies) and additions to
-  `i18n/en/shared/**`; FX-b: the coach files and additions to `i18n/en/coach/**`; FX-c: the client files and
-  additions to `i18n/en/client/**`; each also `docs/worldwide/english-changes/fx-<x>.json` (every addition and change
-  listed) and the catalogue entries it removes.
-- **Also** (M4b's report, 4). FX-a: `components/reel-view.tsx:79` in both apps keeps `ready` true once the video has
-  played, so the spinner no longer shows at each loop of a reel on the web. FX-c: the client's
-  `components/settings-parts.tsx` ReminderPicker gives its Chips `testIDPrefix="reminder-"`, so
-  `e2e/screens/client/settings.mjs:145` presses by test id and `node e2e/tools/presses.mjs --check` lists no fallback;
-  the conductor then adds that check to `scripts/worldwide-gate.mjs` at FX-c's merge.
-- **Checks.** The extraction checks for the screens it touched; each fixed defect re-run in its locale and width.
-- **Push.** `git push origin worldwide-fx-a` (and `-fx-b`, `-fx-c`).
+- **Goal.** Fix the layout defects of `docs/worldwide/freeze/defects.md` (FZ-s, wave 4.1): words squeezed beside a
+  button or a status, text cut short, parts that do not stretch to the `en-XA` lengths, sides and orders wrong in
+  `ar-XB`, the letters of a stand-in word in a nameless person's circle; and delete the 12 unused keys of
+  `docs/worldwide/freeze/unused.md`, each with the function nothing calls and its tests.
+- **Order.** FX-a first, from the wave's base: A1 to A5, A11 and A14 are in `components/ui.tsx` and fix coach and
+  client screens at once, and B12, B13, C14 and C15 undo workarounds that only its changes allow. FX-b and FX-c start
+  together from the commit the conductor names once FX-a is merged, and look at their screens again on it.
+- **Checks, all three.** `node i18n/tools/check.mjs` and `--locale en` (and `--twins` for FX-a);
+  `node e2e/run.mjs english --base <its base>` lists exactly the changes in the package's `english-changes` file (A8,
+  B11 and C11 change what a nameless person's circle shows and its spoken name: entries with `pixels` where only the
+  picture changes); the apps' `npm test`, `npx tsc --noEmit` and `npx expo lint`;
+  `node scripts/worldwide-gate.mjs --strict --workers 2`; and each fixed defect opened again in the locale and widths
+  it names (`node e2e/run.mjs sweep --app <app> --screens <states> --locale en-XA --width 360`, then `ar-XB`, 390 and
+  1280 where it names them) and measured or looked at: the sweep's own layout check passed on every defect listed, so
+  a pass there proves nothing (FZ-s's report, 5).
+- **Not, all three.** `e2e/known.json` (after the merge the conductor drops the entries that A11, A15 and C13 make
+  needless); the glossary; the English of any message beyond what a defect asks: a shorter placeholder with a `max`
+  (A9, B8, C2), a signed argument (C1), a `{days}` argument (FX-c), "V" and "Profile photo" for a nameless person (A8,
+  B11, C11), each with an `english-changes` entry; a state of the harness only where rule 9 asks for one.
+
+#### FX-a. Layout fixes in the files identical in both apps
+
+- **Goal.** A1 to A15 of `defects.md`, in that order (the ones that touch most screens first), in both copies alike:
+  the notice puts its button under its words when they would get less than about 160 px (A1, A12), texts from a
+  message take the app's direction and empty or number fields too (A2, A3), the row's status moves under the subtitle
+  when the words would get less than half the row and the pill may take two lines (A4, A5), a one-line button's label
+  stays inside it (A6), the chat list's date does not wrap (A7), `Avatar` gets `null` for a nameless person (A8), the
+  scanner's placeholder fits (A9), the caps on `PageHeader`, `StatStrip`, `EmptyState`, `subtitleLines` and a sheet's
+  title lift as A11 says, the reel's spinner stays away once the video played (A13; M4b's report, 4), sheets rest on
+  whole pixels, `Notice` takes a `testID`, the nameless story's label and the trailing icon are fixed (A14), and "You"
+  on a person's own reel fits (A15). A10 needs nothing.
+- **Owns.** Both copies of the files `defects.md` names under A1 to A15 (all in `i18n/twins.json`;
+  `node i18n/tools/check.mjs --twins` keeps them identical), and no file a B or C item names; additions to
+  `i18n/en/shared/**`; `shared.food.servings`, deleted with `formatAmount` (both apps' `lib/food.ts:247`) and its
+  tests; `docs/worldwide/english-changes/fx-a.json`.
+- **Not.** The coach's and the client's own callers and workarounds (B11, B12, B13, C11, C14, C15): FX-b and FX-c do
+  those on top of FX-a.
+- **Checks.** The wave's. In `ar-XB` as well as `en-XA` for A2, A3 and A8; at 1280 for A14's sheets.
+- **Push.** `git push origin worldwide-fx-a`.
+
+#### FX-b. Layout fixes in the coach's files
+
+- **Goal.** B1 to B14 of `defects.md` (B10 is withdrawn): the video's buttons on a row of their own (B1), a row's
+  button under its words when the row is narrow (B2), the Requests title clear of its button (B3), no one-line cap on
+  the week summary and Home's names to mark (B4), shortcuts that do not collide (B5), B6 and B14 looked at again after
+  FX-a with a fix only where one is still needed, the nutrition fields on one line (B7), every placeholder of B8
+  readable at 360 (shorter messages with a `max`, or a hint under the field), the emergency number on one line (B9),
+  `Avatar` gets `null` from the coach's own callers (B11), the workarounds of B12 go back to the shared parts, and the
+  wrappers of B13 give `Notice` their id. Also `coach.money.prices.ownSpoken`: the page passes the word "Free" as the
+  price (`app/(app)/settings/prices.tsx`, about line 293), so the spoken label reads "Free a session"; give the message
+  a code argument for a free price (FZ-b's report, 5).
+- **Owns.** The coach files `defects.md` names under B1 to B14 and `prices.tsx` (`apps/coach/src/**`, none in
+  `i18n/twins.json`); additions to `i18n/en/coach/**`; the coach's unused keys deleted with their functions and tests:
+  `coach.money.owed.items` and `.since` (`lib/paid.ts`), `coach.programs.weeks` and `.daysPerWeek`
+  (`lib/programs.ts`), `coach.records.plan.everyDay` and `.dayList.separator` (`lib/plans.ts`),
+  `coach.start.plan.trialLeft` (`lib/access.ts`), `format.app.hours.closedEveryDay` (`hoursSummary`,
+  `lib/hours.ts:123`); `docs/worldwide/english-changes/fx-b.json`.
+- **Checks.** The wave's; B9 in `ar-XB`.
+- **Push.** `git push origin worldwide-fx-b`.
+
+#### FX-c. Layout fixes in the client's files
+
+- **Goal.** C1 to C15 of `defects.md` (C7 is withdrawn): one signed argument for the water button (C1), every
+  placeholder of C2 readable at 360, two lines for a trainer's specialty (C3), set headings that share a line (C4), the
+  same day column on every row (C5), the macro fields on one line (C6), C8 and C9 looked at again after FX-a with a
+  fix only where one is still needed, "Book" under the words of a free time when the row is narrow (C10), `Avatar`
+  gets `null` from the client's own callers while `trainerName`, `displayName`, `trainerTitle` and `trainerLabel` keep
+  the stand-in for the words (C11), the set fields take the app's direction (C12), the Privacy title fits the
+  phone-style header (C13), the workaround of C14 goes back to the shared part, and the wrappers of C15 give `Notice`
+  their id. Also: `client.progress.habits.lastWeek` ("Last 7 days") takes a `{days}` plural argument from
+  `app/(app)/habits.tsx:423`, as the four spoken week messages do (FZ-c's review); and the ReminderPicker in
+  `components/settings-parts.tsx` gives its Chips `testIDPrefix="reminder-"`, so `e2e/screens/client/settings.mjs:145`
+  presses by test id and `node e2e/tools/presses.mjs --check` lists no fallback (M4b's report, 4; the conductor adds
+  that check to `scripts/worldwide-gate.mjs` at the merge).
+- **Owns.** The client files `defects.md` names under C1 to C15, `habits.tsx` and `settings-parts.tsx`
+  (`apps/client/src/**`, none in `i18n/twins.json`), and `e2e/screens/client/settings.mjs`; additions to
+  `i18n/en/client/**`; the three `format.app.weight.*` keys deleted with `weightLabel` (`lib/units.ts:179-189`) and its
+  tests; `docs/worldwide/english-changes/fx-c.json`.
+- **Checks.** The wave's; C1 and C12 in `ar-XB`.
+- **Push.** `git push origin worldwide-fx-c`.
 
 ### Wave 4.3: FZ-lock
 
@@ -2471,7 +2537,9 @@ The message keys below are M4c's, not FZ-a's, in this wave.
   list), `i18n/groups.json` (groups of 300 to 800 messages made of whole catalogue files, the same groups for every
   language; a distinct English text counts in the group of its first occurrence), `apps/*/eslint.config.js` (the six
   `voltrix` rules at `error`), `docs/worldwide/ENGLISH-CHANGES.md` (every entry of
-  `docs/worldwide/english-changes/*.json`, grouped by screen, for Ryan).
+  `docs/worldwide/english-changes/*.json`, grouped by screen, for Ryan; an entry that a later package reversed shows
+  the later English or is left out: the weekday X2 and X5 put in dates, which M4c's styles drop, and the last entry of
+  `m2b.json`, which M4c's midnight reverses).
 - **Checks.** `node i18n/tools/check.mjs` in its locked mode (notes required; unused keys as errors in `shared`,
   `coach`, `client`, `language`, `errors.app` and `format.app`, minus `dynamic` keys); `node i18n/tools/check.mjs
   --locale en`; `node i18n/tools/literals.mjs --check` with every count 0 in scope, except `i18n-ignore` lines with a

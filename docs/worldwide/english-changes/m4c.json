@@ -234,6 +234,24 @@
     "kind": "change"
   },
   {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at 12:00 am",
+    "after": "Every Wednesday at midnight",
+    "why": "The core writes 00:00 in a message's time argument as format.app.time.midnight, as the apps' time24() does (PLAN M4c). This one stands for every message of the coach app with a time or timeRange argument, the push texts a trainer gets included (“A client booked Wed 14 Oct at midnight.”). It reverses m2b.json's last entry for this message, which described “midnight” becoming “12:00 am”: that English has changed back. Only on an English 12-hour clock and only for 00:00; the 24-hour clock and other languages keep figures. No harness state shows one, so no screen entry.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "format.app.time.midnight",
+    "before": "12:00 – 7:00 am",
+    "after": "midnight – 7:00 am",
+    "why": "The core writes 00:00 in a message's time argument, and at either end of its timeRange argument, as format.app.time.midnight, as the apps' time24() and timeRange() do (PLAN M4c). The message itself is unchanged. This one stands for every message of the client app with such an argument, the push texts a client gets included (“Your trainer booked you in for Wed 14 Oct at 12:00 am.” reads “… at midnight.”). Only on an English 12-hour clock and only for 00:00; the 24-hour clock and other languages keep figures. No harness state shows one, so no screen entry.",
+    "kind": "change"
+  },
+  {
     "app": "client",
     "screen": "blocks-sign-up-refused",
     "key": "legal.chrome.notes.acceptedAtSignUp",

@@ -27,7 +27,7 @@
   },
   "book.unavailable": {
     "text": "{cause, select, none {Once you train with someone on Voltrix, book their open times here.} notMine {You can book with your own trainer only.} other {{person, select, unknown {Message your trainer to book.} other {Message {name} to book.}}}}",
-    "note": "Under the title on the Book screen when the person can't book this trainer ({cause} as in client.booking.book.unavailableTitle).",
+    "note": "Under the title on the Book screen when the person can't book this trainer ({cause} as in client.booking.book.unavailableTitle). {name} is the trainer's first name; {person} is unknown when they have none.",
     "args": {"cause": {"code": ["paused", "off", "lapsed", "none", "notMine"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
@@ -191,19 +191,19 @@
   },
   "reminder.body": {
     "text": "Session at {start, time, short}{where, select, online { · Online video call} place { · {place}} other {}}",
-    "note": "Text of the notification on the person's phone before a session: when it starts, and where: a video call in the apps (online), the place the trainer typed ({place}), or nothing when no place is set.",
+    "note": "Text of the notification on the person's phone before a session: when it starts ({start}), and where ({where}): a video call in the apps (online), the place the trainer typed ({place}), or nothing when no place is set.",
     "args": {"where": {"code": ["online", "place", "none"]}, "place": "text"},
     "fit": "body"
   },
   "row.subtitle": {
     "text": "{by, select, me {You cancelled · {where, select, online {Video call} place {{place}} other {{length}}}} trainer {{person, select, unknown {Your trainer cancelled} other {{name} cancelled}} · {where, select, online {Video call} place {{place}} other {{length}}}} other {{where, select, online {Video call} place {{place}} other {{length}}}{trainer, select, shown {{person, select, unknown { · Your trainer} other { · {name}}}} other {}}}}",
-    "note": "Under a session's time in a list (Home, Plan › Sessions). {by} is me when the person cancelled it, trainer when their trainer did ({name}, the trainer's first name; {person} is unknown when the trainer has no name), none when it isn't cancelled. Then where: online (a video call in the apps), place (the place the trainer typed, {place}) or length (no place set: how long it is, {length}, such as “45 min”). {trainer} is shown when the person has more than one trainer, so the trainer's name ends the line.",
+    "note": "Under a session's time in a list (Home, Plan › Sessions). {by} is me when the person cancelled it, trainer when their trainer did ({name}, the trainer's first name; {person} is unknown when the trainer has no name), none when it isn't cancelled. Then {where}: online (a video call in the apps), place (the place the trainer typed, {place}) or length (no place set: how long it is, {length}, such as “45 min”). {trainer} is shown when the person has more than one trainer, so the trainer's name ends the line.",
     "args": {"by": {"code": ["me", "trainer", "none"]}, "where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text", "trainer": {"code": ["shown", "hidden"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "row"
   },
   "row.spoken": {
     "text": "{day, select, withMonth {{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}}, } withWeekday {{start, date, weekdayShort} {dayNumber, number}, } other {}}{range}, {by, select, me {You cancelled · {where, select, online {Video call} place {{place}} other {{length}}}} trainer {{person, select, unknown {Your trainer cancelled} other {{name} cancelled}} · {where, select, online {Video call} place {{place}} other {{length}}}} other {{where, select, online {Video call} place {{place}} other {{length}}}{trainer, select, shown {{person, select, unknown { · Your trainer} other { · {name}}}} other {}}}}{repeats, select, yes {, repeats every week} other {}}{status, select, completed {, {@client.booking.status.completed}} noShow {, {@client.booking.status.noShow}} other {}}",
-    "note": "What screen readers say for a session in a list. {day} is withMonth on Home (the day, “Mon 16 Nov”, with its year when not this year: {year} is another), withWeekday on Plan › Sessions (“Mon 16”, {dayNumber} the day of the month), none elsewhere. Then its time ({range}, “10:00–11:00”), who cancelled it, where and with whom (as in client.booking.row.subtitle), whether it repeats every week, and its status once it is done or missed.",
+    "note": "What screen readers say for a session in a list. {day} is withMonth on Home (the day, “Mon 16 Nov”, with its year when not this year: {year} is another), withWeekday on Plan › Sessions (“Mon 16”, {dayNumber} the day of the month), none elsewhere. Then its time ({range}, “10:00–11:00”), then who cancelled it, where and with whom ({by}, {where}, {place}, {length}, {trainer}, {person} and {name} as in client.booking.row.subtitle), whether it repeats every week ({repeats}), and its status once it is done or missed ({status}: completed, noShow, or none).",
     "args": {"day": {"code": ["withMonth", "withWeekday", "none"]}, "year": {"code": ["this", "another"]}, "range": "text", "by": {"code": ["me", "trainer", "none"]}, "where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text", "trainer": {"code": ["shown", "hidden"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "repeats": {"code": ["yes", "no"]}, "status": {"code": ["completed", "noShow", "none"]}},
     "fit": "long"
   },
@@ -327,13 +327,13 @@
   },
   "waiting.note": {
     "text": "“{note}”",
-    "note": "The note the person wrote with their request, quoted, on its sheet. Use your language's quotation marks.",
+    "note": "The note the person wrote with their request ({note}, as they typed it), quoted, on its sheet. Use your language's quotation marks.",
     "args": {"note": "text"},
     "fit": "body"
   },
   "waiting.settled": {
     "text": "{state, select, withdrawn {You withdrew this request.} other {{person, select, unknown {Your trainer has answered already.} other {{name} has answered already.}}}}",
-    "note": "On the sheet of a time the person asked for, when it changed while the sheet was open: they withdrew it (on another phone), or the trainer answered. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "note": "On the sheet of a time the person asked for, when it changed while the sheet was open: {state} is withdrawn (they withdrew it, on another phone) or answered (the trainer answered). {name} is the trainer's first name; {person} is unknown when they have none.",
     "args": {"state": {"code": ["withdrawn", "answered"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
@@ -398,7 +398,7 @@
   },
   "book.daySpoken": {
     "text": "{day, date, weekday} {day, date, dayMonth}, {state, select, loading {loading times} other {{count, plural, =0 {no times} one {# time} other {# times}}}}",
-    "note": "What screen readers say for a day in the strip of days on the Book screen: the day (“Wednesday 18 November”), then how many open start times it has ({count}), or that they are still loading ({state} is loading).",
+    "note": "What screen readers say for a day in the strip of days on the Book screen: the day ({day}, “Wednesday 18 November”), then how many open start times it has ({count}), or that they are still loading ({state} is loading).",
     "args": {"state": {"code": ["loading", "loaded"]}},
     "fit": "row"
   }

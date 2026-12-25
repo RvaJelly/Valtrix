@@ -34,7 +34,7 @@
     "fit": "button"
   },
   "diary.refreshFailed": {
-    "text": "Could not refresh your food diary.",
+    "text": "Couldn’t refresh your food diary.",
     "note": "A red notice at the top of the food diary when the day shown couldn’t be loaded again (what was shown before stays). A Try again button stands beside it.",
     "fit": "body"
   },
@@ -44,13 +44,13 @@
     "fit": "body"
   },
   "diary.loadFailed": {
-    "text": "Your food diary could not be loaded",
+    "text": "Your food diary couldn’t be loaded",
     "note": "The title of the empty food diary when the day couldn’t be loaded.",
     "fit": "header"
   },
   "diary.loadFailedHint": {
-    "text": "Check your internet connection and try again.",
-    "note": "Under “Your food diary could not be loaded”, above a Try again button.",
+    "text": "Check your connection and try again.",
+    "note": "Under “Your food diary couldn’t be loaded”, above a Try again button.",
     "fit": "body"
   },
   "diary.trainerSees": {
@@ -76,7 +76,7 @@
         ]
       }
     },
-    "note": "Under a food’s name in the person’s food diary: its {brand} as the pack gives it ({branded} is no when it has none), then the amount eaten ({amount} grams, millilitres or servings, by {unit}; it can have decimals). A no-break space joins a number and its unit. It may wrap to two lines.",
+    "note": "Under a food’s name in the person’s food diary: its {brand} as the pack gives it ({branded} is no when it has none), then the amount eaten ({amount} grams, millilitres or servings, by {unit}; it can have decimals). A no-break space joins a number and its unit. It may wrap to two lines. The pack here is the product’s packaging, not a pack of sessions.",
     "fit": "row"
   },
   "diary.kcal": {
@@ -146,12 +146,12 @@
   },
   "add.scan": {
     "text": "Scan a barcode",
-    "note": "A row of the sheet for adding a food to a meal: opens the camera to scan the barcode on a food’s pack.",
+    "note": "A row of the sheet for adding a food to a meal: opens the camera to scan the barcode on a food’s pack. The pack here is the product’s packaging, not a pack of sessions.",
     "fit": "row"
   },
   "add.scanDetail": {
     "text": "Point your camera at the pack",
-    "note": "Under “Scan a barcode” in the sheet for adding a food to a meal.",
+    "note": "Under “Scan a barcode” in the sheet for adding a food to a meal. The pack here is the product’s packaging, not a pack of sessions.",
     "fit": "row"
   },
   "add.search": {
@@ -280,7 +280,7 @@
   },
   "search.scan": {
     "text": "Scan a barcode",
-    "note": "A row under the search field: opens the camera to scan the barcode on a food’s pack instead.",
+    "note": "A row under the search field: opens the camera to scan the barcode on a food’s pack instead. The pack here is the product’s packaging, not a pack of sessions.",
     "fit": "row"
   },
   "search.custom": {
@@ -395,7 +395,7 @@
   },
   "custom.brand": {
     "text": "Brand",
-    "note": "The label of the optional field for the brand on the food’s pack, on “Enter it yourself”.",
+    "note": "The label of the optional field for the brand on the food’s pack, on “Enter it yourself”. The pack here is the product’s packaging, not a pack of sessions.",
     "fit": "row"
   },
   "custom.brandPlaceholder": {
@@ -494,8 +494,8 @@
     "fit": "row"
   },
   "custom.savedNote": {
-    "text": "It’s saved to your foods, so you can find it in Search next time.",
-    "note": "A quiet line at the foot of “Enter it yourself”, above the Save and add button.",
+    "text": "It’s saved to your foods, so you can find it in {@client.food.add.search} next time.",
+    "note": "A quiet line at the foot of “Enter it yourself”, above the Save and add button. {@client.food.add.search} is the name of the search row in the sheet for adding a food, filled in from its own label: leave the reference as it is.",
     "fit": "body"
   },
   "custom.save": {
@@ -555,7 +555,7 @@
     "fit": "body"
   },
   "custom.saveFailed": {
-    "text": "Could not save your food. Check your internet connection and try again.",
+    "text": "Couldn’t save your food. Check your connection and try again.",
     "note": "At the foot of “Enter it yourself” when the food couldn’t be saved to the person’s own foods for a reason the app has no words for.",
     "fit": "body"
   }

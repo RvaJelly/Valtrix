@@ -34,5 +34,32 @@
     "after": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under {@shared.notify.label.settings} › {@coach.settings.rows.calendar.title}.",
     "why": "FZ-b's report (wave 4.1): “Settings › Calendar link” is the row a trainer taps on the coach app's Settings page, so the sentence quotes that row's label (coach.settings.rows.calendar.title) rather than the title of the page it opens. Both read “Calendar link”, so the English on screen does not change.",
     "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notify.messageText.off",
+    "before": "Shows “{@shared.notify.messageText.placeholder}” instead",
+    "after": "Shows “{@server.push.chat.newMessage}” instead",
+    "why": "FZ-a (wave 4.1) quotes the notification's own title (server.push.chat.newMessage) instead of the Settings row's placeholder. Both read “New message”, so the English on screen does not change; listed by the conductor at the merge so that the provenance check finds the text.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.social.block.message",
+    "before": "{who, select, named {You won’t see each other’s stories, reels or comments. {name} won’t be told. You can unblock them in Settings.} trainer {You won’t see each other’s stories, reels or comments. Your trainer won’t be told. You can unblock them in Settings.} client {You won’t see each other’s stories, reels or comments. Your client won’t be told. You can unblock them in Settings.} other {You won’t see each other’s stories, reels or comments. Voltrix member won’t be told. You can unblock them in Settings.}}",
+    "after": "{who, select, named {You won’t see each other’s stories, reels or comments. {name} won’t be told. You can unblock them in {@shared.notify.label.settings}.} trainer {You won’t see each other’s stories, reels or comments. Your trainer won’t be told. You can unblock them in {@shared.notify.label.settings}.} client {You won’t see each other’s stories, reels or comments. Your client won’t be told. You can unblock them in {@shared.notify.label.settings}.} other {You won’t see each other’s stories, reels or comments. Voltrix member won’t be told. You can unblock them in {@shared.notify.label.settings}.}}",
+    "why": "FZ-a (wave 4.1) quotes the name of the Settings page by reference (shared.notify.label.settings) instead of typing “Settings”. Both read “Settings”, so the English on screen does not change; listed by the conductor at the merge so that the provenance check finds the text.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.social.block.messagePosts",
+    "before": "{who, select, named {You won’t see each other’s stories or reels. {name} won’t be told. You can unblock them in Settings.} other {You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in Settings.}}",
+    "after": "{who, select, named {You won’t see each other’s stories or reels. {name} won’t be told. You can unblock them in {@shared.notify.label.settings}.} other {You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in {@shared.notify.label.settings}.}}",
+    "why": "FZ-a (wave 4.1) quotes the name of the Settings page by reference (shared.notify.label.settings) instead of typing “Settings”. Both read “Settings”, so the English on screen does not change; listed by the conductor at the merge so that the provenance check finds the text.",
+    "kind": "change"
   }
 ]

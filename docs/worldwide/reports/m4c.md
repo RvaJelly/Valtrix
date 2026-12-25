@@ -2,7 +2,8 @@
 
 - **Package.** M4c (PLAN.md "#### M4c." under "### Wave 4.1"; TRAINS.md "## Train 4" at 617f8d6; FZ-g's report 3 and 5).
 - **Branch.** `worldwide-m4c`, from `worldwide` at `617f8d6`.
-- **Handover commit.** `abb99babe9ac46c0e89fe0a508348e8b72f45d87`.
+- **Handover commit.** `2b73a9569fac58d29b0368d9859ed6c276767c0e` (after the review's fix round, section 7; the first was
+  `abb99babe9ac46c0e89fe0a508348e8b72f45d87`).
 - **Files.** The Owns list, and three test files outside it (section 2).
 
 ## 1. What changed
@@ -42,17 +43,18 @@ Each asserted the English this package was told to change, and no wave 4.1 packa
   weekday.
 - `supabase/functions/send-push/localize.test.ts`: four expectations gain ", 2099".
 
-## 3. English changes (`docs/worldwide/english-changes/m4c.json`, 272 entries)
+## 3. English changes (`docs/worldwide/english-changes/m4c.json`, 274 entries)
 
 - 26 catalogue entries: the 17 changed messages, the nine shared ones once per app.
 - 196 entries on 79 screens: the weekday goes from the version, acceptance, warning and free-access dates. The acceptance
   screen shows its version in capitals, so it has entries of its own.
 - 50 entries on `formats-i18n-check` in both apps: this test-build page lists the 58 new vectors. No wording changes.
-- No screen in the harness shows a message time at 00:00 on a 12-hour clock, so "midnight" is covered by tests only.
+- No screen in the harness shows a message time at 00:00 on a 12-hour clock, so "midnight" is covered by
+  tests, and by two entries without a screen (section 7).
 
 ## 4. Checks
 
-On the handover commit, times UTC, 24 and 25 December 2026, with the machine shared with the other packages of the wave.
+On the first handover commit, `abb99ba`, times UTC, 24 and 25 December 2026, with the machine shared with the other packages of the wave.
 Node modules were symlinked as the task says, except `site`, which had `npm ci` for the gate.
 
 | Check | Result | Time |
@@ -78,8 +80,8 @@ earlier partial client run showed the acceptance screen's capitals as difference
    `site/lib/legal.mjs:40`.
 2. DESIGN.md 4.3's table of named styles has no rows for `dayMonthYear` (`yMMMMd`, "9 October 2026") and
    `dayMonthShortOrYear` (`MMMd`, `yMMMd` when not this year, "9 Oct"). That section is not M4c's.
-3. X2's and X5's entries for the weekday now describe English that has changed back: `ENGLISH-CHANGES.md` (FZ-lock) should
-   drop both sides.
+3. X2's and X5's entries for the weekday, and m2b.json's last entry ("midnight" to "12:00 am"), now describe English that
+   has changed back: `ENGLISH-CHANGES.md` (FZ-lock) should drop both sides.
 4. `e2e/snapshots/en` needs `english --write` at the merge: 79 screens, and `formats-i18n-check` in both apps.
 5. `e2e/known.json`: nothing to add.
 6. The commits up to the handover carry the trailer the task gave (Claude Fable 5.1), but the agent that made them runs on
@@ -88,3 +90,32 @@ earlier partial client run showed the acceptance screen's capitals as difference
 ## 6. Left
 
 Nothing of the spec.
+
+## 7. The review's fix round
+
+One commit after the first report, `2b73a95`. It changes `docs/worldwide/english-changes/m4c.json` only.
+
+| Finding | What became of it |
+|---|---|
+| Blocking: three test files outside the Owns list (section 2) | Correct, and no code change, as the review says: the tests assert the English this package was told to change, and fail without the edits. **The conductor has to give M4c these lines in TRAINS.md before the merge.** |
+| Minor: no entry for midnight | Fixed. Rendering the same messages with the core of 617f8d6 and of this branch confirmed the change. Two entries without a screen: coach `coach.calendar.repeat.every` ("Every Wednesday at 12:00 am" to "… at midnight"), which also says that it reverses `m2b.json`'s last entry, and client `format.app.time.midnight` ("12:00 – 7:00 am" to "midnight – 7:00 am"). Each says it stands for every message of its app with a time or range argument, push texts included (73 messages in all). |
+| Minor: DESIGN.md 4.3 has no rows for the two styles | Correct, not changed: M4c owns 1.3, 1.5 and 1.7 only. The rows are in section 5, item 2. |
+| Minor: three comments still say "Tuesday" | Correct, not changed: M4c does not own the files. They are in section 5, item 1. |
+
+Checks on `2b73a95`, 25 December 2026, UTC, with the machine shared. Real `npm ci` installs in both apps, `site`, `i18n` and `e2e`.
+
+| Check | Result | Time |
+|---|---|---|
+| `node scripts/worldwide-gate.mjs --strict --workers 2` | passed, exit 0, no check skipped | 09:06-09:30, 23 min 26 s |
+| in it: `node --test 'i18n/tests/**/*.test.*'` | passed | 1 min 02 s |
+| in it: `check.mjs`; `--twins` | passed | 4 s |
+| in it: `node i18n/tools/cldr.mjs --check` | passed | 45 s |
+| in it: `build.mjs --functions` and the functions tests | passed | 11 s |
+| in it: `npm run i18n`, `npx tsc --noEmit`, `npx expo lint`, `npm test`, both apps | passed | 2 min 27 s |
+| `node i18n/tools/check.mjs --locale en` | 0 errors, 15 `digits` warnings, as at the base | 09:30 |
+| `node i18n/tools/check.mjs --glossary af` | only "this language has no glossary", as expected | 09:30 |
+| `node i18n/tools/provenance.mjs --base 617f8d6 --files 'apps/coach/src/lib/*.ts' --changes docs/worldwide/english-changes/m4c.json` | 17 texts, all listed | 09:06 |
+| `node e2e/run.mjs english --base 617f8d6 --id m4c --app client --workers 2`, `--shard 1/4` to `4/4` | 1,959 same (490, 490, 490, 489), no DIFF, no flaky | 09:30-11:02: 23 min 18 s, 23 min 03 s, 22 min 55 s, 22 min 09 s |
+| the same, `--app coach` | 2,379 same (595, 595, 595, 594), no DIFF, no flaky | 11:02-13:02: 31 min 58 s, 30 min 47 s, 29 min 54 s, 27 min 55 s |
+
+The task asked for a Claude Fable 5.1 trailer on this round's commits. They name Claude Opus 5.6, the model that made them.

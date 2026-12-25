@@ -5,18 +5,13 @@
       "forms": [
         "trainers"
       ],
-      "definition": "The person who trains others and uses Voltrix Coach. Always “trainer”, never “coach”, instructor or teacher; “Coach” is only part of the app name Voltrix Coach. “Your trainer” also stands in for a trainer whose name isn’t known, and the client’s own list is titled “Your trainers”.",
+      "definition": "The person who trains others and uses Voltrix Coach. Always “trainer”, never “coach”, instructor or teacher; “Coach” is only part of the app name Voltrix Coach. “Your trainer” also stands in for a trainer whose name isn’t known, the client’s list on Home is titled “Your trainers” and the heading in Settings “My trainers”, the name the Terms of Service use for it.",
       "shows": [
         "client.home.trainers.title",
         "shared.chat.person.yourTrainer",
         "client.home.frame.title.trainers",
         "coach.frame.title.allTrainers",
         "server.push.title.trainer"
-      ],
-      "differs": [
-        "coach.start.plan.headline.back",
-        "client.settings.trainers.title",
-        "coach.start.wrongApp.body"
       ]
     },
     "personalTrainer": {
@@ -84,9 +79,6 @@
         "coach.settings.profile.specialties.title",
         "client.trainers.list.searchPlaceholder",
         "coach.home.account.profile.subtitle"
-      ],
-      "differs": [
-        "client.trainers.page.specialises"
       ]
     },
     "yearsOfExperience": {
@@ -95,24 +87,17 @@
       "shows": [
         "coach.settings.profile.years.label",
         "client.trainers.page.facts"
-      ],
-      "differs": [
-        "client.trainers.page.facts"
       ]
     },
     "city": {
       "word": "city",
+      "forms": [
+        "cities"
+      ],
       "definition": "The place where a trainer trains, typed by the trainer on their profile and used to narrow the Trainers list. It can be a small town: choose the word an address form uses.",
       "shows": [
         "coach.settings.profile.city.label",
         "client.trainers.list.searchPlaceholder"
-      ],
-      "differs": [
-        "client.trainers.list.townTitle",
-        "client.trainers.list.townSpoken",
-        "client.trainers.list.allTownsSpoken",
-        "client.trainers.list.allTowns",
-        "client.trainers.list.empty"
       ]
     },
     "invite": {
@@ -179,12 +164,6 @@
         "client.home.answer.training",
         "server.push.requestAccepted.named",
         "errors.server.clientAlreadyConnected"
-      ],
-      "differs": [
-        "client.trainers.settings.goneMessage",
-        "client.trainers.invite.declineBody",
-        "client.health.consent.seen",
-        "coach.records.invite.declinedBody"
       ]
     },
     "join": {
@@ -238,10 +217,6 @@
         "client.home.answer.time",
         "client.booking.waiting.approves",
         "server.push.title.bookingApproved"
-      ],
-      "differs": [
-        "store.listing.client.play.fullDescription",
-        "store.listing.coach.play.fullDescription"
       ]
     },
     "decline": {
@@ -258,7 +233,6 @@
         "shared.chat.call.control.decline"
       ],
       "differs": [
-        "coach.records.invite.declined",
         "errors.server.trainerSaidNoLast"
       ]
     },
@@ -304,9 +278,6 @@
       "shows": [
         "coach.records.more.active",
         "coach.records.toast.active"
-      ],
-      "differs": [
-        "coach.records.booking.paused"
       ]
     },
     "paused": {
@@ -343,9 +314,6 @@
         "coach.records.restore",
         "coach.clients.add.archived.title",
         "errors.server.clientArchivedRestoreFirst"
-      ],
-      "differs": [
-        "client.trainers.settings.archived"
       ]
     },
     "needsYou": {
@@ -465,9 +433,6 @@
         "client.booking.status.completed",
         "coach.records.stat.done",
         "client.workouts.plan.card.done"
-      ],
-      "differs": [
-        "client.workouts.plan.past.emptyMessage"
       ]
     },
     "noShow": {
@@ -564,10 +529,6 @@
         "coach.calendar.tab.asked.lineClash",
         "coach.home.request.asks",
         "coach.calendar.session.later"
-      ],
-      "differs": [
-        "coach.calendar.form.time.taken",
-        "coach.calendar.form.overlap"
       ]
     },
     "blockTime": {
@@ -728,12 +689,6 @@
         "coach.money.method.cash",
         "coach.calendar.session.payment.paidOn",
         "coach.money.pay.paidLine"
-      ],
-      "differs": [
-        "coach.money.pay.paidLine",
-        "coach.money.pay.methodSpoken",
-        "coach.money.pay.toastPaid",
-        "coach.money.client.packLine"
       ]
     },
     "paidByCard": {
@@ -743,12 +698,6 @@
         "coach.money.method.card",
         "coach.calendar.session.payment.paidOn",
         "coach.start.plan.today.text"
-      ],
-      "differs": [
-        "coach.money.pay.paidLine",
-        "coach.money.pay.methodSpoken",
-        "coach.money.pay.toastPaid",
-        "coach.money.client.packLine"
       ]
     },
     "bankTransfer": {
@@ -757,14 +706,6 @@
       "shows": [
         "coach.money.method.eft",
         "coach.calendar.session.payment.paidOn"
-      ],
-      "differs": [
-        "coach.money.method.eft",
-        "coach.calendar.session.payment.paidOn",
-        "coach.money.pay.paidLine",
-        "coach.money.pay.methodSpoken",
-        "coach.money.pay.toastPaid",
-        "coach.money.client.packLine"
       ]
     },
     "subscription": {
@@ -780,9 +721,6 @@
         "errors.server.freeTrialEndedSubscribe"
       ],
       "differs": [
-        "coach.settings.subscription.spokenNone",
-        "coach.settings.plan.none",
-        "errors.server.planEndedSubscribeAgain",
         "errors.server.voltrixCoachPlanIsnt"
       ]
     },
@@ -880,9 +818,6 @@
         "coach.programs.tab.segment.templates",
         "coach.programs.tab.noPrograms.browse",
         "store.listing.coach.play.fullDescription"
-      ],
-      "differs": [
-        "coach.records.plan.saveTemplate"
       ]
     },
     "exercise": {
@@ -1157,9 +1092,6 @@
         "client.workouts.plan.history",
         "client.home.frame.title.history",
         "client.workouts.log.missing.message"
-      ],
-      "differs": [
-        "coach.records.log.title"
       ]
     },
     "personalBest": {
@@ -1189,11 +1121,6 @@
       "word": "final week",
       "definition": "The week in which a program ends, after all the others. Never “last week”, which can also mean the week before this one.",
       "shows": [
-        "client.workouts.plan.program.line",
-        "client.workouts.plan.program.spoken",
-        "coach.records.plan.programLine"
-      ],
-      "differs": [
         "client.workouts.plan.program.line",
         "client.workouts.plan.program.spoken",
         "coach.records.plan.programLine"
@@ -1413,9 +1340,6 @@
         "client.food.custom.food",
         "client.food.diary.addFood",
         "client.food.search.title"
-      ],
-      "differs": [
-        "client.home.tab.nutrition"
       ]
     },
     "foodDiary": {
@@ -1522,9 +1446,6 @@
         "client.home.tab.chats",
         "client.social.chats.title",
         "shared.chat.list.search",
-        "coach.frame.tab.chat"
-      ],
-      "differs": [
         "coach.frame.tab.chat"
       ]
     },
@@ -1742,8 +1663,6 @@
         "shared.hold.reason.nudity"
       ],
       "differs": [
-        "client.social.post.rules.title",
-        "coach.social.post.rules.title",
         "shared.notices.report.kept"
       ]
     },
@@ -1789,10 +1708,6 @@
         "client.home.trainerAccount.label",
         "coach.start.signUp.button",
         "coach.settings.delete.row"
-      ],
-      "differs": [
-        "client.start.signUp.existing",
-        "client.start.welcome.trainer.link"
       ]
     },
     "signIn": {
@@ -1889,11 +1804,6 @@
         "client.progress.photos.camera",
         "shared.chat.photo.allowCamera",
         "shared.notify.settings.sound.where"
-      ],
-      "differs": [
-        "shared.food.scan.blocked.phone",
-        "shared.food.scan.openSettings",
-        "shared.chat.call.control.openSettings"
       ]
     },
     "privacy": {
@@ -1903,9 +1813,6 @@
         "client.settings.rows.privacy.title",
         "coach.settings.rows.privacy.title",
         "site.invite.privacy"
-      ],
-      "differs": [
-        "client.home.frame.title.privacy"
       ]
     },
     "unitsAndFormats": {
@@ -1913,10 +1820,6 @@
       "definition": "The page of Settings for kilograms or pounds, centimetres or inches, the clock and the region. The row and the page have the same title.",
       "shows": [
         "format.app.page.title"
-      ],
-      "differs": [
-        "coach.frame.title.units",
-        "client.home.frame.title.units"
       ]
     },
     "connection": {
@@ -1927,28 +1830,6 @@
         "client.workouts.live.checkConnection",
         "shared.offline.title",
         "coach.start.connecting.title"
-      ],
-      "differs": [
-        "client.social.reel.checkInternet",
-        "coach.social.reel.checkInternet",
-        "shared.chat.chat.error.load",
-        "shared.chat.call.end.couldNotConnect",
-        "shared.chat.call.end.dropped",
-        "shared.chat.call.end.startFailed",
-        "shared.chat.call.end.answerFailed",
-        "shared.social.checkInternet",
-        "shared.social.share.shareFailed",
-        "shared.social.share.sendFailed",
-        "client.food.diary.loadFailedHint",
-        "client.food.custom.saveFailed",
-        "client.home.loadFailed",
-        "client.workouts.plan.loadFailed",
-        "client.workouts.plan.partFailed",
-        "coach.nutrition.plan.saveOffline",
-        "coach.nutrition.diary.loadFailed",
-        "coach.records.photo.failed",
-        "shared.chat.list.failed.message",
-        "shared.food.error.offline"
       ]
     },
     "character": {
@@ -1961,9 +1842,6 @@
         "coach.start.auth.password.short",
         "client.settings.password.short",
         "errors.server.writeReplyUpCharacters",
-        "shared.social.comments.lettersLeft"
-      ],
-      "differs": [
         "shared.social.comments.lettersLeft"
       ]
     },

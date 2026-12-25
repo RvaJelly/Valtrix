@@ -126,8 +126,8 @@ const platformName = (): DevicePlatform =>
   Platform.OS === 'ios' || Platform.OS === 'android' || Platform.OS === 'web' ? Platform.OS : 'other';
 
 // A version, '2026-10-13', as the arguments of the messages that name it (i18n/en/legal/chrome.json): the day it
-// takes effect, which the message formats with fmt() in the app language ('Tuesday 13 October 2026', design-worldwide
-// 1.9, 4.3), and, for a second version on the same day ('2026-10-13b'), its letter ('Tuesday 13 October 2026 (b)').
+// takes effect, which the message formats with fmt() in the app language ('13 October 2026', design-worldwide
+// 1.9, 4.3), and, for a second version on the same day ('2026-10-13b'), its letter ('13 October 2026 (b)').
 export function versionArgs(version: string): { version: string; letter: string; lettered: 'yes' | 'no' } {
   const m = VERSION_PARTS.exec(version);
   if (!m) return { version, letter: '', lettered: 'no' };

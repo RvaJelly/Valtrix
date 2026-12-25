@@ -2933,6 +2933,20 @@ Train 3's "Follow-ups" above all).
   and M4c, in parallel) launches from this commit with `train.js`, each package reading this log's "Wave 4.0 merge"
   and "Follow-ups (Train 4, wave 4.0)" entries and FZ-g's report.
 
+### Loans (wave 4.1)
+
+- FZ-a's fix round (25 December) may edit, outside its Owns list: both copies of
+  `apps/{client,coach}/tests/social-keys.test.ts`, the assertions at lines 96, 171-173 and 193 only, alike in both
+  copies; and `store/listings/en.json`, the "to accept" lines of a requested time (Play, Apple and Microsoft texts),
+  together with `i18n/en/store/listing.json`. No other wave 4.1 package owns those files. The conductor recorded the
+  loan at 07:05 UTC; FZ-a names the edits under "Outside Owns" in its report, and `npm test` in both apps must pass.
+- M4c changed `apps/{client,coach}/tests/notices-words.test.ts` and `supabase/functions/send-push/localize.test.ts`
+  because they asserted the English its spec changes (the weekday, the year): accepted as the same kind of loan.
+- FZ-b's two coach test files (`money-words.test.ts`, `settings-keys.test.ts`): the conductor applies the patch at the
+  end of FZ-b's report at the merge, unless FZ-b's review starts a fix round, which may then take the same loan.
+- FZ-c's `apps/client/tests/settings-keys.test.ts` (lines 75 and 121) with the two client messages they pin: the
+  conductor's, at the merge, with english-changes entries.
+
 ### Follow-ups (Train 4, wave 4.0)
 
 - Coach `calendar.tsx`: the week label's `{year}` argument reads `last.getFullYear()` on the phone's clock, where

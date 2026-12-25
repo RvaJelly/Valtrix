@@ -36,13 +36,13 @@
     "fit": "row"
   },
   "list.failed.title": {
-    "text": "Chats could not be loaded",
+    "text": "Chats couldn’t be loaded",
     "note": "Title shown in place of the Chats list when it could not load. Under it, the next message and a Try again button.",
     "fit": "row"
   },
   "list.failed.message": {
-    "text": "Check your internet connection and try again.",
-    "note": "Under “Chats could not be loaded”.",
+    "text": "Check your connection and try again.",
+    "note": "Under “Chats couldn’t be loaded”.",
     "fit": "body"
   },
   "list.noMatch.title": {
@@ -284,17 +284,17 @@
     "fit": "button"
   },
   "chat.error.load": {
-    "text": "Could not load your messages. Check your internet and try again.",
+    "text": "Couldn’t load your messages. Check your connection and try again.",
     "note": "In a red bar above the message box when new messages could not load. Tapping the bar tries again.",
     "fit": "body"
   },
   "chat.error.delete": {
-    "text": "Could not delete that message. Try again.",
+    "text": "Couldn’t delete that message. Try again.",
     "note": "In a red bar above the message box when a message could not be deleted.",
     "fit": "body"
   },
   "chat.error.photo": {
-    "text": "Could not open that photo. Try another one.",
+    "text": "Couldn’t open that photo. Try another one.",
     "note": "In a red bar above the message box when a photo chosen to send could not be opened.",
     "fit": "body"
   },
@@ -304,7 +304,7 @@
     "fit": "body"
   },
   "photo.unreadable": {
-    "text": "Could not read that photo. Try another one.",
+    "text": "Couldn’t read that photo. Try another one.",
     "note": "In a red bar above the message box when a photo taken or chosen could not be read.",
     "fit": "body"
   },
@@ -389,18 +389,18 @@
   },
   "call.allow.microphone": {
     "text": "Allow the microphone in your phone settings to make calls.",
-    "note": "On the call screen when the call ended because the microphone isn't allowed for Voltrix. An Open settings button is under it.",
+    "note": "On the call screen when the call ended because the microphone isn't allowed for Voltrix. An Open phone settings button is under it.",
     "fit": "body"
   },
   "call.allow.camera": {
     "text": "Allow the camera in your phone settings to make video calls.",
-    "note": "On the call screen when a video call ended because the camera isn't allowed for Voltrix. An Open settings button is under it.",
+    "note": "On the call screen when a video call ended because the camera isn't allowed for Voltrix. An Open phone settings button is under it.",
     "fit": "body"
   },
   "call.media.blockedPhone": {
     "text": "{kind, select, video {Allow the camera and microphone in your phone settings to make video calls.} other {Allow the microphone in your phone settings to make calls.}}",
     "args": { "kind": { "code": ["video", "voice"] } },
-    "note": "On the call screen when the call ended because the phone refused the microphone (and, for a video call, the camera). {kind} is video or voice. An Open settings button is under it.",
+    "note": "On the call screen when the call ended because the phone refused the microphone (and, for a video call, the camera). {kind} is video or voice. An Open phone settings button is under it.",
     "fit": "body"
   },
   "call.media.blockedWeb": {
@@ -422,18 +422,18 @@
     "fit": "body"
   },
   "call.media.other": {
-    "text": "{kind, select, video {Could not use your camera or microphone. Allow them in your settings and try again.} other {Could not use your microphone. Allow it in your settings and try again.}}",
+    "text": "{kind, select, video {Couldn’t use your camera or microphone. Allow them in your settings and try again.} other {Couldn’t use your microphone. Allow it in your settings and try again.}}",
     "args": { "kind": { "code": ["video", "voice"] } },
-    "note": "On the call screen when the call ended because the microphone (or, for a video call, the camera) could not be used for another reason. {kind} is video or voice.",
+    "note": "On the call screen when the call ended because the microphone (or, for a video call, the camera) could not be used for another reason. {kind} is video or voice. It shows on phones and in web browsers, so “your settings” names neither the phone’s nor the browser’s.",
     "fit": "body"
   },
   "call.end.couldNotConnect": {
-    "text": "The call could not connect. Check your internet and try again.",
+    "text": "The call couldn’t connect. Check your connection and try again.",
     "note": "On the call screen when a call that was answered never connected.",
     "fit": "body"
   },
   "call.end.dropped": {
-    "text": "The call dropped. Check your internet and try again.",
+    "text": "The call dropped. Check your connection and try again.",
     "note": "On the call screen when a call lost its connection and could not get it back.",
     "fit": "body"
   },
@@ -496,12 +496,12 @@
     "fit": "body"
   },
   "call.end.startFailed": {
-    "text": "Could not start the call. Check your internet and try again.",
+    "text": "Couldn’t start the call. Check your connection and try again.",
     "note": "On the call screen when the call could not be started.",
     "fit": "body"
   },
   "call.end.answerFailed": {
-    "text": "Could not answer. Check your internet and try again.",
+    "text": "Couldn’t answer. Check your connection and try again.",
     "note": "On the call screen when Answer was tapped and the call could not be answered.",
     "fit": "body"
   },
@@ -574,8 +574,8 @@
     "max": 20
   },
   "call.control.openSettings": {
-    "text": "Open settings",
-    "note": "Under a round button on the call screen after a call ended because the microphone or camera isn't allowed: opens the phone's settings for Voltrix. The label is under a button 80 points wide and may take two lines.",
+    "text": "Open phone settings",
+    "note": "Under a round button on the call screen after a call ended because the microphone or camera isn't allowed: opens the phone’s own settings for the app, not Voltrix’s Settings page. If the whole does not fit, “Phone settings” is enough. The label is under a button 80 points wide and may take two lines.",
     "fit": "button",
     "max": 20
   },

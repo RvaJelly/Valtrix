@@ -93,7 +93,7 @@ test('a reel the database refuses to share is found by its key, not its English'
     assert.equal(social.sendFailedKey(other, errorMap), 'shared.social.share.sendFailed', String(other));
   }
   assert.equal(t('shared.social.share.refused'), 'This reel can’t be shared.');
-  assert.equal(t('shared.social.share.sendFailed'), 'Couldn’t send it. Check your internet and try again.');
+  assert.equal(t('shared.social.share.sendFailed'), 'Couldn’t send it. Check your connection and try again.');
 });
 
 test('a shared reel is recognised by shared_reel, never by its text', () => {
@@ -168,9 +168,9 @@ test('who a name stands for: stand-ins only in a chat’s or a call’s name fie
 });
 
 test('counts and whole sentences give today’s English', () => {
-  assert.equal(t.plain('shared.social.comments.lettersLeft', { count: 1 }), '1 letter left');
-  assert.equal(t.plain('shared.social.comments.lettersLeft', { count: 0 }), '0 letters left');
-  assert.equal(t.plain('shared.social.comments.lettersLeft', { count: 50 }), '50 letters left');
+  assert.equal(t.plain('shared.social.comments.lettersLeft', { count: 1 }), '1 character left');
+  assert.equal(t.plain('shared.social.comments.lettersLeft', { count: 0 }), '0 characters left');
+  assert.equal(t.plain('shared.social.comments.lettersLeft', { count: 50 }), '50 characters left');
   assert.equal(t.plain('shared.social.report.titleContent', { kind: 'comment' }), 'Report this comment');
   assert.equal(t.plain('shared.social.report.titlePerson', { who: 'named', name: 'Johan' }), 'Report Johan');
   assert.equal(t.plain('shared.social.block.row', { who: 'unnamed', name: '' }), 'Block Voltrix member');
@@ -190,7 +190,7 @@ test('counts and whole sentences give today’s English', () => {
   );
   assert.equal(
     t.plain('shared.social.stories.storyNew', { who: 'named', name: 'Layla Haddad' }),
-    "Layla Haddad's story, new",
+    'Layla Haddad’s story, new',
   );
   assert.equal(t.plain('shared.social.share.sendTo', { who: 'trainer', name: '' }), 'Send to your trainer');
 });

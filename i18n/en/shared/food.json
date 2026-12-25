@@ -35,7 +35,7 @@
     "fit": "row"
   },
   "error.offline": {
-    "text": "You’re offline. Check your internet connection and try again.",
+    "text": "You’re offline. Check your connection and try again.",
     "note": "When food search or a barcode look-up can't reach Open Food Facts because the phone is offline.",
     "fit": "body"
   },
@@ -79,7 +79,7 @@
   "sheet.factsServingOf": {
     "text": "{count, plural, one {# serving} other {# servings}} ({size}): {kcal, number}\u00a0kcal · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
     "args": { "size": "text", "protein": "text", "carbs": "text", "fat": "text" },
-    "note": "A food's figures in the food sheet, under its name, for one serving: {count} is 1, {size} the serving's size, as the app writes grams or millilitres (“45 g”) or as the pack gives it, in the pack's own words (“2 slices”). {kcal} is its calories, {protein}, {carbs} and {fat} its grams as the app writes them (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
+    "note": "A food's figures in the food sheet, under its name, for one serving: {count} is 1, {size} the serving's size, as the app writes grams or millilitres (“45 g”) or as the product’s packaging gives it, in the packaging’s own words (“2 slices”). {kcal} is its calories, {protein}, {carbs} and {fat} its grams as the app writes them (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
     "fit": "body"
   },
   "sheet.workOut": {
@@ -135,12 +135,12 @@
     "fit": "body"
   },
   "sheet.saveFailed": {
-    "text": "Could not save that. Try again.",
+    "text": "Couldn’t save that. Try again.",
     "note": "Under the food sheet's buttons when the food could not be added to the diary or changed.",
     "fit": "body"
   },
   "sheet.removeFailed": {
-    "text": "Could not remove that. Try again.",
+    "text": "Couldn’t remove that. Try again.",
     "note": "Under the food sheet's buttons when the food could not be removed from the diary.",
     "fit": "body"
   },
@@ -188,19 +188,19 @@
   "row.subtitle": {
     "text": "{brand} · {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
     "args": { "brand": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
-    "note": "Under a food's name in a list of foods: its {brand} as the pack gives it, then its calories as in shared.food.row.detail ({kcal} in 100 g, 100 ml or one serving, or none listed). {n} is 100.",
+    "note": "Under a food's name in a list of foods: its {brand} as the product’s packaging gives it, then its calories as in shared.food.row.detail ({kcal} in 100 g, 100 ml or one serving, or none listed). {n} is 100.",
     "fit": "row"
   },
   "row.spoken": {
     "text": "{name}, {brand}. {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
     "args": { "name": "text", "brand": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
-    "note": "What screen readers say for a food in a list of foods: {name} and {brand} as the pack gives them, then its calories as in shared.food.row.detail. {n} is 100.",
+    "note": "What screen readers say for a food in a list of foods: {name} and {brand} as the product’s packaging gives them, then its calories as in shared.food.row.detail. {n} is 100.",
     "fit": "row"
   },
   "row.spokenNoBrand": {
     "text": "{name}. {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
     "args": { "name": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
-    "note": "What screen readers say for a food with no brand in a list of foods: {name} as typed or as the pack gives it, then its calories as in shared.food.row.detail. {n} is 100.",
+    "note": "What screen readers say for a food with no brand in a list of foods: {name} as typed or as the product’s packaging gives it, then its calories as in shared.food.row.detail. {n} is 100.",
     "fit": "row"
   },
   "macro.protein": {
@@ -295,7 +295,7 @@
   },
   "scan.title": {
     "text": "Scan a barcode",
-    "note": "Title of the barcode scanner, which looks a food up by the barcode on its pack.",
+    "note": "Title of the barcode scanner, which looks a food up by the barcode on its packaging.",
     "fit": "header"
   },
   "scan.typeTitle": {
@@ -355,14 +355,14 @@
     "fit": "body"
   },
   "scan.blocked.phone": {
-    "text": "{app, select, coach {Voltrix Coach} other {Voltrix}} is not allowed to use your camera. Turn it on in your phone’s Settings, or type the number under the barcode.",
+    "text": "{app, select, coach {Voltrix Coach} other {Voltrix}} is not allowed to use your camera. Turn it on in your phone settings, or type the number under the barcode.",
     "args": { "app": { "code": ["coach", "client"] } },
-    "note": "Under “Your camera is off” on a phone. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are. Settings is the phone's own settings app.",
+    "note": "Under “Your camera is off” on a phone. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are. The phone settings are the phone’s own, not Voltrix’s Settings page.",
     "fit": "body"
   },
   "scan.openSettings": {
-    "text": "Open Settings",
-    "note": "The button under “Your camera is off” that opens the phone's own settings for the app.",
+    "text": "Open phone settings",
+    "note": "The button under “Your camera is off” that opens the phone’s own settings for the app, not Voltrix’s Settings page.",
     "fit": "button"
   },
   "scan.intro.title": {
@@ -373,7 +373,7 @@
   "scan.intro.body": {
     "text": "Point your camera at the barcode on the pack to see its calories. {app, select, coach {Voltrix Coach} other {Voltrix}} only uses the camera while this screen is open.",
     "args": { "app": { "code": ["coach", "client"] } },
-    "note": "Under “Scan food barcodes”. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are.",
+    "note": "Under “Scan food barcodes”. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are. “The pack” is the product’s packaging, not a pack of training sessions.",
     "fit": "body"
   },
   "scan.turnOn": {
@@ -383,7 +383,7 @@
   },
   "scan.hint": {
     "text": "Type the row of numbers printed under the bars.",
-    "note": "Above the barcode field: where to find a barcode's number on the pack.",
+    "note": "Above the barcode field: where to find a barcode's number on the product’s packaging.",
     "fit": "body"
   },
   "scan.field": {

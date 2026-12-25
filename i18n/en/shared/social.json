@@ -10,7 +10,7 @@
     "fit": "row"
   },
   "seeProfile": {
-    "text": "{who, select, named {See {name}'s profile} other {See Voltrix member's profile}}",
+    "text": "{who, select, named {See {name}’s profile} other {See Voltrix member’s profile}}",
     "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
     "note": "What screen readers say for a trainer's photo and name on a reel or a comment, which open the trainer's profile. {who} is named when the trainer has a name ({name}: their full name), else unnamed.",
     "fit": "button"
@@ -21,8 +21,8 @@
     "fit": "body"
   },
   "checkInternet": {
-    "text": "Check your internet and try again.",
-    "note": "Under “Could not load the comments” and under “Could not load” in the list of people who liked a story.",
+    "text": "Check your connection and try again.",
+    "note": "Under “Couldn’t load the comments” and under “Couldn’t load” in the list of people who liked a story.",
     "fit": "body"
   },
   "tryAgain": {
@@ -53,15 +53,15 @@
     "fit": "header"
   },
   "block.message": {
-    "text": "{who, select, named {You won’t see each other’s stories, reels or comments. {name} won’t be told. You can unblock them in Settings.} trainer {You won’t see each other’s stories, reels or comments. Your trainer won’t be told. You can unblock them in Settings.} client {You won’t see each other’s stories, reels or comments. Your client won’t be told. You can unblock them in Settings.} other {You won’t see each other’s stories, reels or comments. Voltrix member won’t be told. You can unblock them in Settings.}}",
+    "text": "{who, select, named {You won’t see each other’s stories, reels or comments. {name} won’t be told. You can unblock them in {@shared.notify.label.settings}.} trainer {You won’t see each other’s stories, reels or comments. Your trainer won’t be told. You can unblock them in {@shared.notify.label.settings}.} client {You won’t see each other’s stories, reels or comments. Your client won’t be told. You can unblock them in {@shared.notify.label.settings}.} other {You won’t see each other’s stories, reels or comments. Voltrix member won’t be told. You can unblock them in {@shared.notify.label.settings}.}}",
     "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
-    "note": "Under “Block …?” before blocking someone from a comment or after reporting them. {who} is named when the person's name is known ({name}: their name, or their first name after a report), trainer or client for a trainer or client who hasn't given one, else unnamed. Settings is the app's Settings page.",
+    "note": "Under “Block …?” before blocking someone from a comment or after reporting them. {who} is named when the person's name is known ({name}: their name, or their first name after a report), trainer or client for a trainer or client who hasn't given one, else unnamed. It quotes the name of the app’s Settings page.",
     "fit": "body"
   },
   "block.messagePosts": {
-    "text": "{who, select, named {You won’t see each other’s stories or reels. {name} won’t be told. You can unblock them in Settings.} other {You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in Settings.}}",
+    "text": "{who, select, named {You won’t see each other’s stories or reels. {name} won’t be told. You can unblock them in {@shared.notify.label.settings}.} other {You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in {@shared.notify.label.settings}.}}",
     "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
-    "note": "Under “Block …?” before blocking the person who posted a reel or a story, from its … menu. {who} is named when the person has a name ({name}: their full name), else unnamed. Settings is the app's Settings page.",
+    "note": "Under “Block …?” before blocking the person who posted a reel or a story, from its … menu. {who} is named when the person has a name ({name}: their full name), else unnamed. It quotes the name of the app’s Settings page.",
     "fit": "body"
   },
   "block.confirm": {
@@ -158,8 +158,8 @@
     "fit": "row"
   },
   "comments.failed": {
-    "text": "Could not load the comments",
-    "note": "In the comments panel when the comments could not load. “Check your internet and try again.” is under it, then a Try again button.",
+    "text": "Couldn’t load the comments",
+    "note": "In the comments panel when the comments could not load. “Check your connection and try again.” is under it, then a Try again button.",
     "fit": "body"
   },
   "comments.empty.title": {
@@ -173,8 +173,8 @@
     "fit": "body"
   },
   "comments.lettersLeft": {
-    "text": "{count, plural, one {# letter left} other {# letters left}}",
-    "note": "Above the comment box once 50 or fewer of the 500 letters a comment may have are left; red at 0. {count} is how many are left.",
+    "text": "{count, plural, one {# character left} other {# characters left}}",
+    "note": "Above the comment box once 50 or fewer of the 500 characters a comment may have are left (letters, digits, signs and spaces); red at 0. {count} is how many are left.",
     "fit": "row"
   },
   "comments.placeholder": {
@@ -208,7 +208,7 @@
     "fit": "body"
   },
   "comments.options": {
-    "text": "{who, select, named {Options for {name}'s comment} other {Options for Voltrix member's comment}}",
+    "text": "{who, select, named {Options for {name}’s comment} other {Options for Voltrix member’s comment}}",
     "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
     "note": "What screen readers say for the … button on a comment, which opens Delete, Report or Block. {who} is named when the writer has a name ({name}: their full name), else unnamed.",
     "fit": "button"
@@ -251,8 +251,8 @@
     "fit": "header"
   },
   "likers.failed": {
-    "text": "Could not load",
-    "note": "In the list of people who liked your story, when it could not load. “Check your internet and try again.” is under it.",
+    "text": "Couldn’t load",
+    "note": "In the list of people who liked your story, when it could not load. “Check your connection and try again.” is under it.",
     "fit": "body"
   },
   "likers.empty.title": {
@@ -389,7 +389,7 @@
     "fit": "row"
   },
   "share.chatsFailed": {
-    "text": "Couldn't load your chats.",
+    "text": "Couldn’t load your chats.",
     "note": "In red in the share sheet of a reel when the list of people you chat with could not load. A Try again button is next to it.",
     "fit": "body"
   },
@@ -476,7 +476,7 @@
     "fit": "body"
   },
   "share.shareFailed": {
-    "text": "Couldn’t share the video. Check your internet and try again.",
+    "text": "Couldn’t share the video. Check your connection and try again.",
     "note": "In red in the share sheet of a reel when it could not be shared to another app.",
     "fit": "body"
   },
@@ -486,7 +486,7 @@
     "fit": "body"
   },
   "share.sendFailed": {
-    "text": "Couldn’t send it. Check your internet and try again.",
+    "text": "Couldn’t send it. Check your connection and try again.",
     "note": "In red in the share sheet when the reel could not be sent in a chat for another reason.",
     "fit": "body"
   },
@@ -524,13 +524,13 @@
     "max": 10
   },
   "stories.story": {
-    "text": "{who, select, named {{name}'s story} other {Voltrix member's story}}",
+    "text": "{who, select, named {{name}’s story} other {Voltrix member’s story}}",
     "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
     "note": "What screen readers say for someone's circle in the row of stories on Home, when you have seen their stories. {who} is named when they have a name ({name}: their full name), else unnamed.",
     "fit": "button"
   },
   "stories.storyNew": {
-    "text": "{who, select, named {{name}'s story, new} other {Voltrix member's story, new}}",
+    "text": "{who, select, named {{name}’s story, new} other {Voltrix member’s story, new}}",
     "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
     "note": "What screen readers say for someone's circle in the row of stories on Home, when they have a story you haven't seen. {who} is named when they have a name ({name}: their full name), else unnamed.",
     "fit": "button"

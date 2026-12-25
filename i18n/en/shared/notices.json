@@ -80,7 +80,7 @@
   "report.kept": {
     "text": "{what, select, account {We looked at the account you reported.} comment {We looked at the comment you reported.} reel {We looked at the reel you reported.} story {We looked at the story you reported.} profile {We looked at the profile you reported.} other {We looked at the post you reported.}} It doesn’t break the Community rules, so it stays up. You can block the person if you’d rather not see them.",
     "args": { "what": { "code": ["account", "comment", "reel", "story", "post", "profile"] } },
-    "note": "Under “About your report” when Voltrix found nothing wrong. {what} is what the person reported: an account, a comment, a reel (a short video post), a story (a post that disappears after a day), another post, or a profile. Community rules is the name of Voltrix's rules for posts.",
+    "note": "Under “About your report” when Voltrix found nothing wrong. {what} is what the person reported: an account, a comment, a reel (a short video post), a story (a post that disappears after a day), another post, or a profile. The Community Rules are Voltrix’s rules for posts: use the same name as legal.chrome.doc.community. (The English has a small r here because it must equal the words the database stores.)",
     "fit": "body"
   },
   "removed.title": {
@@ -220,18 +220,18 @@
     "fit": "header"
   },
   "verified.body": {
-    "text": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
-    "note": "Under “Your profile is verified”. Verified is the badge's own word on the profile.",
+    "text": "Voltrix checked your ID and qualification. Clients now see a {@shared.blocks.verified.badge} badge on your profile.",
+    "note": "Under “Your profile is verified”. It quotes the badge’s own word.",
     "fit": "body"
   },
   "unverified.title": {
-    "text": "Your Verified badge was removed",
-    "note": "Title of a message from Voltrix to a trainer whose Verified badge it took away. Verified is the badge's own word on the profile.",
+    "text": "Your {@shared.blocks.verified.badge} badge was removed",
+    "note": "Title of a message from Voltrix to a trainer whose Verified badge it took away. It quotes the badge’s own word.",
     "fit": "header"
   },
   "unverified.body": {
-    "text": "Your profile no longer shows the Verified badge. Reply to Voltrix if you’d like it checked again.",
-    "note": "Under “Your Verified badge was removed”.",
+    "text": "Your profile no longer shows the {@shared.blocks.verified.badge} badge. Reply to Voltrix if you’d like it checked again.",
+    "note": "Under “Your Verified badge was removed”. It quotes the badge’s own word.",
     "fit": "body"
   },
   "trialEnded.title": {

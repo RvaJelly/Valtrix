@@ -1,0 +1,2018 @@
+[
+  {
+    "app": "client",
+    "screen": "chat-call-answer-failed",
+    "key": "shared.chat.call.end.answerFailed",
+    "before": "Could not answer. Check your internet and try again.",
+    "after": "Couldn’t answer. Check your connection and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”. The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-dropped",
+    "key": "shared.chat.call.end.dropped",
+    "before": "The call dropped. Check your internet and try again.",
+    "after": "The call dropped. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-failed",
+    "key": "shared.chat.call.end.couldNotConnect",
+    "before": "The call could not connect. Check your internet and try again.",
+    "after": "The call couldn’t connect. Check your connection and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”. The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-no-microphone",
+    "key": "shared.chat.call.media.other",
+    "before": "Could not use your microphone. Allow it in your settings and try again.",
+    "after": "Couldn’t use your microphone. Allow it in your settings and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-start-failed",
+    "key": "shared.chat.call.end.startFailed",
+    "before": "Could not start the call. Check your internet and try again.",
+    "after": "Couldn’t start the call. Check your connection and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”. The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.error.delete",
+    "before": "Could not delete that message. Try again.",
+    "after": "Couldn’t delete that message. Try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-failed",
+    "key": "shared.chat.list.failed.title",
+    "before": "Chats could not be loaded",
+    "after": "Chats couldn’t be loaded",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-failed",
+    "key": "shared.chat.list.failed.message",
+    "before": "Check your internet connection and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.error.photo",
+    "before": "Could not open that photo. Try another one.",
+    "after": "Couldn’t open that photo. Try another one.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.error.load",
+    "before": "Could not load your messages. Check your internet and try again.",
+    "after": "Couldn’t load your messages. Check your connection and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”. The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-edit-failed",
+    "key": "shared.food.sheet.saveFailed",
+    "before": "Could not save that. Try again.",
+    "after": "Couldn’t save that. Try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.sheet.saveFailed",
+    "before": "Could not save that. Try again.",
+    "after": "Couldn’t save that. Try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-failed",
+    "key": "shared.social.comments.failed",
+    "before": "Could not load the comments",
+    "after": "Couldn’t load the comments",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-failed",
+    "key": "shared.social.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-likers-failed",
+    "key": "shared.social.likers.failed",
+    "before": "Could not load",
+    "after": "Couldn’t load",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-likers-failed",
+    "key": "shared.social.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-chats-failed",
+    "key": "shared.social.share.chatsFailed",
+    "before": "Couldn't load your chats.",
+    "after": "Couldn’t load your chats.",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-answer-failed",
+    "key": "shared.chat.call.end.answerFailed",
+    "before": "Could not answer. Check your internet and try again.",
+    "after": "Couldn’t answer. Check your connection and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”. The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-dropped",
+    "key": "shared.chat.call.end.dropped",
+    "before": "The call dropped. Check your internet and try again.",
+    "after": "The call dropped. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-failed",
+    "key": "shared.chat.call.end.couldNotConnect",
+    "before": "The call could not connect. Check your internet and try again.",
+    "after": "The call couldn’t connect. Check your connection and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”. The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-no-microphone",
+    "key": "shared.chat.call.media.other",
+    "before": "Could not use your microphone. Allow it in your settings and try again.",
+    "after": "Couldn’t use your microphone. Allow it in your settings and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-start-failed",
+    "key": "shared.chat.call.end.startFailed",
+    "before": "Could not start the call. Check your internet and try again.",
+    "after": "Couldn’t start the call. Check your connection and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”. The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.error.delete",
+    "before": "Could not delete that message. Try again.",
+    "after": "Couldn’t delete that message. Try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list-failed",
+    "key": "shared.chat.list.failed.title",
+    "before": "Chats could not be loaded",
+    "after": "Chats couldn’t be loaded",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list-failed",
+    "key": "shared.chat.list.failed.message",
+    "before": "Check your internet connection and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.error.photo",
+    "before": "Could not open that photo. Try another one.",
+    "after": "Couldn’t open that photo. Try another one.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.error.load",
+    "before": "Could not load your messages. Check your internet and try again.",
+    "after": "Couldn’t load your messages. Check your connection and try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”. The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-check-offline",
+    "key": "shared.food.error.offline",
+    "before": "You’re offline. Check your internet connection and try again.",
+    "after": "You’re offline. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-scan-offline",
+    "key": "shared.food.error.offline",
+    "before": "You’re offline. Check your internet connection and try again.",
+    "after": "You’re offline. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-failed",
+    "key": "shared.social.comments.failed",
+    "before": "Could not load the comments",
+    "after": "Couldn’t load the comments",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-failed",
+    "key": "shared.social.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "after": "Options for ⁨Thandi Mokoena⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨ليلى حسن⁩'s comment",
+    "after": "Options for ⁨ليلى حسن⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "after": "Options for ⁨Lerato Dlamini⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ⁨Johan van Wyk⁩'s comment",
+    "after": "Options for ⁨Johan van Wyk⁩’s comment",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-likers-failed",
+    "key": "shared.social.likers.failed",
+    "before": "Could not load",
+    "after": "Couldn’t load",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-likers-failed",
+    "key": "shared.social.checkInternet",
+    "before": "Check your internet and try again.",
+    "after": "Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-chats-failed",
+    "key": "shared.social.share.chatsFailed",
+    "before": "Couldn't load your chats.",
+    "after": "Couldn’t load your chats.",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.photo.unreadable",
+    "before": "Could not read that photo. Try another one.",
+    "after": "Couldn’t read that photo. Try another one.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.photo.unreadable",
+    "before": "Could not read that photo. Try another one.",
+    "after": "Couldn’t read that photo. Try another one.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.call.control.openSettings",
+    "before": "Open settings",
+    "after": "Open phone settings",
+    "why": "The glossary’s word: “phone settings” for the phone’s own, since “Settings” with a capital is Voltrix’s page (term `phoneSettings`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.call.control.openSettings",
+    "before": "Open settings",
+    "after": "Open phone settings",
+    "why": "The glossary’s word: “phone settings” for the phone’s own, since “Settings” with a capital is Voltrix’s page (term `phoneSettings`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.removeFailed",
+    "before": "Could not remove that. Try again.",
+    "after": "Couldn’t remove that. Try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.removeFailed",
+    "before": "Could not remove that. Try again.",
+    "after": "Couldn’t remove that. Try again.",
+    "why": "“Couldn’t”, as most of the apps’ messages say, in place of “Could not”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.scan.blocked.phone",
+    "before": "{app, select, coach {Voltrix Coach} other {Voltrix}} is not allowed to use your camera. Turn it on in your phone’s Settings, or type the number under the barcode.",
+    "after": "{app, select, coach {Voltrix Coach} other {Voltrix}} is not allowed to use your camera. Turn it on in your phone settings, or type the number under the barcode.",
+    "why": "The glossary’s word: “phone settings” for the phone’s own, since “Settings” with a capital is Voltrix’s page (term `phoneSettings`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.scan.blocked.phone",
+    "before": "{app, select, coach {Voltrix Coach} other {Voltrix}} is not allowed to use your camera. Turn it on in your phone’s Settings, or type the number under the barcode.",
+    "after": "{app, select, coach {Voltrix Coach} other {Voltrix}} is not allowed to use your camera. Turn it on in your phone settings, or type the number under the barcode.",
+    "why": "The glossary’s word: “phone settings” for the phone’s own, since “Settings” with a capital is Voltrix’s page (term `phoneSettings`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.scan.openSettings",
+    "before": "Open Settings",
+    "after": "Open phone settings",
+    "why": "The glossary’s word: “phone settings” for the phone’s own, since “Settings” with a capital is Voltrix’s page (term `phoneSettings`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.scan.openSettings",
+    "before": "Open Settings",
+    "after": "Open phone settings",
+    "why": "The glossary’s word: “phone settings” for the phone’s own, since “Settings” with a capital is Voltrix’s page (term `phoneSettings`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.social.seeProfile",
+    "before": "{who, select, named {See {name}'s profile} other {See Voltrix member's profile}}",
+    "after": "{who, select, named {See {name}’s profile} other {See Voltrix member’s profile}}",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.social.seeProfile",
+    "before": "{who, select, named {See {name}'s profile} other {See Voltrix member's profile}}",
+    "after": "{who, select, named {See {name}’s profile} other {See Voltrix member’s profile}}",
+    "why": "Curly apostrophe, the freeze’s wording default (DECISIONS.md:60-62); the words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.social.share.shareFailed",
+    "before": "Couldn’t share the video. Check your internet and try again.",
+    "after": "Couldn’t share the video. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.social.share.shareFailed",
+    "before": "Couldn’t share the video. Check your internet and try again.",
+    "after": "Couldn’t share the video. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.story",
+    "before": "'s story\"",
+    "after": "’s story\"",
+    "why": "Curly apostrophe (DECISIONS.md:60-62), as `comments.options` has. The entry ends with the label’s closing quote mark in the accessibility tree, so it leaves “…'s story, new” alone.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.story",
+    "before": "'s story\"",
+    "after": "’s story\"",
+    "why": "Curly apostrophe (DECISIONS.md:60-62), as `comments.options` has. The entry ends with the label’s closing quote mark in the accessibility tree, so it leaves “…'s story, new” alone.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "letters left",
+    "after": "characters left",
+    "why": "The glossary’s word (term `character`; DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "letter left",
+    "after": "character left",
+    "why": "The glossary’s word (term `character`; DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendFailed",
+    "before": "Couldn’t send it. Check your internet and try again.",
+    "after": "Couldn’t send it. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-older",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-switch",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled-two",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-accept-failed",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-decline",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "call",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-home",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved-older",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home-no-language-columns",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-home",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-afternoon",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-code",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-email-copied",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-evening",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-invited",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-lerato",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-long-email",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-new",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-no-names",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-nothing-booked",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-pounds",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-answered",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-withdraw",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-sessions-failed",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-today-failed",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-books",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting-two",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-discard",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-going",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-old",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-unsaved",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "letters left",
+    "after": "characters left",
+    "why": "The glossary’s word (term `character`; DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "letter left",
+    "after": "character left",
+    "why": "The glossary’s word (term `character`; DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendFailed",
+    "before": "Couldn’t send it. Check your internet and try again.",
+    "after": "Couldn’t send it. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-arabic",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-older",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-zulu",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "home-last-day",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-call",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "home-new-trainer",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.home-ghost",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "store.listing.client.play.fullDescription",
+    "before": "sent to your trainer to accept",
+    "after": "sent to your trainer to approve",
+    "why": "The glossary’s word for a requested time (term `approve`). Only the store shows it.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "store.listing.coach.play.fullDescription",
+    "before": "sent to you to accept",
+    "after": "sent to you to approve",
+    "why": "The glossary’s word for a requested time (term `approve`). Only the store shows it.",
+    "kind": "change"
+  }
+]

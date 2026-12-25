@@ -89,7 +89,7 @@ test('the plan line is one sentence with its own plural, as today’s English', 
     `Voltrix Coach, ${isolated('$50')} a month`,
   );
   assert.equal(t('coach.settings.plan.subscribed', { build: 'store', price: '$50' }), 'Voltrix Coach, active');
-  assert.equal(t('coach.settings.plan.none', { build: 'tester' }), 'No active plan');
+  assert.equal(t('coach.settings.plan.none', { build: 'tester' }), 'No active subscription');
   assert.equal(t('coach.settings.subscription.spokenNone', { build: 'store' }), 'Early access: Free days ended');
 });
 
@@ -104,13 +104,15 @@ test('each face or fingerprint sentence is today’s English for its kind', () =
   for (const [kind, name] of Object.entries(names) as [keyof typeof names, string][]) {
     assert.equal(t('coach.settings.biometric.title', { kind }), `Unlock with ${name}`);
     assert.equal(t('coach.settings.biometric.reason', { kind }), `Turn on ${name} for Voltrix Coach`);
-    assert.equal(t('coach.settings.biometric.failed', { kind }), `${name} didn’t work, so it is still off.`);
+    // The name starts this sentence, so it has a capital here.
+    const first = name.charAt(0).toUpperCase() + name.slice(1);
+    assert.equal(t('coach.settings.biometric.failed', { kind }), `${first} didn’t work, so it is still off.`);
   }
   // A phone's other kind of unlock takes the messages' `other` branch (BiometricRow passes it as it is).
   const other = 'biometrics';
   const kind = 'other' as unknown as 'face';
   assert.equal(t('coach.settings.biometric.title', { kind }), `Unlock with ${other}`);
-  assert.equal(t('coach.settings.biometric.failed', { kind }), `${other} didn’t work, so it is still off.`);
+  assert.equal(t('coach.settings.biometric.failed', { kind }), 'Biometrics didn’t work, so it is still off.');
 });
 
 test('the reel and video limits are today’s English, each number with its unit', () => {

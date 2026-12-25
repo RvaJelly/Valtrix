@@ -1,11 +1,13 @@
 # Catalogue keys that no screen showed
 
 FZ-s, on `worldwide` at 617f8d6. The sweeps opened every state of both apps (793 in Voltrix Coach, 653 in Voltrix) with
-each message drawn as its number, so the list of keys is exact for what the harness can open.
+each message drawn as its number (793 and 653 states at 360, and 179 and 159 of them again at 1280), so the list of
+keys is that of what the harness can open.
 
 - **4,477 keys** in the English catalogue.
-- **3,223** showed on a screen, **81** more inside a message that quotes them.
-- **1,161** showed nowhere and are **used off screen**: each is below with its place.
+- **3,224** showed on a screen, **81** more inside a message that quotes them.
+- **26** more showed in `en-XA`, where a numbered page can't tell: listed below.
+- **1,134** showed nowhere and are **used off screen**: each is below with its place.
 - **12** are **unused**: only code that nothing calls refers to them.
 
 "Used off screen" means that code which runs refers to the key. For "In a state that no harness state opens" it also means
@@ -32,11 +34,43 @@ with the function's tests where it has some.
 | `format.app.hours.closedEveryDay` | `hoursSummary`, `apps/coach/src/lib/hours.ts:105` |
 | `shared.food.servings` | `formatAmount`, `apps/coach/src/lib/food.ts:246` and `apps/client/src/lib/food.ts:246` |
 
-# Used off screen (1,161)
+## Shown, where a numbered page can't tell (26)
 
-## The answer to an action: an error, a refusal or a short message (120)
+| Key | How | Seen in |
+|---|---|---|
+| `client.start.welcome.trainer.lead` | an argument of another message | client `blocks-link-expired` |
+| `client.start.welcome.trainer.link` | an argument of another message | client `blocks-link-expired` |
+| `client.start.paste.lead` | an argument of another message | client `announcements-home-arabic` |
+| `client.start.signIn.newHere.lead` | an argument of another message | client `sign-in` |
+| `client.start.signIn.newHere.link` | an argument of another message | client `sign-in` |
+| `client.start.signUp.haveAccount.lead` | an argument of another message | client `blocks-sign-up-refused` |
+| `client.start.signUp.haveAccount.link` | an argument of another message | client `blocks-sign-up-refused` |
+| `client.start.signUp.confirmed.lead` | an argument of another message | client `start-sign-up-check-email` |
+| `client.start.signUp.confirmed.link` | an argument of another message | client `start-sign-up-check-email` |
+| `coach.start.signIn.newHere.lead` | an argument of another message | coach `sign-in` |
+| `coach.start.signIn.newHere.link` | an argument of another message | coach `sign-in` |
+| `coach.start.signUp.haveAccount.lead` | an argument of another message | coach `blocks-sign-up-refused` |
+| `coach.start.signUp.haveAccount.link` | an argument of another message | coach `blocks-sign-up-refused` |
+| `coach.start.signUp.checkEmail.confirmed.lead` | an argument of another message | coach `start-sign-up-check-email` |
+| `coach.start.signUp.checkEmail.confirmed.link` | an argument of another message | coach `start-sign-up-check-email` |
+| `legal.chrome.account.notYours` | an argument of another message | coach and client `legal-gate-all` |
+| `legal.chrome.account.signOut` | an argument of another message | coach and client `legal-gate-all` |
+| `errors.server.bookOwnTrainerOnly` | a refusal | client `booking-book-not-mine` |
+| `errors.server.sentRequestsTodayTry` | a refusal | coach and client `social-report-refused` |
+| `errors.server.packSessionsBookedOr` | a refusal | coach `money-pack-taken` |
+| `errors.app.cantMakeAccount` | a refusal | coach and client `blocks-sign-up-refused` |
+| `shared.social.share.refused` | a refusal | coach and client `social-share-refused` |
+| `shared.social.share.sendFailed` | a failure | coach and client `social-share-failed` |
+| `legal.chrome.inEnglish` | only when the language is not English | coach and client `legal-reader-community` |
+| `legal.chrome.short.shownInEnglish` | only when the language is not English | coach and client `legal-gate-all` |
+| `format.app.sleep.notLogged` | an argument of another message | client `habits-empty-day` |
 
-Shown after a button is pressed and the request fails or finishes. The harness opens states and does not press these.
+# Used off screen (1,134)
+
+## The answer to an action: an error, a refusal or a short message (119)
+
+Shown after a button is pressed or a page loads, and the request fails or finishes. Many states of the harness do get
+such an answer; none gets these.
 
 | Key | Place |
 |---|---|
@@ -128,7 +162,6 @@ Shown after a button is pressed and the request fails or finishes. The harness o
 | `errors.app.timeout` | both apps `lib/error-lookup.ts:39` |
 | `errors.app.signedOut` | both apps `lib/error-lookup.ts:40` |
 | `errors.app.suspended` | coach `lib/access.ts:72`, both apps `lib/error-lookup.ts:41`, 2 more |
-| `errors.app.cantMakeAccount` | coach `lib/access.ts:76`, both apps `lib/error-lookup.ts:42`, 2 more |
 | `errors.app.gate.maintenance` | both apps `lib/error-lookup.ts:43` |
 | `errors.app.gate.update` | both apps `lib/error-lookup.ts:44` |
 | `errors.app.auth.exists` | both apps `lib/error-lookup.ts:64` |
@@ -330,7 +363,7 @@ The words around Face ID, a fingerprint or the phone's code.
 | `client.start.lock.reason` | client `components/app-lock.tsx:49` |
 | `coach.start.lock.reason` | coach `components/app-lock.tsx:46` |
 
-## In a state that no harness state opens (423)
+## In a state that no harness state opens (400)
 
 On a screen, but the condition for them (an empty or changed answer, an older record, a phone feature, a rare choice) is in none of the 1,446 states. The place is where the code shows them.
 
@@ -373,16 +406,7 @@ On a screen, but the condition for them (an empty or changed answer, an older re
 | `client.social.post.uploading` | client `app/(app)/posts/new.tsx:176` |
 | `client.social.media.tooBig` | client `lib/media.ts:132` |
 | `client.social.ago.now` | client `lib/posts.ts:65` |
-| `client.start.welcome.trainer.lead` | client `app/(auth)/index.tsx:179` |
-| `client.start.welcome.trainer.link` | client `app/(auth)/index.tsx:180` |
-| `client.start.paste.lead` | client `components/invite-paste.tsx:85` |
 | `client.start.auth.openMail` | client `components/auth-page.tsx:74` |
-| `client.start.signIn.newHere.lead` | client `app/(auth)/sign-in.tsx:154` |
-| `client.start.signIn.newHere.link` | client `app/(auth)/sign-in.tsx:155` |
-| `client.start.signUp.haveAccount.lead` | client `app/(auth)/sign-up.tsx:201` |
-| `client.start.signUp.haveAccount.link` | client `app/(auth)/sign-up.tsx:202` |
-| `client.start.signUp.confirmed.lead` | client `app/(auth)/sign-up.tsx:159` |
-| `client.start.signUp.confirmed.link` | client `app/(auth)/sign-up.tsx:160` |
 | `client.trainers.distance` | client `lib/trainers.ts:71` |
 | `client.trainers.years` | client `lib/trainers.ts:88` |
 | `client.trainers.week.emptyDay` | client `lib/trainer-week.ts:360` |
@@ -411,7 +435,6 @@ On a screen, but the condition for them (an empty or changed answer, an older re
 | `client.workouts.trainer.unnamed` | client `lib/plan.ts:157` |
 | `client.workouts.workout.continue` | client `app/(app)/workouts/[id].tsx:289` |
 | `client.workouts.video.save` | client `components/plan-video.tsx:72` |
-| `client.workouts.video.downloading` | client `components/plan-video.tsx:90` |
 | `client.workouts.video.saveButton` | client `components/plan-video.tsx:91` |
 | `client.workouts.video.saving` | client `components/plan-video.tsx:90` |
 | `client.workouts.video.savedPhone` | client `components/plan-video.tsx:40` |
@@ -576,14 +599,8 @@ On a screen, but the condition for them (an empty or changed answer, an older re
 | `coach.social.media.tooBig` | coach `lib/media.ts:132` |
 | `coach.social.ago.now` | coach `lib/posts.ts:66` |
 | `coach.start.welcome.createFree` | coach `app/(auth)/index.tsx:61` |
-| `coach.start.signIn.newHere.lead` | coach `app/(auth)/sign-in.tsx:147` |
-| `coach.start.signIn.newHere.link` | coach `app/(auth)/sign-in.tsx:148` |
-| `coach.start.signUp.haveAccount.lead` | coach `app/(auth)/sign-up.tsx:231` |
-| `coach.start.signUp.haveAccount.link` | coach `app/(auth)/sign-up.tsx:232` |
 | `coach.start.signUp.checkEmail.openMail` | coach `app/(auth)/sign-up.tsx:181` |
 | `coach.start.signUp.checkEmail.sentAgain` | coach `app/(auth)/sign-up.tsx:187` |
-| `coach.start.signUp.checkEmail.confirmed.lead` | coach `app/(auth)/sign-up.tsx:195` |
-| `coach.start.signUp.checkEmail.confirmed.link` | coach `app/(auth)/sign-up.tsx:196` |
 | `coach.start.plan.freeDaysLeft` | coach `lib/access.ts:18` |
 | `coach.start.plan.earlyAccess` | coach `components/subscribe-view.tsx:206` |
 | `coach.start.plan.pill.earlyAccess` | coach `components/subscribe-view.tsx:141` |
@@ -592,7 +609,6 @@ On a screen, but the condition for them (an empty or changed answer, an older re
 | `coach.start.plan.notice.earlyAccessTrial` | coach `components/subscribe-view.tsx:205` |
 | `format.app.time.midnight` | both apps `lib/format.ts:51` |
 | `format.app.ago.onDay` | both apps `lib/format.ts:134` |
-| `format.app.sleep.notLogged` | both apps `lib/units.ts:132` |
 | `format.app.money.tooMuch` | coach `lib/money.ts:136` |
 | `format.app.money.unclear` | coach `lib/money.ts:137` |
 | `format.app.hours.tooMany` | coach `lib/hours.ts:52` |
@@ -620,16 +636,12 @@ On a screen, but the condition for them (an empty or changed answer, an older re
 | `legal.chrome.reader.back.terms` | both apps `components/legal/legal-reader.tsx:24` |
 | `legal.chrome.reader.back.health` | both apps `components/legal/legal-reader.tsx:25` |
 | `legal.chrome.reader.back.community` | both apps `components/legal/legal-reader.tsx:26` |
-| `legal.chrome.inEnglish` | both apps `components/legal/legal-document.tsx:42` |
 | `legal.chrome.business.email` | both apps `components/legal/legal-document.tsx:277` |
 | `legal.chrome.business.phone` | both apps `components/legal/legal-document.tsx:278` |
 | `legal.chrome.business.website` | both apps `components/legal/legal-document.tsx:279` |
 | `legal.chrome.business.allSoon` | both apps `components/legal/legal-document.tsx:317` |
 | `legal.chrome.gate.overdueQuoting` | both apps `components/legal/terms-gate.tsx:148` |
 | `legal.chrome.gate.acceptLabelQuoting` | both apps `components/legal/terms-gate.tsx:338` |
-| `legal.chrome.account.notYours` | both apps `components/legal/terms-gate.tsx:308`, both apps `components/legal/update-app.tsx:79` |
-| `legal.chrome.account.signOut` | both apps `components/legal/terms-gate.tsx:309`, both apps `components/legal/update-app.tsx:80` |
-| `legal.chrome.short.shownInEnglish` | both apps `components/legal/legal-document.tsx:82` |
 | `legal.chrome.short.summary` | both apps `components/legal/legal-document.tsx:91` |
 | `legal.chrome.short.englishShown` | both apps `components/legal/legal-document.tsx:91` |
 | `legal.chrome.short.showEnglish` | both apps `components/legal/legal-document.tsx:87` |
@@ -754,13 +766,11 @@ On a screen, but the condition for them (an empty or changed answer, an older re
 | `shared.social.share.appsHint` | both apps `components/share-sheet.tsx:155` |
 | `shared.social.share.preparing` | both apps `components/share-sheet.tsx:23` |
 | `shared.social.share.shareFailed` | both apps `components/share-sheet.tsx:26` |
-| `shared.social.share.refused` | both apps `components/share-sheet.tsx:27`, both apps `lib/social.ts:107` |
-| `shared.social.share.sendFailed` | both apps `components/share-sheet.tsx:28`, both apps `lib/social.ts:107` |
 | `shared.social.share.outTitle` | both apps `lib/share-reel.ts:73` |
 | `shared.social.share.outText` | both apps `lib/share-reel.ts:74` |
 | `shared.social.video.title` | both apps `components/video-viewer.tsx:69` |
 
-## Refusals from the database (126)
+## Refusals from the database (123)
 
 Shown when a request is refused, through `i18n/data/error-map.json` and `apps/*/src/lib/error-lookup.ts`, or by the hint the database sends (`language.invalid`). The harness recordings refuse only a few requests. The place is the database function that raises it.
 
@@ -775,7 +785,6 @@ Shown when a request is refused, through `i18n/data/error-map.json` and `apps/*/
 | `errors.server.answeredRequestAlready` | `answer_booking`, `answer_request` |
 | `errors.server.appSentSomethingUnexpected` | `register_device`, `set_push_device_formats`, `sync_health_steps`, `use_voltrix_template_v2` |
 | `errors.server.askedTrainerAlreadyWait` | `ask_trainer` |
-| `errors.server.bookOwnTrainerOnly` | `self_booker` |
 | `errors.server.bookedLotTodayTry` | `book_slot` |
 | `errors.server.cantCallYourself` | `start_call` |
 | `errors.server.cantReport` | `report_content` |
@@ -815,7 +824,6 @@ Shown when a request is refused, through `i18n/data/error-map.json` and `apps/*/
 | `errors.server.packEndsBeforeSession` | `sessions_before_write` |
 | `errors.server.packHoldsSessions` | `sell_pack` |
 | `errors.server.packNoSessionsLeft` | `sessions_before_write` |
-| `errors.server.packSessionsBookedOr` | `session_packs_before_write` |
 | `errors.server.personIsntOnVoltrix` | `report_person` |
 | `errors.server.personJoinedAnotherTrainer` | `answer_request` |
 | `errors.server.personJoinedClientDeleted` | `invite_code` |
@@ -849,7 +857,6 @@ Shown when a request is refused, through `i18n/data/error-map.json` and `apps/*/
 | `errors.server.requestExpiredTimePassed` | `answer_booking` |
 | `errors.server.requestNoLongerAvailable` | `answer_booking`, `answer_request` |
 | `errors.server.seeUpWeeksAhead` | `trainer_week` |
-| `errors.server.sentRequestsTodayTry` | `ask_trainer` |
 | `errors.server.sessionDoesntRepeat` | `change_series` |
 | `errors.server.sessionMarkedAlready` | `cancel_my_session` |
 | `errors.server.sessionMarkedDoneOr` | `sessions_before_write` |

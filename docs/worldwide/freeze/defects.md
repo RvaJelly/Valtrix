@@ -129,7 +129,8 @@ All in `apps/coach/src/` and `apps/client/src/` alike.
     `records-client-self-booking-failed`, `records-client-sessions-failed`, `records-client-unpause`
   - the end of a repeat, coach `components/session-form.tsx`: `calendar-book-until-weeks`
   - a workout in the client's history: `workouts-history`
-- **Fix.** Move the status under the subtitle when the words would get less than half the row.
+- **Fix.** Move the status under the subtitle when the words would get less than half the row. `StatusPill` (`:1282`,
+  style `:1954`) is one line in a fixed 24 px: give it a least height and two lines.
 
 ### A5. A status pill lies over the row's title
 
@@ -245,7 +246,8 @@ All in `apps/coach/src/`. `en-XA` unless a line says otherwise.
 
 - **Where.** `components/workout-video.tsx:122-160`: the play button's words share a row with two buttons.
 - **What.** 34 px wide: "Single-arm landmine press with a pause at the bottom" takes 16 lines, "Workout video" 8, broken
-  mid-word. 64 px and 8 lines at 390. The worst single page.
+  mid-word. 64 px and 8 lines at 390. In `ar-XB`, no longer than English, the name still takes 8 lines in 76 px. The
+  worst single page.
 - **Found in.** `programs-workout-videos`.
 - **Fix.** Put the buttons on a row of their own under the name.
 
@@ -321,7 +323,9 @@ All in `apps/coach/src/`. `en-XA` unless a line says otherwise.
 | `components/invite-sheet.tsx:324` | 290, 250 | `start-invite-no-phone` |
 | `components/client-nutrition.tsx:237` | 234, 212 | `records-nutrition-new`, `records-nutrition-nothing` |
 
-At 390 a field has 30 px more, so all but the last are cut there too, or nearly.
+At 390 a field has 30 px more, so all but the last are cut there too, or nearly. At 1280 `programs/[id].tsx:710` (583 px
+in 450) and `(setup)/index.tsx:69` (460 in 372) still are. In `ar-XB`, which is no longer than English, those two and
+`client-form.tsx:188` are cut at 360 (337, 258 and 259 px), so the English is cut today.
 
 ### B9. A phone number breaks across lines in the health form
 
@@ -342,7 +346,8 @@ At 390 a field has 30 px more, so all but the last are cut there too, or nearly.
   `records-progress-replied`, `records-progress-reply-edit`, `records-progress-reply-empty`,
   `records-progress-reply-offline`, `records-progress-reply-refused`, `records-progress-sets`.
 - `components/to-mark-sheet.tsx`, the day and time: `calendar-to-mark-done`.
-- **Fix.** `flexShrink: 1` on the text. 360 only.
+- `app/(auth)/index.tsx`, "Goals, notes and progress together", 2 px at 1280: `blocks-link-expired`.
+- **Fix.** `flexShrink: 1` on the text. 360 only but for the last.
 
 ### B11. Goes with A1, A4 and A8
 
@@ -372,7 +377,7 @@ All in `apps/client/src/`. `en-XA` unless a line says otherwise.
 | `app/new-password.tsx:45`, `app/(auth)/sign-up.tsx:240` | 277, 240 | `legal-signup-accepted`, `legal-signup-read-again`, `new-password`, `start-sign-up-empty`, `start-sign-up-form`, `start-sign-up-invite` |
 
 All are cut at 390 too. In `ar-XB`, which is no longer than English, `custom.tsx:248` (127 in 112) and
-`trainers/index.tsx:255` (173 in 166) are cut as well, so English nearly is.
+`trainers/index.tsx:255` (173 in 166) are cut as well, so the English is too, or nearly.
 
 ### C3. A trainer's circle cuts the specialty
 
@@ -422,8 +427,7 @@ All are cut at 390 too. In `ar-XB`, which is no longer than English, `custom.tsx
 
 - **Where.** `app/(app)/trainers/index.tsx:441-447`: the pill is wider than its card and the card cuts it.
 - **What.** 186 px in 154 on a card of half the page. `en-XA`, 360: `booking-trainers-not-taking`.
-- **Fix.** `alignItems` and `maxWidth: '100%'` around the pill, with its label on two lines; if `StatusPill` can't wrap,
-  that part is FX-a's (`components/ui.tsx`).
+- **Fix.** `maxWidth: '100%'` around the pill, once A4 lets its label wrap.
 
 ### C10. A free time in a trainer's week gets 61 px
 

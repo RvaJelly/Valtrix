@@ -1492,5 +1492,23 @@
     "after": "Couldn’t share the video. Check your connection and try again.",
     "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
     "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.story",
+    "before": "'s story\"",
+    "after": "’s story\"",
+    "why": "Curly apostrophe (DECISIONS.md:60-62), as `comments.options` has. The entry ends with the label’s closing quote mark in the accessibility tree, so it leaves “…'s story, new” alone.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.story",
+    "before": "'s story\"",
+    "after": "’s story\"",
+    "why": "Curly apostrophe (DECISIONS.md:60-62), as `comments.options` has. The entry ends with the label’s closing quote mark in the accessibility tree, so it leaves “…'s story, new” alone.",
+    "kind": "change"
   }
 ]

@@ -524,7 +524,7 @@
     "max": 10
   },
   "stories.story": {
-    "text": "{who, select, named {{name}'s story} other {Voltrix member's story}}",
+    "text": "{who, select, named {{name}’s story} other {Voltrix member’s story}}",
     "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
     "note": "What screen readers say for someone's circle in the row of stories on Home, when you have seen their stories. {who} is named when they have a name ({name}: their full name), else unnamed.",
     "fit": "button"

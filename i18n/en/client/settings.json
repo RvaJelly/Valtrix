@@ -571,7 +571,7 @@
     "fit": "chip"
   },
   "calendar.inCoach": {
-    "text": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under {@shared.notify.label.settings}\u00a0›\u00a0{@coach.frame.title.calendarLink}.",
+    "text": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under {@shared.notify.label.settings}\u00a0›\u00a0{@coach.settings.rows.calendar.title}.",
     "note": "On the calendar link page when a trainer is signed in: their link is managed in Voltrix Coach, the trainers’ app. “Settings › Calendar link” is where it is in Voltrix Coach: both names are filled in from the labels there, so leave the references as they are.",
     "fit": "body"
   },

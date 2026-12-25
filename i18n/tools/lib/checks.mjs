@@ -50,6 +50,7 @@ export const DIGIT_ALLOW = [
   '24-hour',
   '24/7',
   '2FA',
+  'MP4', // the video format: coach.programs.video.error.type and the two social.media.format messages
   '0–9',
   '0-9',
   '1:1',

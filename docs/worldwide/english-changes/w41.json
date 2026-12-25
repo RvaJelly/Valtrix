@@ -25,5 +25,14 @@
     "after": "Open {@shared.notify.label.settings}",
     "why": "FZ-c's review (wave 4.1): the sentence above the button (client.trainers.list.hasTrainer) quotes the Settings page's name through the same reference, so a translation names the page one way. The English on booking-trainers-has-trainer does not change.",
     "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.settings.calendar.inCoach",
+    "before": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under {@shared.notify.label.settings} › {@coach.frame.title.calendarLink}.",
+    "after": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under {@shared.notify.label.settings} › {@coach.settings.rows.calendar.title}.",
+    "why": "FZ-b's report (wave 4.1): “Settings › Calendar link” is the row a trainer taps on the coach app's Settings page, so the sentence quotes that row's label (coach.settings.rows.calendar.title) rather than the title of the page it opens. Both read “Calendar link”, so the English on screen does not change.",
+    "kind": "change"
   }
 ]

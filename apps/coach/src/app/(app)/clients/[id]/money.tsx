@@ -82,7 +82,7 @@ function paidLine(method: PayMethod | null, day: string) {
   return t('coach.money.client.paidLine', { method: payCode(method), day: dayFromKey(day) });
 }
 
-// "4 left · 1 booked · ends 31 January · not paid", "5 not used · paid by Cash 4 May".
+// "4 left · 1 booked · ends 31 January · not paid", "5 not used · paid in cash 4 May".
 function packLine(p: Pack) {
   return t('coach.money.client.packLine', {
     state: p.ended ? 'ended' : 'open',

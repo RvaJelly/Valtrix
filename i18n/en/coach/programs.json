@@ -288,17 +288,17 @@
     "fit": "row"
   },
   "weeksStepper.less": {
-    "text": "Less, Weeks",
+    "text": "Less, {@coach.programs.weeksStepper.label}",
     "note": "What screen readers say for the − button beside “Weeks”: one week fewer for the program.",
     "fit": "button"
   },
   "weeksStepper.more": {
-    "text": "More, Weeks",
+    "text": "More, {@coach.programs.weeksStepper.label}",
     "note": "What screen readers say for the + button beside “Weeks”: one week more for the program.",
     "fit": "button"
   },
   "weeksStepper.spoken": {
-    "text": "Weeks: {weeks, plural, one {# week} other {# weeks}}",
+    "text": "{@coach.programs.weeksStepper.label}: {weeks, plural, one {# week} other {# weeks}}",
     "note": "What screen readers say for the number of weeks between the − and + buttons, when a trainer sets how long a program runs.",
     "fit": "row"
   },
@@ -570,12 +570,12 @@
   },
   "program.later.title": {
     "text": "After the program ends",
-    "note": "Heading over the workouts of a program that start after its last week, on the program’s page.",
+    "note": "Heading over the workouts of a program that start after its final week, on the program’s page.",
     "fit": "row"
   },
   "program.later.message": {
     "text": "These start after week {weeks, number}, so clients don’t get them. Add weeks or change their weeks.",
-    "note": "Under the workouts that start after a program ends: {weeks} is the program’s last week.",
+    "note": "Under the workouts that start after a program ends: {weeks} is the program’s final week.",
     "fit": "body"
   },
   "program.give": {
@@ -667,7 +667,7 @@
     "fit": "row"
   },
   "program.slot.spoken": {
-    "text": "{named, select, yes {{name}} other {Workout}}, {days, select, any {Any day} every {Every day} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Change days and weeks} other {Open workout}}",
+    "text": "{named, select, yes {{name}} other {{@coach.programs.program.slot.untitled}}}, {days, select, any {Any day} every {Every day} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Change days and weeks} other {Open workout}}",
     "note": "What screen readers say for a workout on a program’s page: its name ({name}; “Workout” when it isn’t known), its days and exercises as the line under it says them, the trainer’s note for clients ({note}, when there is one), then what tapping it does: change its days and weeks while the program is being changed ({editing} is yes), else open the workout.",
     "args": {
       "named": {
@@ -705,7 +705,7 @@
     "fit": "row"
   },
   "program.slot.remove": {
-    "text": "{named, select, yes {Remove {name}} other {Remove Workout}}",
+    "text": "{named, select, yes {Remove {name}} other {Remove workout}}",
     "note": "What screen readers say for the × button beside a workout while a program is being changed: takes it out of the program. {name} is the workout’s name; when it isn’t known ({named} is no), the word for a workout.",
     "args": {
       "named": {
@@ -733,17 +733,17 @@
     "fit": "row"
   },
   "program.slot.from.less": {
-    "text": "Less, From week",
+    "text": "Less, {@coach.programs.program.slot.from.label}",
     "note": "What screen readers say for the − button beside “From week”: one week earlier.",
     "fit": "button"
   },
   "program.slot.from.more": {
-    "text": "More, From week",
+    "text": "More, {@coach.programs.program.slot.from.label}",
     "note": "What screen readers say for the + button beside “From week”: one week later.",
     "fit": "button"
   },
   "program.slot.from.spoken": {
-    "text": "From week: Week {week, number}",
+    "text": "{@coach.programs.program.slot.from.label}: Week {week, number}",
     "note": "What screen readers say for the week between the − and + buttons beside “From week”.",
     "fit": "row"
   },
@@ -753,12 +753,12 @@
     "fit": "row"
   },
   "program.slot.to.less": {
-    "text": "Less, To week",
+    "text": "Less, {@coach.programs.program.slot.to.label}",
     "note": "What screen readers say for the − button beside “To week”: one week earlier.",
     "fit": "button"
   },
   "program.slot.to.more": {
-    "text": "More, To week",
+    "text": "More, {@coach.programs.program.slot.to.label}",
     "note": "What screen readers say for the + button beside “To week”: one week later, or to the end of the program.",
     "fit": "button"
   },
@@ -769,18 +769,18 @@
     "max": 12
   },
   "program.slot.to.spokenEnd": {
-    "text": "To week: The end of the program, week {weeks, number}",
-    "note": "What screen readers say beside “To week” when the workout runs to the end of the program: {weeks} is the program’s last week.",
+    "text": "{@coach.programs.program.slot.to.label}: The end of the program, week {weeks, number}",
+    "note": "What screen readers say beside “To week” when the workout runs to the end of the program: {weeks} is the program’s final week.",
     "fit": "row"
   },
   "program.slot.to.spoken": {
-    "text": "To week: Week {week, number}",
+    "text": "{@coach.programs.program.slot.to.label}: Week {week, number}",
     "note": "What screen readers say for the week between the − and + buttons beside “To week”.",
     "fit": "row"
   },
   "program.slot.afterEnd": {
     "text": "Week {from, number} is after the program ends (week {weeks, number}).",
-    "note": "Under the From week and To week buttons when the first week picked is after the program’s last week ({weeks}): clients won’t get it.",
+    "note": "Under the From week and To week buttons when the first week picked is after the program’s final week ({weeks}): clients won’t get it.",
     "fit": "body"
   },
   "program.slot.weeksOf": {
@@ -1002,7 +1002,7 @@
     "fit": "row"
   },
   "workout.notFoundMessage": {
-    "text": "This workout could not be found.",
+    "text": "This workout couldn’t be found.",
     "note": "Under “Workout not found” when the workout no longer exists.",
     "fit": "body"
   },
@@ -1438,7 +1438,7 @@
     "fit": "button"
   },
   "video.addFailed": {
-    "text": "Could not add that video. Try another one.",
+    "text": "Couldn’t add that video. Try another one.",
     "note": "Under a video row when adding a video failed for a reason not known.",
     "fit": "body"
   },
@@ -1468,7 +1468,7 @@
     "fit": "row"
   },
   "video.keepOpen": {
-    "text": "Keep Voltrix Coach open until it's done.",
+    "text": "Keep Voltrix Coach open until it’s done.",
     "note": "Under “Uploading video…”: closing the app stops the upload. Voltrix Coach is the app’s name.",
     "fit": "body"
   },
@@ -1555,12 +1555,12 @@
     "fit": "body"
   },
   "video.error.upload": {
-    "text": "The video could not be uploaded. Check your connection and try again.",
+    "text": "The video couldn’t be uploaded. Check your connection and try again.",
     "note": "Under a video row when the upload failed.",
     "fit": "body"
   },
   "video.error.load": {
-    "text": "This video could not be loaded. Try again in a moment.",
+    "text": "This video couldn’t be loaded. Try again in a moment.",
     "note": "When a video can’t be played: a link to it couldn’t be made.",
     "fit": "body"
   },
@@ -1880,8 +1880,8 @@
     "fit": "body"
   },
   "give.alongside": {
-    "text": "{program} from {start, date, medium} stays on {name}’s plan and runs alongside this one. Take it off on their Plan tab if this replaces it.",
-    "note": "Above the Give button, for each program already on the client’s plan ({name}, their first name) that starts on or after the new one: it stays. {program} is its name, {start} the day it starts.",
+    "text": "{program} from {start, date, medium} stays on {name}’s plan and runs alongside this one. Take it off on their {@coach.records.tab.plan} tab if this replaces it.",
+    "note": "Above the Give button, for each program already on the client’s plan ({name}, their first name) that starts on or after the new one: it stays. {program} is its name, {start} the day it starts. Plan is a tab of the client’s page, quoted by reference.",
     "args": {
       "name": "name"
     },

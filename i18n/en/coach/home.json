@@ -394,7 +394,7 @@
     "fit": "chip"
   },
   "update.spoken": {
-    "text": "{fresh, select, yes {New: {line}} other {{line}}}{pill, select, doctor {, check with a doctor} paid {, paid already} other {}}",
+    "text": "{fresh, select, yes {{@coach.home.update.new}: {line}} other {{line}}}{pill, select, doctor {, check with a doctor} paid {, paid already} other {}}",
     "args": { "fresh": { "code": ["yes", "no"] }, "line": "text", "pill": { "code": ["doctor", "paid", "none"] } },
     "note": "What screen readers say for one update: “New: ” first when the trainer hasn't seen it ({fresh} is yes), then the update's line ({line}, put into words elsewhere), then the small label under it when there is one ({pill}: doctor for “Check with a doctor”, paid for “Paid already”, none).",
     "fit": "long"
@@ -591,9 +591,9 @@
     "fit": "button"
   },
   "sheet.clash": {
-    "text": "{person, select, named {You have {name} at {start, time, short} now.} untitled {You have {@coach.calendar.session.untitled} at {start, time, short} now.} other {You have something else at {start, time, short} now.}}",
+    "text": "{person, select, named {You have {name} at {start, time, short} now.} untitled {You have a session at {start, time, short} now.} other {You have something else at {start, time, short} now.}}",
     "args": { "person": { "code": ["named", "untitled", "unknown"] }, "name": "name" },
-    "note": "Orange notice on the request sheet when the time a client asked for overlaps something already booked. {person} says what it overlaps: named when Home or the calendar knows a booking with a name ({name}, usually the client's full name; when that booking has no client, the title the trainer gave it); untitled when that booking is the trainer's own time with no title (called by the calendar's word for a session); unknown when the app doesn't know what it is (“something else”). {start} is the time asked for.",
+    "note": "Orange notice on the request sheet when the time a client asked for overlaps something already booked. {person} says what it overlaps: named when Home or the calendar knows a booking with a name ({name}, usually the client's full name; when that booking has no client, the title the trainer gave it); untitled when that booking is the trainer's own time with no title (called “a session”); unknown when the app doesn't know what it is (“something else”). {start} is the time asked for.",
     "fit": "body"
   },
   "sheet.decline": {
@@ -768,17 +768,17 @@
   },
   "chats.empty.title": {
     "text": "No chats yet",
-    "note": "Shown on the Chat tab when the trainer has no chats.",
+    "note": "Shown on the Chats tab when the trainer has no chats.",
     "fit": "row"
   },
   "chats.empty.message": {
     "text": "You can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.",
-    "note": "Under “No chats yet” on the Chat tab. Voltrix is the clients' app.",
+    "note": "Under “No chats yet” on the Chats tab. Voltrix is the clients' app.",
     "fit": "body"
   },
   "chats.empty.clients": {
     "text": "Go to clients",
-    "note": "Button under “No chats yet” on the Chat tab: opens the Clients tab.",
+    "note": "Button under “No chats yet” on the Chats tab: opens the Clients tab.",
     "fit": "button"
   },
   "join.notOnApp": {

@@ -1,17 +1,17 @@
 {
   "method.cash": {
     "text": "Cash",
-    "note": "A way a client paid the trainer: in cash. A choice in the sheets that mark sessions and packs paid, and in a payment’s line (“Cash 2 November”). Voltrix moves no money: it is the trainer’s own record.",
+    "note": "A way a client paid the trainer: in cash. A choice in the sheets that mark sessions and packs paid, and in a payment’s line (“Cash 2 November”). Voltrix moves no money: it is the trainer’s own record. In a sentence it is “Paid in cash”, which has its own messages.",
     "fit": "chip"
   },
   "method.eft": {
-    "text": "EFT",
-    "note": "A way a client paid the trainer: by bank transfer (electronic funds transfer, the usual South African word). Use your language’s usual short word for a bank transfer. A choice in the sheets that mark sessions and packs paid.",
+    "text": "Bank transfer",
+    "note": "A way a client paid the trainer: by bank transfer, from their bank to the trainer’s. Use your language’s usual word for it, a short one where there is one. A choice in the sheets that mark sessions and packs paid, and in a payment’s line (“Bank transfer 2 November”).",
     "fit": "chip"
   },
   "method.card": {
     "text": "Card",
-    "note": "A way a client paid the trainer: by card (on the trainer’s own card machine). A choice in the sheets that mark sessions and packs paid.",
+    "note": "A way a client paid the trainer: by card (on the trainer’s own card machine). A choice in the sheets that mark sessions and packs paid. In a sentence it is “Paid by card”, which has its own messages.",
     "fit": "chip"
   },
   "method.other": {
@@ -335,8 +335,8 @@
     "fit": "row"
   },
   "client.packLine": {
-    "text": "{state, select, ended {{remaining, plural, =0 {All used} one {# not used} other {# not used}}} other {{remaining, plural, one {# left} other {# left}} · {booked, plural, one {# booked} other {# booked}} · {ends, select, yes {ends {end, date, dayMonth}} other {no end date}}}}{paid, select, cash { · paid by {@coach.money.method.cash} {paidOn, date, dayMonth}} eft { · paid by {@coach.money.method.eft} {paidOn, date, dayMonth}} card { · paid by {@coach.money.method.card} {paidOn, date, dayMonth}} unknown { · paid {paidOn, date, dayMonth}} unpaid { · not paid} other { · paid by {@coach.money.method.other} {paidOn, date, dayMonth}}}",
-    "note": "Under a pack of sessions in a client’s money page. For a pack still running: sessions left, sessions booked on it and the day it ends (“4 left · 1 booked · ends 31 January”); for one that ended: sessions not used (“5 not used”, or “All used”). Then whether it is paid, and how and when (“ · paid by Cash 4 May”, “ · not paid”). {state} is ended or open; {ends} is no for a pack with no end date; {paid} is the way it was paid (cash, eft for a bank transfer, card, otherWay for another way), unknown when the way wasn’t noted, or unpaid.",
+    "text": "{state, select, ended {{remaining, plural, =0 {All used} one {# not used} other {# not used}}} other {{remaining, plural, one {# left} other {# left}} · {booked, plural, one {# booked} other {# booked}} · {ends, select, yes {ends {end, date, dayMonth}} other {no end date}}}}{paid, select, cash { · paid in cash {paidOn, date, dayMonth}} eft { · paid by bank transfer {paidOn, date, dayMonth}} card { · paid by card {paidOn, date, dayMonth}} unknown { · paid {paidOn, date, dayMonth}} unpaid { · not paid} other { · paid another way {paidOn, date, dayMonth}}}",
+    "note": "Under a pack of sessions in a client’s money page. For a pack still running: sessions left, sessions booked on it and the day it ends (“4 left · 1 booked · ends 31 January”); for one that ended: sessions not used (“5 not used”, or “All used”). Then whether it is paid, and how and when (“ · paid in cash 4 May”, “ · not paid”). {state} is ended or open; {ends} is no for a pack with no end date; {paid} is the way it was paid (cash, eft for a bank transfer, card, otherWay for another way), unknown when the way wasn’t noted, or unpaid.",
     "args": {
       "state": {
         "code": [
@@ -472,8 +472,8 @@
     "fit": "header"
   },
   "pay.paidLine": {
-    "text": "{method, select, cash {Paid by {@coach.money.method.cash} on {day, date, dayMonth}} eft {Paid by {@coach.money.method.eft} on {day, date, dayMonth}} card {Paid by {@coach.money.method.card} on {day, date, dayMonth}} unknown {Paid on {day, date, dayMonth}} other {Paid by {@coach.money.method.other} on {day, date, dayMonth}}}",
-    "note": "In the sheet of a session or pack already paid: how and on which day (“Paid by Cash on 2 November”), or only the day when the way wasn’t noted. {method} is cash, eft (a bank transfer), card, otherWay (another way) or unknown.",
+    "text": "{method, select, cash {Paid in cash on {day, date, dayMonth}} eft {Paid by bank transfer on {day, date, dayMonth}} card {Paid by card on {day, date, dayMonth}} unknown {Paid on {day, date, dayMonth}} other {Paid another way on {day, date, dayMonth}}}",
+    "note": "In the sheet of a session or pack already paid: how and on which day (“Paid in cash on 2 November”), or only the day when the way wasn’t noted. {method} is cash, eft (a bank transfer), card, otherWay (another way) or unknown.",
     "args": {
       "method": {
         "code": [
@@ -493,7 +493,7 @@
     "fit": "button"
   },
   "pay.methodSpoken": {
-    "text": "{method, select, cash {Paid by {@coach.money.method.cash}} eft {Paid by {@coach.money.method.eft}} card {Paid by {@coach.money.method.card}} other {Paid by {@coach.money.method.other}}}",
+    "text": "{method, select, cash {Paid in cash} eft {Paid by bank transfer} card {Paid by card} other {{@coach.money.method.other}: paid another way}}",
     "note": "What screen readers say for a way in the sheet that marks a session or pack paid: tapping it saves it as paid that way. {method} is cash, eft (a bank transfer), card or otherWay (another way).",
     "args": {
       "method": {
@@ -508,7 +508,7 @@
     "fit": "row"
   },
   "pay.toastPaid": {
-    "text": "{method, select, cash {Paid by {@coach.money.method.cash}} eft {Paid by {@coach.money.method.eft}} card {Paid by {@coach.money.method.card}} other {Paid by {@coach.money.method.other}}}",
+    "text": "{method, select, cash {Paid in cash} eft {Paid by bank transfer} card {Paid by card} other {Paid another way}}",
     "note": "Short note at the bottom of the screen after a session or pack was marked paid, with Undo. {method} is cash, eft (a bank transfer), card or otherWay (another way).",
     "args": {
       "method": {
@@ -929,8 +929,8 @@
     "fit": "row"
   },
   "earnings.setPrice.body": {
-    "text": "Then Home and this page show what you earn.",
-    "note": "Under “Set your session price” on Earnings. Home is the name of the app’s first tab.",
+    "text": "Then {@coach.frame.tab.home} and this page show what you earn.",
+    "note": "Under “Set your session price” on Earnings. Home is the name of the app’s first tab, quoted by reference.",
     "fit": "body"
   },
   "earnings.setPrice.button": {
@@ -1108,13 +1108,13 @@
     "fit": "body"
   },
   "earnings.footMoney": {
-    "text": "Earned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days.",
-    "note": "At the bottom of Earnings: how “Earned” and “Received” are counted.",
+    "text": "{@coach.money.earnings.earned} counts sessions done at their price and pack sessions at their share of the pack, paid or not. {@coach.money.earnings.received} counts what you marked paid on those days.",
+    "note": "At the bottom of Earnings: how “Earned” and “Received” are counted. Both words are quoted by reference.",
     "fit": "long"
   },
   "earnings.footOld": {
-    "text": "Earned counts sessions marked done, at the price they were booked for. No-shows aren’t counted.",
-    "note": "At the bottom of Earnings on an older database: how “Earned” is counted.",
+    "text": "{@coach.money.earnings.earned} counts sessions marked done, at the price they were booked for. No-shows aren’t counted.",
+    "note": "At the bottom of Earnings on an older database: how “Earned” is counted. The word is quoted by reference.",
     "fit": "long"
   },
   "earnings.untitled": {
@@ -1153,8 +1153,8 @@
     "fit": "body"
   },
   "owed.loadFailed": {
-    "text": "Who owes you couldn’t be loaded.",
-    "note": "On Who owes you when nothing could be loaded. With a Try again button. “Who owes you” is the page’s name.",
+    "text": "{@coach.money.owed.title} couldn’t be loaded.",
+    "note": "On Who owes you when nothing could be loaded. With a Try again button. “Who owes you” is the page’s name, quoted by reference.",
     "fit": "body"
   },
   "owed.empty.title": {
@@ -1247,8 +1247,8 @@
     "fit": "row"
   },
   "prices.fillFailed": {
-    "text": "Couldn’t price your sessions. Try again from Earnings.",
-    "note": "Short note at the bottom of the screen when giving sessions a price failed. Earnings is the name of a page.",
+    "text": "Couldn’t price your sessions. Try again from {@coach.frame.title.earnings}.",
+    "note": "Short note at the bottom of the screen when giving sessions a price failed. Earnings is the name of a page, quoted by reference.",
     "fit": "body"
   },
   "prices.usual": {
@@ -1276,7 +1276,7 @@
     "fit": "row"
   },
   "prices.currencySpoken": {
-    "text": "Currency: {name}",
+    "text": "{@coach.money.prices.currency}: {name}",
     "note": "What screen readers say for the Currency row. {name} is the currency’s name.",
     "args": {
       "name": "text"
@@ -1298,7 +1298,7 @@
     "fit": "row"
   },
   "prices.countrySpoken": {
-    "text": "Country: {country}, {code}",
+    "text": "{@coach.money.prices.country}: {country}, {code}",
     "note": "What screen readers say for the Country row: the country’s name and calling code (“+27”).",
     "args": {
       "country": "text",

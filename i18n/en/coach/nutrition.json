@@ -10,7 +10,7 @@
     "fit": "chip"
   },
   "plan.checkFoodSpoken": {
-    "text": "Check a food: look up calories and macros",
+    "text": "{@coach.nutrition.plan.checkFood}: look up calories and macros",
     "note": "What screen readers say for “Check a food” beside “Nutrition plan”. Macros are protein, carbs and fat.",
     "fit": "row"
   },
@@ -70,7 +70,7 @@
     "fit": "row"
   },
   "plan.whatToEatExample": {
-    "text": "For example: 3 eggs, 2 slices of brown toast, coffee",
+    "text": "For example: three eggs, two slices of brown toast, coffee",
     "note": "Grey example text in the empty field for what to eat at a meal. Use a breakfast that is usual where your language is spoken.",
     "fit": "row"
   },
@@ -85,8 +85,8 @@
     "fit": "row"
   },
   "plan.notesExample": {
-    "text": "For example: drink 2 litres of water a day",
-    "note": "Grey example text in the empty field for the notes of a nutrition plan.",
+    "text": "For example: drink two litres of water a day",
+    "note": "Grey example text in the empty field for the notes of a nutrition plan. Use the measure of drink usual in your language.",
     "fit": "row"
   },
   "plan.emptyMeals": {
@@ -130,17 +130,17 @@
     "fit": "button"
   },
   "plan.saveFailed": {
-    "text": "Could not save the plan. Try again.",
+    "text": "Couldn’t save the plan. Try again.",
     "note": "An error under the nutrition plan editor when the plan didn't save.",
     "fit": "body"
   },
   "plan.saveOffline": {
-    "text": "Could not save the plan. Check your internet connection and try again.",
+    "text": "Couldn’t save the plan. Check your connection and try again.",
     "note": "An error under the nutrition plan editor when the plan didn't save, most likely because the phone is offline.",
     "fit": "body"
   },
   "plan.removeFailed": {
-    "text": "Could not remove the plan. Try again.",
+    "text": "Couldn’t remove the plan. Try again.",
     "note": "An error under the nutrition plan editor when removing the plan failed.",
     "fit": "body"
   },
@@ -219,7 +219,7 @@
     "fit": "row"
   },
   "diary.loadFailed": {
-    "text": "Could not load the food diary. Check your internet connection and try again.",
+    "text": "Couldn’t load the food diary. Check your connection and try again.",
     "note": "In a client's food diary when the day couldn't be loaded.",
     "fit": "body"
   },
@@ -244,7 +244,7 @@
   "diary.foodLine": {
     "text": "{branded, select, yes {{brand} · {unit, select, g {{amount, number}\u00a0g} ml {{amount, number}\u00a0ml} other {{amount, plural, one {# serving} other {# servings}}}}} other {{unit, select, g {{amount, number}\u00a0g} ml {{amount, number}\u00a0ml} other {{amount, plural, one {# serving} other {# servings}}}}}}",
     "args": { "branded": {"code": ["yes", "no"]}, "brand": "text", "unit": {"code": ["g", "ml", "serving"]} },
-    "note": "Under a food's name in a client's food diary: its {brand} as the pack gives it ({branded} is no when it has none), then the amount eaten ({amount} grams, millilitres or servings, by {unit}; it can have decimals). Up to two lines.",
+    "note": "Under a food's name in a client's food diary: its {brand} as its packaging gives it ({branded} is no when it has none), then the amount eaten ({amount} grams, millilitres or servings, by {unit}; it can have decimals). Up to two lines.",
     "fit": "row"
   },
   "check.title": {
@@ -254,12 +254,12 @@
   },
   "check.scan": {
     "text": "Scan a barcode",
-    "note": "A row on Check a food: opens the camera to scan the barcode on a food's pack.",
+    "note": "A row on Check a food: opens the camera to scan the barcode on a food's packaging.",
     "fit": "row"
   },
   "check.scanHint": {
     "text": "Point the camera at the pack",
-    "note": "Under “Scan a barcode” on Check a food.",
+    "note": "Under “Scan a barcode” on Check a food. The pack is the food product's packaging, not a pack of sessions.",
     "fit": "row"
   },
   "check.or": {

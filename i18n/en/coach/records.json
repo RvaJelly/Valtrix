@@ -41,7 +41,7 @@
     "fit": "header"
   },
   "notFound.message": {
-    "text": "This client could not be found.",
+    "text": "This client couldn’t be found.",
     "note": "Under “Client not found” when the client no longer exists (removed, or the link is old).",
     "fit": "body"
   },
@@ -235,7 +235,7 @@
     "fit": "row"
   },
   "price.spoken": {
-    "text": "{whose, select, none {Session price: not set} own {Session price: {price}, own price} other {Session price: {price}, usual price}}",
+    "text": "{whose, select, none {{@coach.records.price.title}: not set} own {{@coach.records.price.title}: {price}, own price} other {{@coach.records.price.title}: {price}, usual price}}",
     "args": { "price": "text", "whose": {"code": ["none", "own", "usual"]} },
     "note": "What screen readers say for the Session price row of a client's page. {price} is the price as screen readers say it (“350 rand”). {whose}: none when no price is set, own for the client's own price, usual for the trainer's usual price.",
     "fit": "row"
@@ -544,7 +544,7 @@
     "fit": "header"
   },
   "next.spoken": {
-    "text": "{where, select, video {Next session: {start, date, long}, {times}, {@coach.records.next.videoCall}} place {Next session: {start, date, long}, {times}, {place}} other {Next session: {start, date, long}, {times}}}",
+    "text": "{where, select, video {{@coach.records.next.title}: {start, date, long}, {times}, {@coach.records.next.videoCall}} place {{@coach.records.next.title}: {start, date, long}, {times}, {place}} other {{@coach.records.next.title}: {start, date, long}, {times}}}",
     "args": { "times": "text", "place": "text", "where": {"code": ["video", "place", "none"]} },
     "note": "What screen readers say for the card of a client's next session. {times} is its start and end, as the app writes them (“09:00–10:00”). {where}: video for a video call in Voltrix, place for a session at {place}, an address the trainer wrote, none when no place was written.",
     "fit": "row"
@@ -703,14 +703,14 @@
     "fit": "row"
   },
   "booking.loading": {
-    "text": "Books in Voltrix: loading",
+    "text": "{@coach.records.booking.title}: loading",
     "note": "What screen readers say for the Books in Voltrix row while it loads.",
     "fit": "row"
   },
   "booking.paused": {
-    "text": "Paused clients can’t book. Unpause {first} to let them book.",
+    "text": "Paused clients can’t book. Use “{@coach.records.more.active}” to let {first} book.",
     "args": { "first": "name" },
-    "note": "Under Books in Voltrix for a paused client (the switch is off and can't be changed). {first} is the client's first name.",
+    "note": "Under Books in Voltrix for a paused client (the switch is off and can't be changed). “Mark as active” is a row of the “…” menu at the top of the client's page, quoted by reference. {first} is the client's first name.",
     "fit": "body"
   },
   "booking.on": {
@@ -767,7 +767,7 @@
     "fit": "row"
   },
   "notes.spoken": {
-    "text": "Notes: {notes}. Edit",
+    "text": "{@coach.records.notes.title}: {notes}. Edit",
     "args": { "notes": "text" },
     "note": "What screen readers say for the notes card on a client's Overview: the trainer's notes, as they wrote them, then that pressing the card edits them.",
     "fit": "body"
@@ -820,14 +820,14 @@
     "fit": "button"
   },
   "invite.declined": {
-    "text": "{first} said no to your invite",
+    "text": "{first} declined your invite",
     "args": { "first": "name" },
     "note": "The title of a card on the Overview of a client who declined the trainer's invite in Voltrix. {first} is the client's first name.",
     "fit": "header"
   },
   "invite.declinedBody": {
-    "text": "You’re not linked. You can invite them again when they’re ready.",
-    "note": "Under “… said no to your invite”.",
+    "text": "You’re not connected. You can invite them again when they’re ready.",
+    "note": "Under “… declined your invite”.",
     "fit": "body"
   },
   "invite.again": {
@@ -977,14 +977,14 @@
     "fit": "row"
   },
   "plan.saveTemplate": {
-    "text": "Save as template",
-    "note": "A small button on a program on a client's plan: saves the client's version of it as a new program of the trainer's. Also the title of the sheet it opens.",
+    "text": "Save to your programs",
+    "note": "A small button on a program on a client's plan: saves the client's version of it as a new program of the trainer's, in the list “Your programs”. Also the title of the sheet it opens.",
     "fit": "button"
   },
   "plan.programLine": {
-    "text": "{where, select, starts {Starts {start, date, long}} last {Last week · ends {end, date, medium}} other {Week {week, number} of {weeks, number} · ends {end, date, medium}}}",
+    "text": "{where, select, starts {Starts {start, date, long}} last {Final week · ends {end, date, medium}} other {Week {week, number} of {weeks, number} · ends {end, date, medium}}}",
     "args": { "where": {"code": ["starts", "last", "week"]} },
-    "note": "Under the name of a program on a client's plan. {where}: starts when it starts later, on {start}; last in its last week; else which of its weeks this is. {end} is its last day (the year shows when it isn't this year).",
+    "note": "Under the name of a program on a client's plan. {where}: starts when it starts later, on {start}; last in its final week, after which it ends (not the week before this one); else which of its weeks this is. {end} is its last day (the year shows when it isn't this year).",
     "fit": "row"
   },
   "plan.programMore": {
@@ -1204,7 +1204,7 @@
     "max": 10
   },
   "plan.rowSpoken": {
-    "text": "{named, select, yes {{name}} other {Workout}}{noted, select, yes {, note: {note}} other {}}{done, select, yes {, done} other {}}",
+    "text": "{named, select, yes {{name}} other {{@coach.records.plan.workout}}}{noted, select, yes {, note: {note}} other {}}{done, select, yes {, done} other {}}",
     "args": { "name": "text", "note": "text", "named": {"code": ["yes", "no"]}, "noted": {"code": ["yes", "no"]}, "done": {"code": ["yes", "no"]} },
     "note": "What screen readers say for a workout on a client's plan: its name ({named} is no when it has none), its note when {noted} is yes, and whether the client ticked it done.",
     "fit": "row"
@@ -1330,7 +1330,7 @@
     "fit": "chip"
   },
   "progress.photoSpoken": {
-    "text": "{name}'s {pose, select, front {front} side {side} back {back} other {}} photo, {day, date, dayMonthShort}. Open it bigger",
+    "text": "{name}’s {pose, select, front {front} side {side} back {back} other {}} photo, {day, date, dayMonthShort}. Open it bigger",
     "args": { "name": "name", "pose": {"code": ["front", "side", "back"]} },
     "note": "What screen readers say for a client's progress photo, which opens it full screen. {name} is the client's first name, {pose} whether it shows them from the front, side or back, {day} the day it was taken.",
     "fit": "row"
@@ -1598,36 +1598,36 @@
     "fit": "row"
   },
   "log.title": {
-    "text": "Workout log",
+    "text": "Workout history",
     "note": "The heading of the workouts a client logged in Voltrix, on the client's Progress tab.",
     "fit": "header"
   },
   "log.failed": {
     "text": "Couldn’t load {first}’s workouts. Check your connection and try again.",
     "args": { "first": "name" },
-    "note": "In place of a client's workout log when it couldn't be loaded, beside Try again. {first} is the client's first name.",
+    "note": "In place of a client's workout history when it couldn't be loaded, beside Try again. {first} is the client's first name.",
     "fit": "body"
   },
   "log.moreFailed": {
     "text": "Couldn’t load more workouts. Check your connection and try again.",
-    "note": "Under “Show more” in a client's workout log when the older workouts couldn't be loaded.",
+    "note": "Under “Show more” in a client's workout history when the older workouts couldn't be loaded.",
     "fit": "body"
   },
   "log.empty": {
     "text": "No workouts logged yet. When {first} finishes a workout in Voltrix, it shows here.",
     "args": { "first": "name" },
-    "note": "In place of a client's workout log before the client has finished a workout. {first} is the client's first name.",
+    "note": "In place of a client's workout history before the client has finished a workout. {first} is the client's first name.",
     "fit": "body"
   },
   "log.showMore": {
     "text": "Show more",
-    "note": "A button under a client's workout log: show older workouts.",
+    "note": "A button under a client's workout history: show older workouts.",
     "fit": "button"
   },
   "log.showMoreLabel": {
     "text": "Show more of {first}’s workouts",
     "args": { "first": "name" },
-    "note": "What screen readers say for “Show more” under a client's workout log. {first} is the client's first name.",
+    "note": "What screen readers say for “Show more” under a client's workout history. {first} is the client's first name.",
     "fit": "row"
   },
   "log.newBests": {
@@ -1681,19 +1681,19 @@
   "log.note": {
     "text": "“{note}”",
     "args": { "note": "text" },
-    "note": "A client's own note on a workout they logged, in quotation marks under its sets in the workout log. {note} is the note as the client typed it, in their own language. Use your language's quotation marks.",
+    "note": "A client's own note on a workout they logged, in quotation marks under its sets in the workout history. {note} is the note as the client typed it, in their own language. Use your language's quotation marks.",
     "fit": "body"
   },
   "log.summary": {
     "text": "{day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}",
     "args": { "duration": "text" },
-    "note": "Under the name of a workout in a client's workout log: the day it was done, how long it took ({duration}, like “48 min”) and how many sets the client logged.",
+    "note": "Under the name of a workout in a client's workout history: the day it was done, how long it took ({duration}, like “48 min”) and how many sets the client logged.",
     "fit": "row"
   },
   "log.cardSpoken": {
     "text": "{name}, {day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}{bests, plural, =0 {} one {, # new best} other {, # new bests}}. {open, select, yes {Hide the sets} other {Show the sets}}",
     "args": { "name": "text", "duration": "text", "open": {"code": ["yes", "no"]} },
-    "note": "What screen readers say for a workout in a client's workout log, which opens to show its sets: the workout's name ({name}), the day, how long it took ({duration}), how many sets, how many new personal bests ({bests}; nothing when none), and what pressing does: hide the sets when they show ({open} is yes), else show them.",
+    "note": "What screen readers say for a workout in a client's workout history, which opens to show its sets: the workout's name ({name}), the day, how long it took ({duration}), how many sets, how many new personal bests ({bests}; nothing when none), and what pressing does: hide the sets when they show ({open} is yes), else show them.",
     "fit": "long"
   },
   "log.yourPlan": {
@@ -1806,18 +1806,18 @@
     "fit": "row"
   },
   "photo.spoken": {
-    "text": "{name}'s {pose, select, front {front} side {side} back {back} other {photo}} photo, {day, date, dayMonthShort}",
+    "text": "{name}’s {pose, select, front {front} side {side} back {back} other {photo}} photo, {day, date, dayMonthShort}",
     "args": { "name": "name", "pose": {"code": ["front", "side", "back"]} },
     "note": "What screen readers say for a client's progress photo shown full screen. {name} is the client's first name, {pose} whether it shows them from the front, side or back, {day} the day it was taken.",
     "fit": "row"
   },
   "photo.failed": {
-    "text": "Could not load this photo. Check your internet connection and try again.",
+    "text": "Couldn’t load this photo. Check your connection and try again.",
     "note": "In place of a client's progress photo shown full screen when it couldn't be loaded, over Try again.",
     "fit": "body"
   },
   "photo.unreadable": {
-    "text": "Could not read the photo.",
+    "text": "Couldn’t read the photo.",
     "note": "Shown when the photo the trainer picked for their profile couldn't be read to upload it.",
     "fit": "body"
   },

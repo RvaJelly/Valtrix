@@ -1,7 +1,7 @@
 {
   "tab.title": {
     "text": "Clients",
-    "note": "Title at the top of the Clients tab of Voltrix Coach, the trainer’s list of clients.",
+    "note": "Title at the top of the Clients tab of Voltrix Coach, the trainer’s list of clients. The question asked before a client is archived quotes it too.",
     "fit": "header"
   },
   "tab.add": {
@@ -68,7 +68,7 @@
   },
   "tab.archived.noGoal": {
     "text": "Archived",
-    "note": "Under an archived client’s name on the Clients tab when the client has no goal (otherwise the goal shows there).",
+    "note": "Under an archived client’s name on the Clients tab when the client has no goal (otherwise the goal shows there). The question asked before a client is archived quotes it too, as the name of the section at the end of the list (“Restore them any time from Archived, at the end of Clients.”): use one word that fits both places.",
     "fit": "row"
   },
   "tab.archived.spoken": {
@@ -374,8 +374,8 @@
     "fit": "button"
   },
   "invite.home": {
-    "text": "Or just show it on their Voltrix Home",
-    "note": "A link at the bottom of the invite sheet for a client who declined or left before but has Voltrix: shows the invite on Home, the first screen of their app, instead of sending a message.",
+    "text": "Or just show it on their Voltrix {@site.invite.quote.home}",
+    "note": "A link at the bottom of the invite sheet for a client who declined or left before but has Voltrix: shows the invite on Home, the first screen of their app, instead of sending a message. Home quotes the client app’s first tab by reference.",
     "fit": "button"
   },
   "invite.sending": {
@@ -406,8 +406,8 @@
     "fit": "row"
   },
   "invite.sentHome": {
-    "text": "Invite sent to {first}’s Voltrix Home",
-    "note": "Short message at the bottom of the screen after “Or just show it on their Voltrix Home”: {first} is the client’s first name.",
+    "text": "Invite sent to {first}’s Voltrix {@site.invite.quote.home}",
+    "note": "Short message at the bottom of the screen after “Or just show it on their Voltrix Home”: {first} is the client’s first name. Home quotes the client app’s first tab by reference.",
     "args": { "first": "name" },
     "fit": "row"
   },

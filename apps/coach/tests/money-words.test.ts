@@ -1,7 +1,7 @@
 /// <reference types="node" />
 // The money texts of Voltrix Coach (PLAN C5) in English, region ZA: the lines the money pages put together from codes
 // and counts read as the code before Release C wrote them, apart from what docs/worldwide/english-changes/c5.json
-// lists (the owed line for money only in another currency, “Marked 1 item paid”).
+// (the owed line for money only in another currency, “Marked 1 item paid”) and fz-b.json (how something was paid) list.
 import assert from 'node:assert/strict';
 import { mock, test } from 'node:test';
 
@@ -15,7 +15,13 @@ process.env.EXPO_PUBLIC_SUPABASE_KEY ??= 'test';
 const { itemCount, owedLine, owedWords, payCode, personOf, yearOf } = await import('@/lib/paid');
 
 type Way = 'cash' | 'eft' | 'card' | 'other';
-const WORDS: Record<Way, string> = { cash: 'Cash', eft: 'EFT', card: 'Card', other: 'Other' };
+const WORDS: Record<Way, string> = { cash: 'Cash', eft: 'Bank transfer', card: 'Card', other: 'Other' };
+const PAID: Record<Way, string> = {
+  cash: 'Paid in cash',
+  eft: 'Paid by bank transfer',
+  card: 'Paid by card',
+  other: 'Paid another way',
+};
 
 process.env.TZ = 'Africa/Johannesburg';
 applyFormats({ ...KEPT });
@@ -31,11 +37,11 @@ const eq = (actual: string, expected: string) =>
 test('pay ways: words read when used, codes for messages', () => {
   for (const m of ['cash', 'eft', 'card', 'other'] as const) {
     eq(t(`coach.money.method.${m}`), WORDS[m]);
-    eq(t('coach.money.pay.toastPaid', { method: payCode(m) }), `Paid by ${WORDS[m]}`);
+    eq(t('coach.money.pay.toastPaid', { method: payCode(m) }), PAID[m]);
   }
   eq(
     t('coach.money.pay.paidLine', { method: payCode('eft'), day: new Date(2026, 10, 2) }),
-    'Paid by EFT on 2 November',
+    'Paid by bank transfer on 2 November',
   );
   eq(t('coach.money.pay.paidLine', { method: payCode(null), day: new Date(2026, 10, 2) }), 'Paid on 2 November');
   eq(t('coach.money.client.paidLine', { method: payCode('other'), day: new Date(2026, 9, 30) }), 'Other 30 October');
@@ -93,9 +99,9 @@ test('a client money page', () => {
   eq(line({}), '4 left · 1 booked · no end date · not paid');
   eq(
     line({ remaining: 10, booked: 0, ends: 'yes', end: new Date(2027, 0, 31), paid: 'card', paidOn: new Date(2026, 10, 1) }),
-    '10 left · 0 booked · ends 31 January · paid by Card 1 November',
+    '10 left · 0 booked · ends 31 January · paid by card 1 November',
   );
-  eq(line({ state: 'ended', remaining: 5, paid: 'cash', paidOn: new Date(2026, 4, 4) }), '5 not used · paid by Cash 4 May');
+  eq(line({ state: 'ended', remaining: 5, paid: 'cash', paidOn: new Date(2026, 4, 4) }), '5 not used · paid in cash 4 May');
   eq(line({ state: 'ended', remaining: 0 }), 'All used · not paid');
   eq(
     bare(t('coach.money.client.footer', { person: personOf('Lerato'), first: 'Lerato' })),

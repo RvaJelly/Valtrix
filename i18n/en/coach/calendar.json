@@ -506,7 +506,7 @@
     "fit": "body"
   },
   "session.notFound": {
-    "text": "This session could not be found.",
+    "text": "This session couldn’t be found.",
     "note": "On a session’s page when the session doesn’t exist any more (it was removed), under “Session not found”.",
     "fit": "body"
   },
@@ -541,7 +541,7 @@
     "fit": "button"
   },
   "session.later": {
-    "text": "{booked, select, counted {{count, plural, one {# booked session} other {# booked sessions}} from {from, date, dayMonth}} other {Booked sessions from {from, date, dayMonth}}}{clashes, plural, =0 {} one { · # clash with something else} other { · # clash with something else}}",
+    "text": "{booked, select, counted {{count, plural, one {# booked session} other {# booked sessions}} from {from, date, dayMonth}} other {Booked sessions from {from, date, dayMonth}}}{clashes, plural, =0 {} one { · # clashes with something else} other { · # clash with something else}}",
     "note": "Under “This and later ones” when changing or removing sessions of a repeat booking. {count} is how many booked sessions that is ({booked} is unknown when they couldn’t be counted); {from} this session’s day; {clashes} on how many days the moved sessions would clash with other bookings (left out when none).",
     "args": {"booked": {"code": ["counted", "unknown"]}},
     "fit": "row"
@@ -706,8 +706,8 @@
     "fit": "chip"
   },
   "session.price.spoken": {
-    "text": "{pack, select, named {{cost, select, price {Price: {price}, from {first}’s pack. Change} free {Price: {@format.app.money.free}, from {first}’s pack. Change} other {Price: no price, from {first}’s pack. Change}}} unknown {{cost, select, price {Price: {price}, from the client’s pack. Change} free {Price: {@format.app.money.free}, from the client’s pack. Change} other {Price: no price, from the client’s pack. Change}}} other {{cost, select, price {Price: {price}. Change} free {Price: {@format.app.money.free}. Change} other {Price: no price. Change}}}}",
-    "note": "What screen readers say for the Price row of a session’s page. {cost} is price (with {price}, an amount with its currency), free or none; {pack} is named or unknown when the session is on the client’s pack ({first} is their first name; unknown when it couldn’t be read), else none.",
+    "text": "{pack, select, named {{cost, select, price {{@coach.calendar.session.price.title}: {price}, from {first}’s pack. Change} free {{@coach.calendar.session.price.title}: {@format.app.money.free}, from {first}’s pack. Change} other {{@coach.calendar.session.price.title}: no price, from {first}’s pack. Change}}} unknown {{cost, select, price {{@coach.calendar.session.price.title}: {price}, from the client’s pack. Change} free {{@coach.calendar.session.price.title}: {@format.app.money.free}, from the client’s pack. Change} other {{@coach.calendar.session.price.title}: no price, from the client’s pack. Change}}} other {{cost, select, price {{@coach.calendar.session.price.title}: {price}. Change} free {{@coach.calendar.session.price.title}: {@format.app.money.free}. Change} other {{@coach.calendar.session.price.title}: no price. Change}}}}",
+    "note": "What screen readers say for the Price row of a session’s page: the row’s title (quoted by reference), then the price. {cost} is price (with {price}, an amount with its currency), free or none; {pack} is named or unknown when the session is on the client’s pack ({first} is their first name; unknown when it couldn’t be read), else none.",
     "args": {"pack": {"code": ["named", "unknown", "none"]}, "cost": {"code": ["price", "free", "none"]}, "price": "text", "first": "name"},
     "fit": "long"
   },
@@ -717,7 +717,7 @@
     "fit": "row"
   },
   "session.payment.paidOn": {
-    "text": "{method, select, cash {Cash · {paid, date, dayMonth}} eft {EFT · {paid, date, dayMonth}} card {Card · {paid, date, dayMonth}} otherWay {Other · {paid, date, dayMonth}} other {{paid, date, dayMonth}}}",
+    "text": "{method, select, cash {Cash · {paid, date, dayMonth}} eft {Bank transfer · {paid, date, dayMonth}} card {Card · {paid, date, dayMonth}} otherWay {Other · {paid, date, dayMonth}} other {{paid, date, dayMonth}}}",
     "note": "Under “Payment” on a session that was paid: how (cash, eft a bank transfer, card, otherWay some other way, or none when not said) and the day.",
     "args": {"method": {"code": ["cash", "eft", "card", "otherWay", "none"]}},
     "fit": "row"
@@ -760,14 +760,14 @@
     "fit": "row"
   },
   "session.bookedBy.line": {
-    "text": "{person, select, named {{age, select, now {{first}, in Voltrix · {@format.app.ago.justNow}} recent {{first}, in Voltrix · {when, relative}} old {{first}, in Voltrix · on {when, date, dayMonthShort}} other {{first}, in Voltrix}}} other {{age, select, now {the client, in Voltrix · {@format.app.ago.justNow}} recent {the client, in Voltrix · {when, relative}} old {the client, in Voltrix · on {when, date, dayMonthShort}} other {the client, in Voltrix}}}}",
-    "note": "Under “Booked by”: the client booked it in their app, and when. {age} is now (under a minute ago), recent ({when} as “5 min ago”, “yesterday”), old (more than a week ago: the day) or unknown (no time). {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "text": "{person, select, named {{age, select, now {{first}, in Voltrix · {@format.app.ago.justNow}} recent {{first}, in Voltrix · {when, relative}} old {{first}, in Voltrix · on {when, date, dayMonthShort}} other {{first}, in Voltrix}}} other {{age, select, now {The client, in Voltrix · {@format.app.ago.justNow}} recent {The client, in Voltrix · {when, relative}} old {The client, in Voltrix · on {when, date, dayMonthShort}} other {The client, in Voltrix}}}}",
+    "note": "Under “Booked by”: the client booked it in their app, and when. {age} is now (under a minute ago), recent ({when} as “5 min ago”, “yesterday”), old (more than a week ago: the day) or unknown (no time). {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “The client”).",
     "args": {"person": {"code": ["named", "unknown"]}, "first": "name", "age": {"code": ["now", "recent", "old", "unknown"]}},
     "fit": "row"
   },
   "session.clientNote.title": {
-    "text": "{person, select, named {{first}’s note} other {the client’s note}}",
-    "note": "A row on a session’s page with the note the client left when they booked. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "text": "{person, select, named {{first}’s note} other {The client’s note}}",
+    "note": "A row on a session’s page with the note the client left when they booked. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “The client’s note”).",
     "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
     "fit": "row"
   },
@@ -1096,7 +1096,7 @@
     "fit": "row"
   },
   "form.client.spoken": {
-    "text": "{state, select, none {Client: no client, blocked time. Change} named {Client: {name}. Change} current {Client: {@coach.calendar.form.currentClient}. Change} loading {Client: loading. Change} other {Choose a client}}",
+    "text": "{state, select, none {{@coach.calendar.form.client.label}: no client, blocked time. Change} named {{@coach.calendar.form.client.label}: {name}. Change} current {{@coach.calendar.form.client.label}: {@coach.calendar.form.currentClient}. Change} loading {{@coach.calendar.form.client.label}: loading. Change} other {Choose a client}}",
     "note": "What screen readers say for the client chooser in the booking form. {state} is none (time without a client), named ({name} is the client), current (a paused or archived client), loading, or empty (nobody chosen yet).",
     "args": {"state": {"code": ["none", "named", "current", "loading", "empty"]}, "name": "name"},
     "fit": "row"
@@ -1152,13 +1152,13 @@
     "fit": "row"
   },
   "form.time.taken": {
-    "text": "{at, time, short}, overlaps another booking",
+    "text": "{at, time, short}, clashes with another booking",
     "note": "What screen readers say for a start time in the booking form that clashes with another booking that day.",
     "fit": "row"
   },
   "form.overlap": {
-    "text": "{person, select, named {This overlaps with {name} at {at, time, short}.} other {This overlaps with {@coach.calendar.session.untitled} at {at, time, short}.}}",
-    "note": "Notice in the booking form when the time picked clashes with another booking. {name} is that booking’s client or title (untitled when it has neither); {at} its start time.",
+    "text": "{person, select, named {This clashes with {name} at {at, time, short}.} other {This clashes with a session at {at, time, short}.}}",
+    "note": "Notice in the booking form when the time picked clashes with another booking. {name} is that booking’s client or title (untitled when it has neither: then “a session”); {at} its start time.",
     "args": {"person": {"code": ["named", "untitled"]}, "name": "name"},
     "fit": "body"
   },

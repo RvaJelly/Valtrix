@@ -29,7 +29,7 @@
     "fit": "row"
   },
   "subscription.spokenTrial": {
-    "text": "{build, select, store {Early access: Free, {days, plural, =0 {last day} one {# day left} other {# days left}}} other {Subscription: Free trial, {days, plural, =0 {last day} one {# day left} other {# days left}}}}",
+    "text": "{build, select, store {{@coach.settings.subscription.earlyAccess}: Free, {days, plural, =0 {last day} one {# day left} other {# days left}}} other {{@coach.settings.subscription.title}: Free trial, {days, plural, =0 {last day} one {# day left} other {# days left}}}}",
     "note": "Spoken name of the Subscription row on Settings while the trainer is in the free days of Voltrix Coach: the row’s title, then the plan under it. {days} is how many whole days are left after today. {build} is store in a build from an app store, which calls the row Early access and names no trial.",
     "fit": "row",
     "args": {
@@ -42,8 +42,8 @@
     }
   },
   "subscription.spokenNone": {
-    "text": "{build, select, store {Early access: Free days ended} other {Subscription: No active plan}}",
-    "note": "Spoken name of the Subscription row on Settings when the trainer has no plan: the row’s title, then the plan under it. {build} is store in a build from an app store, which calls the row Early access.",
+    "text": "{build, select, store {{@coach.settings.subscription.earlyAccess}: Free days ended} other {{@coach.settings.subscription.title}: No active subscription}}",
+    "note": "Spoken name of the Subscription row on Settings when the trainer has no subscription: the row’s title, then the plan under it. {build} is store in a build from an app store, which calls the row Early access.",
     "fit": "row",
     "args": {
       "build": {
@@ -91,8 +91,8 @@
     }
   },
   "plan.none": {
-    "text": "{build, select, store {Free days ended} other {No active plan}}",
-    "note": "Under the Subscription row on Settings when the trainer has no plan. {build} is store in a build from an app store.",
+    "text": "{build, select, store {Free days ended} other {No active subscription}}",
+    "note": "Under the Subscription row on Settings when the trainer has no subscription. {build} is store in a build from an app store.",
     "fit": "row",
     "args": {
       "build": {
@@ -166,7 +166,7 @@
     "fit": "row"
   },
   "rows.prices.free": {
-    "text": "Free a session",
+    "text": "Free sessions",
     "note": "Under “Sessions and prices” on Settings when the trainer’s price for a session is 0: their sessions are free.",
     "fit": "row"
   },
@@ -282,23 +282,23 @@
     "fit": "body"
   },
   "visibility.ghost.spoken": {
-    "text": "Ghost mode: leave the Trainers list",
+    "text": "{@coach.settings.visibility.ghost.title}: leave the Trainers list",
     "note": "Spoken name of the Ghost mode switch on Settings.",
     "fit": "row"
   },
   "visibility.ghost.on": {
-    "text": "Ghost mode on. You’re out of the Trainers list.",
-    "note": "Shown briefly when the trainer turns Ghost mode on, and the spoken name of the note on Home while it is on (which opens Settings).",
+    "text": "{@coach.settings.visibility.ghost.title} on. You’re out of the Trainers list.",
+    "note": "Shown briefly when the trainer turns Ghost mode on, and the spoken name of the note on Home while it is on (which opens Settings). Ghost mode is the switch’s name, quoted by reference.",
     "fit": "body"
   },
   "visibility.ghost.off": {
-    "text": "Ghost mode off.",
-    "note": "Shown briefly when the trainer turns Ghost mode off.",
+    "text": "{@coach.settings.visibility.ghost.title} off.",
+    "note": "Shown briefly when the trainer turns Ghost mode off. Ghost mode is the switch’s name, quoted by reference.",
     "fit": "body"
   },
   "visibility.ghost.note": {
-    "text": "<b>Ghost mode on.</b> You’re out of the Trainers list.",
-    "note": "A small note on Home while Ghost mode is on; tapping it opens Settings, where it turns off. The words in <b> are drawn heavier: keep the tags around the same words.",
+    "text": "<b>{@coach.settings.visibility.ghost.title} on.</b> You’re out of the Trainers list.",
+    "note": "A small note on Home while Ghost mode is on; tapping it opens Settings, where it turns off. Ghost mode is the switch’s name, quoted by reference. The words in <b> are drawn heavier: keep the tags around the same words.",
     "fit": "body"
   },
   "visibility.ghost.noteHint": {
@@ -347,7 +347,7 @@
     "fit": "header"
   },
   "delete.ask.message": {
-    "text": "This permanently deletes your account, your clients, calendar, workouts and exercises, your chats and the photos you sent, your stories and reels, and your profile and progress photos. It cannot be undone.",
+    "text": "This permanently deletes your account, your clients, calendar, workouts and exercises, your chats and the photos you sent, your stories and reels, and your profile and progress photos. It can’t be undone.",
     "note": "The question asked before the trainer’s account is deleted: everything that goes with it.",
     "fit": "long"
   },
@@ -425,8 +425,8 @@
     "max": 16
   },
   "theme.note": {
-    "text": "Auto follows your phone.",
-    "note": "Under the choice of theme on Settings › Appearance: what Auto does.",
+    "text": "{@coach.settings.theme.system} follows your phone.",
+    "note": "Under the choice of theme on Settings › Appearance: what Auto does. Auto is quoted by reference.",
     "fit": "body"
   },
   "accent.title": {
@@ -509,8 +509,8 @@
     "fit": "button"
   },
   "blocked.unblockSpoken": {
-    "text": "{who, select, named {Unblock {name}} other {Unblock Voltrix member}}",
-    "note": "Spoken name of the Unblock button beside a blocked person on Settings › Privacy. {name} is their name; “Voltrix member” when they gave none.",
+    "text": "{who, select, named {Unblock {name}} other {Unblock {@coach.settings.blocked.member}}}",
+    "note": "Spoken name of the Unblock button beside a blocked person on Settings › Privacy. {name} is their name; “Voltrix member” (quoted by reference) when they gave none.",
     "fit": "button",
     "args": {
       "who": {
@@ -523,8 +523,8 @@
     }
   },
   "blocked.unblocked": {
-    "text": "{who, select, named {{name} unblocked} other {Voltrix member unblocked}}",
-    "note": "Shown briefly when the trainer unblocks someone on Settings › Privacy. {name} is their name; “Voltrix member” when they gave none.",
+    "text": "{who, select, named {{name} unblocked} other {{@coach.settings.blocked.member} unblocked}}",
+    "note": "Shown briefly when the trainer unblocks someone on Settings › Privacy. {name} is their name; “Voltrix member” (quoted by reference) when they gave none.",
     "fit": "body",
     "args": {
       "who": {
@@ -537,7 +537,7 @@
     }
   },
   "blocked.unblockFailed": {
-    "text": "Could not unblock. Try again.",
+    "text": "Couldn’t unblock. Try again.",
     "note": "On Settings › Privacy when unblocking someone failed and the server gave no reason.",
     "fit": "body"
   },
@@ -597,7 +597,7 @@
     }
   },
   "biometric.failed": {
-    "text": "{kind, select, faceId {Face ID didn’t work, so it is still off.} touchId {Touch ID didn’t work, so it is still off.} face {face unlock didn’t work, so it is still off.} fingerprint {fingerprint didn’t work, so it is still off.} other {biometrics didn’t work, so it is still off.}}",
+    "text": "{kind, select, faceId {Face ID didn’t work, so it is still off.} touchId {Touch ID didn’t work, so it is still off.} face {Face unlock didn’t work, so it is still off.} fingerprint {Fingerprint didn’t work, so it is still off.} other {Biometrics didn’t work, so it is still off.}}",
     "note": "Under the app lock switch on Settings › Account and password when the phone’s check failed, so the lock stays off. {kind} is the phone’s unlock: faceId and touchId are Apple’s (keep the names Face ID and Touch ID as they are), face an Android phone’s face unlock, fingerprint a fingerprint sensor, other another kind (“biometrics”).",
     "fit": "body",
     "args": {
@@ -617,7 +617,7 @@
     "fit": "row"
   },
   "password.short": {
-    "text": "Use at least {min, number} characters.",
+    "text": "Use at least {min, plural, one {# character} other {# characters}}.",
     "note": "Under the new password field when it is too short. {min} is the fewest characters a password can have (8).",
     "fit": "body"
   },
@@ -742,7 +742,7 @@
     "fit": "chip"
   },
   "profile.photo.failed": {
-    "text": "The photo could not be saved.",
+    "text": "The photo couldn’t be saved.",
     "note": "On Settings › Profile when the new photo couldn’t be saved and the server gave no reason.",
     "fit": "body"
   },

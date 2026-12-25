@@ -193,7 +193,7 @@
     "fit": "header"
   },
   "form.notFound": {
-    "text": "This exercise could not be found.",
+    "text": "This exercise couldn’t be found.",
     "note": "Under “Exercise not found” when the exercise opened was deleted or isn’t the trainer’s.",
     "fit": "body"
   },

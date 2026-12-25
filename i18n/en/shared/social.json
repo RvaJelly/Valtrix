@@ -173,7 +173,7 @@
     "fit": "body"
   },
   "comments.lettersLeft": {
-    "text": "{count, plural, one {# letter left} other {# letters left}}",
+    "text": "{count, plural, one {# character left} other {# characters left}}",
     "note": "Above the comment box once 50 or fewer of the 500 characters a comment may have are left (letters, digits, signs and spaces); red at 0. {count} is how many are left.",
     "fit": "row"
   },
@@ -486,7 +486,7 @@
     "fit": "body"
   },
   "share.sendFailed": {
-    "text": "Couldn’t send it. Check your internet and try again.",
+    "text": "Couldn’t send it. Check your connection and try again.",
     "note": "In red in the share sheet when the reel could not be sent in a chat for another reason.",
     "fit": "body"
   },
@@ -530,7 +530,7 @@
     "fit": "button"
   },
   "stories.storyNew": {
-    "text": "{who, select, named {{name}'s story, new} other {Voltrix member's story, new}}",
+    "text": "{who, select, named {{name}’s story, new} other {Voltrix member’s story, new}}",
     "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
     "note": "What screen readers say for someone's circle in the row of stories on Home, when they have a story you haven't seen. {who} is named when they have a name ({name}: their full name), else unnamed.",
     "fit": "button"

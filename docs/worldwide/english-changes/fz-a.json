@@ -1510,5 +1510,509 @@
     "after": "’s story\"",
     "why": "Curly apostrophe (DECISIONS.md:60-62), as `comments.options` has. The entry ends with the label’s closing quote mark in the accessibility tree, so it leaves “…'s story, new” alone.",
     "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "letters left",
+    "after": "characters left",
+    "why": "The glossary’s word (term `character`; DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "letter left",
+    "after": "character left",
+    "why": "The glossary’s word (term `character`; DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendFailed",
+    "before": "Couldn’t send it. Check your internet and try again.",
+    "after": "Couldn’t send it. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-older",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-switch",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled-two",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-accept-failed",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-decline",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "call",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-home",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved-older",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home-no-language-columns",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-home",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-afternoon",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-code",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-email-copied",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-evening",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-invited",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-lerato",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-long-email",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-new",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-no-names",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-nothing-booked",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-pounds",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-answered",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-withdraw",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-sessions-failed",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-today-failed",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-books",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting-two",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-discard",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-going",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-old",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-unsaved",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "letters left",
+    "after": "characters left",
+    "why": "The glossary’s word (term `character`; DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "letter left",
+    "after": "character left",
+    "why": "The glossary’s word (term `character`; DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendFailed",
+    "before": "Couldn’t send it. Check your internet and try again.",
+    "after": "Couldn’t send it. Check your connection and try again.",
+    "why": "The glossary’s word: “Check your connection and try again.”, in the same words everywhere (term `connection`).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-arabic",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-older",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-zulu",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "home-last-day",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-call",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "home-new-trainer",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.home-ghost",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "'s story, new",
+    "after": "’s story, new",
+    "why": "Curly apostrophe (DECISIONS.md:60-62).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "store.listing.client.play.fullDescription",
+    "before": "sent to your trainer to accept",
+    "after": "sent to your trainer to approve",
+    "why": "The glossary’s word for a requested time (term `approve`). Only the store shows it.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "store.listing.coach.play.fullDescription",
+    "before": "sent to you to accept",
+    "after": "sent to you to approve",
+    "why": "The glossary’s word for a requested time (term `approve`). Only the store shows it.",
+    "kind": "change"
   }
 ]

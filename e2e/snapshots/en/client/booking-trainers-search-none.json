@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "Trainers\n\n\n\n\nAll\nStrength\nWeight loss\n\nNo trainers match\nTry another name, town or specialty.\nClear",
+    "text": "Trainers\n\n\n\n\nAll\nStrength\nWeight loss\n\nNo trainers match\nTry another name, city or specialty.\nClear",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n  - text: Pilates\n- button \"Clear search\": \n- 'button \"Sort: A to Z\"': \n- 'button \"Town: All towns\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text:  No trainers match Try another name, town or specialty.\n- button \"Clear\""
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n  - text: Pilates\n- button \"Clear search\": \n- 'button \"Sort: A to Z\"': \n- 'button \"City: All cities\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text:  No trainers match Try another name, city or specialty.\n- button \"Clear\""
   },
   "390": {
-    "text": "Trainers\n\n\n\n\nAll\nStrength\nWeight loss\n\nNo trainers match\nTry another name, town or specialty.\nClear",
+    "text": "Trainers\n\n\n\n\nAll\nStrength\nWeight loss\n\nNo trainers match\nTry another name, city or specialty.\nClear",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n  - text: Pilates\n- button \"Clear search\": \n- 'button \"Sort: A to Z\"': \n- 'button \"Town: All towns\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text:  No trainers match Try another name, town or specialty.\n- button \"Clear\""
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n  - text: Pilates\n- button \"Clear search\": \n- 'button \"Sort: A to Z\"': \n- 'button \"City: All cities\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text:  No trainers match Try another name, city or specialty.\n- button \"Clear\""
   },
   "1280": {
-    "text": "Trainers\n\n\n\n\nAll\nStrength\nWeight loss\n\nNo trainers match\nTry another name, town or specialty.\nClear",
+    "text": "Trainers\n\n\n\n\nAll\nStrength\nWeight loss\n\nNo trainers match\nTry another name, city or specialty.\nClear",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n  - text: Pilates\n- button \"Clear search\": \n- 'button \"Sort: A to Z\"': \n- 'button \"Town: All towns\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text:  No trainers match Try another name, town or specialty.\n- button \"Clear\""
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n  - text: Pilates\n- button \"Clear search\": \n- 'button \"Sort: A to Z\"': \n- 'button \"City: All cities\"': \n- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- text:  No trainers match Try another name, city or specialty.\n- button \"Clear\""
   }
 }

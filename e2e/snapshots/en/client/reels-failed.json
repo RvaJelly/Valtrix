@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "Could not load reels.\nTry again\nREELS\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "Couldn’t load reels.\nTry again\nREELS\n\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- text: Could not load reels.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]"
+    "aria": "- text: Couldn’t load reels.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]"
   },
   "390": {
-    "text": "Could not load reels.\nTry again\nREELS\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "Couldn’t load reels.\nTry again\nREELS\n\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- text: Could not load reels.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]"
+    "aria": "- text: Couldn’t load reels.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]"
   },
   "1280": {
-    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nCould not load reels.\nTry again\nREELS\n",
+    "text": "\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels\nCouldn’t load reels.\nTry again\nREELS\n",
     "dialogs": [],
-    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]\n- text: Could not load reels.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": "
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]\n- text: Couldn’t load reels.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": "
   }
 }

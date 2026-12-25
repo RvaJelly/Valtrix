@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "Andile Nkosi\nThe call could not connect. Check your internet and try again.\n\nAN\n\nClose",
+    "text": "Andile Nkosi\nThe call couldn’t connect. Check your connection and try again.\n\nAN\n\nClose",
     "dialogs": [],
-    "aria": "- iframe\n- text: Andile Nkosi The call could not connect. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+    "aria": "- iframe\n- text: Andile Nkosi The call couldn’t connect. Check your connection and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
   },
   "390": {
-    "text": "Andile Nkosi\nThe call could not connect. Check your internet and try again.\n\nAN\n\nClose",
+    "text": "Andile Nkosi\nThe call couldn’t connect. Check your connection and try again.\n\nAN\n\nClose",
     "dialogs": [],
-    "aria": "- iframe\n- text: Andile Nkosi The call could not connect. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+    "aria": "- iframe\n- text: Andile Nkosi The call couldn’t connect. Check your connection and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
   },
   "1280": {
-    "text": "Andile Nkosi\nThe call could not connect. Check your internet and try again.\n\nAN\n\nClose",
+    "text": "Andile Nkosi\nThe call couldn’t connect. Check your connection and try again.\n\nAN\n\nClose",
     "dialogs": [],
-    "aria": "- iframe\n- text: Andile Nkosi The call could not connect. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+    "aria": "- iframe\n- text: Andile Nkosi The call couldn’t connect. Check your connection and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
   }
 }

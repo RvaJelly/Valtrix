@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "PLAN\nWorkouts\nSessions\n\nCould not load your plan. Check your internet connection.\nTry again\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "PLAN\nWorkouts\nSessions\n\nCouldn’t load your plan. Check your connection and try again.\nTry again\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- alert:\n  - text:  Could not load your plan. Check your internet connection.\n  - button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- alert:\n  - text:  Couldn’t load your plan. Check your connection and try again.\n  - button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
   },
   "390": {
-    "text": "PLAN\nWorkouts\nSessions\n\nCould not load your plan. Check your internet connection.\nTry again\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "PLAN\nWorkouts\nSessions\n\nCouldn’t load your plan. Check your connection and try again.\nTry again\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- alert:\n  - text:  Could not load your plan. Check your internet connection.\n  - button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- alert:\n  - text:  Couldn’t load your plan. Check your connection and try again.\n  - button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
   },
   "1280": {
-    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\n\nCould not load your plan. Check your internet connection.\nTry again",
+    "text": "\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\n\nCouldn’t load your plan. Check your connection and try again.\nTry again",
     "dialogs": [],
-    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- alert:\n  - text:  Could not load your plan. Check your internet connection.\n  - button \"Try again\""
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Sessions\"\n- alert:\n  - text:  Couldn’t load your plan. Check your connection and try again.\n  - button \"Try again\""
   }
 }

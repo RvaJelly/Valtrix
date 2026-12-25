@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "PLAN\nWorkouts\nSessions\nUpcoming\nPast\n\nNothing booked\nSessions your trainer books for you show here.\nFind a trainer\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "PLAN\nWorkouts\nSessions\nUpcoming\nPast\n\nNothing booked\nSessions your trainer books for you show here.\nFind a trainer\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions your trainer books for you show here.\n- button \"Find a trainer\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions your trainer books for you show here.\n- button \"Find a trainer\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
   },
   "390": {
-    "text": "PLAN\nWorkouts\nSessions\nUpcoming\nPast\n\nNothing booked\nSessions your trainer books for you show here.\nFind a trainer\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "PLAN\nWorkouts\nSessions\nUpcoming\nPast\n\nNothing booked\nSessions your trainer books for you show here.\nFind a trainer\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions your trainer books for you show here.\n- button \"Find a trainer\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
+    "aria": "- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions your trainer books for you show here.\n- button \"Find a trainer\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\""
   },
   "1280": {
-    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\nUpcoming\nPast\n\nNothing booked\nSessions your trainer books for you show here.\nFind a trainer",
+    "text": "\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels\nPLAN\nWorkouts\nSessions\nUpcoming\nPast\n\nNothing booked\nSessions your trainer books for you show here.\nFind a trainer",
     "dialogs": [],
-    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions your trainer books for you show here.\n- button \"Find a trainer\""
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\" [selected]\n  - tab \"  Food\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Plan\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Sessions\" [selected]\n- button \"Upcoming\"\n- button \"Past\"\n- text:  Nothing booked Sessions your trainer books for you show here.\n- button \"Find a trainer\""
   }
 }

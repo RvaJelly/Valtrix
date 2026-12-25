@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "CLIENTS\n\nYour client list starts here\nAdd a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\nAdd client\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat",
+    "text": "CLIENTS\n\nYour client list starts here\nAdd a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\nAdd client\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats",
     "dialogs": [],
-    "aria": "- heading \"Clients\" [level=1]\n- text:  Your client list starts here Add a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\n- button \"Add client\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\""
+    "aria": "- heading \"Clients\" [level=1]\n- text:  Your client list starts here Add a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\n- button \"Add client\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chats\""
   },
   "390": {
-    "text": "CLIENTS\n\nYour client list starts here\nAdd a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\nAdd client\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat",
+    "text": "CLIENTS\n\nYour client list starts here\nAdd a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\nAdd client\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats",
     "dialogs": [],
-    "aria": "- heading \"Clients\" [level=1]\n- text:  Your client list starts here Add a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\n- button \"Add client\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\""
+    "aria": "- heading \"Clients\" [level=1]\n- text:  Your client list starts here Add a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\n- button \"Add client\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chats\""
   },
   "1280": {
-    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat\n\n\nReels\nCLIENTS\n\nYour client list starts here\nAdd a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\nAdd client",
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats\n\n\nReels\nCLIENTS\n\nYour client list starts here\nAdd a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\nAdd client",
     "dialogs": [],
-    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\"\n  - tab \"  Reels\"\n- heading \"Clients\" [level=1]\n- text:  Your client list starts here Add a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\n- button \"Add client\""
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Clients\" [level=1]\n- text:  Your client list starts here Add a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.\n- button \"Add client\""
   }
 }

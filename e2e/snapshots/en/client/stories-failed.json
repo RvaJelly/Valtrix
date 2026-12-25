@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "Could not load stories.\n",
+    "text": "Couldn’t load stories.\n",
     "dialogs": [],
-    "aria": "- text: Could not load stories.\n- button \"Close\": "
+    "aria": "- text: Couldn’t load stories.\n- button \"Close\": "
   },
   "390": {
-    "text": "Could not load stories.\n",
+    "text": "Couldn’t load stories.\n",
     "dialogs": [],
-    "aria": "- text: Could not load stories.\n- button \"Close\": "
+    "aria": "- text: Couldn’t load stories.\n- button \"Close\": "
   },
   "1280": {
-    "text": "Could not load stories.\n",
+    "text": "Couldn’t load stories.\n",
     "dialogs": [],
-    "aria": "- text: Could not load stories.\n- button \"Close\": "
+    "aria": "- text: Couldn’t load stories.\n- button \"Close\": "
   }
 }

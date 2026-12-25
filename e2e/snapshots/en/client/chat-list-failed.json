@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "CHATS\n\nChats could not be loaded\nCheck your internet connection and try again.\nTry again\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "CHATS\n\nChats couldn’t be loaded\nCheck your connection and try again.\nTry again\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- heading \"Chats\" [level=1]\n- text:  Chats could not be loaded Check your internet connection and try again.\n- button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
+    "aria": "- heading \"Chats\" [level=1]\n- text:  Chats couldn’t be loaded Check your connection and try again.\n- button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
   },
   "390": {
-    "text": "CHATS\n\nChats could not be loaded\nCheck your internet connection and try again.\nTry again\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "CHATS\n\nChats couldn’t be loaded\nCheck your connection and try again.\nTry again\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- heading \"Chats\" [level=1]\n- text:  Chats could not be loaded Check your internet connection and try again.\n- button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
+    "aria": "- heading \"Chats\" [level=1]\n- text:  Chats couldn’t be loaded Check your connection and try again.\n- button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
   },
   "1280": {
-    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nCHATS\n\nChats could not be loaded\nCheck your internet connection and try again.\nTry again",
+    "text": "\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels\nCHATS\n\nChats couldn’t be loaded\nCheck your connection and try again.\nTry again",
     "dialogs": [],
-    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text:  Chats could not be loaded Check your internet connection and try again.\n- button \"Try again\""
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text:  Chats couldn’t be loaded Check your connection and try again.\n- button \"Try again\""
   }
 }

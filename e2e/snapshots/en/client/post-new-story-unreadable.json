@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "New story\n\nYour story shows on everyone’s Home for 24 hours, then disappears.\n\nChoose a file\n\nCould not open that. Try another one.",
+    "text": "New story\n\nYour story shows on everyone’s Home for 24 hours, then disappears.\n\nChoose a file\n\nCouldn’t open that. Try another one.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on everyone’s Home for 24 hours, then disappears.\n- button \" Choose a file\"\n- alert:  Could not open that. Try another one."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on everyone’s Home for 24 hours, then disappears.\n- button \" Choose a file\"\n- alert:  Couldn’t open that. Try another one."
   },
   "390": {
-    "text": "New story\n\nYour story shows on everyone’s Home for 24 hours, then disappears.\n\nChoose a file\n\nCould not open that. Try another one.",
+    "text": "New story\n\nYour story shows on everyone’s Home for 24 hours, then disappears.\n\nChoose a file\n\nCouldn’t open that. Try another one.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on everyone’s Home for 24 hours, then disappears.\n- button \" Choose a file\"\n- alert:  Could not open that. Try another one."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on everyone’s Home for 24 hours, then disappears.\n- button \" Choose a file\"\n- alert:  Couldn’t open that. Try another one."
   },
   "1280": {
-    "text": "New story\n\nYour story shows on everyone’s Home for 24 hours, then disappears.\n\nChoose a file\n\nCould not open that. Try another one.",
+    "text": "New story\n\nYour story shows on everyone’s Home for 24 hours, then disappears.\n\nChoose a file\n\nCouldn’t open that. Try another one.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on everyone’s Home for 24 hours, then disappears.\n- button \" Choose a file\"\n- alert:  Could not open that. Try another one."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on everyone’s Home for 24 hours, then disappears.\n- button \" Choose a file\"\n- alert:  Couldn’t open that. Try another one."
   }
 }

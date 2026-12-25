@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "\nClient not found\nThis client could not be found.\nBack to clients",
+    "text": "\nClient not found\nThis client couldn’t be found.\nBack to clients",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-0000000000ff\n- heading [level=1]\n- text:  Client not found This client could not be found.\n- button \"Back to clients\""
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-0000000000ff\n- heading [level=1]\n- text:  Client not found This client couldn’t be found.\n- button \"Back to clients\""
   },
   "390": {
-    "text": "\nClient not found\nThis client could not be found.\nBack to clients",
+    "text": "\nClient not found\nThis client couldn’t be found.\nBack to clients",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-0000000000ff\n- heading [level=1]\n- text:  Client not found This client could not be found.\n- button \"Back to clients\""
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-0000000000ff\n- heading [level=1]\n- text:  Client not found This client couldn’t be found.\n- button \"Back to clients\""
   },
   "1280": {
-    "text": "\nClient not found\nThis client could not be found.\nBack to clients",
+    "text": "\nClient not found\nThis client couldn’t be found.\nBack to clients",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-0000000000ff\n- heading [level=1]\n- text:  Client not found This client could not be found.\n- button \"Back to clients\""
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-0000000000ff\n- heading [level=1]\n- text:  Client not found This client couldn’t be found.\n- button \"Back to clients\""
   }
 }

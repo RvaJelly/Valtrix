@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "Couldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "text": "Couldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats",
     "dialogs": [],
-    "aria": "- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+    "aria": "- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\""
   },
   "390": {
-    "text": "Couldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "text": "Couldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats",
     "dialogs": [],
-    "aria": "- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+    "aria": "- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\""
   },
   "1280": {
-    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat\n\n\nReels\nCouldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n",
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats\n\n\nReels\nCouldn’t reach Voltrix. Check your connection and try again.\nTry again\nREELS\n",
     "dialogs": [],
-    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\"\n  - tab \"  Reels\" [selected]\n- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": "
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\"\n  - tab \"  Reels\" [selected]\n- text: Couldn’t reach Voltrix. Check your connection and try again.\n- button \"Try again\"\n- heading \"Reels\" [level=1]\n- button \"Post a reel\": "
   }
 }

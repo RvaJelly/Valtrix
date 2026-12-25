@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "CHATS\n\nNo chats yet\n⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\nSee invite\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "CHATS\n\nNo chats yet\n⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\nSee invite\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- heading \"Chats\" [level=1]\n- text:  No chats yet ⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\n- button \"See invite\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
+    "aria": "- heading \"Chats\" [level=1]\n- text:  No chats yet ⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\n- button \"See invite\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
   },
   "390": {
-    "text": "CHATS\n\nNo chats yet\n⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\nSee invite\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "text": "CHATS\n\nNo chats yet\n⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\nSee invite\n\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels",
     "dialogs": [],
-    "aria": "- heading \"Chats\" [level=1]\n- text:  No chats yet ⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\n- button \"See invite\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
+    "aria": "- heading \"Chats\" [level=1]\n- text:  No chats yet ⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\n- button \"See invite\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
   },
   "1280": {
-    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nCHATS\n\nNo chats yet\n⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\nSee invite",
+    "text": "\n\nHome\n\n\nPlan\n\n\nFood\n\n\nChats\n\n\nReels\nCHATS\n\nNo chats yet\n⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\nSee invite",
     "dialogs": [],
-    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text:  No chats yet ⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\n- button \"See invite\""
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Food\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text:  No chats yet ⁨Thandi Mokoena⁩ has invited you to train with them. Accept on Home to message and call them here.\n- button \"See invite\""
   }
 }

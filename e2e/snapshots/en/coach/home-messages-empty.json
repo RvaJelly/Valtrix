@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "CHAT\n\nNo chats yet\nYou can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\nGo to clients\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat",
+    "text": "CHATS\n\nNo chats yet\nYou can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\nGo to clients\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats",
     "dialogs": [],
-    "aria": "- heading \"Chat\" [level=1]\n- text:  No chats yet You can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\n- button \"Go to clients\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\" [selected]"
+    "aria": "- heading \"Chats\" [level=1]\n- text:  No chats yet You can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\n- button \"Go to clients\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chats\" [selected]"
   },
   "390": {
-    "text": "CHAT\n\nNo chats yet\nYou can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\nGo to clients\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat",
+    "text": "CHATS\n\nNo chats yet\nYou can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\nGo to clients\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats",
     "dialogs": [],
-    "aria": "- heading \"Chat\" [level=1]\n- text:  No chats yet You can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\n- button \"Go to clients\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\" [selected]"
+    "aria": "- heading \"Chats\" [level=1]\n- text:  No chats yet You can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\n- button \"Go to clients\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chats\" [selected]"
   },
   "1280": {
-    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat\n\n\nReels\nCHAT\n\nNo chats yet\nYou can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\nGo to clients",
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats\n\n\nReels\nCHATS\n\nNo chats yet\nYou can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\nGo to clients",
     "dialogs": [],
-    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\" [selected]\n  - tab \"  Reels\"\n- heading \"Chat\" [level=1]\n- text:  No chats yet You can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\n- button \"Go to clients\""
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text:  No chats yet You can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.\n- button \"Go to clients\""
   }
 }

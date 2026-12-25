@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "Andile Nkosi\nCould not start the call. Check your internet and try again.\n\nAN\n\nClose",
+    "text": "Andile Nkosi\nCouldn’t start the call. Check your connection and try again.\n\nAN\n\nClose",
     "dialogs": [],
-    "aria": "- text: Andile Nkosi Could not start the call. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+    "aria": "- text: Andile Nkosi Couldn’t start the call. Check your connection and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
   },
   "390": {
-    "text": "Andile Nkosi\nCould not start the call. Check your internet and try again.\n\nAN\n\nClose",
+    "text": "Andile Nkosi\nCouldn’t start the call. Check your connection and try again.\n\nAN\n\nClose",
     "dialogs": [],
-    "aria": "- text: Andile Nkosi Could not start the call. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+    "aria": "- text: Andile Nkosi Couldn’t start the call. Check your connection and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
   },
   "1280": {
-    "text": "Andile Nkosi\nCould not start the call. Check your internet and try again.\n\nAN\n\nClose",
+    "text": "Andile Nkosi\nCouldn’t start the call. Check your connection and try again.\n\nAN\n\nClose",
     "dialogs": [],
-    "aria": "- text: Andile Nkosi Could not start the call. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+    "aria": "- text: Andile Nkosi Couldn’t start the call. Check your connection and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
   }
 }

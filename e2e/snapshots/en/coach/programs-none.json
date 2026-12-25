@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nNo programs yet\nPut weeks of workouts together once and give them to any client.\nBrowse Voltrix templates\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat",
+    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nNo programs yet\nPut weeks of workouts together once and give them to any client.\nBrowse Voltrix templates\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats",
     "dialogs": [],
-    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- text:  No programs yet Put weeks of workouts together once and give them to any client.\n- button \"Browse Voltrix templates\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  Chat\""
+    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- text:  No programs yet Put weeks of workouts together once and give them to any client.\n- button \"Browse Voltrix templates\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  Chats\""
   },
   "390": {
-    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nNo programs yet\nPut weeks of workouts together once and give them to any client.\nBrowse Voltrix templates\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat",
+    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nNo programs yet\nPut weeks of workouts together once and give them to any client.\nBrowse Voltrix templates\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats",
     "dialogs": [],
-    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- text:  No programs yet Put weeks of workouts together once and give them to any client.\n- button \"Browse Voltrix templates\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  Chat\""
+    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- text:  No programs yet Put weeks of workouts together once and give them to any client.\n- button \"Browse Voltrix templates\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  Chats\""
   },
   "1280": {
-    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat\n\n\nReels\nPROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nNo programs yet\nPut weeks of workouts together once and give them to any client.\nBrowse Voltrix templates",
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChats\n\n\nReels\nPROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nNo programs yet\nPut weeks of workouts together once and give them to any client.\nBrowse Voltrix templates",
     "dialogs": [],
-    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  Chat\"\n  - tab \"  Reels\"\n- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- text:  No programs yet Put weeks of workouts together once and give them to any client.\n- button \"Browse Voltrix templates\""
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  Chats\"\n  - tab \"  Reels\"\n- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- text:  No programs yet Put weeks of workouts together once and give them to any client.\n- button \"Browse Voltrix templates\""
   }
 }

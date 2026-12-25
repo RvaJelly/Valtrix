@@ -2822,6 +2822,11 @@ Train 3's "Follow-ups" above all).
 | M4a time-range argument, coach year tests | 0b419cc | 96fa09e | merge on first review, with three minor findings in files M4a does not own (`prune.mjs` `METHODS` without `timeRange`, `shape.mjs` passing swapped range ends, DESIGN 1.3, 1.5 and 1.7 without the argument), all M4c's |
 | M4b harness and tools of the freeze | 5886da2 | 5f266b0 | fix on first review (one blocking finding: `presses.mjs` took any template with a leading word as a test-id pattern, so the React key `p${i}` of `legal-document.tsx` hid every missing id beginning with "p"; two minors: other loose id matches, and two `english --base` runs racing for a dead run's base folder), fixed in the fix round at c27ebaa (report 30d7ee3); merge on the second review (30d7ee3; its tests, strict gate, `settings*` sweeps and both apps' `english --base` all passed) with one minor finding: a run killed between linking and removing the `.gone` marker leaves it for good, and later runs then say "another run (process null) uses the base worktree" (Follow-ups below) |
 | FZ-g the English glossary | 059a1c8 | d14b73c | merge on first review, with five minor findings in the glossary's content (a `differs` key missing on `phoneSettings`, `decline` and `trainer`; `ghostMode`'s definition; `freeTrial` without the form "trial"), applied by the conductor at the merge |
+| FZ-a shared, errors, content, format, language, native, server, site, store and `legal/chrome.json` | b9ab9ee | 1c328e3 | fix on the first review (one blocking finding: four `shared/social.json` messages the spec names kept their old English, held back because tests outside FZ-a's Owns list pinned them; two minors: "to accept" in the store descriptions, a timing-sensitive `english-base.test.mjs` case), fix on the second at 2669e93 (one of the four done; the fix round had left the other three and the store wording as a script in its report because it read TRAINS.md at the base and saw no loan), merge on the third at 1c328e3 with no finding (the review ran twice: a container restart cut off the first run; see the merge entry) |
+| FZ-b coach | e1e1a01 | c474f8b | fix on the first review (one blocking finding: the branch failed its own gate, four assertions in two coach test files FZ-b did not own pinned the old English; two minors: `programs.give.alongside` and a few Settings messages writing a label in plain words that has its own key), merge on the second at c474f8b with no finding (the test files under the loan) |
+| FZ-c client | a5f5f33 | 0947636 | merge on the first review, with four minor findings (two straight apostrophes in `social.stories.profile`, three small-letter branches of `settings.biometric.failed`, "Last 7 days" in digits, "Open Settings" typed in); three applied by the conductor at the merge, "Last 7 days" to FX-c |
+| FZ-s the pseudo-locale sweep | 0d4bc73 | 3c4ed77 | fix on the first review (four blocking findings in `defects.md`: a `shot` command that does not exist, fixes under the wrong package, four cut placeholders missing from B8 and C2, entries without a line), merge on the second at 9fecebc with four minors (an `unused.md` count, A1's list, A7's "Yesterday", B12's list) applied by the conductor |
+| M4c midnight, two date styles, the range argument's loose ends | abb99ba | eb409fb | fix on the first review (one blocking finding: three test files outside its Owns list, settled by the conductor's loan; three minors: no entries for the midnight change, DESIGN 4.3 without the two styles, three "Tuesday" comments), merge on the second at c952d56 with no finding (the fix round added the two midnight entries to `m4c.json`; the other two minors were the conductor's) |
 
 ### Wave 4.0 merge
 
@@ -2961,3 +2966,103 @@ Train 3's "Follow-ups" above all).
   (M4b's second review, found by reading; the window is tiny and the run still works). Read the process id in the
   marker and remove it when that process is gone, or at least name the leftover file in the log.
 
+
+### Wave 4.1 merge
+
+- Order and commits on `worldwide-merge-4` from 617f8d6: FZ-c (`worldwide-fz-c` at 0947636; review: merge, four
+  minors) as fafbf66; FZ-s (`worldwide-fz-s` at 9fecebc after its fix round; review: fix, then merge with four minors)
+  as 9ce6ef6; the loans entry b5028fc; FZ-b (`worldwide-fz-b` at c474f8b after its fix round; review: fix, then merge
+  with no finding) as 1e91554; M4c (`worldwide-m4c` at c952d56 after its fix round; review: fix, then merge with no
+  finding) as 32e06fe; FZ-a (`worldwide-fz-a` at 1c328e3, its handover 31a56d7 after two fix rounds; reviews: fix,
+  fix, then merge) as 749885b. Each merge was tried first with `merge-tree --write-tree`; none conflicted, FZ-a's and
+  M4c's shared files (`server/push.json`, `legal/chrome.json`, `shared/notices.json`) included, each key being one
+  package's.
+- FZ-a's third review was cut off by a container restart at 18:41 UTC, after its gate and both client shards had
+  passed (980 and 979 screens the same) and 828 of coach shard 1's 1,190 screens were the same, the rest failing only
+  because the browser closed with the container. The conductor checked that 31a56d7 is 2669e93 plus the second
+  reviewer's prescribed script, byte for byte in the six files it changes, and merged on that. The review ran again on
+  the resumed workflow: it read the interrupted run's gate log (21 min 17 s, exit 0) and client logs, ran coach shard
+  2/2 itself (1,189 the same) and the 362 shard-1 screens the lost browser had failed (`records-*`, `settings*`,
+  `social-*`, `start-*`, `scripts-check`; all the same), and gave merge with no finding at 1c328e3, after the merge
+  had been made.
+- The loans (previous entry) and what each package did with them: FZ-a's second fix round edited the two
+  `social-keys.test.ts` copies and the store files in the branch (31a56d7), after its first fix round had left them as
+  a script in the report because it read TRAINS.md at the base and saw no loan; the second reviewer read the loans on
+  the merge branch and prescribed the script. FZ-b's fix round applied its own patch to the two coach test files
+  (c474f8b). M4c's test files were accepted as the same kind of loan; its reviewer ran the base versions against the
+  branch and saw them fail. FZ-c's `settings-keys.test.ts` lines were the conductor's (7896480).
+- Pass 1, the conductor's commits between and after the merges: 7896480 (three of FZ-c's four minors:
+  `stories.profile` curly, `biometric.failed` capitals, `trainers.list.openSettings` by reference, with
+  `settings-keys.test.ts` to match; `store/review-notes.md`'s Food tab line; FZ-s's four minors in `unused.md` and
+  `defects.md`; three `w41.json` entries), bded406 (PLAN.md: the wave 4.2 specs FX-a, FX-b and FX-c from
+  `defects.md`), 3397c67 (`MP4` in the digits allow-list; `settings.calendar.inCoach` by reference to
+  `coach.settings.rows.calendar.title`), ada756d (the coach money page's `packLine` comment), 447024a (the three
+  "Tuesday" comments), 2ed6f20 (DESIGN 4.3's two rows), 8067649 (the glossary, below), c2d9222 (three `w41.json`
+  entries without a screen for FZ-a's reference-only texts, so that `provenance.mjs` finds them) and f073ac7 (two
+  harness fallbacks reading as the client's English does: "City: All cities", "The photo couldn’t be saved.").
+- "Couldn't": FZ-a, FZ-b and FZ-c all chose "couldn’t" with the curly apostrophe. After the three merges no message
+  text outside the generated `errors/server.json` says "could not" or writes the apostrophe straight; the generated
+  file stays as it is, as FZ-a's report says. The rule goes to DECISIONS.md with FZ-lock. Every message that used to
+  say "Check your internet" or "Check your internet connection" now says "Check your connection and try again." (the
+  glossary's sentence).
+- The glossary's `differs` lists (8067649): FZ-g listed 81 keys whose wording differed from a term, as the work list
+  of the three English reviews. After them 77 hold the term's word, name it by reference, or keep another wording on
+  purpose and say why in their note ("My trainers", the heading the Terms name; "Past sessions"; "Save to your
+  programs", what a trainer saves not being a template): dropped. Four stay: the three generated `errors.server.*`
+  texts and `shared.notices.report.kept`, whose small r must equal the sentence the database stored. `city` gained the
+  form "cities"; `trainer`'s definition names both the Home list ("Your trainers") and the Settings heading ("My
+  trainers").
+- The six `digits` warnings of `--locale en` that stand: four in the generated `legal/short.json` (the binding texts'
+  own numbers), "Android 9" (`client.health.page.missing`, a version) and "Last 7 days"
+  (`client.progress.habits.lastWeek`), which needs `habits.tsx:423` to pass `{days}`: FX-c's (wave 4.2's block). The
+  wave started with 15.
+- Pass 2 checks (`npm run i18n`: client 2,290 keys, coach 3,027; `pass2-static-41.sh` on 8067649, the provenance check
+  again on c2d9222 and the whole list again on pass 2's tree after the snapshot writes): `tsc`, `expo lint --no-cache`
+  and `npm test` in both apps (client 355 tests, coach 410); `check.mjs` 4,476 messages, 0 errors; `--twins` 153
+  listed, 0 differ; `--locale en` 0 errors, 6 digits warnings; `--glossary en` 0, 0; `--glossary af` only "this
+  language has no glossary"; `literals --check` 514 files in scope, i18n-ignore 82; `provenance.mjs --base 617f8d6`
+  over the 35 changed catalogues with the five english-changes files: 248 texts, 24 found in the base code, 224
+  listed; `build.mjs --site --store --native --check`, `raises --check` and `--check-map` (454 agree), `cldr.mjs
+  --check`, `node --test` for e2e (141), i18n (316) and scripts (35, 1 skipped), `store/check.mjs`, `contract.mjs
+  --only functions`, `scripts/legal/build.mjs --check` (8 files, 41 short texts): all pass. `presses.mjs` lists the
+  one fallback (`settings.mjs:145`, FX-c's) and `--check` fails on it, as expected until FX-c merges.
+- `english --train` against the snapshots of wave 4.0's pass 2 (58c63fc), each app its own background run on f073ac7,
+  applying `fz-a.json`, `fz-b.json`, `fz-c.json`, `m4c.json` and `w41.json`: the client 1,959 screens the same in 47
+  minutes, no DIFF, no new, none flaky; the coach 2,378 the same and one DIFF in 58 minutes,
+  `calendar-book-repeat-from` at 360 px, whose recording showed "Couldn’t check for clashes, so these can’t be booked
+  yet" in place of "No clashes in the next 12 weeks.": the booking form's clash check had failed under load (three
+  recorders ran at once), and the screen passed at all three widths when run again alone. Follow-ups below. `english
+  --write` then wrote 653 client snapshot files, 264 of them changed (exactly the 264 client screens with an entry,
+  none else), and 793 coach files, 286 of them changed (again exactly the coach screens with an entry: 88 FZ-a, 428
+  FZ-b and 119 M4c entries over 286 screens). The entries of the five files are now in the snapshots, so the gate's
+  `english --train` applies nothing and compares the checkout with them as they are.
+- Pass 2 is the commit that carries the snapshot files, the filled log and this line; the gate ran on it (next entry).
+
+### Follow-ups (Train 4, wave 4.1)
+
+- After FX-a and FX-c (A11, A15, C13): the `e2e/known.json` entries for the Privacy page's title, "You" on a reel, the
+  copied program's name and the "Single-arm landmine press" sheet title may go (FZ-s's report 5).
+- `provenance.mjs` counts a text that only gained a `{@key}` reference, with the same English as before, as neither
+  found nor listed (three FZ-a texts had to be listed in `w41.json`); it could compare the resolved English with the
+  base's resolved English first. Tooling, before Train 5's provenance runs.
+- `e2e/tests/english-base.test.mjs`'s case "runs that start together over a dead run's process id" failed once in
+  FZ-a's first review gate under load and passed on every other run: timing-sensitive; watch it in the wave 4.2 gates.
+- M4c: a message range whose two ends read the same minute shows the time once ("at midnight"), while the apps'
+  `timeRange()` shows both ends; M4c left the difference. Settle it with the time-range argument item of "Before its
+  waves" when the apps' helper moves to the core.
+- M4c: `i18n/tests/fixtures/cldr/record-golden.mjs` can no longer run (F5 rewrote the code it recorded);
+  `append-golden.mjs` adds vectors to `golden.json` (58 after the 803) and rewrites it with the same bytes. Say so in
+  the fixtures' README when a Train 5 package touches them.
+- FZ-lock (wave 4.3): `ENGLISH-CHANGES.md` leaves out both sides of X2's and X5's weekday entries and `m2b.json`'s
+  last entry ("midnight" to "12:00 am"), which M4c changed back (M4c's report 5.3), and of `m4b.json`'s four
+  `settings.app-lock` entries, which describe a harness state (wave 4.0's entry). DECISIONS.md gets the "couldn’t"
+  rule.
+- FZ-s's questions for later trains: ranges of plain numbers read right to left in `ar-XB` while time ranges stay left
+  to right (for the Arabic reviewer, Train 5); the layout check does not fail on text that leaves its button, a cut
+  placeholder or an ellipsis within its 1 px (harness, with FX-a's sweeps).
+- Package commits of this wave carry the agents' own model trailer (Claude Opus 5.6) beside or instead of the task's:
+  allowed by "Notes for Train 4"; the pushed history stands.
+- The coach booking form's clash check (`session-form.tsx:177`) can fail under load and the harness records "Couldn’t
+  check for clashes" (`calendar-book-repeat-from` at 360 px in this wave's coach `english --train`, the same at every
+  width when run alone): the state could wait for the check's answer, or `english.mjs` record a text DIFF once more
+  before reporting it, as it does for pixels. Harness, with wave 4.2.

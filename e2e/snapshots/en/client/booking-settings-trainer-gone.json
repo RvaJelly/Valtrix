@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "\nNot your trainer\nYou’re no longer linked to this trainer.",
+    "text": "\nNot your trainer\nYou’re no longer connected to this trainer.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000027\n- heading [level=1]\n- text:  Not your trainer You’re no longer linked to this trainer."
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000027\n- heading [level=1]\n- text:  Not your trainer You’re no longer connected to this trainer."
   },
   "390": {
-    "text": "\nNot your trainer\nYou’re no longer linked to this trainer.",
+    "text": "\nNot your trainer\nYou’re no longer connected to this trainer.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000027\n- heading [level=1]\n- text:  Not your trainer You’re no longer linked to this trainer."
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000027\n- heading [level=1]\n- text:  Not your trainer You’re no longer connected to this trainer."
   },
   "1280": {
-    "text": "\nNot your trainer\nYou’re no longer linked to this trainer.",
+    "text": "\nNot your trainer\nYou’re no longer connected to this trainer.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000027\n- heading [level=1]\n- text:  Not your trainer You’re no longer linked to this trainer."
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000027\n- heading [level=1]\n- text:  Not your trainer You’re no longer connected to this trainer."
   }
 }

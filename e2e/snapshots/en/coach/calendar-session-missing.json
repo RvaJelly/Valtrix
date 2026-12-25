@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "Session\n\nSession not found\nThis session could not be found.\nBack to calendar",
+    "text": "Session\n\nSession not found\nThis session couldn’t be found.\nBack to calendar",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000fff\n- heading \"Session\" [level=1]\n- text:  Session not found This session could not be found.\n- button \"Back to calendar\""
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000fff\n- heading \"Session\" [level=1]\n- text:  Session not found This session couldn’t be found.\n- button \"Back to calendar\""
   },
   "390": {
-    "text": "Session\n\nSession not found\nThis session could not be found.\nBack to calendar",
+    "text": "Session\n\nSession not found\nThis session couldn’t be found.\nBack to calendar",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000fff\n- heading \"Session\" [level=1]\n- text:  Session not found This session could not be found.\n- button \"Back to calendar\""
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000fff\n- heading \"Session\" [level=1]\n- text:  Session not found This session couldn’t be found.\n- button \"Back to calendar\""
   },
   "1280": {
-    "text": "Session\n\nSession not found\nThis session could not be found.\nBack to calendar",
+    "text": "Session\n\nSession not found\nThis session couldn’t be found.\nBack to calendar",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000fff\n- heading \"Session\" [level=1]\n- text:  Session not found This session could not be found.\n- button \"Back to calendar\""
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000fff\n- heading \"Session\" [level=1]\n- text:  Session not found This session couldn’t be found.\n- button \"Back to calendar\""
   }
 }

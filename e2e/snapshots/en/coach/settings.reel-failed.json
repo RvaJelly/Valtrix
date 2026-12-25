@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "\nCould not load this reel\nCheck your internet and try again.\nTry again\n\nREEL",
+    "text": "\nCouldn’t load this reel\nCheck your connection and try again.\nTry again\n\nREEL",
     "dialogs": [],
-    "aria": "- text:  Could not load this reel Check your internet and try again.\n- button \"Try again\"\n- button \"Close\": \n- text: Reel"
+    "aria": "- text:  Couldn’t load this reel Check your connection and try again.\n- button \"Try again\"\n- button \"Close\": \n- text: Reel"
   },
   "390": {
-    "text": "\nCould not load this reel\nCheck your internet and try again.\nTry again\n\nREEL",
+    "text": "\nCouldn’t load this reel\nCheck your connection and try again.\nTry again\n\nREEL",
     "dialogs": [],
-    "aria": "- text:  Could not load this reel Check your internet and try again.\n- button \"Try again\"\n- button \"Close\": \n- text: Reel"
+    "aria": "- text:  Couldn’t load this reel Check your connection and try again.\n- button \"Try again\"\n- button \"Close\": \n- text: Reel"
   },
   "1280": {
-    "text": "\nCould not load this reel\nCheck your internet and try again.\nTry again\n\nREEL",
+    "text": "\nCouldn’t load this reel\nCheck your connection and try again.\nTry again\n\nREEL",
     "dialogs": [],
-    "aria": "- text:  Could not load this reel Check your internet and try again.\n- button \"Try again\"\n- button \"Close\": \n- text: Reel"
+    "aria": "- text:  Couldn’t load this reel Check your connection and try again.\n- button \"Try again\"\n- button \"Close\": \n- text: Reel"
   }
 }

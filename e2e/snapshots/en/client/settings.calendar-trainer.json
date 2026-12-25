@@ -1,16 +1,16 @@
 {
   "360": {
-    "text": "Calendar link\n\nYour calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link.",
+    "text": "Calendar link\n\nYour calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link.",
     "dialogs": [],
     "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link."
   },
   "390": {
-    "text": "Calendar link\n\nYour calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link.",
+    "text": "Calendar link\n\nYour calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link.",
     "dialogs": [],
     "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link."
   },
   "1280": {
-    "text": "Calendar link\n\nYour calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link.",
+    "text": "Calendar link\n\nYour calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link.",
     "dialogs": [],
     "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link."
   }

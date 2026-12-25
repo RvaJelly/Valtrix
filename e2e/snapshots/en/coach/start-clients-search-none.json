@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "CLIENTS\n\n\n\nNo clients match “⁨zz⁩”.\nARCHIVED\n\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "text": "CLIENTS\n\n\n\nNo clients match “⁨zz⁩”.\nARCHIVED\n\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats",
     "dialogs": [],
-    "aria": "- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 7 clients\": zz\n- button \"Clear search\": \n- text: No clients match “⁨zz⁩”.\n- heading \"Archived\" [level=1]\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+    "aria": "- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 7 clients\": zz\n- button \"Clear search\": \n- text: No clients match “⁨zz⁩”.\n- heading \"Archived\" [level=1]\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\""
   },
   "390": {
-    "text": "CLIENTS\n\n\n\nNo clients match “⁨zz⁩”.\nARCHIVED\n\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "text": "CLIENTS\n\n\n\nNo clients match “⁨zz⁩”.\nARCHIVED\n\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats",
     "dialogs": [],
-    "aria": "- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 7 clients\": zz\n- button \"Clear search\": \n- text: No clients match “⁨zz⁩”.\n- heading \"Archived\" [level=1]\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+    "aria": "- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 7 clients\": zz\n- button \"Clear search\": \n- text: No clients match “⁨zz⁩”.\n- heading \"Archived\" [level=1]\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\""
   },
   "1280": {
-    "text": "\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat\n\n\nReels\nCLIENTS\n\n\n\nNo clients match “⁨zz⁩”.\nARCHIVED",
+    "text": "\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats\n\n\nReels\nCLIENTS\n\n\n\nNo clients match “⁨zz⁩”.\nARCHIVED",
     "dialogs": [],
-    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\"\n  - tab \"  Reels\"\n- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 7 clients\": zz\n- button \"Clear search\": \n- text: No clients match “⁨zz⁩”.\n- heading \"Archived\" [level=1]"
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\"\n  - tab \"  Reels\"\n- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 7 clients\": zz\n- button \"Clear search\": \n- text: No clients match “⁨zz⁩”.\n- heading \"Archived\" [level=1]"
   }
 }

@@ -1,17 +1,17 @@
 {
   "360": {
-    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nYour programs couldn’t be loaded.\nTry again\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nYour programs couldn’t be loaded.\nTry again\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats",
     "dialogs": [],
-    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- alert:\n  - text:  Your programs couldn’t be loaded.\n  - button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- alert:\n  - text:  Your programs couldn’t be loaded.\n  - button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\""
   },
   "390": {
-    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nYour programs couldn’t be loaded.\nTry again\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nYour programs couldn’t be loaded.\nTry again\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats",
     "dialogs": [],
-    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- alert:\n  - text:  Your programs couldn’t be loaded.\n  - button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- alert:\n  - text:  Your programs couldn’t be loaded.\n  - button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\""
   },
   "1280": {
-    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat\n\n\nReels\nPROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nYour programs couldn’t be loaded.\nTry again",
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChats\n\n\nReels\nPROGRAMS\n\nPrograms\nWorkouts\nTemplates\n\nYour programs couldn’t be loaded.\nTry again",
     "dialogs": [],
-    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\"\n  - tab \"  Reels\"\n- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- alert:\n  - text:  Your programs couldn’t be loaded.\n  - button \"Try again\""
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chats\"\n  - tab \"  Reels\"\n- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\" [selected]\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- alert:\n  - text:  Your programs couldn’t be loaded.\n  - button \"Try again\""
   }
 }

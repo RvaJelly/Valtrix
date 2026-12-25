@@ -49,7 +49,7 @@ test('each pack: its language, CLDR locale, region, digits, gaps and overlays', 
     }
     // Every field the formatters read is there, through the overlays and the fallbacks.
     const view = viewOf(p, p.region);
-    for (const field of ['dates.long', 'dates.longYear', 'dates.monthYearGenitive', 'times.h23', 'times.h12', 'ranges.h12.a', 'ranges.fallback', 'numbers.latn.decimal', 'numbers.latn.money', 'lists.and.end', 'lists.or.end', 'lists.unit.end', 'units.kilogram.short.other', 'units.kilocalorie.long.other', 'units.liter.short.other', 'units.liter.long.other', 'units.liter.narrow.other', 'relative.day.next', 'relative.now', 'months.format.wide.m1', 'days.standalone.abbr.sun', 'days.standalone.narrow.sun', 'days.standalone.narrow.sat', 'numbers.latn.time', 'periods.am']) {
+    for (const field of ['dates.long', 'dates.longYear', 'dates.dayMonthShortYear', 'dates.dayMonthYear', 'dates.monthYearGenitive', 'times.h23', 'times.h12', 'ranges.h12.a', 'ranges.fallback', 'numbers.latn.decimal', 'numbers.latn.money', 'lists.and.end', 'lists.or.end', 'lists.unit.end', 'units.kilogram.short.other', 'units.kilocalorie.long.other', 'units.liter.short.other', 'units.liter.long.other', 'units.liter.narrow.other', 'relative.day.next', 'relative.now', 'months.format.wide.m1', 'days.standalone.abbr.sun', 'days.standalone.narrow.sun', 'days.standalone.narrow.sat', 'numbers.latn.time', 'periods.am']) {
       assert.equal(typeof view.read(field), 'string', `${l.code} ${field}`);
     }
     for (const code of CURRENCIES) assert.equal(typeof view.text(`currencies.${code}.symbol`), 'string', `${l.code} ${code}`);

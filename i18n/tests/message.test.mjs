@@ -25,7 +25,7 @@ test('numbers: decimal, integer, percent, compact', () => {
 });
 
 test('dates: every named style, medium by default; times short; relative', () => {
-  for (const s of ['short', 'medium', 'long', 'full', 'dayMonth', 'dayMonthShort', 'weekdayDayMonth', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort']) {
+  for (const s of ['short', 'medium', 'long', 'full', 'dayMonth', 'dayMonthShort', 'dayMonthYear', 'dayMonthShortOrYear', 'weekdayDayMonth', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort']) {
     assert.deepEqual(c(`{d, date, ${s}}`), [[2, 'd', s]]);
   }
   assert.deepEqual(c('{d, date}'), [[2, 'd', 'medium']]);

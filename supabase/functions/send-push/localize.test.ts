@@ -97,10 +97,10 @@ test('English with the formats an en-US phone sent: that phone\'s dates and time
   assert.equal((await words('bookingDeclined')).message,
     `${FSI}Thandi${PDI} can’t do Sat, Oct 10, 2099 at 4:00${NNBSP}PM. Pick another time.`);
   assert.equal((await words('session.cancelled')).message, `${FSI}Thandi${PDI} cancelled your session on Sun, Jan 4, 2099 at 4:15${NNBSP}AM.`);
-  assert.equal((await words('session.series')).message, `${FSI}Thandi${PDI} booked you in every Friday at 6:00${NNBSP}AM, from Oct 16.`);
-  assert.equal((await words('session.series.noName')).message, `Your trainer booked you in every Monday at 5:30${NNBSP}PM, from Oct 12.`);
-  assert.equal((await words('session.newMany')).message, `${FSI}Thandi${PDI} booked you in for 4 sessions, from Oct 16.`);
-  assert.equal((await words('session.cancelledMany')).message, `${FSI}Thandi${PDI} cancelled 3 sessions, from Jan 4.`);
+  assert.equal((await words('session.series')).message, `${FSI}Thandi${PDI} booked you in every Friday at 6:00${NNBSP}AM, from Oct 16, 2099.`);
+  assert.equal((await words('session.series.noName')).message, `Your trainer booked you in every Monday at 5:30${NNBSP}PM, from Oct 12, 2099.`);
+  assert.equal((await words('session.newMany')).message, `${FSI}Thandi${PDI} booked you in for 4 sessions, from Oct 16, 2099.`);
+  assert.equal((await words('session.cancelledMany')).message, `${FSI}Thandi${PDI} cancelled 3 sessions, from Jan 4, 2099.`);
   // The account's formats count where the phone sent none, and the country where neither has a field.
   const byAccount = await localize(item(one('booked'), { locale: 'en', account: { hourCycle: 'h12' } }), packs, CLOCK);
   assert.equal(byAccount.data.message, `${FSI}Sipho${PDI} booked Fri 9 Oct 2099 at 7:00${NNBSP}am.`);

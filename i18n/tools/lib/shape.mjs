@@ -15,6 +15,16 @@ function sameSet(a, b) {
   return x.length === y.length && x.every((v, i) => v === y[i]);
 }
 
+// Every time range in a message, as [start, end] argument names.
+function ranges(nodes, out = []) {
+  for (const n of nodes) {
+    if (n.type === 'timeRange') out.push([n.name, n.end]);
+    if (n.type === 'plural' || n.type === 'select') for (const k of Object.keys(n.cases)) ranges(n.cases[k], out);
+    if (n.type === 'tag') ranges(n.children, out);
+  }
+  return out;
+}
+
 // Problems that make a translation unusable: the build shows English instead. Each is { code, message }.
 // Codes: args, tags, refs, code-bare.
 export function structuralProblems(enNodes, trNodes, kinds = {}) {
@@ -55,6 +65,12 @@ export function structuralProblems(enNodes, trNodes, kinds = {}) {
     const et = argType(enUses);
     if (et === 'mixed') continue;
     if (et !== tt) out.push({ code: 'args', message: `argument {${name}} is a ${et} in English and a ${tt} here` });
+  }
+  // {to, timeRange, from} against an English {from, timeRange, to} would show the end first: "11:00–10:00".
+  const enRanges = ranges(enNodes);
+  for (const [start, end] of new Map(ranges(trNodes).map((r) => [r.join(' '), r])).values()) {
+    const has = (a, b) => enRanges.some((r) => r[0] === a && r[1] === b);
+    if (has(end, start) && !has(start, end)) out.push({ code: 'args', message: `the ends of the time range are swapped: {${start}, timeRange, ${end}} instead of {${end}, timeRange, ${start}}` });
   }
   for (const [name, uses] of en.args) {
     const shownEn = uses.some((u) => SHOWN.has(u.kind));

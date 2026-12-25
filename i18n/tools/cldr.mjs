@@ -656,6 +656,8 @@ function extract(id) {
   r['dates.longYear'] = best('yMMMMEEEEd');
   r['dates.dayMonth'] = best('MMMMd');
   r['dates.dayMonthShort'] = best('MMMd');
+  r['dates.dayMonthShortYear'] = best('yMMMd');
+  r['dates.dayMonthYear'] = best('yMMMMd');
   r['dates.monthYear'] = best('yMMMM');
   r['dates.monthYearGenitive'] = patternItems(r['dates.monthYear'])
     .map((i) => (i.field ? i.field.replace(/^L+$/, (x) => 'M'.repeat(x.length)) : i.quoted ? `'${i.text.replace(/'/g, "''")}'` : i.text === "'" ? "''" : i.text))
@@ -881,6 +883,8 @@ const ZA_HOUSE = {
   'dates.longYear': `EEEE d${NB}MMMM${NB}y`,
   'dates.dayMonth': `d${NB}MMMM`,
   'dates.dayMonthShort': `d${NB}MMM`,
+  'dates.dayMonthShortYear': `d${NB}MMM${NB}y`,
+  'dates.dayMonthYear': `d${NB}MMMM${NB}y`,
   'dates.monthYear': 'MMMM y',
   'dates.monthYearGenitive': 'MMMM y',
   'dates.weekday': 'cccc',

@@ -28,8 +28,8 @@ test('golden.json: recorded on CLDR 48 in Africa/Johannesburg, with today\'s Eng
   assert.deepEqual(golden.prefs.ZA, { locale: 'en', region: 'ZA', hourCycle: 'h23', firstDay: 1, digits: 'latn', timeZone: 'Africa/Johannesburg' });
   const sources = new Set(golden.vectors.filter((v) => v.match === 'exact').map((v) => v.from.split(' ')[0]));
   assert.deepEqual([...sources].sort(), ['components/day-pick-sheet.tsx', 'lib/days.ts', 'lib/format.ts', 'lib/money.ts', 'lib/social.ts', 'lib/units.ts']);
-  // PLAN F1d: the timer, litres and narrow weekday names have vectors of both kinds.
-  for (const [call, arg] of [['timer', null], ['unit', 'liter'], ['date', 'weekdayNarrow']]) {
+  // PLAN F1d: the timer, litres and narrow weekday names have vectors of both kinds; PLAN M4c: the two date styles.
+  for (const [call, arg] of [['timer', null], ['unit', 'liter'], ['date', 'weekdayNarrow'], ['date', 'dayMonthYear'], ['date', 'dayMonthShortOrYear']]) {
     for (const match of ['exact', 'spaces']) {
       const some = golden.vectors.some((v) => v.match === match && v.call === call && (arg === null || v.args.includes(arg)));
       assert.ok(some, `${call} ${arg ?? ''} ${match}`);
@@ -71,6 +71,8 @@ test('the named styles of DESIGN 4.3 for English in ZA', () => {
     full: 'Friday 9\u00a0October\u00a02026',
     dayMonth: '9\u00a0October',
     dayMonthShort: '9\u00a0Oct',
+    dayMonthYear: '9\u00a0October\u00a02026',
+    dayMonthShortOrYear: '9\u00a0Oct',
     monthYear: 'October 2026',
     monthYearGenitive: 'October 2026',
     weekday: 'Friday',
@@ -79,6 +81,10 @@ test('the named styles of DESIGN 4.3 for English in ZA', () => {
   };
   for (const [style, value] of Object.entries(expected)) assert.equal(f.date(d, style), value, style);
   assert.equal(f.date('2026-10-08', 'weekdayDayMonth'), 'Thu 8\u00a0Oct');
+  // The year shows only in another year, before or after this one; a full date always has it.
+  assert.equal(f.date('2027-01-08', 'dayMonthShortOrYear'), '8\u00a0Jan\u00a02027');
+  assert.equal(f.date('2025-12-31', 'dayMonthShortOrYear'), '31\u00a0Dec\u00a02025');
+  assert.equal(f.date('2027-01-15', 'dayMonthYear'), '15\u00a0January\u00a02027');
   assert.equal(f.firstDay(), 1);
   assert.equal(f.hourCycle(), 'h23');
 });

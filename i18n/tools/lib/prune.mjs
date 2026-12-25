@@ -41,7 +41,7 @@ const ZONES = ['Africa/Johannesburg', 'UTC', 'America/Los_Angeles', 'Asia/Kolkat
 const CYCLES = ['h23', 'h12'];
 const REGION_RE = /^(?:[A-Z]{2}|[0-9]{3})$/;
 // What render.ts asks of the formatters (MessageFormatters).
-const METHODS = ['number', 'operand', 'date', 'time', 'relative'];
+const METHODS = ['number', 'operand', 'date', 'time', 'timeRange', 'relative'];
 // Values per kind of call in a replay outside the renders' own format choices.
 const SPREAD = 12;
 

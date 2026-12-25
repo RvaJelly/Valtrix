@@ -131,22 +131,31 @@ const KIND: Record<string, string> = {
   h: 'h', H: 'h', K: 'h', k: 'h', m: 'm', s: 's',
 };
 
-// A CLDR interval pattern ("HH:mm – HH:mm", "h:mm – h:mm a"): the part up to the first repeated field formats the
-// start, the rest the end.
-export function formatInterval(ctx: DateContext, pattern: string, start: Wall, end: Wall): string {
-  const items = itemsOf(pattern);
+// Where the end of an interval pattern begins: its first repeated field.
+function splitOf(items: Item[]): number {
   const seen = new Set<string>();
-  let split = items.length;
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
     if (!('field' in item)) continue;
     const kind = KIND[item.field[0]] ?? item.field[0];
-    if (seen.has(kind)) {
-      split = i;
-      break;
-    }
+    if (seen.has(kind)) return i;
     seen.add(kind);
   }
+  return items.length;
+}
+
+// What an interval pattern writes between its start and its end: " – " of "h:mm a – h:mm a".
+export function intervalMark(pattern: string): string {
+  const items = itemsOf(pattern);
+  const before = items[splitOf(items) - 1];
+  return before && 'text' in before ? before.text : ' – ';
+}
+
+// A CLDR interval pattern ("HH:mm – HH:mm", "h:mm – h:mm a"): the part up to the first repeated field formats the
+// start, the rest the end.
+export function formatInterval(ctx: DateContext, pattern: string, start: Wall, end: Wall): string {
+  const items = itemsOf(pattern);
+  const split = splitOf(items);
   let out = '';
   items.forEach((item, i) => {
     out += 'field' in item ? field(ctx, item.field, i < split ? start : end) : item.text;

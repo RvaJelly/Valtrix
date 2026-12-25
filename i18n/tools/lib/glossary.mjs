@@ -108,9 +108,12 @@ export function readGlossary(i18nDir, code, english, problems) {
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// A no-break space reads as a space: "Sign in" is the same term however its line may break.
+const spaced = (s) => s.replace(/\u00a0/g, ' ');
+
 // Whether `text` holds `word` as a whole word (not inside a longer word), ignoring case.
 export function hasWord(text, word) {
-  return new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escape(word)}(?![\\p{L}\\p{M}\\p{N}])`, 'iu').test(text);
+  return new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escape(spaced(word))}(?![\\p{L}\\p{M}\\p{N}])`, 'iu').test(spaced(text));
 }
 
 function commonPrefix(list) {
@@ -128,7 +131,7 @@ function commonPrefix(list) {
 // What counts as the chosen term in a translation (a stem match, DESIGN 13.3): any of its forms, their common
 // prefix when it has three letters or more, and each form of six letters or more without its last two.
 export function stems(entry, locale, tables) {
-  const forms = [entry.term, ...entry.forms].map((f) => fold(f, locale, tables));
+  const forms = [entry.term, ...entry.forms].map((f) => fold(spaced(f), locale, tables));
   const out = new Set(forms);
   const p = commonPrefix(forms);
   if ([...p].length >= 3) out.add(p);
@@ -143,7 +146,7 @@ export function stems(entry, locale, tables) {
 export function missingTerms(english, translation, enGlossary, glossary, locale, tables) {
   if (!enGlossary || !glossary) return [];
   const out = [];
-  const folded = fold(translation, locale, tables);
+  const folded = fold(spaced(translation), locale, tables);
   for (const [id, t] of enGlossary.terms) {
     const chosen = glossary.terms.get(id);
     if (!chosen) continue;

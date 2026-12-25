@@ -14,7 +14,7 @@ import type {
   UnitId,
 } from '../types.ts';
 import { pluralCategory } from '../plural.ts';
-import { formatInterval, formatPattern } from './dates.ts';
+import { formatInterval, formatPattern, intervalMark } from './dates.ts';
 import type { DateContext } from './dates.ts';
 import { compact, decimal, localDigits, money, parsePattern, patternOf, symbolsOf } from './numbers.ts';
 import type { Shown } from './numbers.ts';
@@ -36,6 +36,8 @@ const DATE_KEYS: Record<Exclude<DateStyle, 'weekdayNarrow'>, [string, string]> =
   full: ['longYear', 'longYear'],
   dayMonth: ['dayMonth', 'dayMonth'],
   dayMonthShort: ['dayMonthShort', 'dayMonthShort'],
+  dayMonthYear: ['dayMonthYear', 'dayMonthYear'],
+  dayMonthShortOrYear: ['dayMonthShort', 'dayMonthShortYear'],
   monthYear: ['monthYear', 'monthYear'],
   monthYearGenitive: ['monthYearGenitive', 'monthYearGenitive'],
   weekday: ['weekday', 'weekday'],
@@ -51,6 +53,8 @@ const DATE_FALLBACK: Record<string, string> = {
   longYear: 'EEEE d MMMM y',
   dayMonth: 'd MMMM',
   dayMonthShort: 'd MMM',
+  dayMonthShortYear: 'd MMM y',
+  dayMonthYear: 'd MMMM y',
   monthYear: 'LLLL y',
   monthYearGenitive: 'MMMM y',
   weekday: 'cccc',
@@ -123,6 +127,12 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
     return day ? wallOfDay(Number(day[1]), Number(day[2]), Number(day[3])) : null;
   };
   const toMs = (d: Date | string): number => (typeof d === 'string' ? Date.parse(d) : d.getTime());
+  // A time of day, with `midnight` for 00:00 on an English 12-hour clock (DESIGN 4.3), as the apps' time24().
+  const saysMidnight = (w: Wall) => prefs.hourCycle === 'h12' && base === 'en' && w.hour === 0 && w.minute === 0;
+  const timeText = (w: Wall, midnight?: string) =>
+    midnight && saysMidnight(w)
+      ? midnight
+      : formatPattern(ctx, view.text(`times.${prefs.hourCycle}`) ?? (prefs.hourCycle === 'h12' ? 'h:mm a' : 'HH:mm'), w);
   const datePattern = (key: string) => view.text(`dates.${key}`) ?? DATE_FALLBACK[key];
 
   const show = (n: number, style: NumberStyle = 'decimal', opts: { min?: number; max?: number; sign?: Sign } = {}): Shown => {
@@ -184,23 +194,25 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
       const now = wallOf(clock().getTime(), prefs.timeZone);
       return formatPattern(ctx, datePattern(w.year === now.year ? thisYear : otherYear), w);
     },
-    time(d) {
+    time(d, midnight) {
       const w = toWall(d);
-      if (!w) return '';
-      return formatPattern(ctx, view.text(`times.${prefs.hourCycle}`) ?? (prefs.hourCycle === 'h12' ? 'h:mm a' : 'HH:mm'), w);
+      return w ? timeText(w, midnight) : '';
     },
-    timeRange(start, end) {
+    timeRange(start, end, midnight) {
       const a = toWall(start);
       const b = toWall(end);
       if (!a || !b) return '';
       const cycle = prefs.hourCycle;
-      const timePattern = view.text(`times.${cycle}`) ?? (cycle === 'h12' ? 'h:mm a' : 'HH:mm');
-      if (a.hour === b.hour && a.minute === b.minute) return formatPattern(ctx, timePattern, a);
-      const key = cycle === 'h12' && a.hour < 12 !== b.hour < 12 ? 'a' : a.hour !== b.hour ? 'h' : 'm';
+      if (a.hour === b.hour && a.minute === b.minute) return timeText(a, midnight);
+      // An end that reads as a word leaves each end in full, with the mark CLDR puts between a morning and an
+      // afternoon time: "midnight – 7:00 am", "10:00 pm – midnight".
+      const word = !!midnight && (saysMidnight(a) || saysMidnight(b));
+      const key = word || (cycle === 'h12' && a.hour < 12 !== b.hour < 12) ? 'a' : a.hour !== b.hour ? 'h' : 'm';
       const pattern = view.text(`ranges.${cycle}.${key}`);
+      if (pattern && word) return timeText(a, midnight) + intervalMark(pattern) + timeText(b, midnight);
       if (pattern) return formatInterval(ctx, pattern, a, b);
       const fallback = view.text('ranges.fallback') ?? '{0} – {1}';
-      return fallback.replace(/\{([01])\}/g, (_m, k: string) => formatPattern(ctx, timePattern, k === '0' ? a : b));
+      return fallback.replace(/\{([01])\}/g, (_m, k: string) => timeText(k === '0' ? a : b, midnight));
     },
     relative(d, now, context: TextContext = 'middle') {
       const nowMs = now.getTime();

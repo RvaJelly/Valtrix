@@ -64,7 +64,7 @@ const prefsOf = (locale, region, digits, timeZone = 'UTC', hourCycle = 'h23') =>
 function everything(f) {
   const d = new Date('2026-10-09T18:05:00Z');
   const out = [];
-  for (const style of ['short', 'medium', 'weekdayDayMonth', 'long', 'full', 'dayMonth', 'dayMonthShort', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort', 'weekdayNarrow']) out.push(f.date(d, style), f.date('2026-10-09', style));
+  for (const style of ['short', 'medium', 'weekdayDayMonth', 'long', 'full', 'dayMonth', 'dayMonthShort', 'dayMonthYear', 'dayMonthShortOrYear', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort', 'weekdayNarrow']) out.push(f.date(d, style), f.date('2026-10-09', style));
   out.push(f.time(d), f.timeRange(d, new Date('2026-10-09T19:30:00Z')), f.relative(new Date(NOW.getTime() - 3 * 3600000), NOW, 'start'));
   out.push(f.number(1234.5), f.number(0.25, 'percent'), f.number(12345, 'compact'), f.number(-3, 'integer', { sign: 'always' }), f.operand(1234, 'compact'));
   out.push(f.unit(2, 'kilocalorie'), f.unit(2.1, 'liter', 'long'), f.duration(3725, 'long'), f.timer(3725), f.timer(42), f.money(125050, 'ZAR'), f.list(['a', 'b', 'c'], 'or'));

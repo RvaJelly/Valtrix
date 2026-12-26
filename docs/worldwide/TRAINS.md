@@ -3038,6 +3038,33 @@ Train 3's "Follow-ups" above all).
   `english --train` applies nothing and compares the checkout with them as they are.
 - Pass 2 is the commit that carries the snapshot files, the filled log and this line; the gate ran on it (next entry).
 
+### Train 4 wave 4.1 gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on the pass-2 commit 01c34fa, in parts as at wave 4.0
+  (each part a background command of this thread, at most three at a time), 2026-12-25 21:30 UTC to 2026-12-26 01:02
+  UTC. Part 1 (`--only 1 --only 2 --only 3 --only 4` and step 5's `coach-smoke`, `client-smoke`, `suite-language`,
+  `suite-rtl`, `suite-rtl-client`, `suite-rtl-coach`, `suite-scripts` and `coverage`), 42 checks, passed in 17 min 56
+  s (the two smokes 27.7 s and 28.2 s; the suites 3 min 06 s, 2 min 14 s, 1 min 24 s, 1 min 56 s and 1 min 47 s;
+  `cldr.mjs --check` 42.7 s; the two `expo export`s 22.2 s and 28.8 s; the e2e tests 1 min 16 s). `english --train`,
+  one command per app: the client all 1,959 screens the same in 40 min 17 s, the coach all 2,379 the same in 52 min 00
+  s; no DIFF, no new, none flaky (pass 2's `--write` put the five packages' changes into the snapshots, so every
+  screen compares with its own).
+- The sweep as eight shards (`--shards 8 --only sweep-<i>of8`): all eight passed (35 min 28 s, 34 min 41 s, 34 min 20
+  s, 36 min 12 s, 34 min 13 s, 36 min 09 s, 36 min 20 s and 33 min 55 s), 13,014 screens ok (coach 7,137, client
+  5,877; the same screens as wave 4.0: no package of this wave added a state), no FAIL; 142 failures on those screens
+  matched entries of `e2e/known.json` (14 elements, unchanged this wave; the log prints each as a `known:` line and
+  the screen stays `ok`). `presses.mjs --check` is not in the gate yet: it fails on the one `settings.mjs:145`
+  fallback until FX-c merges (wave 4.2), as pass 2's checks above say.
+
+### Wave 4.1 published
+
+- `worldwide` fast-forwarded from 617f8d6 (wave 4.0 published) to the commit that adds this entry (docs only after
+  01c34fa). Wave 4.1 is complete: FZ-c, FZ-s, FZ-b, M4c and FZ-a merged (FZ-s, FZ-b, M4c after one fix round each,
+  FZ-a after two); the glossary's `differs` lists cleared; the wave 4.2 specs in PLAN.md; the snapshots carry the five
+  packages' changes. Wave 4.2 launches from this commit with `train.js`: FX-a first, then FX-b and FX-c in parallel
+  from the commit that merges FX-a, each package reading this log's "Wave 4.1 merge" and "Follow-ups (Train 4, wave
+  4.1)" entries, FZ-s's report and `docs/worldwide/freeze/defects.md`.
+
 ### Follow-ups (Train 4, wave 4.1)
 
 - After FX-a and FX-c (A11, A15, C13): the `e2e/known.json` entries for the Privacy page's title, "You" on a reel, the

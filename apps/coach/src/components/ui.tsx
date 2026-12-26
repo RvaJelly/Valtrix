@@ -405,7 +405,8 @@ export function Button({
           pointer,
           {
             minHeight: s.height,
-            paddingHorizontal: s.padding,
+            // A one-line label sits in a narrow button: it takes more of the width before it wraps or shrinks.
+            paddingHorizontal: oneLine ? Spacing.two : s.padding,
             // Room above and below a label that wraps to two lines at large text sizes.
             paddingVertical: Spacing.two,
             borderRadius: s.radius,

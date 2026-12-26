@@ -22,7 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatar';
 import { ReelCard } from '@/components/reel-card';
 import { PersonMenu } from '@/components/report-sheet';
-import { IconButton, Notice, Skeleton, Text } from '@/components/ui';
+import { IconButton, Notice, Skeleton, Text, useFieldDir } from '@/components/ui';
 import { BRAND, Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
@@ -107,6 +107,7 @@ export default function ChatScreen() {
   // Reels sent in this chat, by id; null when one can't be shown any more.
   const [reels, setReels] = useState<Record<string, Reel | null>>({});
   const [text, setText] = useState('');
+  const fieldDir = useFieldDir(text);
   // On the web the message box is a one-row text area that grows with what is typed (up to 140).
   const [webHeight, setWebHeight] = useState(INPUT_MIN);
   const [photo, setPhoto] = useState<ChatPhoto | null>(null);
@@ -475,7 +476,7 @@ export default function ChatScreen() {
           label={t('shared.chat.chat.back')}
           onPress={back}
         />
-        <Avatar url={otherAvatar} name={otherName} size={36} />
+        <Avatar url={otherAvatar} name={them.who === 'named' ? otherName : null} size={36} />
         <View style={{ flex: 1 }}>
           {/* A name is cut short as before; the app's own words for someone with none may take a second line. */}
           <Text style={styles.headerName} numberOfLines={them.who === 'named' ? 1 : 2}>
@@ -540,7 +541,7 @@ export default function ChatScreen() {
                 </View>
               ) : (
                 <View style={styles.empty}>
-                  <Avatar url={otherAvatar} name={otherName} size={72} />
+                  <Avatar url={otherAvatar} name={them.who === 'named' ? otherName : null} size={72} />
                   <Text style={styles.emptyTitle}>{t('shared.chat.chat.empty.title', themFirst)}</Text>
                   <Text style={styles.emptyText}>
                     {canCall ? t('shared.chat.chat.empty.privateCall') : t('shared.chat.chat.empty.private')}
@@ -623,13 +624,14 @@ export default function ChatScreen() {
               selectionColor={Colors.accent}
               multiline
               {...WEB_ONE_ROW}
+              {...fieldDir.props}
               onContentSizeChange={
                 Platform.OS === 'web'
                   ? (e) => setWebHeight(Math.min(INPUT_MAX, Math.max(INPUT_MIN, e.nativeEvent.contentSize.height)))
                   : undefined
               }
               maxLength={4000}
-              style={[styles.input, Platform.OS === 'web' && { height: text ? webHeight : INPUT_MIN }]}
+              style={[styles.input, Platform.OS === 'web' && { height: text ? webHeight : INPUT_MIN }, fieldDir.edge]}
               accessibilityLabel={t('shared.chat.chat.message')}
               onKeyPress={Platform.OS === 'web' ? onKey : undefined}
             />

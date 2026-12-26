@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
-import { Text } from '@/components/ui';
+import { fitFont, Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
-import { Colors, Spacing, themed } from '@/constants/theme';
+import { Colors, Spacing, themed, Type } from '@/constants/theme';
 import { t } from '@/i18n';
 import { Ionicons } from '@/lib/ionicons';
 import type { StoryGroup } from '@/lib/posts';
@@ -27,6 +27,11 @@ export function StoriesRow({
   seen: Set<string>;
   me: { name: string | null; avatar: string | null };
 }) {
+  const { fontScale } = useWindowDimensions();
+  // Under the circle of someone without a name: whole and no wider than the circle, a little smaller where a language
+  // needs a longer word.
+  const noName = t('shared.social.stories.noName');
+  const noNameSize = fitFont(noName, OUTER, Type.footnote.fontSize ?? 13, fontScale, 'footnote');
   const mine = groups.find((g) => g.is_mine);
   const others = groups.filter((g) => !g.is_mine);
   const addStory = () => router.push({ pathname: '/posts/new', params: { kind: 'story' } });
@@ -79,10 +84,14 @@ export function StoriesRow({
             onPress={() => open(g.author_id)}
             style={styles.item}>
             <Ring state={unseen ? 'unseen' : 'seen'}>
-              <Avatar url={g.author_avatar} name={g.author_name || t('shared.social.member')} size={SIZE} />
+              <Avatar url={g.author_avatar} name={g.author_name} size={SIZE} />
             </Ring>
-            <Text variant="footnote" tone={unseen ? 'primary' : 'secondary'} style={styles.name} numberOfLines={1}>
-              {named.who === 'named' ? named.name.split(' ')[0] : t('shared.social.stories.noName')}
+            <Text
+              variant="footnote"
+              tone={unseen ? 'primary' : 'secondary'}
+              style={[styles.name, named.who === 'named' ? null : { fontSize: noNameSize }]}
+              numberOfLines={1}>
+              {named.who === 'named' ? named.name.split(' ')[0] : noName}
               <VerifiedMark id={g.author_id} size={11} />
             </Text>
           </Pressable>

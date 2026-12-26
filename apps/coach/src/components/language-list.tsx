@@ -111,17 +111,19 @@ function LanguageRow({
       {...keepDir}
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.tint }]}>
       <View style={[styles.body, !last && styles.line]} {...keepDir}>
-        <View style={styles.text}>
-          <Text variant="rowTitle" {...keepDir}>
-            <Text {...lang}>{language.own}</Text>
-          </Text>
-          {both ? (
-            <Text variant="footnote" tone="secondary" {...keepDir}>
-              <Text {...keepRun}>{name}</Text>
+        <View style={styles.main}>
+          <View style={styles.text}>
+            <Text variant="rowTitle" {...keepDir}>
+              <Text {...lang}>{language.own}</Text>
             </Text>
-          ) : null}
+            {both ? (
+              <Text variant="footnote" tone="secondary" {...keepDir}>
+                <Text {...keepRun}>{name}</Text>
+              </Text>
+            ) : null}
+          </View>
+          {language.machine ? <StatusPill tone="neutral" label={t('language.picker.machine')} /> : null}
         </View>
-        {language.machine ? <StatusPill tone="neutral" label={t('language.picker.machine')} /> : null}
         <View style={styles.check}>
           {selected ? <Ionicons name="checkmark" size={20} color={Colors.accentText} /> : null}
         </View>
@@ -152,8 +154,20 @@ const styles = themed(() => ({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: Colors.border,
   },
-  text: {
+  // The pill goes under the names when they would get less than about half the room (as a ListRow's status).
+  main: {
     flex: 1,
+    minWidth: 0,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: Spacing.tight,
+    rowGap: 6,
+  },
+  text: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '42%',
     minWidth: 0,
     gap: 2,
   },

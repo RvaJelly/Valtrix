@@ -2,11 +2,13 @@ import { getLocales } from 'expo-localization';
 import {
   createContext,
   Fragment,
+  isValidElement,
   useContext,
   useEffect,
   useState,
   type ComponentProps,
   type PropsWithChildren,
+  type ReactElement,
   type ReactNode,
   type Ref,
 } from 'react';
@@ -187,6 +189,66 @@ const LTR_PARAGRAPH = WEB ? ({ dir: 'ltr' } as object) : null;
 const LTR_RUN = WEB ? ({ dir: 'auto' } as object) : null;
 const NATIVE_LTR: TextStyle | null = WEB ? null : { writingDirection: 'ltr' };
 
+// Letters of the right-to-left scripts (Hebrew, Arabic and their neighbours, N'Ko, Adlam; not their digits), any
+// letter, and the marks that only a message or a format puts in a text: isolates around its arguments, and the marks
+// and overrides that settle an order (DESIGN 1.7).
+const RTL_LETTERS = /[\u05D0-\u065F\u066E-\u06EF\u06FA-\u085F\u0860-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC\u{1E900}-\u{1E95F}]/gu;
+const LETTERS = /\p{L}/gu;
+const MESSAGE_MARKS = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/;
+// One number, with nothing before it that belongs to it (a minus, a plus): "0", "8 000 /", "16:30", "50%". Two numbers
+// ("25–30", "3 × 10", a phone number in groups) keep the order they are written in.
+const ONE_NUMBER = /^(?:[^\p{Nd}]*[^\p{Nd}+\-−])?\p{Nd}+(?:[.,:'’٫٬\u00A0\u202F]\p{Nd}+)*[^\p{Nd}]*$/u;
+
+// The words a Text holds, those of the elements in it too; an element that keeps its words to itself (an icon, a
+// message drawn with its own parts) gives none.
+function wordsIn(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(wordsIn).join('');
+  if (isValidElement(node)) return wordsIn((node as ReactElement<{ children?: ReactNode }>).props.children);
+  return '';
+}
+
+// The direction of a paragraph of the web: the app's for a message, 'auto' (its own letters decide) for a person's own
+// words. A text is taken for a message when it holds a message's marks, or no letter but at most one number; in a
+// right-to-left app also when most of its letters are right to left, whatever it starts with ("Voltrix" in Arabic
+// words).
+function paragraphDir(words: string, rtl: boolean): 'ltr' | 'rtl' | 'auto' {
+  const app = rtl ? 'rtl' : 'ltr';
+  if (MESSAGE_MARKS.test(words)) return app;
+  const right = words.match(RTL_LETTERS)?.length ?? 0;
+  if (!rtl) return right ? 'auto' : app;
+  const all = words.match(LETTERS)?.length ?? 0;
+  if (all || right) return right * 2 > all ? app : 'auto';
+  return /\p{Nd}/u.test(words) && !ONE_NUMBER.test(words) ? 'auto' : app;
+}
+
+// The side of the page a text starts or ends at, for a paragraph of its own direction (align() is the paragraph's side).
+function pageEdge(rtl: boolean, side: 'start' | 'end'): 'left' | 'right' {
+  return rtl === (side === 'start') ? 'right' : 'left';
+}
+
+// On the web react-native-web gives every text dir="auto", so its first letter decides: a message that starts with a
+// name in another direction would turn round as a whole, and a name, a time or an amount with no letter of a
+// right-to-left language would sit at the wrong edge of its page. So a message takes the app's direction, and a
+// person's own words keep theirs but start at the page's start edge. A text that says its direction or its language
+// itself is left as it is. A phone lays its texts out from the page's start edge by itself.
+function webParagraph(children: ReactNode, own: TextStyle | undefined, rtl: boolean) {
+  const dir = paragraphDir(wordsIn(children), rtl);
+  const side = own?.textAlign as string | undefined;
+  const edge =
+    !side || side === 'auto' || side === 'start' ? pageEdge(rtl, 'start') : side === 'end' ? pageEdge(rtl, 'end') : null;
+  return { dir: { dir } as object, edge: dir === 'auto' && edge ? { textAlign: edge } : null };
+}
+
+// The same for a text box of the web: the app's direction while it is empty, so its example reads and sits as the page
+// does. Once something is typed, the words keep their own direction (a number, an address or a code its order) and
+// start at the page's start edge. Spread on a TextInput: `{...props}`, with `edge` last in its style.
+export function useFieldDir(value: string | null | undefined): { props: object | null; edge: TextStyle | null } {
+  const rtl = useRTL();
+  if (!WEB || !rtl) return { props: null, edge: null };
+  return value ? { props: { dir: 'auto' }, edge: { textAlign: pageEdge(rtl, 'start') } } : { props: { dir: 'rtl' }, edge: null };
+}
+
 // The app's text: a type role (`variant`, body by default) and a colour role (`tone`).
 export function Text({
   variant,
@@ -198,6 +260,7 @@ export function Text({
 }: TextProps & { variant?: TypeName; tone?: Tone }) {
   const nested = useContext(InsideText);
   const ltr = useInsideLtr();
+  const rtl = useRTL();
   let own = StyleSheet.flatten(style) as TextStyle | undefined;
   if (own && own.fontWeight != null && !own.fontFamily) {
     const { fontWeight, ...others } = own;
@@ -227,14 +290,17 @@ export function Text({
     Platform.OS === 'android' && SENTENCES.includes(variant) && locale().split('-')[0] !== 'en'
       ? ({ android_hyphenationFrequency: 'normal' } as const)
       : null;
+  const says = rest as { dir?: string; lang?: string };
+  const paragraph =
+    WEB && !nested && !ltr && says.dir === undefined && says.lang === undefined ? webParagraph(children, own, rtl) : null;
   const text = (
     <RNText
       {...hyphens}
-      {...(ltr ? (nested ? LTR_RUN : LTR_PARAGRAPH) : null)}
+      {...(ltr ? (nested ? LTR_RUN : LTR_PARAGRAPH) : paragraph?.dir)}
       {...rest}
       accessibilityLabel={spoken}
       maxFontSizeMultiplier={multiplier}
-      style={[...base, ltr && !nested ? NATIVE_LTR : null, own, caps]}>
+      style={[...base, ltr && !nested ? NATIVE_LTR : null, own, caps, paragraph?.edge]}>
       {shown}
     </RNText>
   );
@@ -260,8 +326,8 @@ type ButtonProps = {
   icon?: IconName;
   loading?: boolean;
   disabled?: boolean;
-  // In a narrow spot ("+250 ml" in a habit tile) the label stays on one line and shrinks a little at
-  // large text sizes instead of breaking in two.
+  // In a narrow spot ("+250 ml" in a habit tile) the label stays on one line and shrinks a little when it doesn't fit.
+  // A browser can't shrink it, so there it takes a second line.
   oneLine?: boolean;
   accessibilityLabel?: string;
   testID?: string;
@@ -349,7 +415,7 @@ export function Button({
           <Text
             variant="button"
             style={[{ color, fontSize: s.font, textAlign: 'center' }, oneLine && { flexShrink: 1 }]}
-            numberOfLines={oneLine ? 1 : undefined}
+            numberOfLines={oneLine ? (WEB ? 2 : 1) : undefined}
             adjustsFontSizeToFit={oneLine}
             minimumFontScale={0.75}>
             {title}
@@ -484,10 +550,14 @@ export function TextField({
   style,
   onFocus,
   onBlur,
+  onChangeText,
   ...rest
 }: FieldProps) {
   const [focused, setFocused] = useState(false);
   const [shown, setShown] = useState(false);
+  // What is typed in a field that keeps its own words.
+  const [typed, setTyped] = useState(rest.defaultValue ?? '');
+  const dir = useFieldDir(rest.value ?? typed);
   const border = error ? Colors.danger : focused ? Colors.text : 'transparent';
   const boxed = !!icon || !!password || !!prefix;
   const input = (
@@ -496,6 +566,11 @@ export function TextField({
       placeholderTextColor={Colors.textSecondary}
       selectionColor={Colors.accent}
       {...(password ? ({ secureTextEntry: !shown, autoCapitalize: 'none', autoCorrect: false } as const) : null)}
+      {...dir.props}
+      onChangeText={(words) => {
+        if (rest.value === undefined) setTyped(words);
+        onChangeText?.(words);
+      }}
       onFocus={(e) => {
         setFocused(true);
         onFocus?.(e);
@@ -504,7 +579,7 @@ export function TextField({
         setFocused(false);
         onBlur?.(e);
       }}
-      style={[boxed ? styles.inputBare : [styles.input, { borderColor: border }], style]}
+      style={[boxed ? styles.inputBare : [styles.input, { borderColor: border }], dir.edge, style]}
       {...rest}
     />
   );
@@ -566,6 +641,7 @@ export function SearchField({
   style?: StyleProp<ViewStyle>;
 }) {
   const [focused, setFocused] = useState(false);
+  const dir = useFieldDir(value);
   return (
     <View style={[styles.search, focused && { borderColor: Colors.text }, style]}>
       <Ionicons name="search-outline" size={18} color={Colors.textSecondary} />
@@ -579,6 +655,7 @@ export function SearchField({
         autoCorrect={false}
         autoCapitalize="none"
         returnKeyType="search"
+        {...dir.props}
         onFocus={(e) => {
           setFocused(true);
           onFocus?.(e);
@@ -587,7 +664,7 @@ export function SearchField({
           setFocused(false);
           onBlur?.(e);
         }}
-        style={styles.searchInput}
+        style={[styles.searchInput, dir.edge]}
         {...rest}
       />
       {value ? (
@@ -803,61 +880,57 @@ const NOTICE_ICONS: Record<NoticeTone, IconName> = {
   success: 'checkmark-circle-outline',
 };
 
-// An inline banner: an icon in the tone's colour, a short message and maybe one small action.
+// The least room a notice's words keep beside its button; with less the button goes under them. Just under what "Try
+// again" leaves them on a page 360 wide.
+const NOTICE_WORDS = 144;
+// The notice's icon and the gap after it.
+const NOTICE_ICON = 20 + Spacing.tight;
+
+// An inline banner: an icon in the tone's colour, a short message and maybe one small action. The action sits beside
+// the words while they keep room to read well, and under them, where they start, when they wouldn't: a long label, a
+// narrow phone, or large text. The layout decides (the row wraps), so nothing is measured and nothing jumps.
 export function Notice({
   tone = 'neutral',
   children,
   action,
   onCard,
   style,
+  testID,
 }: PropsWithChildren<{
   tone?: NoticeTone;
   action?: { label: string; onPress: () => void; loading?: boolean; testID?: string };
   // On a card the notice uses the see-through fill instead of the card colour.
   onCard?: boolean;
   style?: StyleProp<ViewStyle>;
+  testID?: string;
 }>) {
   const color = tone === 'neutral' ? Colors.textSecondary : Colors[tone];
   const { fontScale } = useWindowDimensions();
-  // With large text the action goes under the words, so the words keep the width to read well.
   const stacked = !!action && fontScale > 1.15;
-  const icon = <Ionicons name={NOTICE_ICONS[tone]} size={20} color={color} />;
-  const words = (
-    <Text variant="callout" style={{ flex: 1 }}>
-      {children}
-    </Text>
-  );
   return (
     <View
-      style={[
-        styles.notice,
-        stacked && styles.noticeStacked,
-        { backgroundColor: onCard ? Colors.tint : Colors.surface },
-        style,
-      ]}
+      testID={testID}
+      style={[styles.notice, { backgroundColor: onCard ? Colors.tint : Colors.surface }, style]}
       accessibilityRole={tone === 'danger' ? 'alert' : undefined}>
-      {stacked ? (
-        <View style={styles.noticeRow}>
-          {icon}
-          {words}
+      <View style={styles.noticeRow}>
+        <View style={[styles.noticeWords, stacked && styles.noticeWordsAlone]}>
+          <Ionicons name={NOTICE_ICONS[tone]} size={20} color={color} />
+          <Text variant="callout" style={{ flex: 1 }}>
+            {children}
+          </Text>
         </View>
-      ) : (
-        <>
-          {icon}
-          {words}
-        </>
-      )}
-      {action ? (
-        <Button
-          title={action.label}
-          onPress={action.onPress}
-          loading={action.loading}
-          variant="secondary"
-          size="small"
-          testID={action.testID}
-          style={stacked ? { alignSelf: 'flex-start', marginStart: 20 + Spacing.tight } : undefined}
-        />
-      ) : null}
+        {action ? (
+          <Button
+            title={action.label}
+            onPress={action.onPress}
+            loading={action.loading}
+            variant="secondary"
+            size="small"
+            testID={action.testID}
+            style={styles.noticeAction}
+          />
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -981,7 +1054,7 @@ type ListRowProps = {
   subtitle?: ReactNode;
   // An avatar or IconTile on the left.
   leading?: ReactNode;
-  // A short status (a pill or a dot and a word). With large text it moves under the title, so the
+  // A short status (a pill or a dot and a word). With large text, or a long word, it moves under the title, so the
   // title keeps its width.
   status?: ReactNode;
   trailing?: ReactNode;
@@ -995,7 +1068,7 @@ type ListRowProps = {
   // Lines the title may take; 0 lets it wrap in full (a medical question must never be cut).
   titleLines?: number;
   titleStyle?: StyleProp<TextStyle>;
-  // Lines a string subtitle may take (one by default, two with large text).
+  // Lines a string subtitle may take (one by default, two with large text); 0 lets it wrap in full.
   subtitleLines?: number;
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -1003,8 +1076,29 @@ type ListRowProps = {
   testID?: string;
 };
 
+// An icon by itself at a row's end (the check mark of a chosen row) only shows what the row's own state or words say, so
+// screen readers skip it; one with a label of its own is read.
+function isDecoration(node: ReactNode): boolean {
+  if (!isValidElement(node) || (node.type !== Ionicons && node.type !== DirIcon)) return false;
+  return !(node as ReactElement<{ accessibilityLabel?: string }>).props.accessibilityLabel;
+}
+
+// Words with something at their end (a status, an amount, a button). It sits beside them while they keep about half
+// the room, and under them when they wouldn't. The layout decides (the row wraps), so nothing is measured.
+function WithEnd({ words, end, hidden }: { words: ReactNode; end: ReactNode; hidden?: boolean }) {
+  return (
+    <View style={styles.rowWrap}>
+      <View style={styles.rowWords}>{words}</View>
+      <View style={styles.rowEnd} aria-hidden={hidden || undefined}>
+        {end}
+      </View>
+    </View>
+  );
+}
+
 // A row in a Group: leading, title and subtitle, status, trailing, chevron. The hairline under it
-// starts where the title starts. With large text the title and subtitle may take two lines.
+// starts where the title starts. With large text the title and subtitle may take two lines. A status or a trailing
+// part that would leave the words too little room goes under them.
 export function ListRow({
   title,
   subtitle,
@@ -1027,32 +1121,35 @@ export function ListRow({
   const { hovered, hover } = useHover();
   const large = useWindowDimensions().fontScale > 1.15;
   const showChevron = chevron ?? !!onPress;
+  let words = (
+    <View style={styles.rowText}>
+      <Text
+        variant="rowTitle"
+        tone={titleTone}
+        numberOfLines={titleLines === 0 ? undefined : large ? Math.max(titleLines, 2) : titleLines}
+        style={titleStyle}>
+        {title}
+      </Text>
+      {typeof subtitle === 'string' ? (
+        <Text
+          variant="footnote"
+          tone="secondary"
+          numberOfLines={subtitleLines === 0 ? undefined : large ? Math.max(subtitleLines, 2) : subtitleLines}>
+          {subtitle}
+        </Text>
+      ) : (
+        subtitle
+      )}
+      {status && large ? <View style={styles.rowStatusBelow}>{status}</View> : null}
+    </View>
+  );
+  if (status && !large) words = <WithEnd words={words} end={status} />;
+  if (trailing) words = <WithEnd words={words} end={trailing} hidden={isDecoration(trailing)} />;
   const content = (
     <>
       {leading ? <View style={styles.rowLeading}>{leading}</View> : null}
       <View style={[styles.rowBody, { minHeight: compact ? 56 : 64 }, !last && styles.rowLine]}>
-        <View style={styles.rowText}>
-          <Text
-            variant="rowTitle"
-            tone={titleTone}
-            numberOfLines={titleLines === 0 ? undefined : large ? Math.max(titleLines, 2) : titleLines}
-            style={titleStyle}>
-            {title}
-          </Text>
-          {typeof subtitle === 'string' ? (
-            <Text
-              variant="footnote"
-              tone="secondary"
-              numberOfLines={large ? Math.max(subtitleLines, 2) : subtitleLines}>
-              {subtitle}
-            </Text>
-          ) : (
-            subtitle
-          )}
-          {status && large ? <View style={styles.rowStatusBelow}>{status}</View> : null}
-        </View>
-        {status && !large ? <View style={styles.rowTrailing}>{status}</View> : null}
-        {trailing ? <View style={styles.rowTrailing}>{trailing}</View> : null}
+        <View style={styles.rowMain}>{words}</View>
         {showChevron ? <DirIcon name="chevron-forward" size={16} color={Colors.textTertiary} /> : null}
       </View>
     </>
@@ -1133,7 +1230,7 @@ export function Section({
 
 // The top of a tab screen. With an eyebrow (and the Rising V), the icon buttons share the eyebrow's
 // line and the big uppercase title has the full width below; without one, the buttons sit beside
-// the title.
+// the title. The title takes the lines it needs, the eyebrow two at most.
 export function PageHeader({
   eyebrow,
   title,
@@ -1151,7 +1248,7 @@ export function PageHeader({
   titleAccessibilityLabel?: string;
 }) {
   const heading = (
-    <Text variant="largeTitle" numberOfLines={2} accessibilityRole="header">
+    <Text variant="largeTitle" accessibilityRole="header">
       {title}
     </Text>
   );
@@ -1178,7 +1275,7 @@ export function PageHeader({
     <View style={{ gap: Spacing.one }}>
       <View style={styles.eyebrow}>
         {brand ? <VMark height={14} /> : null}
-        <Text variant="label" tone="secondary" numberOfLines={1} style={{ flex: 1 }}>
+        <Text variant="label" tone="secondary" numberOfLines={2} style={{ flex: 1 }}>
           {eyebrow ?? ''}
         </Text>
         {actions ? <View style={styles.pageActions}>{actions}</View> : null}
@@ -1270,14 +1367,14 @@ export function StatusDot({ tone, label }: { tone: StatusTone; label: string }) 
         variant="footnote"
         tone="secondary"
         style={{ ...fontOf('textMedium'), flexShrink: 1 }}
-        numberOfLines={1}>
+        numberOfLines={2}>
         {label}
       </Text>
     </View>
   );
 }
 
-// A word on a tinted pill. On light themes the word is a deeper shade of its colour on a lighter
+// A word on a tinted pill, on two lines where a language needs them. On light themes the word is a deeper shade of its colour on a lighter
 // tint, so 12 px text clears 4.5:1 against the pill.
 export function StatusPill({ tone, label, testID }: { tone: StatusTone; label: string; testID?: string }) {
   const color = statusColor(tone);
@@ -1287,7 +1384,7 @@ export function StatusPill({ tone, label, testID }: { tone: StatusTone; label: s
   const fill = neutral ? Colors.tint : withAlpha(color, light ? 0.1 : 0.14);
   return (
     <View style={[styles.pill, { backgroundColor: fill }]} testID={testID}>
-      <Text style={[styles.pillText, { color: ink }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+      <Text style={[styles.pillText, { color: ink }]} numberOfLines={2} maxFontSizeMultiplier={1.3}>
         {label}
       </Text>
     </View>
@@ -1348,7 +1445,7 @@ export function StatStrip({
                 {value ?? '–'}
               </Text>
             </View>
-            <Text variant="footnote" tone="secondary" numberOfLines={2} style={{ ...fontOf('textMedium') }}>
+            <Text variant="footnote" tone="secondary" numberOfLines={3} style={{ ...fontOf('textMedium') }}>
               {item.label}
             </Text>
           </>
@@ -1588,7 +1685,7 @@ type EmptyStateProps = {
   title: string;
   message: string;
   action?: ReactNode;
-  // One row inside a page ("Nothing booked today") instead of a centred block.
+  // One row inside a page ("Nothing booked today") instead of a centred block. Its words take the lines they need.
   compact?: boolean;
   testID?: string;
 };
@@ -1600,13 +1697,9 @@ export function EmptyState({ icon, title, message, action, compact, testID }: Em
       <Group testID={testID}>
         <ListRow
           title={title}
-          titleLines={2}
-          // The message may take two lines, so it never ends in "…" beside a button.
-          subtitle={
-            <Text variant="footnote" tone="secondary" numberOfLines={3}>
-              {message}
-            </Text>
-          }
+          titleLines={0}
+          subtitle={message}
+          subtitleLines={0}
           leading={<IconTile icon={icon} />}
           trailing={action}
           last
@@ -1636,7 +1729,10 @@ const styles = themed(() => ({
     justifyContent: 'center',
     borderCurve: 'continuous',
   },
+  // Never wider than the button, so a long label wraps inside it.
   buttonInner: {
+    maxWidth: '100%',
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -1797,21 +1893,33 @@ const styles = themed(() => ({
     gap: 6,
   },
   notice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.tight,
     paddingVertical: Spacing.tight,
     paddingHorizontal: CARD_X,
     borderRadius: Radius.medium,
   },
-  noticeStacked: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-  },
+  // Starts where the words start; the icon hangs before it, so a button on a line of its own lines up with the words.
   noticeRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: Spacing.tight,
+    paddingStart: NOTICE_ICON,
+  },
+  noticeWords: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: NOTICE_WORDS + NOTICE_ICON,
+    minWidth: 0,
+    marginStart: -NOTICE_ICON,
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.tight,
+  },
+  noticeWordsAlone: {
+    flexBasis: '100%',
+  },
+  noticeAction: {
+    maxWidth: '100%',
   },
   card: {
     backgroundColor: Colors.surface,
@@ -1859,15 +1967,31 @@ const styles = themed(() => ({
     paddingVertical: 10,
     paddingEnd: CARD_X,
   },
-  rowText: {
+  rowMain: {
     flex: 1,
     minWidth: 0,
+  },
+  rowText: {
     gap: 2,
   },
-  rowTrailing: {
+  rowWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: Spacing.tight,
+    rowGap: 6,
+  },
+  // The least the words keep beside what follows them: just under what the narrowest English row leaves them.
+  rowWords: {
+    flexGrow: 1,
     flexShrink: 1,
-    maxWidth: '45%',
-    alignItems: 'flex-end',
+    flexBasis: '42%',
+    minWidth: 0,
+  },
+  rowEnd: {
+    flexShrink: 1,
+    maxWidth: '100%',
+    minWidth: 0,
   },
   rowStatusBelow: {
     alignSelf: 'flex-start',
@@ -1952,7 +2076,8 @@ const styles = themed(() => ({
     borderRadius: 4,
   },
   pill: {
-    height: 24,
+    minHeight: 24,
+    paddingVertical: 3,
     paddingHorizontal: 10,
     borderRadius: Radius.pill,
     alignItems: 'center',
@@ -1962,6 +2087,7 @@ const styles = themed(() => ({
     ...fontOf('textMedium'),
     fontSize: 12,
     lineHeight: 16,
+    textAlign: 'center',
   },
   statStrip: {
     flexDirection: 'row',

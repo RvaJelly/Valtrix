@@ -782,7 +782,7 @@ export default function CallScreen() {
 
       {showFace ? (
         <View style={styles.face} pointerEvents="none">
-          <Avatar url={otherAvatar} name={otherName} size={132} />
+          <Avatar url={otherAvatar} name={them.who === 'named' ? otherName : null} size={132} />
         </View>
       ) : (
         <View style={{ flex: 1 }} pointerEvents="none" />

@@ -142,7 +142,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
       ]}
       accessibilityRole="button"
       accessibilityLabel={t('shared.chat.list.row', { ...aboutThem(chat.other_name), preview, unread: chat.unread })}>
-      <Avatar url={chat.other_avatar} name={name} size={52} />
+      <Avatar url={chat.other_avatar} name={whoIs(chat.other_name) === 'named' ? name : null} size={52} />
       <View style={[styles.body, !last && styles.line]}>
         <View style={styles.top}>
           <Text
@@ -155,6 +155,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
             <Text
               variant="footnote"
               tone={unread ? 'primary' : 'secondary'}
+              numberOfLines={1}
               style={[Tabular, styles.when, unread && { ...fontOf('textSemi') }]}>
               {shortWhen(chat.last_at)}
             </Text>
@@ -242,10 +243,9 @@ const styles = themed(() => ({
     alignItems: 'baseline',
     gap: Spacing.two,
   },
-  // When the last message was ("Yesterday", a weekday): a long one in another language wraps instead of squeezing
-  // the name.
+  // When the last message was ("Yesterday", a weekday): whole on its line, and the name beside it gives way.
   when: {
-    maxWidth: '40%',
+    flexShrink: 0,
   },
   bottom: {
     flexDirection: 'row',

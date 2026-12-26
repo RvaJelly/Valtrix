@@ -186,8 +186,6 @@ export function ReportFlow({
         {reason === 'self_harm' ? (
           <Notice
             onCard
-            // The button goes under the words when its label doesn't fit beside them.
-            style={{ flexWrap: 'wrap' }}
             action={{
               label: t('shared.social.report.findHelpline'),
               onPress: () => Linking.openURL(HELPLINE_URL).catch(() => {}),

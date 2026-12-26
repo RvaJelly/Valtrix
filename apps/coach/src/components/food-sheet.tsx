@@ -3,7 +3,18 @@ import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, TextInput, View } from 'react-native';
 
 import { Sheet } from '@/components/sheet';
-import { Button, ErrorText, Group, IconButton, IconTile, ListRow, Segmented, StatStrip, Text } from '@/components/ui';
+import {
+  Button,
+  ErrorText,
+  Group,
+  IconButton,
+  IconTile,
+  ListRow,
+  Segmented,
+  StatStrip,
+  Text,
+  useFieldDir,
+} from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { t } from '@/i18n';
 import { plainError } from '@/lib/errors';
@@ -92,6 +103,7 @@ function FoodDetails({
   const start = initial ?? startingAmount(food);
   const [unit, setUnit] = useState<Unit>(units.includes(start.unit) ? start.unit : (units[0] ?? 'g'));
   const [text, setText] = useState(amountInput(start.amount));
+  const fieldDir = useFieldDir(text);
   const [busy, setBusy] = useState<'save' | 'remove' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
@@ -209,7 +221,8 @@ function FoodDetails({
                 selectTextOnFocus
                 maxLength={7}
                 selectionColor={Colors.accent}
-                style={styles.amountInput}
+                {...fieldDir.props}
+                style={[styles.amountInput, fieldDir.edge]}
               />
               {/* In the text colour: grey on the box's fill is too faint in a dark sheet. */}
               <Text variant="callout">

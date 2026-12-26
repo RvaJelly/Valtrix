@@ -219,7 +219,7 @@ function ChatRow({
     <ListRow
       title={title}
       titleLines={0}
-      leading={<Avatar url={chat.other_avatar} name={title} size={40} />}
+      leading={<Avatar url={chat.other_avatar} name={named.name} size={40} />}
       trailing={
         <Button
           title={

@@ -148,7 +148,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
           <Text
             variant="rowTitle"
             numberOfLines={whoIs(chat.other_name) === 'named' ? 1 : 2}
-            style={[{ flex: 1 }, unread && { ...fontOf('textSemi') }]}>
+            style={[styles.name, unread && { ...fontOf('textSemi') }]}>
             {name}
           </Text>
           {chat.last_at ? (
@@ -240,10 +240,18 @@ const styles = themed(() => ({
   },
   top: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'baseline',
-    gap: Spacing.two,
+    columnGap: Spacing.two,
   },
-  // When the last message was ("Yesterday", a weekday): whole on its line, and the name beside it gives way.
+  // The name gives way to the time beside it down to half the line; with less, the time goes under it.
+  name: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '50%',
+    minWidth: 0,
+  },
+  // When the last message was ("Yesterday", a weekday): whole on its line.
   when: {
     flexShrink: 0,
   },

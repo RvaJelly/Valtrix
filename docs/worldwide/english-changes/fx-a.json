@@ -3010,5 +3010,113 @@
     "kind": "change",
     "lines": true,
     "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translation",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-waiting",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-not-taking",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Not taking new clients” on a trainer’s card takes two lines inside the card’s padding; its pill ran past the padding, nearly to the card’s edge (A4: a pill may take two lines)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-code",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-code-already",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-load-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “Try again” goes under its words, which had less than about 145 px beside it (A1)."
+  },
+  {
+    "app": "client",
+    "screen": "notify-push-ask",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "social-report-story",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "start-sign-in-unconfirmed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "start-sign-in-unconfirmed-link",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
   }
 ]

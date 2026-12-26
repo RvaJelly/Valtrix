@@ -1,0 +1,3014 @@
+[
+  {
+    "app": "coach",
+    "screen": "clients",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Not on Voltrix” stands under “Pieter Botha”, because beside it the row's words had less than half of the row (A4, A5). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "messages",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "owed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "settings-booking",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The greeting with an Arabic name keeps the app’s direction by itself now (A2); a few anti-aliased pixels of the name differ."
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-edit",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translation",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-add",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-languages",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translations-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translations-older",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translations-unsaved",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-day",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-tomorrow",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-wednesday",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-asked",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-phone-clock",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-region-week",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-12-hour",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-to-mark",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-to-mark-done",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-no-show",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-to-mark",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-marked-no-show",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-repeat",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Every Wednesday” stands under “Repeats”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-repeat-sheet",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Every Wednesday” stands under “Repeats”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-repeat-until",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"No end date \"",
+    "after": "  - button \"No end date\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-repeat-stop",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Every Wednesday” stands under “Repeats”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-repeat-stopped",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Every Wednesday” stands under “Repeats”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-edit",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-edit-repeat",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Every Wednesday” stands under “Repeats”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-scope",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Every Wednesday” stands under “Repeats”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-scope-refused",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Every Wednesday” stands under “Repeats”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-remove-scope",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Every Wednesday” stands under “Repeats”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-book-clash",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-book-picker",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-book-picker-none",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-book-until",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"No end date \"",
+    "after": "  - button \"No end date\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-book-until-weeks",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 8 December · 4 sessions” stands under “Until”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-book-repeat-from",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-book-repeat-booked",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن and Group class” and “ليلى حسن” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-client-layla",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-off",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-hours",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-closed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-hours-add",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-lengths",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-notice",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-horizon",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-gap",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-cancel",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-place",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-preview",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-preview-unsaved",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-12-hour",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-saved",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list-reel",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "chat-empty",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "chat-load-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “Try again” goes under its words, which had less than about 145 px beside it (A1)."
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-over",
+    "key": "components/avatar.tsx",
+    "before": "C",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-over",
+    "key": "components/avatar.tsx",
+    "before": "- text: Call This call has ended. C",
+    "after": "- text: Call This call has ended. V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "formats-zone-sheet",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Johannesburg Africa/Johannesburg \"",
+    "after": "  - button \"Johannesburg Africa/Johannesburg\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "formats-zone-search",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Until 1 day before” stands under “Cancel in the app”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-full",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-sheet",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-pack",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-clash",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” and “⁨ليلى⁩ ASKS FOR A TIME” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-busy",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “Book anyway” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-settled",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-refused",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-gone",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-approved",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-declined",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-updates-clear-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-booked",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-requested",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-cancelled",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” and “⁨ليلى⁩ cancelled Tue 17 Nov, 07:00” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-training",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-day-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-money-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-news",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “⁨ليلى⁩ asked for Mon 16 Nov, 10:00” and “⁨ليلى⁩ booked Sat 21 Nov, 07:00” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-requests",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-requests-sheet",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-client-one",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-way",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-mine",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-done",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-dollars",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-pack-unpaid",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-pack-taken",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-pack-paid-now",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-pack-no-price",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-pack-ends",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-pack-remove",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: the notice's button “Use your prices” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-month",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: the notice's button “Use your prices” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-last-week",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-quiet-week",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-more",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-more-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-packs-ended",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: the notice's button “Use your prices” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-first-price",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-set-price",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “Set your price” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-fill",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: the notice's button “Use your prices” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-filled-none",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: the notice's button “Use your prices” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-filled",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: the notice's button “Use your prices” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-older",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: the notice's button “Use your prices” goes under its words, which had less than about 145 px beside it (A1). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-oldest",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-owed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-owed-refresh-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-owed-mark",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-owed-mark-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-owed-mark-nothing",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” and “⁨ليلى⁩ doesn’t owe anything right now.” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-prices-currency",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"South African rand ⁦ZAR⁩ · ⁨R400⁩ \"",
+    "after": "  - button \"South African rand ⁦ZAR⁩ · ⁨R400⁩\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-prices-country",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"South Africa +27 \"",
+    "after": "  - button \"South Africa +27\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-prices-change-currency",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"South African rand ⁦ZAR⁩ · ⁨R400⁩ \"",
+    "after": "  - button \"South African rand ⁦ZAR⁩ · ⁨R400⁩\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Barbell Bench Press⁩\":  Barbell Bench Press Chest · Barbell ",
+    "after": "- button \"Add ⁨Barbell Bench Press⁩\":  Barbell Bench Press Chest · Barbell",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Dumbbell row⁩\":  Dumbbell row Back · Dumbbell ",
+    "after": "- button \"Add ⁨Dumbbell row⁩\":  Dumbbell row Back · Dumbbell",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Goblet squat⁩\":  Goblet squat Legs · Dumbbell ",
+    "after": "- button \"Add ⁨Goblet squat⁩\":  Goblet squat Legs · Dumbbell",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Hill sprints⁩\":  Hill sprints Full body · Bodyweight ",
+    "after": "- button \"Add ⁨Hill sprints⁩\":  Hill sprints Full body · Bodyweight",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Kettlebell Swing⁩\":  Kettlebell Swing Full body · Kettlebell ",
+    "after": "- button \"Add ⁨Kettlebell Swing⁩\":  Kettlebell Swing Full body · Kettlebell",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Plank⁩\":  Plank Core · Bodyweight ",
+    "after": "- button \"Add ⁨Plank⁩\":  Plank Core · Bodyweight",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Push-up⁩\":  Push-up Chest · Bodyweight ",
+    "after": "- button \"Add ⁨Push-up⁩\":  Push-up Chest · Bodyweight",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Sled push⁩\":  Sled push Legs · Other ",
+    "after": "- button \"Add ⁨Sled push⁩\":  Sled push Legs · Other",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercises-pick",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \"Add ⁨Treadmill Run⁩\":  Treadmill Run Cardio · Machine ",
+    "after": "- button \"Add ⁨Treadmill Run⁩\":  Treadmill Run Cardio · Machine",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercise-in-use",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-exercise-in-use-none",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"22:30 \"",
+    "after": "  - button \"22:30\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"05:30 \"",
+    "after": "  - button \"05:30\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "notify-push-ask",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "notify-client-food-over",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “⁨ليلى⁩ sees this plan in the Voltrix app.” and “شكشوكة” start at the page's start edge and keep the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-workout-give",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Not on Voltrix” stands under “Pieter Botha”, because beside it the row's words had less than half of the row (A4, A5). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-program-add-search",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-program-give",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Not on Voltrix” stands under “Pieter Botha”, because beside it the row's words had less than half of the row (A4, A5). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-workout-sets",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the sheet's title is shown whole, on three lines; it was cut at two (A11)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-workout-row-menu",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14). At 360 px: the sheet's title is shown whole, on three lines; it was cut at two (A11)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-workout-more",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-workout-give-library",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Not on Voltrix” stands under “Pieter Botha”, because beside it the row's words had less than half of the row (A4, A5). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-workout-videos",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-workout-videos-none",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations A ⁨Mon⁩ · 5 exercises \"",
+    "after": "- button \" Foundations A ⁨Mon⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations B ⁨Wed⁩ · 5 exercises \"",
+    "after": "- button \" Foundations B ⁨Wed⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations C ⁨Fri⁩ · 5 exercises \"",
+    "after": "- button \" Foundations C ⁨Fri⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-open",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations A ⁨Mon⁩ · 5 exercises \"",
+    "after": "- button \" Foundations A ⁨Mon⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-open",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations B ⁨Wed⁩ · 5 exercises \"",
+    "after": "- button \" Foundations B ⁨Wed⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-open",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations C ⁨Fri⁩ · 5 exercises \"",
+    "after": "- button \" Foundations C ⁨Fri⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-heavy",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Strength Base A ⁨Mon⁩ · 5 exercises \"",
+    "after": "- button \" Strength Base A ⁨Mon⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-heavy",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Strength Base B ⁨Wed⁩ · 5 exercises \"",
+    "after": "- button \" Strength Base B ⁨Wed⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-heavy",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Strength Base C ⁨Fri⁩ · 5 exercises \"",
+    "after": "- button \" Strength Base C ⁨Fri⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-heavy",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Strength Base A, heavy ⁨Mon⁩ · 5 exercises \"",
+    "after": "- button \" Strength Base A, heavy ⁨Mon⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-heavy",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Strength Base B, heavy ⁨Wed⁩ · 5 exercises \"",
+    "after": "- button \" Strength Base B, heavy ⁨Wed⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-heavy",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Strength Base C, heavy ⁨Fri⁩ · 5 exercises \"",
+    "after": "- button \" Strength Base C, heavy ⁨Fri⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-home",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Home A ⁨Mon⁩ · 5 exercises \"",
+    "after": "- button \" Home A ⁨Mon⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-home",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Home B ⁨Wed⁩ · 5 exercises \"",
+    "after": "- button \" Home B ⁨Wed⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-home",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Home C ⁨Fri⁩ · 5 exercises \"",
+    "after": "- button \" Home C ⁨Fri⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-give",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations A ⁨Mon⁩ · 5 exercises \"",
+    "after": "- button \" Foundations A ⁨Mon⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-give",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations B ⁨Wed⁩ · 5 exercises \"",
+    "after": "- button \" Foundations B ⁨Wed⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-template-give",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Foundations C ⁨Fri⁩ · 5 exercises \"",
+    "after": "- button \" Foundations C ⁨Fri⁩ · 5 exercises\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-bongani",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-sessions-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-phone",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-self-booking",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-self-booking-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-more",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-pause",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-archive",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-archive-plain",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-archive-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-edit",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-edit-same-email",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Check with a doctor” stands under “Health form”, because beside it the row's words had less than half of the row (A4, A5)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-plan-past",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: “Save to your programs” stands under “Winter strength” and “Save to your programs” stands under “Couch to 5K”, because beside it the row's words had less than half of the row (A4, A5). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "settings.home-ghost",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "settings.home-ghost",
+    "key": "components/avatar.tsx",
+    "before": "- button \"Voltrix member’s story, new\": VM Member",
+    "after": "- button \"Voltrix member’s story, new\": V Member",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Harassment or stalking\": Harassment or stalking ",
+    "after": "  - button \"Harassment or stalking\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Harassment or stalking\": Harassment or stalking ",
+    "after": "  - button \"Harassment or stalking\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Spam\": Spam ",
+    "after": "  - button \"Spam\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-refused",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Spam\": Spam ",
+    "after": "  - button \"Spam\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-story",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-report",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Inappropriate behaviour\": Inappropriate behaviour ",
+    "after": "  - button \"Inappropriate behaviour\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-thanks",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-not-ready",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Spam\": Spam ",
+    "after": "  - button \"Spam\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-likers",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2). The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "components/avatar.tsx",
+    "before": "- button \"Voltrix member’s story, new\": VM Member",
+    "after": "- button \"Voltrix member’s story, new\": V Member",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-sign-in-unconfirmed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “Send a code” goes under its words, which had less than about 145 px beside it (A1)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-sign-in-unconfirmed-link",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “Send it again” goes under its words, which had less than about 145 px beside it (A1)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-clients",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Not on Voltrix” stands under “Ayanda Cele” and “Not on Voltrix” stands under “Pieter Botha”, because beside it the row's words had less than half of the row (A4, A5). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-clients-archived",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Not on Voltrix” stands under “Ayanda Cele” and “Not on Voltrix” stands under “Pieter Botha”, because beside it the row's words had less than half of the row (A4, A5). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-clients-restored",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: “Not on Voltrix” stands under “Ayanda Cele” and “Not on Voltrix” stands under “Pieter Botha”, because beside it the row's words had less than half of the row (A4, A5). At every width: “ليلى حسن” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-invite-declined",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-invite-invited",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-person",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-decline",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-no-name-decline",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-withdrawn",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "nutrition",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The greeting with an Arabic name keeps the app’s direction by itself now (A2); a few anti-aliased pixels of the name differ."
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-edit",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-add",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-languages",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translations-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translations-older",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translations-unsaved",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-withdraw-ask",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “See sessions” goes under its words, which had less than about 145 px beside it (A1)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled-two",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “See sessions” goes under its words, which had less than about 145 px beside it (A1)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-sort",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"A to Z\":  A to Z By name ",
+    "after": "  - button \"A to Z\":  A to Z By name",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-towns",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"All cities\":  All cities ",
+    "after": "  - button \"All cities\":  All cities",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-ask-phone",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "booking-code-no-match",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "components/avatar.tsx",
+    "before": "- button \"Your trainer. ⁨Say hi⁩\": YT Your trainer Say hi",
+    "after": "- button \"Your trainer. ⁨Say hi⁩\": V Your trainer Say hi",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-reel",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-reel",
+    "key": "components/avatar.tsx",
+    "before": "- button \"Your trainer. ⁨Say hi⁩\": YT Your trainer Say hi",
+    "after": "- button \"Your trainer. ⁨Say hi⁩\": V Your trainer Say hi",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-over",
+    "key": "components/avatar.tsx",
+    "before": "C",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-over",
+    "key": "components/avatar.tsx",
+    "before": "- text: Call This call has ended. C",
+    "after": "- text: Call This call has ended. V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-no-name",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-no-name",
+    "key": "components/avatar.tsx",
+    "before": "- text: YT Your trainer",
+    "after": "- text: V Your trainer",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-no-name",
+    "key": "components/avatar.tsx",
+    "before": "- text: YT Say hi to your trainer Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "after": "- text: V Say hi to your trainer Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-incoming-no-name",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-incoming-no-name",
+    "key": "components/avatar.tsx",
+    "before": "- text: YT",
+    "after": "- text: V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "food-day",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-day",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-plans-open",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-plans-open",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-yesterday",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-yesterday",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-tomorrow",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-tomorrow",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-add-sheet",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-add-sheet",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-edit",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-edit",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-edit-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-edit-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-remove-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-remove-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-refresh-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "food-refresh-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g \"",
+    "after": "- button \" Plan from ⁨Johan van Wyk⁩ 2 300 kcal · P 160 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "progress-photos-first-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 and 390 px: the notice's button “Try again” goes under its words, which had less than about 145 px beside it (A1)."
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-from",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"22:30 \"",
+    "after": "  - button \"22:30\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-to",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"05:30 \"",
+    "after": "  - button \"05:30\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-over",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At every width: “شكشوكة” starts at the page's start edge and keeps the app's direction; an Arabic name at the start sent the text to the far edge (A2)."
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "components/ui.tsx ListRow",
+    "before": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g \"",
+    "after": "- button \" Plan from ⁨Thandi Mokoena⁩ 2 400 kcal · P 150 g · C 260 g · F 80 g\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-home",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-home",
+    "key": "components/avatar.tsx",
+    "before": "- button \"Voltrix member’s story, new\": VM Member",
+    "after": "- button \"Voltrix member’s story, new\": V Member",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Harassment or stalking\": Harassment or stalking ",
+    "after": "  - button \"Harassment or stalking\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "components/avatar.tsx",
+    "before": "  - text: VM Voltrix member 1h Can I do these every day?",
+    "after": "  - text: V Voltrix member 1h Can I do these every day?",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Harassment or stalking\": Harassment or stalking ",
+    "after": "  - button \"Harassment or stalking\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "social-report-failed",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Spam\": Spam ",
+    "after": "  - button \"Spam\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "social-report-refused",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Spam\": Spam ",
+    "after": "  - button \"Spam\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "social-person-report",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Inappropriate behaviour\": Inappropriate behaviour ",
+    "after": "  - button \"Inappropriate behaviour\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "social-person-thanks",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "social-person-not-ready",
+    "key": "components/ui.tsx ListRow",
+    "before": "  - button \"Spam\": Spam ",
+    "after": "  - button \"Spam\"",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "components/avatar.tsx",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "components/avatar.tsx",
+    "before": "- button \"Voltrix member’s story, new\": VM Member",
+    "after": "- button \"Voltrix member’s story, new\": V Member",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share",
+    "key": "components/avatar.tsx",
+    "before": "  - text: YT Your trainer",
+    "after": "  - text: V Your trainer",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-sent",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-sent",
+    "key": "components/avatar.tsx",
+    "before": "  - text: YT Your trainer",
+    "after": "  - text: V Your trainer",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-refused",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-refused",
+    "key": "components/avatar.tsx",
+    "before": "  - text: YT Your trainer",
+    "after": "  - text: V Your trainer",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-failed",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-failed",
+    "key": "components/avatar.tsx",
+    "before": "  - text: YT Your trainer",
+    "after": "  - text: V Your trainer",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copied",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copied",
+    "key": "components/avatar.tsx",
+    "before": "  - text: YT Your trainer",
+    "after": "  - text: V Your trainer",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copy-failed",
+    "key": "components/avatar.tsx",
+    "before": "YT",
+    "after": "V",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copy-failed",
+    "key": "components/avatar.tsx",
+    "before": "  - text: YT Your trainer",
+    "after": "  - text: V Your trainer",
+    "kind": "change",
+    "lines": true,
+    "why": "A person without a name has the plain “V” in the circle, not letters of the stand-in words beside it, which are nobody’s name (A8)."
+  },
+  {
+    "app": "client",
+    "screen": "start-home-code",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px: the notice's button “See sessions” goes under its words, which had less than about 145 px beside it (A1)."
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan",
+    "key": "components/ui.tsx ListRow",
+    "before": "- 'button \"Today: ⁨Deadlift day⁩, done\"': Today 16 Deadlift day  ",
+    "after": "- 'button \"Today: ⁨Deadlift day⁩, done\"': Today 16 Deadlift day ",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-tuesday",
+    "key": "components/ui.tsx ListRow",
+    "before": "- 'button \"Mon 16: ⁨Deadlift day⁩, done\"': Mon 16 Deadlift day  ",
+    "after": "- 'button \"Mon 16: ⁨Deadlift day⁩, done\"': Mon 16 Deadlift day ",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  },
+  {
+    "app": "client",
+    "screen": "workouts-plan-partial",
+    "key": "components/ui.tsx ListRow",
+    "before": "- 'button \"Today: ⁨Deadlift day⁩, done\"': Today 16 Deadlift day  ",
+    "after": "- 'button \"Today: ⁨Deadlift day⁩, done\"': Today 16 Deadlift day ",
+    "kind": "change",
+    "lines": true,
+    "why": "Spoken only: the icon at the end of a row (a check mark, a plus, an arrow) is a decoration, and no longer joins the row’s spoken name; what is chosen is said as before (A14)."
+  }
+]

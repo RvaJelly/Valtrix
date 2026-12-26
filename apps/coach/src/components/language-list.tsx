@@ -111,19 +111,21 @@ function LanguageRow({
       {...keepDir}
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.tint }]}>
       <View style={[styles.body, !last && styles.line]} {...keepDir}>
-        <View style={styles.main}>
-          <View style={styles.text}>
-            <Text variant="rowTitle" {...keepDir}>
-              <Text {...lang}>{language.own}</Text>
+        <View style={styles.text}>
+          <Text variant="rowTitle" {...keepDir}>
+            <Text {...lang}>{language.own}</Text>
+          </Text>
+          {both ? (
+            <Text variant="footnote" tone="secondary" {...keepDir}>
+              <Text {...keepRun}>{name}</Text>
             </Text>
-            {both ? (
-              <Text variant="footnote" tone="secondary" {...keepDir}>
-                <Text {...keepRun}>{name}</Text>
-              </Text>
-            ) : null}
-          </View>
-          {language.machine ? <StatusPill tone="neutral" label={t('language.picker.machine')} /> : null}
+          ) : null}
         </View>
+        {language.machine ? (
+          <View style={styles.machine}>
+            <StatusPill tone="neutral" label={t('language.picker.machine')} />
+          </View>
+        ) : null}
         <View style={styles.check}>
           {selected ? <Ionicons name="checkmark" size={20} color={Colors.accentText} /> : null}
         </View>
@@ -154,22 +156,14 @@ const styles = themed(() => ({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: Colors.border,
   },
-  // The pill goes under the names when they would get less than about half the room (as a ListRow's status).
-  main: {
+  text: {
     flex: 1,
     minWidth: 0,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    columnGap: Spacing.tight,
-    rowGap: 6,
-  },
-  text: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: '42%',
-    minWidth: 0,
     gap: 2,
+  },
+  // The names keep room: a label longer than English's takes the pill's second line instead of their room.
+  machine: {
+    maxWidth: '45%',
   },
   check: {
     width: 20,

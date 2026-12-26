@@ -405,7 +405,6 @@ export function Button({
           pointer,
           {
             minHeight: s.height,
-            // A one-line label sits in a narrow button: it takes more of the width before it wraps or shrinks.
             paddingHorizontal: oneLine ? Spacing.two : s.padding,
             // Room above and below a label that wraps to two lines at large text sizes.
             paddingVertical: Spacing.two,
@@ -415,6 +414,7 @@ export function Button({
         ]}>
         {/* While loading, the label keeps the button's width and a spinner shows in its place. */}
         <View style={[styles.buttonInner, loading && { opacity: 0 }]}>
+          {oneLine ? <View style={[styles.buttonGiveStart, { width: s.padding - Spacing.two }]} /> : null}
           {icon ? <DirIcon name={icon} size={s.icon} color={color} /> : null}
           <Text
             variant="button"
@@ -424,6 +424,7 @@ export function Button({
             minimumFontScale={0.75}>
             {title}
           </Text>
+          {oneLine ? <View style={[styles.buttonGiveEnd, { width: s.padding - Spacing.two }]} /> : null}
         </View>
         {loading ? <ActivityIndicator color={color} style={StyleSheet.absoluteFill} /> : null}
       </Pressable>
@@ -1744,6 +1745,16 @@ const styles = themed(() => ({
     alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.two,
+  },
+  // The part of a one-line button's side padding that a long label takes before it wraps or shrinks. The margins cancel
+  // the row's gap.
+  buttonGiveStart: {
+    flexShrink: 1000,
+    marginEnd: -Spacing.two,
+  },
+  buttonGiveEnd: {
+    flexShrink: 1000,
+    marginStart: -Spacing.two,
   },
   textLink: {
     minHeight: 44,

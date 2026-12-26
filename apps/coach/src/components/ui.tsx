@@ -209,15 +209,17 @@ function wordsIn(node: ReactNode): string {
 }
 
 // The direction of a paragraph of the web: the app's for a message, 'auto' (its own letters decide) for a person's own
-// words. A text is taken for a message when it holds a message's marks, or no letter but at most one number; in a
-// right-to-left app also when most of its letters are right to left, whatever it starts with ("Voltrix" in Arabic
-// words).
-function paragraphDir(words: string, rtl: boolean): 'ltr' | 'rtl' | 'auto' {
+// words. A text is taken for a message when it holds a message's marks, or when most of its letters go the app's way,
+// whatever it starts with (a list that opens with an Arabic name, "Voltrix" in Arabic words); in a right-to-left app
+// also when it has no letter and at most one number. null: nothing to settle, no right-to-left letter in a left-to-right
+// app.
+function paragraphDir(words: string, rtl: boolean): 'ltr' | 'rtl' | 'auto' | null {
   const app = rtl ? 'rtl' : 'ltr';
-  if (MESSAGE_MARKS.test(words)) return app;
   const right = words.match(RTL_LETTERS)?.length ?? 0;
-  if (!rtl) return right ? 'auto' : app;
+  if (!rtl && !right) return null;
+  if (MESSAGE_MARKS.test(words)) return app;
   const all = words.match(LETTERS)?.length ?? 0;
+  if (!rtl) return right * 2 > all ? 'auto' : app;
   if (all || right) return right * 2 > all ? app : 'auto';
   return /\p{Nd}/u.test(words) && !ONE_NUMBER.test(words) ? 'auto' : app;
 }
@@ -234,6 +236,7 @@ function pageEdge(rtl: boolean, side: 'start' | 'end'): 'left' | 'right' {
 // itself is left as it is. A phone lays its texts out from the page's start edge by itself.
 function webParagraph(children: ReactNode, own: TextStyle | undefined, rtl: boolean) {
   const dir = paragraphDir(wordsIn(children), rtl);
+  if (!dir) return null;
   const side = own?.textAlign as string | undefined;
   const edge =
     !side || side === 'auto' || side === 'start' ? pageEdge(rtl, 'start') : side === 'end' ? pageEdge(rtl, 'end') : null;
@@ -1377,8 +1380,8 @@ export function StatusDot({ tone, label }: { tone: StatusTone; label: string }) 
   );
 }
 
-// A word on a tinted pill, on two lines where a language needs them. On light themes the word is a deeper shade of its colour on a lighter
-// tint, so 12 px text clears 4.5:1 against the pill.
+// A word on a tinted pill, on two lines where a language needs them. On light themes the word is a deeper shade of its
+// colour on a lighter tint, so 12 px text clears 4.5:1 against the pill.
 export function StatusPill({ tone, label, testID }: { tone: StatusTone; label: string; testID?: string }) {
   const color = statusColor(tone);
   const neutral = tone === 'neutral' || tone === 'muted';

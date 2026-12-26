@@ -199,13 +199,22 @@ const MESSAGE_MARKS = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/;
 // ("25–30", "3 × 10", a phone number in groups) keep the order they are written in.
 const ONE_NUMBER = /^(?:[^\p{Nd}]*[^\p{Nd}+\-−])?\p{Nd}+(?:[.,:'’٫٬\u00A0\u202F]\p{Nd}+)*[^\p{Nd}]*$/u;
 
-// The words a Text holds, those of the elements in it too; an element that keeps its words to itself (an icon, a
-// message drawn with its own parts) gives none.
+// The words a Text holds, those of the elements in it too; an element that keeps its words to itself (an icon, a <T>)
+// gives none.
 function wordsIn(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(wordsIn).join('');
   if (isValidElement(node)) return wordsIn((node as ReactElement<{ children?: ReactNode }>).props.children);
   return '';
+}
+
+// Whether a Text holds a <T> of '@/i18n', which draws its message itself, so wordsIn() cannot see it. It is known by its
+// key, `k`: importing T here would go round in a circle (see the runtime import above).
+function holdsMessage(node: ReactNode): boolean {
+  if (Array.isArray(node)) return node.some(holdsMessage);
+  if (!isValidElement(node)) return false;
+  const { k, children } = (node as ReactElement<{ k?: unknown; children?: ReactNode }>).props;
+  return typeof k === 'string' || holdsMessage(children);
 }
 
 // The direction of a paragraph of the web: the app's for a message, 'auto' (its own letters decide) for a person's own
@@ -235,7 +244,7 @@ function pageEdge(rtl: boolean, side: 'start' | 'end'): 'left' | 'right' {
 // person's own words keep theirs but start at the page's start edge. A text that says its direction or its language
 // itself is left as it is. A phone lays its texts out from the page's start edge by itself.
 function webParagraph(children: ReactNode, own: TextStyle | undefined, rtl: boolean) {
-  const dir = paragraphDir(wordsIn(children), rtl);
+  const dir = holdsMessage(children) ? (rtl ? 'rtl' : 'ltr') : paragraphDir(wordsIn(children), rtl);
   if (!dir) return null;
   const side = own?.textAlign as string | undefined;
   const edge =

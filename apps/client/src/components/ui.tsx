@@ -882,7 +882,7 @@ const NOTICE_ICONS: Record<NoticeTone, IconName> = {
 
 // The least room a notice's words keep beside its button; with less the button goes under them. Just under what "Try
 // again" leaves them on a page 360 wide.
-const NOTICE_WORDS = 144;
+const NOTICE_WORDS = 143;
 // The notice's icon and the gap after it.
 const NOTICE_ICON = 20 + Spacing.tight;
 
@@ -1083,12 +1083,14 @@ function isDecoration(node: ReactNode): boolean {
   return !(node as ReactElement<{ accessibilityLabel?: string }>).props.accessibilityLabel;
 }
 
-// Words with something at their end (a status, an amount, a button). It sits beside them while they keep about half
-// the room, and under them when they wouldn't. The layout decides (the row wraps), so nothing is measured.
-function WithEnd({ words, end, hidden }: { words: ReactNode; end: ReactNode; hidden?: boolean }) {
+// Words with something at their end (a status, an amount, a button). It sits beside them while they keep half the
+// room, or all they need if that is less, and under them when they wouldn't. The layout decides (the row wraps), so
+// nothing is measured. `plain` words hold no end of their own.
+type WithEndProps = { words: ReactNode; end: ReactNode; hidden?: boolean; plain?: boolean };
+function WithEnd({ words, end, hidden, plain }: WithEndProps) {
   return (
     <View style={styles.rowWrap}>
-      <View style={styles.rowWords}>{words}</View>
+      <View style={[styles.rowWords, plain && styles.rowWordsPlain]}>{words}</View>
       <View style={styles.rowEnd} aria-hidden={hidden || undefined}>
         {end}
       </View>
@@ -1143,8 +1145,9 @@ export function ListRow({
       {status && large ? <View style={styles.rowStatusBelow}>{status}</View> : null}
     </View>
   );
-  if (status && !large) words = <WithEnd words={words} end={status} />;
-  if (trailing) words = <WithEnd words={words} end={trailing} hidden={isDecoration(trailing)} />;
+  if (status && !large) words = <WithEnd words={words} end={status} plain />;
+  if (trailing)
+    words = <WithEnd words={words} end={trailing} hidden={isDecoration(trailing)} plain={!status || large} />;
   const content = (
     <>
       {leading ? <View style={styles.rowLeading}>{leading}</View> : null}
@@ -1978,16 +1981,20 @@ const styles = themed(() => ({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
+    justifyContent: 'space-between',
     columnGap: Spacing.tight,
     rowGap: 6,
   },
-  // The least the words keep beside what follows them: just under what the narrowest English row leaves them.
+  // The least the words keep beside what follows them.
   rowWords: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: '42%',
+    // A phone can't tell that short words need less than half (see `rowWordsPlain`), so it asks for a little less.
+    flexBasis: WEB ? '50%' : '46%',
     minWidth: 0,
   },
+  // Short words ("Week 1") never push their status under them: they ask for no more than they need.
+  rowWordsPlain: WEB ? ({ maxWidth: 'max-content' } as unknown as ViewStyle) : {},
   rowEnd: {
     flexShrink: 1,
     maxWidth: '100%',

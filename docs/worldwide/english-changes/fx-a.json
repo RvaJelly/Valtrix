@@ -3108,7 +3108,7 @@
     "before": "",
     "after": "",
     "kind": "pixels",
-    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+    "why": "The same words. At 360 px: the notice's button “Send a code” goes under its words, which had less than about 145 px beside it (A1)."
   },
   {
     "app": "client",
@@ -3117,6 +3117,6 @@
     "before": "",
     "after": "",
     "kind": "pixels",
-    "why": "The same words. The sheet rests on whole pixels now, so its edges and what is in it move by up to a pixel (A14)."
+    "why": "The same words. At 360 px: the notice's button “Send it again” goes under its words, which had less than about 145 px beside it (A1)."
   }
 ]

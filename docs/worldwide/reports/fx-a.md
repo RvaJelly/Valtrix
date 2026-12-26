@@ -2,7 +2,7 @@
 
 - **Package.** FX-a (PLAN.md "#### FX-a" under wave 4.2; `freeze/defects.md` A1 to A15).
 - **Branch.** `worldwide-fx-a`, from `worldwide` at `0da265b`.
-- **Handover commit.** `ea10f698925e14a1dee4bdb4a8e31d51a1c9386f`.
+- **Handover commit.** `cb9df5a7616097e1d5a5039001fb9f71cc9db539` (after the review; the first was `ea10f698925e14a1dee4bdb4a8e31d51a1c9386f`).
 - **Trailer.** Commits end with the lines this session gives (rule 11), so they name another model than the task's text.
 
 ## 1. What changed
@@ -31,7 +31,8 @@ All in `apps/coach/src/` and `apps/client/src/` alike. `--twins`: 153 listed, 0 
 ## 2. How a text's direction is chosen (web only)
 
 - `Text` settles nothing for a text without a right-to-left letter in a left-to-right app: react-native-web's `dir="auto"` stays.
-- A text is a message when it holds the marks messages put round their arguments, or when most of its letters go the
+- A text that holds a `<T>` is a message, in both directions. `ui.tsx` knows a `<T>` by its `k` prop, because importing it would be circular.
+- Any other text is a message when it holds the marks messages put round their arguments, or when most of its letters go the
   app's way. In a right-to-left app a text without letters and with at most one number is one too.
 - Anything else keeps `dir="auto"` and is aligned to the page's start edge.
 - A caller's own `dir` or `lang`, and everything in `LtrOnly`, is left alone.
@@ -57,22 +58,23 @@ prices" under the notice on Earnings (at 390 too), and "Save to your programs" u
 
 ## 4. Checks
 
-Times UTC, 26 December 2026. Node modules were symlinked from the machine's other checkouts.
+Times UTC, 26 December 2026. Node modules were installed with `npm ci`.
 
 Everything in this table ran on the handover commit, unless its row says otherwise.
 
 | Check | Result | Time |
 |---|---|---|
-| `node scripts/worldwide-gate.mjs --strict --workers 2` | passed, exit 0, every check `ok`, none skipped | 13:40-13:56, 16 min 26 s |
+| `node scripts/worldwide-gate.mjs --strict --workers 2` | passed, exit 0, every check `ok`, none skipped | 18:53-19:09, 16 min 3 s |
 | in it: `node i18n/tools/check.mjs`; `--twins` | 0 errors, 1 warning (`unused`, section 5, 1); 153 listed, 0 differ | 4 s |
-| in it: `npx tsc --noEmit`, `npx expo lint`, `npm test`, both apps | passed | 55 s |
-| `node i18n/tools/check.mjs --locale en` | 0 errors, 6 `digits` warnings, none in a file of mine | 14:58 |
-| `node e2e/run.mjs english --base 0da265b --id fx-a --app coach --shard 1/2 --workers 2` | 1,190 same, no DIFF, no flaky | 10:26-11:20 |
-| the same, `--app coach --shard 2/2` | 1,189 same, no DIFF, no flaky | 11:26-12:20 |
-| the same, `--app client --shard 1/2` | 980 same, no DIFF, no flaky | 12:20-13:00 |
-| the same, `--app client --shard 2/2` | 979 same, no DIFF, no flaky | 13:00-13:40 |
-| `node e2e/run.mjs sweep --app <app> --locale <locale> --width 360 --workers 2`, both apps, `en-XA` and `ar-XB` | passed, every screen | 13:56-14:57 |
-| the same at `--width 390`, the screens of A1 to A9, A11, A12, A14 and A15 | passed, on `4a7599d` (before the last button change) | 08:19-08:33 |
+| in it: `npx tsc --noEmit`, `npx expo lint`, `npm test`, both apps | passed | 44 s |
+| `node i18n/tools/check.mjs --locale en` | 0 errors, 6 `digits` warnings, none in a file of mine | 23:02 |
+| `node e2e/run.mjs english --base 0da265b --id fx-a --app coach --shard 1/2 --workers 2` | 1,190 same, no DIFF, no flaky | 19:09-20:00 |
+| the same, `--app coach --shard 2/2` | 1,189 same, no DIFF, no flaky | 20:00-20:47 |
+| the same, `--app client --shard 1/2` | 980 same, no DIFF, no flaky | 20:47-21:26 |
+| the same, `--app client --shard 2/2` | 979 same, no DIFF, no flaky | 21:26-22:02 |
+| `node e2e/run.mjs sweep --app <app> --locale <locale> --width 360 --workers 2`, both apps, `en-XA` and `ar-XB` | passed, every screen (coach 793, client 653 in each) | 22:02-22:58 |
+| the same for the client's `progress*` screens at 390 and 1280 | passed, 136 | 22:58-23:01 |
+| the same at `--width 390`, the screens of A1 to A9, A11, A12, A14 and A15 | passed, on `4a7599d` (before the last button change and section 6) | 08:19-08:33 |
 
 I also measured every row and notice of both apps in `en-XA` at 360, on an earlier commit: no notice's words had less than 143 px beside a
 button, and the rows with less than half had short words that needed no more. 12 coach sheets measured at 1280 in `ar-XB` rested
@@ -99,5 +101,24 @@ only the language and gate suites, the English diff and the sheets' measurements
    the label. English takes one line and is fine.
 5. **The list format puts no marks round names** (the last case of section 2). Isolating each item in `list()` would settle it.
 6. **A row's own chevron** is still a glyph in the accessibility tree. `defects.md` names only the trailing icon.
-7. **On a phone** please look at: a notice with a long button, a row with a status, a one-line button at large text, and Arabic names in English lists.
+7. **`peekPack()` is still open** (TRAINS.md, Train 2's Follow-ups, names FX-a): a peek's format pack still reads the whole
+   language bundle. Its files (`tools/lib/app.mjs`, the loaders, `src/i18n/runtime.ts`) are not in FX-a's Owns list, so I left
+   them. Please give the item to another package or close it.
+8. **No harness state has a trainer with an Arabic name replying to a check-in** (section 6). The fixture is another package's;
+   renaming a trainer there would keep the case in the sweeps.
+9. **On a phone** please look at: a notice with a long button, a row with a status, a one-line button at large text, and Arabic names in English lists.
    Phones have no `max-content`, so a row there moves its status down at 46% whatever its words need.
+
+## 6. After the review
+
+1. **Fixed (blocking): a `<T>` message in a left-to-right app.** `Text` could not see the words of a `<T>`, so a check-in reply under
+   an Arabic trainer's name still turned round. Now a `Text` that holds a `<T>` takes the app's direction, in both copies of `ui.tsx`.
+   I checked it in Chromium with a script, not a committed test: the client's `progress-check-in-full` and `progress-full`, with
+   Thandi's name replaced by "ليلى حسن" in the fixtures, `en` and `ar-XB`, 360 and 390. At 360 in `en` the name stands at 96-149 px
+   and " · 15 Nov" at 149-202, in a box of 96-308.
+   No English screen of the harness changed, so `english-changes/fx-a.json` is as it was.
+2. **Added (minor): `tests/text-direction.test.ts`, the same file in both apps.** It draws `Text` and the real `<T>` and reads the direction and
+   edge. It covers an Arabic name at the start of an English message, a `<T>`, a name alone, one number, a range, mixed scripts,
+   and `LtrOnly`. Without the fix, its `<T>` case fails. The two test files are new paths, not in FX-a's Owns list.
+3. **Not done (minor): `shared.food.servings`.** It needs the glossary; see section 5, 1.
+4. **Written down (minor): `peekPack()`.** Section 5, 7.

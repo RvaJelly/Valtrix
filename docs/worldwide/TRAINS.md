@@ -3162,6 +3162,33 @@ Train 3's "Follow-ups" above all).
   --train` applies nothing and compares the checkout with them as they are.
 - Pass 2 is the commit that carries the snapshot files, the filled log and this line; the gate ran on it (next entry).
 
+### Train 4 wave 4.2 step 1 gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on the pass-2 commit bbdfb87, in parts as at waves
+  4.0 and 4.1 (each part a background command of this thread, at most three at a time), 2026-12-27 04:49 UTC to
+  2026-12-27 08:26 UTC. Part 1 (`--only 1 --only 2 --only 3 --only 4` and step 5's `coach-smoke`, `client-smoke`,
+  `suite-language`, `suite-rtl`, `suite-rtl-client`, `suite-rtl-coach`, `suite-scripts` and `coverage`), 42 checks,
+  passed in 17 min 26 s (the two smokes 27.2 s and 27.6 s; the suites 3 min 03 s, 2 min 11 s, 1 min 22 s, 1 min 55 s
+  and 1 min 41 s; `cldr.mjs --check` 36.6 s; the two `expo export`s 24.8 s and 23.5 s; the e2e tests 1 min 12 s).
+  `english --train`, one command per app: the client all 1,959 screens the same in 39 min 39 s, the coach all 2,379
+  the same in 50 min 06 s; no DIFF, no new, none flaky (pass 2's `--write` put FX-a's 330 entries into the snapshots,
+  so every screen compares with its own).
+- The sweep as eight shards (`--shards 8 --only sweep-<i>of8`): all eight passed (35 min 01 s, 33 min 37 s, 32 min 55
+  s, 32 min 53 s, 32 min 36 s, 32 min 41 s, 32 min 16 s and 31 min 48 s), 13,014 screens ok (coach 7,137, client
+  5,877; the same screens as wave 4.1: FX-a added no state), no FAIL; 116 failures on those screens matched entries of
+  `e2e/known.json` (7 elements after pass 1's removals, above; the log prints each as a `known:` line and the screen
+  stays `ok`). `presses.mjs --check` is not in the gate yet: it fails on the one `settings.mjs:145` fallback until
+  FX-c merges (wave 4.2), as pass 2's checks above say.
+
+### Wave 4.2 step 1 published
+
+- `worldwide` fast-forwarded from 0da265b (wave 4.1 published) to the commit that adds this entry (docs only after
+  bbdfb87). Wave 4.2's step 1 is complete: FX-a merged after one fix round; `shared.food.servings` and seven
+  `known.json` entries gone; the snapshots carry FX-a's changes. Step 2 launches from this commit with `train.js`:
+  FX-b and FX-c in parallel, each reading this log's "Wave 4.2 merge, step 1 (FX-a)" entry and its follow-ups, FX-a's
+  report (sections 2 and 5), FZ-s's report and `docs/worldwide/freeze/defects.md`; FZ-lock (wave 4.3) follows their
+  merge.
+
 ### Follow-ups (Train 4, wave 4.2, step 1)
 
 - The browser-closed harness failure (`english-error … Target page, context or browser has been closed` on every

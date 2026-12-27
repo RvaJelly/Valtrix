@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { View } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { Button, Notice, TextLink } from '@/components/ui';
@@ -38,9 +37,7 @@ export default function Connecting() {
         </>
       }>
       {tried ? (
-        <View testID="connecting-tried">
-          <Notice>{t('coach.start.connecting.still')}</Notice>
-        </View>
+        <Notice testID="connecting-tried">{t('coach.start.connecting.still')}</Notice>
       ) : null}
     </AuthPage>
   );

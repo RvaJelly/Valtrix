@@ -213,31 +213,6 @@
     },
     "fit": "row"
   },
-  "owed.items": {
-    "text": "{count, plural, one {# item} other {# items}}",
-    "note": "How many things (sessions done and packs) a client hasn’t paid for (“4 items”). Shown before “· since 25 Sep” on a client’s page.",
-    "fit": "row"
-  },
-  "owed.since": {
-    "text": "{what}{dated, select, yes { · since {since, date, dayMonthShort}} other {}}{other, select, yes { and more in another currency} other {}}",
-    "note": "What a client owes, on their page: {what} is how many things aren’t paid (“4 items”), then the day of the oldest (“· since 25 Sep”), and whether they also owe money in another currency.",
-    "args": {
-      "what": "text",
-      "dated": {
-        "code": [
-          "yes",
-          "no"
-        ]
-      },
-      "other": {
-        "code": [
-          "yes",
-          "no"
-        ]
-      }
-    },
-    "fit": "row"
-  },
   "client.title": {
     "text": "Money",
     "note": "Header of a client’s money page: what they owe, their packs of sessions and what they paid.",
@@ -1337,10 +1312,16 @@
     "fit": "header"
   },
   "prices.ownSpoken": {
-    "text": "{name}, {price} a session",
-    "note": "What screen readers say for a client with their own price. {name} is the client’s full name, {price} the price (“R500”, or “Free”).",
+    "text": "{cost, select, free {{name}, {@format.app.money.free}} other {{name}, {price} a session}}",
+    "note": "What screen readers say for a client with their own price. {name} is the client’s full name, {price} the price (“R500”); {cost} is free when it is 0, and then the row’s own word for a free session is said.",
     "args": {
       "name": "name",
+      "cost": {
+        "code": [
+          "free",
+          "price"
+        ]
+      },
       "price": "text"
     },
     "fit": "row"

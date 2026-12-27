@@ -2,7 +2,7 @@
 // to a last one (none: every week). A program given to the client adds its workouts dated to their
 // weeks. The client ticks each one off in the Voltrix app.
 
-import { fmt, t } from '@/i18n/runtime';
+import { fmt } from '@/i18n/runtime';
 import { timesThisWeek } from '@/lib/plan-dates';
 
 export { runsOn, timesThisWeek } from '@/lib/plan-dates';
@@ -42,16 +42,6 @@ export const WEEKDAYS = ([1, 2, 3, 4, 5, 6, 7] as const).map((day) => ({
     return fmt().date(dayOfWeek(day), 'weekday');
   },
 }));
-
-// 'Any day', 'Every day', or the days' short names in order, joined by the language's separator: 'Mon · Wed · Fri'.
-export function daysLabel(weekdays: number[]) {
-  if (!weekdays.length) return t('coach.records.plan.anyDay');
-  if (weekdays.length === 7) return t('coach.records.plan.everyDay');
-  return [...weekdays]
-    .sort((a, b) => a - b)
-    .map((d) => WEEKDAYS[d - 1]?.short)
-    .join(t('coach.records.plan.dayList.separator'));
-}
 
 // How many times a workout is planned each week: once per chosen day, or once for "any day".
 export function timesPerWeek(item: Pick<PlanItem, 'weekdays'>) {

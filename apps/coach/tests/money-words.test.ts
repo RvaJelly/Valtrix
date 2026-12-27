@@ -12,7 +12,7 @@ import { KEPT } from '@/i18n/storage';
 // reached here): its codes and lines are tested as the pages call them.
 process.env.EXPO_PUBLIC_SUPABASE_URL ??= 'http://127.0.0.1:54321';
 process.env.EXPO_PUBLIC_SUPABASE_KEY ??= 'test';
-const { itemCount, owedLine, owedWords, payCode, personOf, yearOf } = await import('@/lib/paid');
+const { owedLine, payCode, personOf, yearOf } = await import('@/lib/paid');
 
 type Way = 'cash' | 'eft' | 'card' | 'other';
 const WORDS: Record<Way, string> = { cash: 'Cash', eft: 'Bank transfer', card: 'Card', other: 'Other' };
@@ -55,26 +55,14 @@ test('owed lines', () => {
   eq(owedLine(2, '2026-11-03', false, true), 'Archived · 2\u00a0items · since 3 Nov');
   // All of it in another currency: no "0 items".
   eq(owedLine(0, null, true), 'Owed in another currency');
-  assert.equal(t('coach.money.owed.items', { count: 1 }), '1\u00a0item');
-  eq(
-    t('coach.money.owed.since', { what: '4 items', dated: 'yes', since: new Date(2026, 8, 25), other: 'no' }),
-    '4 items · since 25 Sep',
-  );
 });
 
-test('owedWords(itemCount()) says what owedLine() says', () => {
-  for (const n of [0, 1, 2, 4, 21, 1000]) {
-    for (const since of [null, '2026-09-25', '2025-12-30']) {
-      for (const other of [false, true]) {
-        assert.equal(owedWords(itemCount(n), since, other), owedLine(n, since, other), `${n} ${since} ${other}`);
-      }
-    }
-  }
-  // Nothing counted in the trainer's currency, all of it in another one.
-  assert.equal(owedWords(itemCount(0), null, true), owedLine(0, null, true));
-  eq(owedWords(itemCount(0), null, true), 'Owed in another currency');
-  // A text itemCount() didn't give goes into the line as it is.
-  eq(owedWords('4 items', '2026-09-25'), '4 items · since 25 Sep');
+test('a client with their own price, as a screen reader says it', () => {
+  const spoken = (cost: 'free' | 'price', price: string) =>
+    t('coach.money.prices.ownSpoken', { name: 'Thabo Khoza', cost, price });
+  // A free price is the word alone, not "Free a session".
+  eq(spoken('free', 'Free'), 'Thabo Khoza, Free');
+  eq(spoken('price', 'R500'), 'Thabo Khoza, R500 a session');
 });
 
 test('a client money page', () => {

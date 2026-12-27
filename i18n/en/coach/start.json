@@ -21,8 +21,9 @@
   },
   "auth.password.placeholder": {
     "text": "At least {min, plural, one {# character} other {# characters}}",
-    "note": "A grey hint in the empty password field on Create your account and Choose a new password. {min} is the shortest password Voltrix takes (8).",
-    "fit": "row"
+    "note": "A grey hint in the empty password field on Create your account and Choose a new password. {min} is the shortest password Voltrix takes (8). It stands on one line of a phone’s width, so keep it short.",
+    "fit": "row",
+    "max": 26
   },
   "auth.password.short": {
     "text": "Use at least {min, plural, one {# character} other {# characters}}.",
@@ -192,8 +193,9 @@
   },
   "signUp.name.placeholder": {
     "text": "First and last name",
-    "note": "A grey hint in the empty name field on Create your account.",
-    "fit": "row"
+    "note": "A grey hint in the empty name field on Create your account. It stands on one line of a phone’s width, so keep it short.",
+    "fit": "row",
+    "max": 28
   },
   "signUp.name.enter": {
     "text": "Enter your name, as clients will see it.",
@@ -338,9 +340,10 @@
     "fit": "row"
   },
   "setup.placeholder": {
-    "text": "For example: Strong Start Training",
-    "note": "A grey example in the empty business name field on Set up. Make up a business name that sounds natural in your language.",
-    "fit": "row"
+    "text": "For example: Strong Start",
+    "note": "A grey example in the empty business name field on Set up. Make up a business name that sounds natural in your language. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "setup.enter": {
     "text": "Enter the name clients will know your business by.",
@@ -419,11 +422,6 @@
     "text": "Sign in with password instead",
     "note": "A link under the unlock button on the lock screen: signs out, so the trainer can sign in with their password.",
     "fit": "button"
-  },
-  "plan.trialLeft": {
-    "text": "{days, plural, =0 {Last day} one {# day left} other {# days left}}",
-    "note": "How long a trainer’s free trial still runs, on Home, in Settings and on the owner’s list: {days} is the whole days after today (0 on its last day).",
-    "fit": "chip"
   },
   "plan.freeDaysLeft": {
     "text": "{days, plural, =0 {Last free day} one {# free day left} other {# free days left}}",

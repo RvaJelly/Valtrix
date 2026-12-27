@@ -306,22 +306,19 @@ export function ClientOverview({
           <MoneyLoading />
         </View>
       ) : moneyState === 'failed' ? (
-        <View testID="overview-money-failed">
-          <Notice
-            tone="danger"
-            action={{
-              label: t('coach.records.tryAgain'),
-              onPress: retry,
-              loading: retrying,
-              testID: 'overview-money-retry',
-            }}>
-            {t('coach.records.money.failed', { first })}
-          </Notice>
-        </View>
+        <Notice
+          testID="overview-money-failed"
+          tone="danger"
+          action={{
+            label: t('coach.records.tryAgain'),
+            onPress: retry,
+            loading: retrying,
+            testID: 'overview-money-retry',
+          }}>
+          {t('coach.records.money.failed', { first })}
+        </Notice>
       ) : moneyState === 'missing' ? (
-        <View testID="overview-money-missing">
-          <Notice>{t('coach.records.money.missing', { first })}</Notice>
-        </View>
+        <Notice testID="overview-money-missing">{t('coach.records.money.missing', { first })}</Notice>
       ) : (
         <View testID="overview-money">
           <Group>
@@ -474,18 +471,17 @@ export function ClientOverview({
 
       <Section title={t('coach.records.next.title')}>
         {!sessions && sessionsFailed ? (
-          <View testID="overview-sessions-failed">
-            <Notice
-              tone="danger"
-              action={{
-                label: t('coach.records.tryAgain'),
-                onPress: retrySessions,
-                loading: retryingSessions,
-                testID: 'overview-sessions-retry',
-              }}>
-              {t('coach.records.sessions.failed', { first })}
-            </Notice>
-          </View>
+          <Notice
+            testID="overview-sessions-failed"
+            tone="danger"
+            action={{
+              label: t('coach.records.tryAgain'),
+              onPress: retrySessions,
+              loading: retryingSessions,
+              testID: 'overview-sessions-retry',
+            }}>
+            {t('coach.records.sessions.failed', { first })}
+          </Notice>
         ) : !sessions ? (
           <Group>
             <SkeletonRows count={1} />

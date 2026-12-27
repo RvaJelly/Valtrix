@@ -279,7 +279,7 @@ export default function StoryViewer() {
         </View>
         <View style={styles.header} pointerEvents="box-none">
           <View style={styles.author}>
-            <Avatar url={group.author_avatar} name={shown} size={32} />
+            <Avatar url={group.author_avatar} name={who === 'named' ? name : null} size={32} />
             {/* Two lines at most: the app's own words can run longer in another language. */}
             <Text variant="callout" style={styles.name} numberOfLines={2}>
               {group.is_mine ? t('coach.social.stories.header', { who: 'mine' as HeaderWho }) : shown}

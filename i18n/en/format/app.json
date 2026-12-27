@@ -109,11 +109,6 @@
     "note": "A day with no booking hours, in the list of the week's hours.",
     "fit": "chip"
   },
-  "hours.closedEveryDay": {
-    "text": "Closed every day",
-    "note": "The week's booking hours in one line, when no day has any.",
-    "fit": "row"
-  },
   "duration.weeks": {
     "text": "{count, plural, one {# week} other {# weeks}}",
     "note": "A length of time in the booking rules, as how far ahead clients can book (“2 weeks”).",

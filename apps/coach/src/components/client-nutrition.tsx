@@ -286,7 +286,8 @@ export function ClientNutrition({
                     n: i + 1,
                   })}
                   onPress={() => edit({ meals: draft.meals.filter((_, j) => j !== i) })}
-                  style={{ marginBottom: 4 }}
+                  // The bin's own room runs into the card's edge, so the field keeps enough for its example.
+                  style={{ marginBottom: 4, marginEnd: -Spacing.two }}
                 />
               </View>
               <TextField
@@ -648,6 +649,7 @@ function tidy(amount: number): number {
 const styles = themed(() => ({
   row: {
     flexDirection: 'row',
+    alignItems: 'flex-end', // a label on two lines leaves the boxes on one line
     gap: Spacing.two,
   },
   multiline: {

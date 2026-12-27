@@ -308,7 +308,7 @@ function SellForm({
                 ? t('coach.money.sell.bookedMove', { count: booked, person, first })
                 : t('coach.money.sell.bookedKeep')
             }
-            subtitleLines={4}
+            subtitleLines={0}
             trailing={
               <Toggle
                 accessibilityLabel={t('coach.money.sell.useBooked')}

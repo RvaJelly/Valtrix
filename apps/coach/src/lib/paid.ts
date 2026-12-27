@@ -129,26 +129,3 @@ export function owedLine(count: number, since: string | null, other = false, arc
     other: other ? 'yes' : 'no',
   });
 }
-
-// The texts itemCount() gave, to their counts, so that owedWords() words them whole (owedLine).
-const counted = new Map<string, number>();
-
-// For a line built from itemCount(); owedLine() says it in one message, and every page now calls it. A `what` from itemCount() is worded whole; any other text goes in as it is.
-export function owedWords(what: string, since: string | null, other = false): string {
-  const count = counted.get(what);
-  if (count !== undefined) return owedLine(count, since, other);
-  return t('coach.money.owed.since', {
-    what,
-    dated: since ? 'yes' : 'no',
-    since: since ? dayFromKey(since) : new Date(0),
-    other: other ? 'yes' : 'no',
-  });
-}
-
-// "1 item", "4 items".
-export function itemCount(n: number): string {
-  const text = t('coach.money.owed.items', { count: n });
-  if (counted.size > 200) counted.clear();
-  counted.set(text, n);
-  return text;
-}

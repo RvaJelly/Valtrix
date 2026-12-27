@@ -124,20 +124,19 @@ export function ProfileWait({ message }: { message: string }) {
   }, [recheckProfile, attempt]);
   if (failed)
     return (
-      <View testID="profile-wait-failed">
-        <Notice
-          tone="danger"
-          action={{
-            label: t('coach.settings.wait.tryAgain'),
-            onPress: () => {
-              setFailed(false);
-              setAttempt((n) => n + 1);
-            },
-            testID: 'profile-wait-retry',
-          }}>
-          {message}
-        </Notice>
-      </View>
+      <Notice
+        testID="profile-wait-failed"
+        tone="danger"
+        action={{
+          label: t('coach.settings.wait.tryAgain'),
+          onPress: () => {
+            setFailed(false);
+            setAttempt((n) => n + 1);
+          },
+          testID: 'profile-wait-retry',
+        }}>
+        {message}
+      </Notice>
     );
   return (
     <View testID="profile-wait">

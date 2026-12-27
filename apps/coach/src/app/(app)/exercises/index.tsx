@@ -5,6 +5,7 @@ import { ActivityIndicator, FlatList, Platform, View } from 'react-native';
 import { Chips } from '@/components/chips';
 import {
   Button,
+  EmptyState,
   Group,
   groupedItem,
   IconButton,
@@ -14,7 +15,6 @@ import {
   SearchField,
   SkeletonRows,
   StatusPill,
-  Text,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
 import { t, type Key } from '@/i18n';
@@ -200,32 +200,26 @@ export default function ExerciseLibrary() {
         }
         ListEmptyComponent={
           exercises ? (
-            // EmptyState's compact row, with a title that wraps however long it is in the reader's language.
-            <Group>
-              <ListRow
-                title={t('coach.exercises.library.empty.title')}
-                titleLines={0}
-                subtitle={
-                  <Text variant="footnote" tone="secondary">
-                    {search.trim()
-                      ? t('coach.exercises.library.empty.search', { query: search.trim() })
-                      : t('coach.exercises.library.empty.group')}
-                  </Text>
-                }
-                leading={<IconTile icon="search-outline" />}
-                trailing={
-                  <Button
-                    title={t('coach.exercises.library.newShort')}
-                    icon="add"
-                    variant="secondary"
-                    size="small"
-                    accessibilityLabel={t('coach.exercises.library.new')}
-                    onPress={() => router.push('/exercises/new')}
-                  />
-                }
-                last
-              />
-            </Group>
+            <EmptyState
+              compact
+              icon="search-outline"
+              title={t('coach.exercises.library.empty.title')}
+              message={
+                search.trim()
+                  ? t('coach.exercises.library.empty.search', { query: search.trim() })
+                  : t('coach.exercises.library.empty.group')
+              }
+              action={
+                <Button
+                  title={t('coach.exercises.library.newShort')}
+                  icon="add"
+                  variant="secondary"
+                  size="small"
+                  accessibilityLabel={t('coach.exercises.library.new')}
+                  onPress={() => router.push('/exercises/new')}
+                />
+              }
+            />
           ) : error ? null : (
             // While the list loads; after it failed, the notice above says so instead.
             <Group>

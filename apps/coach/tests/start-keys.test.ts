@@ -14,7 +14,7 @@ import { t } from '@/i18n/runtime';
 // lib/access.ts and lib/save-error.ts read the database through lib/supabase.ts, which needs an address to load.
 process.env.EXPO_PUBLIC_SUPABASE_URL = 'http://127.0.0.1:54321';
 process.env.EXPO_PUBLIC_SUPABASE_KEY = 'test';
-const { cantMakeAccount, freeDaysLeft, isSuspended, noMoreFreeDays, trialLeft } = await import('@/lib/access');
+const { cantMakeAccount, freeDaysLeft, isSuspended, noMoreFreeDays } = await import('@/lib/access');
 const { plainError, setStoreWords } = await import('@/lib/errors');
 const { accessRefused, addFailure, planNotActive, saveError } = await import('@/lib/save-error');
 const { supabase } = await import('@/lib/supabase');
@@ -55,10 +55,6 @@ test('more free days a store build can’t offer, by key, only in a store build'
 });
 
 test('days left are plurals, with the last day its own words', () => {
-  assert.equal(trialLeft(0), 'Last day');
-  assert.equal(trialLeft(1), '1 day left');
-  assert.equal(trialLeft(10), '10 days left');
-  assert.equal(trialLeft(-2), 'Last day');
   assert.equal(freeDaysLeft(0), 'Last free day');
   assert.equal(freeDaysLeft(1), '1 free day left');
   assert.equal(freeDaysLeft(14), '14 free days left');

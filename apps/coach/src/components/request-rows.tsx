@@ -4,7 +4,7 @@ import { Avatar } from '@/components/avatar';
 import type { RequestOpening } from '@/components/request-sheet';
 import { RowWithAction } from '@/components/row-action';
 import { useToast } from '@/components/toast';
-import { Button, ListRow, Text } from '@/components/ui';
+import { Button, ListRow } from '@/components/ui';
 import { t } from '@/i18n';
 import { fullName } from '@/lib/clients';
 import { timeRange } from '@/lib/format';
@@ -79,11 +79,8 @@ export function TimeRequestRow({
     <RowWithAction
       title={name}
       titleLines={2}
-      subtitle={
-        <Text variant="footnote" tone="secondary">
-          {t('coach.home.request.asks', { day: start, range, clashes })}
-        </Text>
-      }
+      subtitle={t('coach.home.request.asks', { day: start, range, clashes })}
+      subtitleLines={0}
       leading={<Avatar name={name} size={40} />}
       onPress={() => onOpen(request)}
       accessibilityLabel={t('coach.home.request.asksSpoken', { name, day: start, range, clashes })}
@@ -128,12 +125,10 @@ export function PersonRequestRow({
     <ListRow
       title={name}
       titleLines={2}
-      subtitle={
-        <Text variant="footnote" tone="secondary">
-          {t('coach.home.person.askedToTrain', { age, when })}
-        </Text>
-      }
-      leading={<Avatar url={request.avatar_url} name={name} size={40} />}
+      subtitle={t('coach.home.person.askedToTrain', { age, when })}
+      subtitleLines={0}
+      // No name: the words say "Someone", and the circle has no letters of them.
+      leading={<Avatar url={request.avatar_url} name={given || null} size={40} />}
       onPress={() => onOpen(request)}
       accessibilityLabel={t('coach.home.person.wantsSpoken', { who: whoOf(given), name: given, age, when })}
       testID={`person-row-${request.id}`}

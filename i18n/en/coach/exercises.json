@@ -214,8 +214,9 @@
   },
   "form.namePlaceholder": {
     "text": "For example: Sled Push",
-    "note": "Example text in the empty name field of the exercise form. Use an exercise name natural in your language.",
-    "fit": "row"
+    "note": "Example text in the empty name field of the exercise form. Use an exercise name natural in your language. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "form.nameMissing": {
     "text": "Give the exercise a name.",

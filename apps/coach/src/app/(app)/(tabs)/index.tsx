@@ -1,5 +1,5 @@
 import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -25,6 +25,7 @@ import { doctorUpdates, newsFirst, newsTarget, UpdateRow } from '@/components/up
 import {
   Button,
   Card,
+  EmptyState,
   EnterUp,
   fitFont,
   Group,
@@ -38,11 +39,12 @@ import {
   SkeletonRows,
   StatStrip,
   Text,
+  textTools,
   useDelayed,
   type IconName,
 } from '@/components/ui';
 import { GhostNote } from '@/components/visibility';
-import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { charWidth, Colors, fontOf, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { t, type Key } from '@/i18n';
 import { coachAccess, STORE_BUILD } from '@/lib/access';
 import { useAccountStatus } from '@/lib/account-status';
@@ -148,12 +150,23 @@ const SHORTCUTS: { icon: IconName; label: Key; name: Key; href: Href }[] = [
   },
   { icon: 'play-circle-outline', label: 'coach.home.shortcut.reels', name: 'coach.frame.tab.reels', href: '/reels' },
 ];
-// Every label is drawn at the size that fits the longest translated one, so the row reads as one (design-worldwide
-// 6.4).
-function shortcutSize(width: number, fontScale: number) {
-  return Math.min(
-    ...SHORTCUTS.map((s) => fitFont(t(s.label), width, Type.footnote.fontSize ?? 13, fontScale)),
-  );
+// The room between two labels.
+const SHORTCUT_GAP = Spacing.one;
+// How the shortcuts stand in a row `width` wide: five in one row while every label fits whole beside its neighbours, a
+// little smaller if it must (three quarters of its size at least); three and two in a language or at a text size where
+// one doesn't. Every label is drawn at one size, so the row reads as one (design-worldwide 6.4): the one that fits the
+// longest label, or, in rows of three, the longest word (a label of two words takes a second line).
+function shortcutLook(width: number, fontScale: number): { perRow: 5 | 3; size: number } {
+  const base = Type.footnote.fontSize ?? 13;
+  if (width <= 0) return { perRow: 5, size: base };
+  const labels = SHORTCUTS.map((s) => t(s.label));
+  // fitFont stops at three quarters of the size: a label that needs less doesn't fit.
+  const least = Math.round(base * 0.75) * Math.max(1, fontScale) * charWidth();
+  const whole = (room: number) => labels.every((l) => textTools().count(l) * least <= room);
+  const fit = (words: string[], room: number) => Math.min(...words.map((w) => fitFont(w, room, base, fontScale)));
+  const five = width / 5 - SHORTCUT_GAP;
+  if (whole(five)) return { perRow: 5, size: fit(labels, five) };
+  return { perRow: 3, size: fit(labels.flatMap((l) => l.split(/\s+/)), width / 3 - SHORTCUT_GAP) };
 }
 
 export default function Home() {
@@ -161,6 +174,9 @@ export default function Home() {
   const { owner } = useAccountStatus();
   const { chats } = useChat();
   const toast = useToast();
+  const { fontScale } = useWindowDimensions();
+  const [shortcutsWidth, setShortcutsWidth] = useState(0);
+  const shortcuts = shortcutLook(shortcutsWidth, fontScale);
   const [stats, setStats] = useState<Stats | null>(null);
   // Requests waiting for an answer; null until loaded (the section hides). A failed reload keeps what was shown.
   const [requests, setRequests] = useState<Requests | null>(null);
@@ -619,6 +635,7 @@ export default function Home() {
         title={t('coach.home.today.toMark', { count: marking.length })}
         titleLines={0}
         subtitle={namesOf(marking)}
+        subtitleLines={0}
         leading={<IconTile icon="checkmark-done-outline" />}
         onPress={() => setMarkOpen(true)}
         testID="home-to-mark"
@@ -716,7 +733,8 @@ export default function Home() {
             ) : null
           ) : stats.today.length === 0 ? (
             <View style={{ gap: Spacing.tight }}>
-              <RoomyEmpty
+              <EmptyState
+                compact
                 icon="calendar-clear-outline"
                 title={t('coach.home.today.empty.title')}
                 message={t('coach.home.today.empty.message')}
@@ -838,7 +856,8 @@ export default function Home() {
                   ))}
                 </Group>
               ) : (
-                <RoomyEmpty
+                <EmptyState
+                  compact
                   icon="checkmark-done-outline"
                   title={t('coach.home.needs.empty.title')}
                   message={t(NEEDS_EMPTY)}
@@ -848,9 +867,11 @@ export default function Home() {
           </View>
         ) : null}
 
-        <View style={styles.shortcuts}>
+        <View
+          style={[styles.shortcuts, shortcuts.perRow === 3 && styles.shortcutsOfThree]}
+          onLayout={(e) => setShortcutsWidth(e.nativeEvent.layout.width)}>
           {SHORTCUTS.map((s) => (
-            <Shortcut key={s.label} {...s} />
+            <Shortcut key={s.label} {...s} {...shortcuts} />
           ))}
         </View>
 
@@ -934,11 +955,8 @@ export default function Home() {
                   key={a.key}
                   title={a.title}
                   titleLines={0}
-                  subtitle={
-                    <Text variant="footnote" tone="secondary">
-                      {a.subtitle}
-                    </Text>
-                  }
+                  subtitle={a.subtitle}
+                  subtitleLines={0}
                   leading={<IconTile icon={a.icon} color={a.color} />}
                   onPress={() => router.push(a.href)}
                   testID={a.testID}
@@ -1050,20 +1068,29 @@ function UpNext({ session, now, avatar }: { session: Session; now: Date; avatar?
   );
 }
 
-// One word under a tonal circle. The word stays whole on one line, a little smaller on a small phone with large
-// text, never broken in two ("Workou / t"); all five at the same size. A label of two words that still does not fit
-// in a longer language takes a second line.
-function Shortcut({ icon, label, name, href }: { icon: IconName; label: Key; name: Key; href: Href }) {
-  const { fontScale } = useWindowDimensions();
-  const [width, setWidth] = useState(0);
-  const size = shortcutSize(width, fontScale);
+// One word under a tonal circle, at the size and in the row shortcutLook() gives. The word stays whole on one line,
+// never broken in two ("Workou / t"); a label of two words may take a second line.
+function Shortcut({
+  icon,
+  label,
+  name,
+  href,
+  perRow,
+  size,
+}: {
+  icon: IconName;
+  label: Key;
+  name: Key;
+  href: Href;
+  perRow: 5 | 3;
+  size: number;
+}) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t(name)}
       onPress={() => router.push(href)}
-      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      style={[styles.shortcut, Platform.OS === 'web' && { cursor: 'pointer' }]}>
+      style={[styles.shortcut, perRow === 3 && styles.shortcutOfThree, Platform.OS === 'web' && { cursor: 'pointer' }]}>
       {({ pressed }) => (
         <>
           <View style={[styles.shortcutCircle, pressed && { backgroundColor: Colors.tintPressed }]}>
@@ -1080,37 +1107,6 @@ function Shortcut({ icon, label, name, href }: { icon: IconName; label: Key; nam
         </>
       )}
     </Pressable>
-  );
-}
-
-// The compact empty state of components/ui, with no limit on its lines: a translation longer than the English wraps
-// instead of ending in "…" beside the button (design-worldwide 6.4).
-function RoomyEmpty({
-  icon,
-  title,
-  message,
-  action,
-}: {
-  icon: IconName;
-  title: string;
-  message: string;
-  action?: ReactNode;
-}) {
-  return (
-    <Group>
-      <ListRow
-        title={title}
-        titleLines={0}
-        subtitle={
-          <Text variant="footnote" tone="secondary">
-            {message}
-          </Text>
-        }
-        leading={<IconTile icon={icon} />}
-        trailing={action}
-        last
-      />
-    </Group>
   );
 }
 
@@ -1179,10 +1175,22 @@ const styles = themed(() => ({
     flexDirection: 'row',
     marginHorizontal: -Spacing.two, // a little more room for the five labels
   },
+  // Two rows, the second centred; the room between two labels is inside each.
+  shortcutsOfThree: {
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    rowGap: Spacing.gutter,
+  },
   shortcut: {
     flex: 1,
     alignItems: 'center',
     gap: Spacing.two,
+  },
+  shortcutOfThree: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: '33.33%',
+    paddingHorizontal: SHORTCUT_GAP / 2,
   },
   shortcutCircle: {
     width: 52,

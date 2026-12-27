@@ -5,15 +5,13 @@
 
 import type { HoursRange } from '@/lib/booking-rules';
 import { fmt, t } from '@/i18n/runtime';
-import { dateText, time24 } from '@/lib/format';
+import { time24 } from '@/lib/format';
 
 export const MAX_RANGES = 42;
 // Every 5 minutes: the steps of the time pickers, and what the database accepts.
 const STEP_MINUTES = 5;
 const FROM = /^([01][0-9]|2[0-3]):[0-5][05]$/;
 const TO = /^(([01][0-9]|2[0-3]):[0-5][05]|24:00)$/;
-// A Monday, for the short names of the days (ISO: 1 is Monday).
-const A_MONDAY = '2026-10-05';
 
 function minutes(time: string) {
   const [h, m] = time.split(':').map(Number);
@@ -38,12 +36,6 @@ export function hoursTime(time: string): string {
 // '06:00–12:00'
 export function rangeText(from: string, to: string): string {
   return `${hoursTime(from)}–${hoursTime(to)}`;
-}
-
-// 'Mon' for 1 … 'Sun' for 7.
-function dayShort(day: number): string {
-  const [y, m, d] = A_MONDAY.split('-').map(Number);
-  return dateText(new Date(y, m - 1, d + day - 1, 12), 'weekdayShort');
 }
 
 // What's wrong with the hours, in words, or null when they're fine. Overlapping ranges on one day are
@@ -98,30 +90,6 @@ export function dayHours(ranges: HoursRange[], day: number): string {
   const mine = normaliseHours(ranges).filter((r) => r.day === day);
   if (!mine.length) return t('format.app.hours.closed');
   return fmt().list(mine.map((r) => rangeText(r.from, r.to)), 'unit');
-}
-
-// The week in one line: "Mon–Fri 06:00–10:00 · Sat 08:00–12:00", or "Closed every day". Days in a row
-// with the same hours share a span.
-export function hoursSummary(ranges: HoursRange[]): string {
-  const text = [1, 2, 3, 4, 5, 6, 7].map((day) => {
-    const mine = normaliseHours(ranges).filter((r) => r.day === day);
-    return mine.length ? fmt().list(mine.map((r) => rangeText(r.from, r.to)), 'unit') : '';
-  });
-  const parts: string[] = [];
-  let i = 0;
-  while (i < 7) {
-    if (!text[i]) {
-      i += 1;
-      continue;
-    }
-    let j = i;
-    while (j + 1 < 7 && text[j + 1] === text[i]) j += 1;
-    const span = j > i ? `${dayShort(i + 1)}–${dayShort(j + 1)}` : dayShort(i + 1);
-    parts.push(`${span} ${text[i]}`);
-    i = j + 1;
-  }
-  if (!parts.length) return t('format.app.hours.closedEveryDay');
-  return parts.join(' · ');
 }
 
 // A length of time in words for the booking rules: '30 min', '1 hour', '12 hours', '1 day', '2 weeks'.

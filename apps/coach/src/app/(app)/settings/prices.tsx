@@ -292,6 +292,7 @@ function PriceForm() {
                   onPress={() => router.push({ pathname: '/clients/[id]', params: { id: c.id, sheet: 'price' } })}
                   accessibilityLabel={t('coach.money.prices.ownSpoken', {
                     name,
+                    cost: c.session_price_cents === 0 ? 'free' : 'price',
                     price: priceLabel(c.session_price_cents, savedCurrency) ?? '',
                   })}
                   last={i === own.length - 1}

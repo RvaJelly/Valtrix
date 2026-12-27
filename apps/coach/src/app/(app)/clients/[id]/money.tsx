@@ -329,7 +329,7 @@ export default function ClientMoney() {
                         })}
                         titleLines={0}
                         subtitle={packLine(p)}
-                        subtitleLines={4}
+                        subtitleLines={0}
                         status={p.ended ? <StatusPill tone="muted" label={t('coach.money.client.ended')} /> : null}
                         onPress={() => setPack(p)}
                         testID={`money-pack-${p.id}`}

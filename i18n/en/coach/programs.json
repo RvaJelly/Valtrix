@@ -1,14 +1,4 @@
 {
-  "weeks": {
-    "text": "{weeks, plural, one {# week} other {# weeks}}",
-    "note": "How long a program runs, in weeks: on a program’s page above its name (“Program · 6 weeks”), and what screen readers say for the number of weeks beside the − and + buttons when a trainer sets a program’s length.",
-    "fit": "row"
-  },
-  "daysPerWeek": {
-    "text": "{days, plural, one {# day a week} other {# days a week}}",
-    "note": "How many days a week a program has workouts on, on a program’s page under its name.",
-    "fit": "row"
-  },
   "week": {
     "text": "Week {week, number}",
     "note": "The title of a part of a program’s schedule that is one week long: the workouts of that week. Also on a Voltrix template’s page.",
@@ -802,9 +792,10 @@
     "fit": "row"
   },
   "program.slot.notePlaceholder": {
-    "text": "For example: Rest two minutes between sets",
-    "note": "Example text in the empty “Note for clients” field.",
-    "fit": "row"
+    "text": "For example: Rest two minutes",
+    "note": "Example text in the empty “Note for clients” field. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 30
   },
   "newProgram.intro": {
     "text": "Name it and set its length. Then add workouts and pick their days and weeks.",
@@ -813,8 +804,9 @@
   },
   "newProgram.namePlaceholder": {
     "text": "For example: Strength Base",
-    "note": "Example text in the empty “Program name” field. “Strength Base” is an example program name: use one a trainer in your language might give.",
-    "fit": "row"
+    "note": "Example text in the empty “Program name” field. “Strength Base” is an example program name: use one a trainer in your language might give. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "newProgram.create": {
     "text": "Create",
@@ -843,8 +835,9 @@
   },
   "newWorkout.namePlaceholder": {
     "text": "For example: Upper Body A",
-    "note": "Example text in the empty “Workout name” field. “Upper Body A” is an example workout name: use one a trainer in your language might give.",
-    "fit": "row"
+    "note": "Example text in the empty “Workout name” field. “Upper Body A” is an example workout name: use one a trainer in your language might give. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "newWorkout.create": {
     "text": "Create workout",
@@ -1592,8 +1585,9 @@
   },
   "days.notePlaceholder": {
     "text": "For example: Go light this week",
-    "note": "An example inside the empty text box for a trainer’s note to a client about a workout on their plan.",
-    "fit": "row"
+    "note": "An example inside the empty text box for a trainer’s note to a client about a workout on their plan. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 31
   },
   "days.back": {
     "text": "Back",

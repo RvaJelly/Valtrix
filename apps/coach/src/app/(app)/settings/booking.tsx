@@ -310,7 +310,7 @@ function BookingForm() {
               // One stretch of hours a line, so a split day reads as two clean times. With large text
               // the hours go under the day, so "Wednesday" keeps the row's width.
               subtitle={large ? dayHours(draft.hours, day) : undefined}
-              subtitleLines={4}
+              subtitleLines={0}
               trailing={large ? undefined : trailing(dayLines(day), 4)}
               onPress={() => setHoursDay(day)}
               accessibilityLabel={t('coach.booking.hours.daySpoken', {

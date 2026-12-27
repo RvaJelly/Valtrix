@@ -48,7 +48,7 @@ export default function PrivacySettings() {
           title={readerTitle('privacy')}
           subtitle={t('coach.settings.privacy.policy')}
           titleLines={0}
-          subtitleLines={4}
+          subtitleLines={0}
           leading={<IconTile icon="shield-checkmark-outline" />}
           onPress={() => router.push('/settings/privacy-policy')}
           testID="privacy-policy-row"

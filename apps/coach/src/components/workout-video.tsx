@@ -119,12 +119,13 @@ export function WorkoutVideo({ label, spoken, path, onChange, fallback, title, h
           </View>
         </View>
       ) : shown ? (
-        <View style={styles.row}>
+        // The buttons have a row of their own under the name, where its words start, so a long name keeps the width.
+        <View style={{ gap: Spacing.one }}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={spoken ?? t('coach.programs.video.play', { name: label })}
             onPress={() => setPlaying(shown)}
-            style={[styles.play, pointer]}>
+            style={[styles.row, pointer]}>
             {({ pressed }) => (
               <>
                 <View style={[styles.icon, pressed && { backgroundColor: Colors.tintPressed }]}>
@@ -139,34 +140,38 @@ export function WorkoutVideo({ label, spoken, path, onChange, fallback, title, h
               </>
             )}
           </Pressable>
-          {path ? (
-            <Button
-              title={t('coach.programs.video.replace')}
-              accessibilityLabel={t('coach.programs.video.replaceSpoken')}
-              variant="secondary"
-              size="small"
-              onPress={add}
-            />
-          ) : (
-            // Only the fallback (the exercise's own demo) shows: this adds one for here, and
-            // leaves the exercise's video as it is.
-            <Button
-              title={t('coach.programs.video.useAnother')}
-              accessibilityLabel={t('coach.programs.video.useAnotherSpoken')}
-              variant="secondary"
-              size="small"
-              onPress={add}
-            />
-          )}
-          {path ? (
-            <IconButton
-              icon="trash-outline"
-              tone="secondary"
-              label={t('coach.programs.video.removeSpoken')}
-              onPress={remove}
-              disabled={busy === 'removing'}
-            />
-          ) : null}
+          <View style={styles.actions}>
+            {path ? (
+              <Button
+                title={t('coach.programs.video.replace')}
+                accessibilityLabel={t('coach.programs.video.replaceSpoken')}
+                variant="secondary"
+                size="small"
+                onPress={add}
+                style={styles.action}
+              />
+            ) : (
+              // Only the fallback (the exercise's own demo) shows: this adds one for here, and
+              // leaves the exercise's video as it is.
+              <Button
+                title={t('coach.programs.video.useAnother')}
+                accessibilityLabel={t('coach.programs.video.useAnotherSpoken')}
+                variant="secondary"
+                size="small"
+                onPress={add}
+                style={styles.action}
+              />
+            )}
+            {path ? (
+              <IconButton
+                icon="trash-outline"
+                tone="secondary"
+                label={t('coach.programs.video.removeSpoken')}
+                onPress={remove}
+                disabled={busy === 'removing'}
+              />
+            ) : null}
+          </View>
         </View>
       ) : (
         <Pressable
@@ -205,12 +210,15 @@ const styles = themed(() => ({
     gap: Spacing.tight,
     minHeight: 56,
   },
-  play: {
-    flex: 1,
+  actions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.tight,
+    gap: Spacing.two,
     minHeight: 44,
+    paddingStart: 40 + Spacing.tight, // the icon and the gap after it
+  },
+  action: {
+    flexShrink: 1,
   },
   icon: {
     width: 40,

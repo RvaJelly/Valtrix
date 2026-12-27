@@ -1,6 +1,7 @@
 import { router, Stack } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'react';
+import { HeaderTitle } from 'expo-router/react-navigation';
+import { Platform, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { HeaderTextButton } from '@/components/header-button';
@@ -15,7 +16,6 @@ import {
   Section,
   SkeletonRows,
   StatusPill,
-  Text,
   useDelayed,
   type StatusTone,
 } from '@/components/ui';
@@ -41,6 +41,14 @@ const PILLS: Record<string, { label: Key; tone: StatusTone }> = {
   expired: { label: 'coach.home.requests.status.expired', tone: 'muted' },
 };
 
+// The web header gives its title all the room but an icon's, so a long title ran under the words "Updates". On a narrow
+// window the title gets what the button leaves, on two lines where it needs them. (A phone's own header does this.)
+const NARROW_HEADER = {
+  headerTitle: (props: ComponentProps<typeof HeaderTitle>) => <HeaderTitle {...props} numberOfLines={2} />,
+  headerTitleContainerStyle: { flexShrink: 1, minWidth: 0 },
+  headerRightContainerStyle: { flexBasis: 'auto', flexShrink: 0 },
+} as const;
+
 // Everything clients and people have asked the trainer: times asked for and people asking to train
 // (both waiting for an answer), then the last 20 answered.
 export default function Requests() {
@@ -53,6 +61,7 @@ export default function Requests() {
   const [goneId, setGoneId] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const showSkeleton = useDelayed(300);
+  const { width } = useWindowDimensions();
   const loads = useRef(0);
 
   // Answers whether the lists loaded.
@@ -157,6 +166,7 @@ export default function Requests() {
       <Stack.Screen
         options={{
           title: t('coach.frame.title.requests'),
+          ...(Platform.OS === 'web' && width < Layout.wide ? NARROW_HEADER : null),
           headerRight: () => (
             <HeaderTextButton
               title={t('coach.frame.title.updates')}
@@ -237,11 +247,8 @@ export default function Requests() {
                           key={r.id}
                           title={name}
                           titleLines={2}
-                          subtitle={
-                            <Text variant="footnote" tone="secondary">
-                              {t('coach.home.requests.askedFor', { day: r.starts_at, range: askedRange(r) })}
-                            </Text>
-                          }
+                          subtitle={t('coach.home.requests.askedFor', { day: r.starts_at, range: askedRange(r) })}
+                          subtitleLines={0}
                           leading={<Avatar name={name} size={40} />}
                           status={<StatusPill tone={pill.tone} label={t(pill.label)} />}
                           onPress={
@@ -255,19 +262,18 @@ export default function Requests() {
                       );
                     }
                     const p = a.request;
-                    const name = p.full_name?.trim() || t('coach.home.person.someone');
+                    // No name: the words say "Someone", and the circle has no letters of them.
+                    const given = p.full_name?.trim() || null;
+                    const name = given ?? t('coach.home.person.someone');
                     const client = a.status === 'accepted' ? p.client_id : null;
                     return (
                       <ListRow
                         key={p.id}
                         title={name}
                         titleLines={2}
-                        subtitle={
-                          <Text variant="footnote" tone="secondary">
-                            {t('coach.home.requests.askedToTrainYou')}
-                          </Text>
-                        }
-                        leading={<Avatar url={p.avatar_url} name={name} size={40} />}
+                        subtitle={t('coach.home.requests.askedToTrainYou')}
+                        subtitleLines={0}
+                        leading={<Avatar url={p.avatar_url} name={given} size={40} />}
                         status={<StatusPill tone={pill.tone} label={t(pill.label)} />}
                         onPress={
                           client ? () => router.push({ pathname: '/clients/[id]', params: { id: client } }) : undefined

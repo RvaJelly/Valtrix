@@ -463,20 +463,10 @@ export function SessionForm({
             last={!repeat}
           />
           {repeat ? (
-            <ListRow
-              title={t('coach.calendar.repeat.until.title')}
-              titleLines={0}
-              trailing={
-                <Text
-                  variant="callout"
-                  tone={checking && counted ? 'tertiary' : 'secondary'}
-                  style={[Tabular, { textAlign: align('end') }]}>
-                  {untilValue}
-                </Text>
-              }
+            <UntilRow
+              value={untilValue}
+              tone={checking && counted ? 'tertiary' : 'secondary'}
               onPress={() => setUntilOpen(true)}
-              testID="session-form-until"
-              last
             />
           ) : null}
         </Group>
@@ -603,7 +593,7 @@ export function SessionForm({
           {who === NO_CLIENT ? (
             <Ionicons name="time-outline" size={22} color={Colors.textSecondary} />
           ) : clientName ? (
-            <Avatar name={clientName} size={28} />
+            <Avatar name={listed ? clientName : null} size={28} />
           ) : null}
           {nameLoading ? (
             <View style={{ flex: 1 }} testID="session-form-client-loading">
@@ -1149,6 +1139,50 @@ function ClientPicker({
         </Text>
       ) : null}
     </Sheet>
+  );
+}
+
+// "Until" with the day it ends: at the row's end beside the word, and from the start edge once ListRow puts it under
+// the word (a longer language), so its lines start where the word does.
+function UntilRow({ value, tone, onPress }: { value: string; tone: 'secondary' | 'tertiary'; onPress: () => void }) {
+  const row = useRef<View>(null);
+  const box = useRef<View>(null);
+  const rowWidth = useRef(0);
+  const rtl = useRTL();
+  const [under, setUnder] = useState(false);
+
+  // measureLayout counts from the row's left edge on every platform; the word starts at the row's side padding.
+  function place() {
+    if (!row.current || !box.current) return;
+    box.current.measureLayout(
+      row.current,
+      (x, _y, width) => setUnder(logicalStart(x, width, rowWidth.current, { rtl }) < Spacing.gutter + 1),
+      () => {},
+    );
+  }
+
+  return (
+    <View
+      ref={row}
+      onLayout={(e) => {
+        rowWidth.current = e.nativeEvent.layout.width;
+        place();
+      }}>
+      <ListRow
+        title={t('coach.calendar.repeat.until.title')}
+        titleLines={0}
+        trailing={
+          <View ref={box} onLayout={place}>
+            <Text variant="callout" tone={tone} style={[Tabular, { textAlign: align(under ? 'start' : 'end') }]}>
+              {value}
+            </Text>
+          </View>
+        }
+        onPress={onPress}
+        testID="session-form-until"
+        last
+      />
+    </View>
   );
 }
 

@@ -303,14 +303,13 @@ export function ClientPlan({
     setRetrying(false);
   }
   const failedNotice = failed ? (
-    <View testID="client-plan-failed">
-      <Notice
-        tone="danger"
-        action={{ label: t('coach.records.tryAgain'), onPress: retry, loading: retrying, testID: 'client-plan-retry' }}>
-        {/* With the plan still shown, a refresh failed: what is shown is the last plan that loaded. */}
-        {t('coach.records.plan.failed', { first: client.first_name, shown: items ? 'yes' : 'no' })}
-      </Notice>
-    </View>
+    <Notice
+      testID="client-plan-failed"
+      tone="danger"
+      action={{ label: t('coach.records.tryAgain'), onPress: retry, loading: retrying, testID: 'client-plan-retry' }}>
+      {/* With the plan still shown, a refresh failed: what is shown is the last plan that loaded. */}
+      {t('coach.records.plan.failed', { first: client.first_name, shown: items ? 'yes' : 'no' })}
+    </Notice>
   ) : null;
 
   if (!items) {

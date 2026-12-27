@@ -203,10 +203,11 @@
     "fit": "row"
   },
   "form.goalPlaceholder": {
-    "text": "For example: lose {amount} by summer",
-    "note": "A grey example in the empty goal field on the client form. {amount} is a weight with its unit, written as in your language (“5 kg”). Use a season or time of year that makes sense where your language is spoken.",
+    "text": "For example: lose {amount}",
+    "note": "A grey example in the empty goal field on the client form. {amount} is a weight with its unit, written as in your language (“5 kg”). It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
     "args": { "amount": "text" },
-    "fit": "row"
+    "fit": "row",
+    "max": 22
   },
   "form.notes": {
     "text": "Notes",
@@ -343,9 +344,10 @@
   },
   "invite.number.placeholder": {
     "text": "For example: {number}",
-    "note": "A grey example in the empty number field of the invite sheet: {number} is a phone number written as in the trainer’s country.",
+    "note": "A grey example in the empty number field of the invite sheet: {number} is a phone number written as in the trainer’s country. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
     "args": { "number": "ltr" },
-    "fit": "row"
+    "fit": "row",
+    "max": 16
   },
   "invite.number.bad": {
     "text": "Check the number. Include the country code if it isn’t from {country}.",

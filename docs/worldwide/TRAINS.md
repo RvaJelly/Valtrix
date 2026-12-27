@@ -1369,8 +1369,10 @@ for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c
   title (`(app)/_layout.tsx`): at the 1.5x budget a longer title clips in a 360-px phone's header, as "Privacy and
   blocked people" did (merge-step pass 1). Train 4's checks, or the freeze.
 
-- Train 4 (FX-a, `tools/lib/app.mjs` and the loaders, or both apps' `src/i18n/runtime.ts`): `peekPack()` reads the
-  peeked language's full bundle for its format pack (kept difference from DESIGN 1.12, above). Either the build writes
+- Train 5, before its packages, the conductor's tooling step (it named Train 4's FX-a until wave 4.2's step 1: FX-a's
+  Owns list from `defects.md` left these files out; `tools/lib/app.mjs` and the loaders, or both apps'
+  `src/i18n/runtime.ts`): `peekPack()` reads the peeked language's full bundle for its format pack (kept difference
+  from DESIGN 1.12, above). Either the build writes
   a small format-pack asset per language beside the peek bundle and `peekPack()` reads that, or `peek()` takes a
   `formats` opt-in that only `components/invite-sheet.tsx` passes, so Home's language offer card
   (`components/language-offer.tsx`) reads the peek bundle alone again (M2c's review).
@@ -2827,6 +2829,7 @@ Train 3's "Follow-ups" above all).
 | FZ-c client | a5f5f33 | 0947636 | merge on the first review, with four minor findings (two straight apostrophes in `social.stories.profile`, three small-letter branches of `settings.biometric.failed`, "Last 7 days" in digits, "Open Settings" typed in); three applied by the conductor at the merge, "Last 7 days" to FX-c |
 | FZ-s the pseudo-locale sweep | 0d4bc73 | 3c4ed77 | fix on the first review (four blocking findings in `defects.md`: a `shot` command that does not exist, fixes under the wrong package, four cut placeholders missing from B8 and C2, entries without a line), merge on the second at 9fecebc with four minors (an `unused.md` count, A1's list, A7's "Yesterday", B12's list) applied by the conductor |
 | M4c midnight, two date styles, the range argument's loose ends | abb99ba | eb409fb | fix on the first review (one blocking finding: three test files outside its Owns list, settled by the conductor's loan; three minors: no entries for the midnight change, DESIGN 4.3 without the two styles, three "Tuesday" comments), merge on the second at c952d56 with no finding (the fix round added the two midnight entries to `m4c.json`; the other two minors were the conductor's) |
+| FX-a layout fixes in the files identical in both apps | cb9df5a | 1209979 | fix on the first review (one blocking finding: a `Text` holding a `<T>` could not see its words, so a check-in reply under an Arabic trainer's name still turned round as a whole in English; three minors: the `servings` key left for the glossary's sake, no unit test for `paragraphDir`, the open `peekPack()` item), fixed in the fix round at cb9df5a with a `text-direction.test.ts` in both apps; the second review at 1209979 found the code ready (gate 15 min 19 s, four `english --base` shards the same, 59 defect states looked at in `en-XA` and `ar-XB`) and gave fix for ownership alone, the two new test files; settled by the conductor's loan ("Loans (wave 4.2, step 1)") and merged without a third review |
 
 ### Wave 4.0 merge
 
@@ -3093,3 +3096,87 @@ Train 3's "Follow-ups" above all).
   check for clashes" (`calendar-book-repeat-from` at 360 px in this wave's coach `english --train`, the same at every
   width when run alone): the state could wait for the check's answer, or `english.mjs` record a text DIFF once more
   before reporting it, as it does for pixels. Harness, with wave 4.2.
+
+### Loans (wave 4.2, step 1)
+
+- The two `tests/text-direction.test.ts` files (apps/coach and apps/client, 156 lines each, identical) that FX-a's fix
+  round added at cb9df5a for the first review's test finding are outside FX-a's Owns list (its list from `defects.md`
+  names no test path but `tests/food-words.test.ts`). The second review found the code ready and gave fix for this
+  alone, prescribing the loan. The conductor lends the two paths to FX-a as wave 4.1 lent M4c its three test files,
+  and merged 1209979 as it stood, without a third review: every check had passed on it twice (the fix round's and the
+  second review's gate and four `english --base` shards). `i18n/twins.json` covers `src/` only, so the pair is not
+  listed there; FX-b and FX-c touch neither file.
+
+### Wave 4.2 merge, step 1 (FX-a)
+
+- FX-a (`worldwide-fx-a` at 1209979 after its fix round, handover cb9df5a; reviews: fix, then fix for ownership alone,
+  settled by the loan above) merged as 45ef836 on `worldwide-merge-4` from 0da265b (wave 4.1 published); `merge-tree
+  --write-tree` first, no conflict. Its 33 files (both apps' `components/ui.tsx`, `sheet.tsx`, `stories-row.tsx`,
+  `share-sheet.tsx`, `reel-view.tsx`, `reel-card.tsx`, `report-sheet.tsx`, `comments-sheet.tsx`, `food-sheet.tsx`,
+  `chat-list.tsx`, `language-list.tsx`, `(app)/call.tsx`, `(app)/chat/[id].tsx`, `lib/food.ts` and
+  `tests/food-words.test.ts`; `i18n/en/shared/food.json`; `fx-a.json`; its report) and the fix round's
+  `tests/text-direction.test.ts` in both apps, new files outside its Owns list, identical, accepted (`twins.json`
+  covers `src/` only).
+- The first review's blocking finding: a `Text` holding a `<T>` had no words for `wordsIn()`, so in English a check-in
+  reply under an Arabic trainer's name still turned round as a whole (A2's case in a message drawn with `<T>`); fixed
+  at cb9df5a (`holdsMessage()`: an element with a string `k` prop gives its paragraph the app's direction) with the
+  unit test both reviews asked for. A3 differs from `defects.md` on purpose: a typed number keeps its own order and is
+  only moved to the start edge, because `dir=rtl` would show a half-typed "12." as ".12"; both reviews accepted it.
+  The strict gate, both apps' `english --base 0da265b` (coach 1,190 and 1,189 the same, client 980 and 979) and the
+  `en-XA` and `ar-XB` sweeps at 360 passed on cb9df5a in the fix round and again in the second review.
+- Pass 1, the conductor's commits after the merge: 6b1578c (`shared.food.servings` deleted from
+  `i18n/en/shared/food.json` with its line in the glossary's `terms.serving.shows`, the key only `formatAmount` used
+  until FX-a deleted that function; `e2e/known.json` from 14 entries to 7: four that A4, A11 and A15 settled, the
+  "Single-arm landmine press…" sheet title, the copied program's clipped name, "You" on a person's own reel in both
+  apps; and three that no screen hit at the base already, the wave 4.1 gate on 0da265b having matched 11 of the 14
+  elements, and targeted sweeps on 0da265b (`en` coach `home` and `client` at 360 and 390; `en-XA` client
+  `settings-privacy` and `settings.privacy-no-trainer` at 360 and 390) showing no failure: coach "Photo and
+  specialties for your clients", coach "Strong in 4 weeks · Week 2 of 4", and the client's Privacy title, which FZ-c
+  made a reference to the Settings row's word "Privacy", so C13 is settled before FX-c; the `bidi` entry for "Home
+  Strength" and the six chat-name entries stay); and pass 2 itself (this log and PLAN.md: the `peekPack()` item of
+  Train 2's Follow-ups, which named FX-a, goes to Train 5's tooling step, its files being outside FX-a's Owns list;
+  the "After FX-a" bullet of wave 4.2's block, with what FX-a's report leaves to FX-b, FX-c and later trains).
+- Checks (`npm run i18n`: client 2,289 keys, coach 3,026; `pass2-static-42.sh` on 6b1578c; the gate below ran every
+  check again on pass 2's commit): `tsc`, `expo lint --no-cache` and `npm test` in both apps (client 361 tests, coach 416:
+  the seven of `text-direction.test.ts` in, one of `food-words.test.ts` out); `check.mjs` 4,475 messages, 0 errors, 0
+  warnings; `--twins` 153 listed, 0 differ; `--locale en` 0 errors, 6 digits warnings (as before); `--glossary en` 0,
+  0; `--glossary af` only "this language has no glossary"; `literals --check` 514 files in scope, i18n-ignore 82;
+  `provenance.mjs --base 0da265b` over the one changed catalogue with `fx-a.json`: no added or changed text (FX-a's
+  catalogue change is a `max` and a note on the scanner's placeholder, pass 1's a deletion); `build.mjs --site --store
+  --native --check`, `raises --check` and `--check-map` (454 agree), `cldr.mjs --check` (105 files, CLDR 48), `node
+  --test` for e2e (141, 1 skipped), i18n (316) and scripts (35, 1 skipped), `store/check.mjs`, `contract.mjs --only
+  functions` (10 known), `scripts/legal/build.mjs --check` (41 short texts): all pass. `presses.mjs` still lists the
+  one `settings.mjs:145` fallback and `--check` fails on it, as expected until FX-c merges.
+- `english --train` against wave 4.1's snapshots (01c34fa), each app its own background run, applying `fx-a.json` (330
+  entries: 180 `pixels`, 150 `change`, all whole-line): the client all 1,959 screens the same in 39 min 58 s (02:13 to
+  02:53 UTC), no DIFF, no new, none flaky; the coach all 2,379 the same in 51 min 18 s (02:13 to 03:04 UTC), no DIFF,
+  no new, none flaky: FX-a's 330 entries matched the new recordings exactly (the coach's 218 on 183 screens, the
+  client's 112 on 77), with no other difference on any screen; the two runs and the static checks ran together on the
+  merged tree without a clash-check failure. `english --write` then wrote 653 client snapshot files (03:05 to 03:41
+  UTC), 48 of them changed: exactly the 48 client screens with a `change` entry; the 29 with only `pixels` entries
+  keep their text, as a `pixels` entry says they should (213 lines changed, no new file); and 793 coach files (03:57
+  to 04:47 UTC, run again after a container restart cut the first run), 32 of them changed: exactly the 32 coach
+  screens with a `change` entry, the 151 `pixels`-only screens unchanged (135 lines, no new file). No changed line in
+  either app names anything but the screens' own words. The entries are now in the snapshots, so the gate's `english
+  --train` applies nothing and compares the checkout with them as they are.
+- Pass 2 is the commit that carries the snapshot files, the filled log and this line; the gate ran on it (next entry).
+
+### Follow-ups (Train 4, wave 4.2, step 1)
+
+- The browser-closed harness failure (`english-error … Target page, context or browser has been closed` on every
+  screen after the first) hit four runs in this train (M4a's review, M4b's second review, FX-a's client shard 2/2 and
+  coach shard 1/2); every time the shard was run again by hand. `english.mjs` should stop at the first such error and
+  say which screens to run again, and the launcher text should name it. Harness, before Train 5.
+- No harness state has a trainer with an Arabic name replying to a check-in, so the `<T>` case that FX-a's fix round
+  settled is covered by `tests/text-direction.test.ts` alone; a trainer with an Arabic name in
+  `e2e/fixtures/client-food.mjs` (FX-a's report 5.8) would keep it in the sweeps and the English diff. Harness, with
+  FX-c's merge or Train 5's tooling step.
+- FX-a's report 5.5 and 5.6, and its second review's third minor: `paragraphDir()` is a rule of thumb, so in an
+  English app a message with no isolating marks and mostly Arabic letters still reads right to left (two Arabic names
+  joined by `list()`'s "and"), and a person's own mixed text that starts in Arabic but is mostly Latin follows the
+  app's direction; isolating each item in the core's `list()` settles the joined-names case. A row's own chevron is
+  still a glyph in the accessibility tree. The first is for Train 5's format work and its Arabic reviewer; the second
+  a Train 9 sweep item.
+- FX-a's report 5.9: on a phone, look at a notice with a long button, a row with a status, a one-line button at large
+  text and Arabic names in English lists (phones have no `max-content`, so a row there moves its status down at 46%
+  whatever its words need). REL-3's on-device check (Train 9).

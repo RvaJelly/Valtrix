@@ -2469,6 +2469,13 @@ The message keys below are M4c's, not FZ-a's, in this wave.
   (A9, B8, C2), a signed argument (C1), a `{days}` argument (FX-c), "V" and "Profile photo" for a nameless person (A8,
   B11, C11), each with an `english-changes` entry; a state of the harness only where rule 9 asks for one.
 
+- **After FX-a (step 1 merged).** `Notice` takes `testID`, `subtitleLines={0}` means no cap and an `EmptyState`'s or
+  `PageHeader`'s own words are unlimited, so B11 to B13, C11, C14 and C15 are plain removals of the workarounds. C13
+  is settled already: FZ-c made the Privacy title a reference to the Settings row's word "Privacy" (FX-c records it,
+  fixes nothing). FX-b also takes `session-form.tsx`'s "Until" value, which sets its own end alignment and in `en-XA`
+  puts its two lines at the end edge under the label (FX-a's report 5.4). FX-a's A3 keeps a typed number's own order
+  (moved to the start edge only).
+
 #### FX-a. Layout fixes in the files identical in both apps
 
 - **Goal.** A1 to A15 of `defects.md`, in that order (the ones that touch most screens first), in both copies alike:
@@ -2590,6 +2597,11 @@ checks in its row rather than the whole gate, which the conductor runs after eac
   confirms that every `native` mark is backed by a committed CSV. Then `gt-<l>` runs again and sets `legalShort` to
   `summary` once that language's short legal texts are all `native`, and `healthNative` to true once its health
   questions are (DESIGN 8.2, 13.5).
+- Before step 1 of Train 5 (the conductor, tooling): `peekPack()` reads the peeked language's whole bundle for its
+  format pack (Train 2's Follow-ups in TRAINS.md, named FX-a until wave 4.2's step 1). Either `build.mjs` writes a
+  small format-pack asset per language beside the peek bundle and `peekPack()` reads that, or `peek()` takes a
+  `formats` opt-in that only `components/invite-sheet.tsx` passes; `tools/lib/app.mjs`, the loaders and both apps'
+  `src/i18n/runtime.ts`, identical.
 - Size: about 9 groups per language, so about 31 packages per language (9 translate, 9 review, 9 fix, 2 screenshot
   reviews, 1 screenshot fix, 1 gate): about 3,040 for the 98 languages, plus 21 glossary batches, 4 code fixers and
   KIT-A.

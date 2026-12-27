@@ -275,8 +275,9 @@
   },
   "search.placeholder": {
     "text": "Search foods, like Weet-Bix",
-    "note": "The hint in the empty search field for finding a food by its name. Weet-Bix is a breakfast cereal well known in South Africa; use a food brand people of your language know.",
-    "fit": "row"
+    "note": "The hint in the empty search field for finding a food by its name. Weet-Bix is a breakfast cereal well known in South Africa; use a food brand people of your language know. The field shows one line and cuts what doesn’t fit, so keep it short; leave the example out if there is no room.",
+    "fit": "row",
+    "max": 32
   },
   "search.scan": {
     "text": "Scan a barcode",
@@ -390,8 +391,9 @@
   },
   "custom.namePlaceholder": {
     "text": "For example: Chicken curry",
-    "note": "The hint in the empty name field on “Enter it yourself”. Use a dish people of your language know.",
-    "fit": "row"
+    "note": "The hint in the empty name field on “Enter it yourself”. Use a dish people of your language know. The field shows one line and cuts what doesn’t fit, so keep it short; the dish alone is fine.",
+    "fit": "row",
+    "max": 30
   },
   "custom.brand": {
     "text": "Brand",
@@ -400,8 +402,9 @@
   },
   "custom.brandPlaceholder": {
     "text": "For example: Woolworths",
-    "note": "The hint in the empty brand field on “Enter it yourself”. Woolworths is a South African shop with its own brand of foods; use a brand people of your language know.",
-    "fit": "row"
+    "note": "The hint in the empty brand field on “Enter it yourself”. Woolworths is a South African shop with its own brand of foods; use a brand people of your language know. The field shows one line and cuts what doesn’t fit, so keep it short; the brand alone is fine.",
+    "fit": "row",
+    "max": 30
   },
   "custom.barcode": {
     "text": "Barcode",
@@ -410,8 +413,9 @@
   },
   "custom.barcodePlaceholder": {
     "text": "The numbers under the barcode",
-    "note": "The hint in the empty barcode field on “Enter it yourself”: the digits printed under the bars.",
-    "fit": "row"
+    "note": "The hint in the empty barcode field on “Enter it yourself”: the digits printed under the bars. The field shows one line and cuts what doesn’t fit, so keep it short.",
+    "fit": "row",
+    "max": 30
   },
   "custom.fromLabel": {
     "text": "From the label",
@@ -457,9 +461,10 @@
     "max": 6
   },
   "custom.example": {
-    "text": "For example {n, number}",
-    "note": "The hint in an empty number field on “Enter it yourself” (energy, or one serving’s size): a typical number ({n}).",
-    "fit": "row"
+    "text": "e.g. {n, number}",
+    "note": "The hint in an empty number field on “Enter it yourself” (energy, or one serving’s size): a typical number ({n}). A narrow field: use your language’s short word for “for example”, as English does with “e.g.”.",
+    "fit": "row",
+    "max": 10
   },
   "custom.kjIs": {
     "text": "That’s {kcal, number} kcal.",

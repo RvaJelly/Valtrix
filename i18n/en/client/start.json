@@ -126,8 +126,9 @@
   },
   "auth.password.placeholder": {
     "text": "At least {min, plural, one {# character} other {# characters}}",
-    "note": "A grey hint in the empty password field on Create your account and Choose a new password. {min} is the shortest password Voltrix takes (8).",
-    "fit": "row"
+    "note": "A grey hint in the empty password field on Create your account and Choose a new password. {min} is the shortest password Voltrix takes (8). The field shows one line and cuts what doesn’t fit, so keep it short.",
+    "fit": "row",
+    "max": 28
   },
   "auth.password.short": {
     "text": "Use at least {min, plural, one {# character} other {# characters}}.",
@@ -247,8 +248,9 @@
   },
   "signUp.name.placeholder": {
     "text": "First and last name",
-    "note": "A grey hint in the empty name field on Create your account.",
-    "fit": "row"
+    "note": "A grey hint in the empty name field on Create your account. The field shows one line and cuts what doesn’t fit, so keep it short.",
+    "fit": "row",
+    "max": 30
   },
   "signUp.name.enter": {
     "text": "Enter your name.",

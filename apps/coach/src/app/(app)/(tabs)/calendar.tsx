@@ -240,7 +240,11 @@ export default function CalendarScreen() {
                 accessibilityLabel={t('coach.calendar.tab.weekSpoken', { first })}>
                 {weekLabel}
               </Text>
-              <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
+              <Text
+                variant="footnote"
+                tone="secondary"
+                numberOfLines={Array.isArray(sessions) ? undefined : 1}
+                style={{ textAlign: 'center' }}>
                 {Array.isArray(sessions)
                   ? t('coach.calendar.tab.summary', { sessions: counted.length, done, noShows })
                   : ' '}

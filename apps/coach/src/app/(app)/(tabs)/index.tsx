@@ -867,7 +867,9 @@ export default function Home() {
           </View>
         ) : null}
 
-        <View style={styles.shortcuts} onLayout={(e) => setShortcutsWidth(e.nativeEvent.layout.width)}>
+        <View
+          style={[styles.shortcuts, shortcuts.perRow === 3 && styles.shortcutsOfThree]}
+          onLayout={(e) => setShortcutsWidth(e.nativeEvent.layout.width)}>
           {SHORTCUTS.map((s) => (
             <Shortcut key={s.label} {...s} {...shortcuts} />
           ))}
@@ -1171,19 +1173,23 @@ const styles = themed(() => ({
   },
   shortcuts: {
     flexDirection: 'row',
+    marginHorizontal: -Spacing.two, // a little more room for the five labels
+  },
+  // Two rows, the second centred; the room between two labels is inside each.
+  shortcutsOfThree: {
     flexWrap: 'wrap',
     justifyContent: 'center',
     rowGap: Spacing.gutter,
-    marginHorizontal: -Spacing.two, // a little more room for the five labels
   },
   shortcut: {
-    width: '20%',
+    flex: 1,
     alignItems: 'center',
     gap: Spacing.two,
   },
-  // Two rows, the second centred; the room between two labels is inside each.
   shortcutOfThree: {
-    width: '33.33%',
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: '33.33%',
     paddingHorizontal: SHORTCUT_GAP / 2,
   },
   shortcutCircle: {

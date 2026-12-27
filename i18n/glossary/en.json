@@ -1419,7 +1419,6 @@
       ],
       "definition": "The amount of a food eaten at one time, as given on its label. A portion.",
       "shows": [
-        "shared.food.servings",
         "client.food.custom.serving",
         "shared.food.sheet.unitName"
       ]

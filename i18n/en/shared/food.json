@@ -59,26 +59,35 @@
     "note": "When the typed barcode is too short or too long. {min} and {max} are 6 and 14: how many digits a food barcode has. The plural is on {max}.",
     "fit": "body"
   },
-  "servings": {
-    "text": "{amount, plural, one {# serving} other {# servings}}",
-    "note": "How much of a food was logged, under its name in the food diary, when it was logged in servings. {amount} can have decimals (“1.5 servings”). Amounts in grams and millilitres are written by the app's unit formats.",
-    "fit": "row"
-  },
   "sheet.factsPer100": {
-    "text": "Per {amount}: {kcal, number}\u00a0kcal · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
-    "args": { "amount": "text", "protein": "text", "carbs": "text", "fat": "text" },
+    "text": "Per {amount}: {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "args": {
+      "amount": "text",
+      "protein": "text",
+      "carbs": "text",
+      "fat": "text"
+    },
     "note": "A food's figures in the food sheet, under its name, for 100 grams or, for a drink, 100 millilitres. {amount} is that amount as the app writes it (“100 g”, “100 ml”), {kcal} its calories, {protein}, {carbs} and {fat} its grams as the app writes them (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
     "fit": "body"
   },
   "sheet.factsServing": {
-    "text": "{count, plural, one {# serving} other {# servings}}: {kcal, number}\u00a0kcal · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
-    "args": { "protein": "text", "carbs": "text", "fat": "text" },
+    "text": "{count, plural, one {# serving} other {# servings}}: {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "args": {
+      "protein": "text",
+      "carbs": "text",
+      "fat": "text"
+    },
     "note": "A food's figures in the food sheet, under its name, for one serving whose size isn't known: {count} is 1. {kcal} is its calories, {protein}, {carbs} and {fat} its grams as the app writes them (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
     "fit": "body"
   },
   "sheet.factsServingOf": {
-    "text": "{count, plural, one {# serving} other {# servings}} ({size}): {kcal, number}\u00a0kcal · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
-    "args": { "size": "text", "protein": "text", "carbs": "text", "fat": "text" },
+    "text": "{count, plural, one {# serving} other {# servings}} ({size}): {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "args": {
+      "size": "text",
+      "protein": "text",
+      "carbs": "text",
+      "fat": "text"
+    },
     "note": "A food's figures in the food sheet, under its name, for one serving: {count} is 1, {size} the serving's size, as the app writes grams or millilitres (“45 g”) or as the product’s packaging gives it, in the packaging’s own words (“2 slices”). {kcal} is its calories, {protein}, {carbs} and {fat} its grams as the app writes them (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
     "fit": "body"
   },
@@ -94,7 +103,15 @@
   },
   "sheet.unitName": {
     "text": "{unit, select, serving {Servings} ml {ml} other {Grams}}",
-    "args": { "unit": { "code": ["g", "ml", "serving"] } },
+    "args": {
+      "unit": {
+        "code": [
+          "g",
+          "ml",
+          "serving"
+        ]
+      }
+    },
     "note": "A choice of the amount picker in the food sheet: the unit the amount is in. {unit} is g (grams), ml (millilitres, for drinks) or serving. Little room: two or three choices share a row.",
     "fit": "chip"
   },
@@ -115,12 +132,20 @@
   },
   "sheet.unitWord": {
     "text": "{unit, select, serving {{amount, plural, one {serving} other {servings}}} ml {ml} other {g}}",
-    "args": { "unit": { "code": ["g", "ml", "serving"] } },
+    "args": {
+      "unit": {
+        "code": [
+          "g",
+          "ml",
+          "serving"
+        ]
+      }
+    },
     "note": "After the typed amount in the food sheet, inside the field: the unit. {unit} is g (grams), ml (millilitres) or serving; {amount} is the typed amount, which shows just before.",
     "fit": "chip"
   },
   "sheet.addsUp": {
-    "text": "Adds up to {kcal, number}\u00a0kcal",
+    "text": "Adds up to {kcal, number} kcal",
     "note": "What screen readers say for the large number of calories in the food sheet: what the chosen amount adds up to. {kcal} is its calories.",
     "fit": "row"
   },
@@ -180,26 +205,66 @@
     "fit": "body"
   },
   "row.detail": {
-    "text": "{per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
-    "args": { "per": { "code": ["g", "ml", "serving", "none"] } },
+    "text": "{per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "args": {
+      "per": {
+        "code": [
+          "g",
+          "ml",
+          "serving",
+          "none"
+        ]
+      }
+    },
     "note": "Under a food's name in a list of foods: its calories ({kcal}) in 100 grams ({per} g), 100 millilitres for a drink ({per} ml) or one serving ({per} serving), or none listed when Open Food Facts has no calories for it ({per} none). {n} is 100. A no-break space joins the number and kcal.",
     "fit": "row"
   },
   "row.subtitle": {
-    "text": "{brand} · {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
-    "args": { "brand": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
+    "text": "{brand} · {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "args": {
+      "brand": "text",
+      "per": {
+        "code": [
+          "g",
+          "ml",
+          "serving",
+          "none"
+        ]
+      }
+    },
     "note": "Under a food's name in a list of foods: its {brand} as the product’s packaging gives it, then its calories as in shared.food.row.detail ({kcal} in 100 g, 100 ml or one serving, or none listed). {n} is 100.",
     "fit": "row"
   },
   "row.spoken": {
-    "text": "{name}, {brand}. {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
-    "args": { "name": "text", "brand": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
+    "text": "{name}, {brand}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "args": {
+      "name": "text",
+      "brand": "text",
+      "per": {
+        "code": [
+          "g",
+          "ml",
+          "serving",
+          "none"
+        ]
+      }
+    },
     "note": "What screen readers say for a food in a list of foods: {name} and {brand} as the product’s packaging gives them, then its calories as in shared.food.row.detail. {n} is 100.",
     "fit": "row"
   },
   "row.spokenNoBrand": {
-    "text": "{name}. {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
-    "args": { "name": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
+    "text": "{name}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "args": {
+      "name": "text",
+      "per": {
+        "code": [
+          "g",
+          "ml",
+          "serving",
+          "none"
+        ]
+      }
+    },
     "note": "What screen readers say for a food with no brand in a list of foods: {name} as typed or as the product’s packaging gives it, then its calories as in shared.food.row.detail. {n} is 100.",
     "fit": "row"
   },
@@ -219,19 +284,35 @@
     "fit": "chip"
   },
   "macro.spoken": {
-    "text": "{macro, select, protein {Protein: {grams, number}\u00a0g} carbs {Carbs: {grams, number}\u00a0g} other {Fat: {grams, number}\u00a0g}}",
-    "args": { "macro": { "code": ["protein", "carbs", "fat"] } },
+    "text": "{macro, select, protein {Protein: {grams, number} g} carbs {Carbs: {grams, number} g} other {Fat: {grams, number} g}}",
+    "args": {
+      "macro": {
+        "code": [
+          "protein",
+          "carbs",
+          "fat"
+        ]
+      }
+    },
     "note": "What screen readers say for one of the three bars under a day's calories when there is no target: {macro} is protein, carbs or fat, {grams} the grams eaten that day.",
     "fit": "row"
   },
   "macro.spokenTarget": {
-    "text": "{macro, select, protein {Protein: {grams, number}\u00a0g of {target, number} g} carbs {Carbs: {grams, number}\u00a0g of {target, number} g} other {Fat: {grams, number}\u00a0g of {target, number} g}}",
-    "args": { "macro": { "code": ["protein", "carbs", "fat"] } },
+    "text": "{macro, select, protein {Protein: {grams, number} g of {target, number} g} carbs {Carbs: {grams, number} g of {target, number} g} other {Fat: {grams, number} g of {target, number} g}}",
+    "args": {
+      "macro": {
+        "code": [
+          "protein",
+          "carbs",
+          "fat"
+        ]
+      }
+    },
     "note": "What screen readers say for one of the three bars under a day's calories: {macro} is protein, carbs or fat, {grams} the grams eaten that day and {target} the trainer's daily target in grams.",
     "fit": "row"
   },
   "macro.ofTarget": {
-    "text": "/ {target, number}\u00a0g",
+    "text": "/ {target, number} g",
     "note": "After the grams eaten in a day, small: the trainer's daily target ({target} grams), as in “77 / 150 g”. Very little room.",
     "fit": "chip"
   },
@@ -241,24 +322,39 @@
     "fit": "chip"
   },
   "day.eaten": {
-    "text": "{eaten, number}\u00a0kcal eaten.",
+    "text": "{eaten, number} kcal eaten.",
     "note": "What screen readers say for a day's calories while the target isn't known yet: {eaten} is the calories eaten. A no-break space joins the number and kcal.",
     "fit": "body"
   },
   "day.noTarget": {
-    "text": "{eaten, number}\u00a0kcal eaten. No daily target set.",
+    "text": "{eaten, number} kcal eaten. No daily target set.",
     "note": "What screen readers say for a day's calories when the trainer set no daily target: {eaten} is the calories eaten. A no-break space joins the number and kcal.",
     "fit": "body"
   },
   "day.ofTarget": {
-    "text": "{eaten, number}\u00a0kcal eaten of {target, number}\u00a0kcal. {state, select, over {{rest, number}\u00a0kcal over.} other {{rest, number}\u00a0kcal left.}}",
-    "args": { "state": { "code": ["over", "left"] } },
+    "text": "{eaten, number} kcal eaten of {target, number} kcal. {state, select, over {{rest, number} kcal over.} other {{rest, number} kcal left.}}",
+    "args": {
+      "state": {
+        "code": [
+          "over",
+          "left"
+        ]
+      }
+    },
     "note": "What screen readers say for a day's calories against the trainer's daily target: {eaten} is the calories eaten, {target} the target, and {rest} how many calories are over the target ({state} over) or still left ({state} left). No-break spaces join each number and kcal.",
     "fit": "body"
   },
   "day.ring": {
     "text": "{state, select, eaten {kcal eaten} over {kcal over} other {kcal left}}",
-    "args": { "state": { "code": ["eaten", "over", "left"] } },
+    "args": {
+      "state": {
+        "code": [
+          "eaten",
+          "over",
+          "left"
+        ]
+      }
+    },
     "note": "Under the large number in the ring of a day's calories: {state} is eaten when there is no target (the number is what was eaten), over when the day went over the target, else left. Very little room inside the ring.",
     "fit": "chip",
     "max": 12
@@ -350,13 +446,27 @@
   },
   "scan.blocked.web": {
     "text": "This browser is not letting {app, select, coach {Voltrix Coach} other {Voltrix}} use the camera. Allow the camera for this site in your browser settings, or type the number under the barcode.",
-    "args": { "app": { "code": ["coach", "client"] } },
+    "args": {
+      "app": {
+        "code": [
+          "coach",
+          "client"
+        ]
+      }
+    },
     "note": "Under “Your camera is off” in a web browser. {app} is coach in Voltrix Coach (the trainers' app) and client in Voltrix (the clients' app); the names stay as they are.",
     "fit": "body"
   },
   "scan.blocked.phone": {
     "text": "{app, select, coach {Voltrix Coach} other {Voltrix}} is not allowed to use your camera. Turn it on in your phone settings, or type the number under the barcode.",
-    "args": { "app": { "code": ["coach", "client"] } },
+    "args": {
+      "app": {
+        "code": [
+          "coach",
+          "client"
+        ]
+      }
+    },
     "note": "Under “Your camera is off” on a phone. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are. The phone settings are the phone’s own, not Voltrix’s Settings page.",
     "fit": "body"
   },
@@ -372,7 +482,14 @@
   },
   "scan.intro.body": {
     "text": "Point your camera at the barcode on the pack to see its calories. {app, select, coach {Voltrix Coach} other {Voltrix}} only uses the camera while this screen is open.",
-    "args": { "app": { "code": ["coach", "client"] } },
+    "args": {
+      "app": {
+        "code": [
+          "coach",
+          "client"
+        ]
+      }
+    },
     "note": "Under “Scan food barcodes”. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are. “The pack” is the product’s packaging, not a pack of training sessions.",
     "fit": "body"
   },
@@ -393,7 +510,9 @@
   },
   "scan.example": {
     "text": "For example {code}",
-    "args": { "code": "ltr" },
+    "args": {
+      "code": "ltr"
+    },
     "note": "Inside the empty barcode field: an example of a barcode number ({code}, 13 digits). It stands on one line of a phone's width, so keep the words before the number short; an abbreviation is fine.",
     "fit": "row",
     "max": 14

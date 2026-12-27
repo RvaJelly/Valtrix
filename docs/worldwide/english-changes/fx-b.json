@@ -1,0 +1,933 @@
+[
+  {
+    "app": "coach",
+    "screen": "client-new",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "  - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "  - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-full",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-booked",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-cancelled",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-requested",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-live-training",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-money-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-approved",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-approved",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 5 days ago\": S Someone Asked to train 5 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 5 days ago\": V Someone Asked to train 5 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-busy",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-clash",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-declined",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-declined",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 5 days ago\": S Someone Asked to train 5 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 5 days ago\": V Someone Asked to train 5 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-gone",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-pack",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-refused",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-settled",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-request-sheet",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "home-requests",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-requests",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 5 days ago\": S Someone Asked to train 5 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 5 days ago\": V Someone Asked to train 5 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-requests-sheet",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-requests-sheet",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 5 days ago\": S Someone Asked to train 5 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 5 days ago\": V Someone Asked to train 5 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "home-updates-clear-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. At 360 px “Gugu Mkhize and Hlengiwe Dube” under “2 sessions to mark” is whole, on two lines, where it ended in “…”, and the page is one line longer (B4)."
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-fill",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-fill",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-filled",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-filled",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-filled-none",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-filled-none",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-first-price",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-first-price",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-month",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-month",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-older",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-older",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-oldest",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-oldest",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-packs-ended",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-packs-ended",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-set-price",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "money-earnings-set-price",
+    "key": "",
+    "before": "- button \"⁨Session⁩, 08:30, no price\": S Session 08:30 No price ",
+    "after": "- button \"⁨Session⁩, 08:30, no price\": V Session 08:30 No price ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "nutrition-check",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The Search button is the medium size and the field takes the room it gives, so the example fits whole (it was cut by 4 px at 360 px); in a longer language the button stands under the field (B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "programs-program-slot",
+    "key": "coach.programs.program.slot.notePlaceholder",
+    "before": "    - /placeholder: \"For example: Rest two minutes between sets\"",
+    "after": "    - /placeholder: \"For example: Rest two minutes\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "programs-program-slot-after",
+    "key": "coach.programs.program.slot.notePlaceholder",
+    "before": "    - /placeholder: \"For example: Rest two minutes between sets\"",
+    "after": "    - /placeholder: \"For example: Rest two minutes\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "programs-program-slot-end",
+    "key": "coach.programs.program.slot.notePlaceholder",
+    "before": "    - /placeholder: \"For example: Rest two minutes between sets\"",
+    "after": "    - /placeholder: \"For example: Rest two minutes\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "programs-workout-videos",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A video's Replace and remove buttons stand in a row of their own under its name, which has the width of the card (B1)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-check-found",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The Search button is the medium size and the field takes the room it gives, so the example fits whole (it was cut by 4 px at 360 px); in a longer language the button stands under the field (B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-check-nothing",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The Search button is the medium size and the field takes the room it gives, so the example fits whole (it was cut by 4 px at 360 px); in a longer language the button stands under the field (B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-check-offline",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. The Search button is the medium size and the field takes the room it gives, so the example fits whole (it was cut by 4 px at 360 px); in a longer language the button stands under the field (B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-edit",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "    - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "    - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-edit-same-email",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "    - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "    - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-leave-plan",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-health",
+    "key": "coach.records.healthForm.contact",
+    "before": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "after": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "kind": "change",
+    "why": "B9: the same words. The spaces inside the emergency contact's number are no-break spaces, so the number stays in one piece on its line; broken over two lines, its groups changed sides in a right-to-left language.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-health-clear",
+    "key": "coach.records.healthForm.contact",
+    "before": "⁨Nandi Ndlovu⁩ · ⁦+27 82 555 0110⁩",
+    "after": "⁨Nandi Ndlovu⁩ · ⁦+27 82 555 0110⁩",
+    "kind": "change",
+    "why": "B9: the same words. The spaces inside the emergency contact's number are no-break spaces, so the number stays in one piece on its line; broken over two lines, its groups changed sides in a right-to-left language.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-health-refresh-failed",
+    "key": "coach.records.healthForm.contact",
+    "before": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "after": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "kind": "change",
+    "why": "B9: the same words. The spaces inside the emergency contact's number are no-break spaces, so the number stays in one piece on its line; broken over two lines, its groups changed sides in a right-to-left language.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-health-save-failed",
+    "key": "coach.records.healthForm.contact",
+    "before": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "after": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "kind": "change",
+    "why": "B9: the same words. The spaces inside the emergency contact's number are no-break spaces, so the number stays in one piece on its line; broken over two lines, its groups changed sides in a right-to-left language.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-health-saved",
+    "key": "coach.records.healthForm.contact",
+    "before": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "after": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "kind": "change",
+    "why": "B9: the same words. The spaces inside the emergency contact's number are no-break spaces, so the number stays in one piece on its line; broken over two lines, its groups changed sides in a right-to-left language.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-health-sheet",
+    "key": "coach.records.healthForm.contact",
+    "before": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "after": "⁨Thabo Khoza⁩ · ⁦+27 82 555 0123⁩",
+    "kind": "change",
+    "why": "B9: the same words. The spaces inside the emergency contact's number are no-break spaces, so the number stays in one piece on its line; broken over two lines, its groups changed sides in a right-to-left language.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-health-signed-again",
+    "key": "coach.records.healthForm.contact",
+    "before": "⁦+27 83 555 0199⁩",
+    "after": "⁦+27 83 555 0199⁩",
+    "kind": "change",
+    "why": "B9: the same words. The spaces inside the emergency contact's number are no-break spaces, so the number stays in one piece on its line; broken over two lines, its groups changed sides in a right-to-left language.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-edit",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-grams",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-kcal",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-meal-empty",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-new",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-nothing",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-over",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-remove",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "records-nutrition-save-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "kind": "pixels",
+    "why": "The same words. A meal's remove button stands beside the foot of its name field and 8 px nearer the card's edge, so the field is wider (B7, B8)."
+  },
+  {
+    "app": "coach",
+    "screen": "settings.no-price",
+    "key": "coach.start.setup.placeholder",
+    "before": "  - /placeholder: \"For example: Strong Start Training\"",
+    "after": "  - /placeholder: \"For example: Strong Start\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "settings.story-nameless",
+    "key": "",
+    "before": "VM",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "settings.story-nameless",
+    "key": "",
+    "before": "- text: VM Voltrix member 1h",
+    "after": "- text: V Voltrix member 1h",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "setup",
+    "key": "coach.start.setup.placeholder",
+    "before": "  - /placeholder: \"For example: Strong Start Training\"",
+    "after": "  - /placeholder: \"For example: Strong Start\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-client-edit",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "    - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "    - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-client-new",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "  - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "  - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-client-new-archived",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "  - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "  - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-client-new-errors",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "  - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "  - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-client-new-no-plan",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "  - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "  - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-client-new-phone",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "  - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "  - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-client-new-refused",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "  - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "  - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-client-new-same",
+    "key": "coach.clients.form.goalPlaceholder",
+    "before": "  - /placeholder: \"For example: lose ⁨5 kg⁩ by summer\"",
+    "after": "  - /placeholder: \"For example: lose ⁨5 kg⁩\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 3 days ago\": S Someone Asked to train 3 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 3 days ago\": V Someone Asked to train 3 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-decline",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-decline",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 3 days ago\": S Someone Asked to train 3 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 3 days ago\": V Someone Asked to train 3 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-no-name",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-no-name",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 3 days ago\": S Someone Asked to train 3 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 3 days ago\": V Someone Asked to train 3 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-no-name",
+    "key": "",
+    "before": "  - text: \"S Wants to train with you Asked 3 days ago If you accept, they become your client and are connected in Voltrix: you see what they log there (food diary, workouts, progress, check-ins, habits and their health form if they filled it in) and you can message and call each other. They agreed to this when they asked. You’ll see their email once you accept.\"",
+    "after": "  - text: \"V Wants to train with you Asked 3 days ago If you accept, they become your client and are connected in Voltrix: you see what they log there (food diary, workouts, progress, check-ins, habits and their health form if they filled it in) and you can message and call each other. They agreed to this when they asked. You’ll see their email once you accept.\"",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-no-name-decline",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-no-name-decline",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 3 days ago\": S Someone Asked to train 3 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 3 days ago\": V Someone Asked to train 3 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-withdrawn",
+    "key": "",
+    "before": "S",
+    "after": "V",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-person-withdrawn",
+    "key": "",
+    "before": "- button \"Someone wants to train with you, asked 3 days ago\": S Someone Asked to train 3 days ago ",
+    "after": "- button \"Someone wants to train with you, asked 3 days ago\": V Someone Asked to train 3 days ago ",
+    "kind": "change",
+    "why": "B11: a person with no name of their own no longer gets the initials of the stand-in words (“Someone”, “Session”, “Voltrix member”) in the round picture: it shows the Voltrix mark, as every other nameless person does.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-setup",
+    "key": "coach.start.setup.placeholder",
+    "before": "  - /placeholder: \"For example: Strong Start Training\"",
+    "after": "  - /placeholder: \"For example: Strong Start\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-setup-empty",
+    "key": "coach.start.setup.placeholder",
+    "before": "  - /placeholder: \"For example: Strong Start Training\"",
+    "after": "  - /placeholder: \"For example: Strong Start\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "start-setup-two-steps",
+    "key": "coach.start.setup.placeholder",
+    "before": "  - /placeholder: \"For example: Strong Start Training\"",
+    "after": "  - /placeholder: \"For example: Strong Start\"",
+    "kind": "change",
+    "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
+    "lines": true
+  }
+]

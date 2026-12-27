@@ -642,6 +642,15 @@
   },
   {
     "app": "client",
+    "screen": "social-stories",
+    "key": "",
+    "before": "YT",
+    "after": "V",
+    "why": "A person with no name has a plain “V” in the circle, not the first letters of the words that stand in for a name (C11, as A8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
     "screen": "start-home-afternoon",
     "key": "client.home.today.water.add",
     "before": "+250 ml",

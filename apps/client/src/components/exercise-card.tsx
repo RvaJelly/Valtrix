@@ -1,10 +1,10 @@
 import { Fragment, memo, useRef, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { Pressable, StyleSheet, TextInput, useWindowDimensions, View, type TextInputProps } from 'react-native';
 
 import { PlanVideo } from '@/components/plan-video';
 import { Sheet } from '@/components/sheet';
-import { Body, Button, IconButton, StatusPill, Text } from '@/components/ui';
-import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { Body, Button, fitFont, IconButton, StatusPill, Text, textTools, useFieldDir } from '@/components/ui';
+import { charWidth, Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { t } from '@/i18n';
 import { newId } from '@/lib/chat';
 import { exerciseName } from '@/lib/content';
@@ -223,19 +223,40 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
   );
 }
 
-// Set, kg, Reps over the compact rows. A screen reader hears each field's own label instead.
+// The width of the "Set" column, the same over the set numbers as in the rows under it: room for the heading in the
+// reader's language, measured from its letters (design-worldwide 6.4). Never narrower than the 34 "SET" needs, and at
+// most 60, so the two fields keep their room on a narrow phone.
+function useSetColumn(): { width: number } {
+  const scale = Math.min(Math.max(useWindowDimensions().fontScale, 1), 1.3);
+  const letters = textTools().count(t('client.workouts.card.column.set'));
+  const needs = Math.ceil(letters * charWidth('label') * Number(Type.label.fontSize ?? 12) * scale);
+  return { width: Math.min(60, Math.max(34, needs)) };
+}
+
+// Set, kg, Reps over the compact rows, each on one line: in a longer language all three shrink a little together. A
+// screen reader hears each field's own label instead.
 function Columns({ unit }: { unit: WeightUnit }) {
+  const setColumn = useSetColumn();
+  const fontScale = Math.min(useWindowDimensions().fontScale, 1.3);
+  const base = Number(Type.label.fontSize ?? 12);
+  const headings = [
+    { words: t('client.workouts.card.column.set'), room: setColumn.width },
+    { words: t('client.workouts.card.unit', { unit }), room: styles.weightColumn.minWidth },
+    { words: t('client.workouts.card.column.reps'), room: styles.repsColumn.minWidth },
+  ];
+  const size = { fontSize: Math.min(...headings.map((h) => fitFont(h.words, h.room, base, fontScale, 'label'))) };
+  const [set, weight, reps] = headings;
   return (
     <View style={styles.columns} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      <Text variant="label" tone="tertiary" style={[styles.columnText, styles.setColumn]}>
-        {t('client.workouts.card.column.set')}
+      <Text variant="label" tone="tertiary" style={[styles.columnText, setColumn, size]} numberOfLines={1}>
+        {set.words}
       </Text>
-      <Text variant="label" tone="tertiary" style={[styles.columnText, styles.weightColumn]}>
-        {t('client.workouts.card.unit', { unit })}
+      <Text variant="label" tone="tertiary" style={[styles.columnText, styles.weightColumn, size]} numberOfLines={1}>
+        {weight.words}
       </Text>
       <View style={styles.times} />
-      <Text variant="label" tone="tertiary" style={[styles.columnText, styles.repsColumn]}>
-        {t('client.workouts.card.column.reps')}
+      <Text variant="label" tone="tertiary" style={[styles.columnText, styles.repsColumn, size]} numberOfLines={1}>
+        {reps.words}
       </Text>
       <View style={styles.tickColumn} />
     </View>
@@ -256,8 +277,11 @@ type SetProps = {
 };
 
 // What both kinds of set row give their two fields: decimal weight, whole reps, the labels a screen
-// reader says and the test ids.
-function inputProps({ set, name, number, unit, repsPlaceholder, testIDPrefix, onWeight, onReps }: SetProps) {
+// reader says and the test ids. An empty field takes the app's direction (its text stands in the middle, so it needs
+// no edge), but not where the plan's reps are the trainer's own words ("30 s each side"), which keep theirs.
+function useInputProps({ set, name, number, unit, repsPlaceholder, testIDPrefix, onWeight, onReps }: SetProps) {
+  const weightDir = useFieldDir(set.weight);
+  const repsDir = useFieldDir(set.reps);
   const common: TextInputProps = {
     placeholderTextColor: Colors.textTertiary,
     selectionColor: Colors.text,
@@ -265,6 +289,7 @@ function inputProps({ set, name, number, unit, repsPlaceholder, testIDPrefix, on
   };
   const weight: TextInputProps = {
     ...common,
+    ...weightDir.props,
     value: set.weight,
     onChangeText: onWeight,
     keyboardType: 'decimal-pad',
@@ -276,6 +301,7 @@ function inputProps({ set, name, number, unit, repsPlaceholder, testIDPrefix, on
   };
   const reps: TextInputProps = {
     ...common,
+    ...(repsPlaceholder === '–' ? repsDir.props : null),
     value: set.reps,
     onChangeText: onReps,
     keyboardType: 'number-pad',
@@ -296,7 +322,7 @@ function CurrentSet({
 }: SetProps & { of: number; onStepWeight: (direction: 1 | -1) => void; onStepReps: (direction: 1 | -1) => void }) {
   const { set, name, number, unit, repsPlaceholder, testIDPrefix, onTick } = props;
   const reps = useRef<TextInput>(null);
-  const fields = inputProps(props);
+  const fields = useInputProps(props);
   return (
     <View style={styles.current}>
       <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
@@ -410,14 +436,15 @@ function StepButton({
 function SetRow({ locked, newBest, ...props }: SetProps & { locked: boolean; newBest: boolean }) {
   const { set, name, number, testIDPrefix, onTick } = props;
   const reps = useRef<TextInput>(null);
-  const fields = inputProps(props);
+  const setColumn = useSetColumn();
+  const fields = useInputProps(props);
   return (
     <View>
       <View style={styles.setRow}>
         <Text
           variant="callout"
           tone={set.done ? 'secondary' : 'primary'}
-          style={[styles.setColumn, Tabular, { textAlign: 'center', ...fontOf('textMedium') }]}>
+          style={[setColumn, Tabular, { textAlign: 'center', ...fontOf('textMedium') }]}>
           {number}
         </Text>
         <TextInput
@@ -506,10 +533,6 @@ const styles = themed(() => ({
   },
   columnText: {
     textAlign: 'center',
-  },
-  // Wide enough for "SET" at the largest label size, so the header never breaks.
-  setColumn: {
-    width: 34,
   },
   weightColumn: {
     flex: 5,

@@ -388,7 +388,7 @@ export default function Book() {
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.with}>
-          <Avatar url={avatar} name={name} size={28} />
+          <Avatar url={avatar} name={fullName || null} size={28} />
           <Text variant="callout" tone="secondary" numberOfLines={2} style={{ flex: 1 }}>
             {t('client.booking.book.with', withWho)}
           </Text>
@@ -422,9 +422,9 @@ export default function Book() {
         ) : null}
 
         {zoneDiffers ? (
-          <View testID="book-zone-notice">
-            <Notice>{t('client.booking.book.zone', { city: zoneCity(info.time_zone!), ...nameArgs })}</Notice>
-          </View>
+          <Notice testID="book-zone-notice">
+            {t('client.booking.book.zone', { city: zoneCity(info.time_zone!), ...nameArgs })}
+          </Notice>
         ) : null}
 
         {timesFailed && !byDay ? (

@@ -294,7 +294,7 @@ export default function TrainerProfile() {
       <View style={styles.body}>
         <View style={{ gap: Spacing.two }}>
           <View style={styles.avatarRing}>
-            <Avatar url={avatar} name={name} size={96} />
+            <Avatar url={avatar} name={fullNameOf(trainer) || null} size={96} />
           </View>
           <Text variant="largeTitle" accessibilityRole="header" style={{ marginTop: Spacing.two }}>
             {name}

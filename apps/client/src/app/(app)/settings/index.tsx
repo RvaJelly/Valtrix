@@ -118,7 +118,7 @@ export default function Settings() {
                     subtitle={archived ? t('client.settings.trainers.archivedLine') : (trainer.business_name ?? undefined)}
                     // Up to four lines under a row: the words can run longer in another language.
                     subtitleLines={4}
-                    leading={<Avatar url={trainer.trainer_avatar} name={title} size={40} />}
+                    leading={<Avatar url={trainer.trainer_avatar} name={own || null} size={40} />}
                     status={archived ? <StatusPill tone="neutral" label={t('client.settings.trainers.archived')} /> : null}
                     accessibilityLabel={
                       archived ? t('client.settings.trainers.archivedSpoken', { who: whoOf(own), name: own }) : title

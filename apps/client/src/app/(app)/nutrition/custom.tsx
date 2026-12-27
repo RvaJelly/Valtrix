@@ -388,8 +388,10 @@ const styles = themed(() => ({
     alignItems: 'flex-end',
     gap: Spacing.two,
   },
+  // The boxes share a line when one label takes two.
   macroRow: {
     flexDirection: 'row',
+    alignItems: 'flex-end',
     gap: Spacing.two,
   },
   inputBad: {

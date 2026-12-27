@@ -1,6 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
 
 import { EnterUp, Notice } from '@/components/ui';
 import { t } from '@/i18n';
@@ -153,11 +152,9 @@ export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID
 
   return (
     <EnterUp>
-      <View testID={testID}>
-        <Notice tone={yes ? 'success' : 'neutral'} action={action}>
-          {answerText(shown.kind, p, first, at)}
-        </Notice>
-      </View>
+      <Notice tone={yes ? 'success' : 'neutral'} action={action} testID={testID}>
+        {answerText(shown.kind, p, first, at)}
+      </Notice>
     </EnterUp>
   );
 }

@@ -1,5 +1,3 @@
-import { View } from 'react-native';
-
 import { CalendarLinkPage } from '@/components/calendar-link-page';
 import { ProfileWait, SettingsPage } from '@/components/settings-parts';
 import { Notice } from '@/components/ui';
@@ -21,9 +19,7 @@ export default function CalendarLinkSettings() {
   if (profile.role === 'trainer') {
     return (
       <SettingsPage>
-        <View testID="calendar-in-coach">
-          <Notice>{t('client.settings.calendar.inCoach')}</Notice>
-        </View>
+        <Notice testID="calendar-in-coach">{t('client.settings.calendar.inCoach')}</Notice>
       </SettingsPage>
     );
   }

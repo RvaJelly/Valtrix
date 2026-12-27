@@ -1,9 +1,4 @@
 {
-  "trainer.unnamed": {
-    "text": "Your trainer",
-    "note": "Stands in for a trainer who has no name, where the name shows on its own (beside their photo on a workout of the plan).",
-    "fit": "row"
-  },
   "days.any": {
     "text": "Any day",
     "note": "When a workout of the plan is done: on any day of the week, once a week. Stands alone, and in lines that say when a workout is done.",

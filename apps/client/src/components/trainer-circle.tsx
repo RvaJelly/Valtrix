@@ -66,11 +66,11 @@ export function TrainerCircle({
         })
       }
       style={({ pressed }) => [styles.item, { width }, pressed && { opacity: 0.7 }]}>
-      <Avatar url={trainer.avatar_url} name={name} size={size} />
+      <Avatar url={trainer.avatar_url} name={full || null} size={size} />
       <Text variant="footnote" style={styles.name} numberOfLines={2}>
         {name}
       </Text>
-      <Text variant="footnote" tone="secondary" style={styles.specialty} numberOfLines={1}>
+      <Text variant="footnote" tone="secondary" style={styles.specialty} numberOfLines={2}>
         {(trainer.specialties[0] ? specialtyName(trainer.specialties[0]) : trainer.business_name) || ' '}
       </Text>
       {extra ? (
@@ -90,7 +90,7 @@ const styles = themed(() => ({
     alignItems: 'center',
     gap: 2,
   },
-  // Full names on up to two lines, never cut to "Ryan van A…".
+  // Full names on up to two lines, never cut to "Ryan van A…"; the specialty the same.
   name: {
     ...fontOf('textMedium'),
     textAlign: 'center',

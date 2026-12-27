@@ -26,6 +26,7 @@ import { TrainerCircle } from '@/components/trainer-circle';
 import {
   Button,
   Card,
+  EmptyState,
   EnterUp,
   fitFont,
   Group,
@@ -768,35 +769,29 @@ export default function Home() {
                 </EnterUp>
               )
             ) : (
-              // EmptyState's compact row, with a title that takes the lines it needs beside Book in a longer language.
-              <Group>
-                <ListRow
-                  title={t('client.home.none.title')}
-                  titleLines={0}
-                  subtitle={
-                    <Text variant="footnote" tone="secondary" numberOfLines={3}>
-                      {canBook
-                        ? t('client.home.none.book', personOf(bookFirst))
-                        : !infosKnown
-                          ? t('client.home.none.later')
-                          : t('client.home.none.trainerBooks', personOf(soleFirst))}
-                    </Text>
-                  }
-                  leading={<IconTile icon="calendar-clear-outline" />}
-                  trailing={
-                    canBook ? (
-                      <Button
-                        title={t('client.home.none.button')}
-                        variant="secondary"
-                        size="small"
-                        onPress={openBook}
-                        testID="home-book"
-                      />
-                    ) : undefined
-                  }
-                  last
-                />
-              </Group>
+              <EmptyState
+                compact
+                icon="calendar-clear-outline"
+                title={t('client.home.none.title')}
+                message={
+                  canBook
+                    ? t('client.home.none.book', personOf(bookFirst))
+                    : !infosKnown
+                      ? t('client.home.none.later')
+                      : t('client.home.none.trainerBooks', personOf(soleFirst))
+                }
+                action={
+                  canBook ? (
+                    <Button
+                      title={t('client.home.none.button')}
+                      variant="secondary"
+                      size="small"
+                      onPress={openBook}
+                      testID="home-book"
+                    />
+                  ) : undefined
+                }
+              />
             )}
 
             <ReminderOffer />
@@ -931,7 +926,7 @@ export default function Home() {
                     titleLines={0}
                     subtitle={trainer.trainer_name && trainer.business_name ? trainer.business_name : undefined}
                     subtitleLines={2}
-                    leading={<Avatar url={trainer.trainer_avatar} name={trainerTitle(trainer)} size={44} />}
+                    leading={<Avatar url={trainer.trainer_avatar} name={trainer.trainer_name || trainer.business_name} size={44} />}
                     status={
                       trainer.client_status === 'paused' ? (
                         <StatusPill tone="neutral" label={t('client.home.trainers.paused')} />
@@ -1065,7 +1060,7 @@ function NextSession({ session, now }: { session: Session; now: Date }) {
         {timeRange(start, end)}
       </Text>
       <View style={[styles.heroMeta, { marginTop: Spacing.three }]}>
-        <Avatar url={session.trainer_avatar} name={name} size={32} />
+        <Avatar url={session.trainer_avatar} name={session.trainer_name || session.business_name} size={32} />
         <Text variant="callout" numberOfLines={1} style={{ flex: 1, color: quiet }}>
           {name}
         </Text>

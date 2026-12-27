@@ -30,6 +30,7 @@ import {
 } from '@/lib/active-workout';
 import { confirm } from '@/lib/confirm';
 import { saveError } from '@/lib/errors';
+import { signedNumber } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { logHabit, newer, type HabitDay } from '@/lib/habits';
 import { Ionicons } from '@/lib/ionicons';
@@ -123,7 +124,7 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
         unit: ml,
       })}>
       <Button
-        title={t('client.home.today.water.add', step)}
+        title={t('client.home.today.water.add', { change: signedNumber(step.amount, 0, 'always'), unit: ml })}
         variant="secondary"
         size="small"
         oneLine

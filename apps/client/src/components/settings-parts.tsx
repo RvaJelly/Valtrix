@@ -104,13 +104,12 @@ export function ProfileWait({ message }: { message: string }) {
       </View>
     );
   return (
-    <View testID="profile-wait-failed">
-      <Notice
-        tone="danger"
-        action={{ label: t('client.settings.wait.tryAgain'), onPress: retry, loading: busy, testID: 'profile-wait-retry' }}>
-        {message}
-      </Notice>
-    </View>
+    <Notice
+      tone="danger"
+      testID="profile-wait-failed"
+      action={{ label: t('client.settings.wait.tryAgain'), onPress: retry, loading: busy, testID: 'profile-wait-retry' }}>
+      {message}
+    </Notice>
   );
 }
 
@@ -415,7 +414,7 @@ export function ReminderPicker() {
 
   return (
     <Section title={t('client.settings.reminder.title')}>
-      <Chips options={REMINDER_OPTIONS} value={String(settings.reminder)} onChange={choose} wrap />
+      <Chips options={REMINDER_OPTIONS} value={String(settings.reminder)} onChange={choose} wrap testIDPrefix="reminder-" />
       <Text variant="footnote" tone="secondary">
         {!settings.reminder
           ? t('client.settings.reminder.off')

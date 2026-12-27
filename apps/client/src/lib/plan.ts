@@ -152,11 +152,6 @@ export function daysLabel(weekdays: number[]) {
   return dayList;
 }
 
-// The trainer's name standing alone (beside their photo): "Your trainer" when they have none.
-export function trainerLabel(item: Pick<PlanItem, 'trainer_name' | 'business_name'>) {
-  return trainerNameOf(item) || t('client.workouts.trainer.unnamed');
-}
-
 // The trainer's name for a sentence, or '' when they have none (the sentence then says "your trainer").
 export function trainerNameOf(item: Pick<PlanItem, 'trainer_name' | 'business_name'>) {
   return item.trainer_name?.trim() || item.business_name?.trim() || '';

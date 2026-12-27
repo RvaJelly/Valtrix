@@ -163,29 +163,3 @@ export function restLabel(seconds: number): string {
   const rest = seconds % 60;
   return rest ? aroundUnit(minutesAndSeconds(minutes, rest), 'minute') : unitOf(minutes, 'minute');
 }
-
-// Trainers write weights as free text ("40", "20-25", "light band"), with plain
-// numbers in kg or lb. Those get the unit they were written in, plus about how much
-// that is in the client's unit when the two differ.
-export function weightLabel(
-  weight: string,
-  trainerUnits: WeightUnit,
-  myUnits: WeightUnit,
-): { value: string; also?: string } {
-  const text = weight.trim();
-  const numbers = /^(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?$/.exec(text);
-  if (!numbers) return { value: weight };
-  // The trainer's own text, as they wrote it: digits and a dash, with nothing to isolate (t.plain).
-  const value = t.plain('format.app.weight.written', { weight: text, unit: trainerUnits });
-  if (trainerUnits === myUnits) return { value };
-  const convert = (n: string) => {
-    const amount = Number(n.replace(',', '.'));
-    // Whole pounds, or kilograms to the nearest half.
-    return myUnits === 'lb' ? Math.round(amount * LB_PER_KG) : Math.round((amount / LB_PER_KG) * 2) / 2;
-  };
-  const low = convert(numbers[1]);
-  const also = numbers[2]
-    ? t('format.app.weight.aboutRange', { low, high: convert(numbers[2]), unit: myUnits })
-    : t('format.app.weight.about', { amount: low, unit: myUnits });
-  return { value, also };
-}

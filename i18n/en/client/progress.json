@@ -141,8 +141,8 @@
     "fit": "header"
   },
   "habits.lastWeek": {
-    "text": "Last 7 days",
-    "note": "A heading on the Habits screen over three small bar charts of water, steps and sleep, one bar a day for the 7 days up to the chosen day.",
+    "text": "{days, plural, one {Last # day} other {Last # days}}",
+    "note": "A heading on the Habits screen over three small bar charts of water, steps and sleep, one bar a day for the {days} days (always 7) up to the chosen day.",
     "fit": "header"
   },
   "habits.average": {

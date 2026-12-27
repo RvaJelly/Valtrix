@@ -275,7 +275,7 @@
     "text": "For example Weet-Bix",
     "note": "Grey example text in the empty search field on Check a food. Weet-Bix is a breakfast cereal sold in South Africa; name a packaged food that is well known where your language is spoken. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
     "fit": "row",
-    "max": 24
+    "max": 20
   },
   "check.searchSpoken": {
     "text": "Search foods",

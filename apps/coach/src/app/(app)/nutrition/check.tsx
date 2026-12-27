@@ -75,6 +75,7 @@ export default function CheckFood() {
           <Button
             title={t('coach.nutrition.check.search')}
             variant="secondary"
+            size="medium"
             onPress={search}
             loading={searching}
             disabled={!query.trim()}
@@ -134,7 +135,7 @@ const styles = themed(() => ({
   search: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: 200,
+    flexBasis: 216, // the magnifier and an example of 20 characters
   },
   credit: {
     textAlign: 'center',

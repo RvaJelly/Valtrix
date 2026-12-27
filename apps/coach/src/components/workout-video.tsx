@@ -120,7 +120,7 @@ export function WorkoutVideo({ label, spoken, path, onChange, fallback, title, h
         </View>
       ) : shown ? (
         // The buttons have a row of their own under the name, where its words start, so a long name keeps the width.
-        <View>
+        <View style={{ gap: Spacing.one }}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={spoken ?? t('coach.programs.video.play', { name: label })}

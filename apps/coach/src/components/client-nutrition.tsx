@@ -286,7 +286,8 @@ export function ClientNutrition({
                     n: i + 1,
                   })}
                   onPress={() => edit({ meals: draft.meals.filter((_, j) => j !== i) })}
-                  style={{ marginBottom: 4 }}
+                  // The bin's own room runs into the card's edge, so the field keeps enough for its example.
+                  style={{ marginBottom: 4, marginEnd: -Spacing.two }}
                 />
               </View>
               <TextField

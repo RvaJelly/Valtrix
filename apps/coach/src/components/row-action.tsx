@@ -1,4 +1,4 @@
-import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { logicalStart, useRTL } from '@/components/dir';
@@ -13,7 +13,8 @@ type Box = { x: number; y: number; width: number; height: number; outer: number 
 // row keeps a gap the button's size, and the button sits over the gap. `before` shows in front of
 // the gap, above it with `stacked` (an amount over its button). The button takes at most half the row
 // (design-worldwide 6.4): a long translated label on a `oneLine` button shrinks or ends in an ellipsis
-// instead of pushing the row's words out.
+// instead of pushing the row's words out. When the row's words need the width, ListRow puts the gap under them, and
+// the button (with `before`) starts where they do.
 export function RowWithAction({
   action,
   before,
@@ -52,6 +53,11 @@ export function RowWithAction({
   // which is the right one in a right-to-left language (and needs the row's width there).
   const start = !at ? null : !rtl ? at.x : at.outer === null ? null : logicalStart(at.x, at.width, at.outer, { rtl });
 
+  // Under the words the gap starts in the row's first half; beside them it takes at most the second.
+  const under = start !== null && !!at?.outer && start < at.outer / 2;
+  // `before` moves to the other edge then, which can move the gap without changing its size.
+  useEffect(place, [under]);
+
   return (
     <View
       ref={wrap}
@@ -63,7 +69,7 @@ export function RowWithAction({
         {...row}
         chevron={false}
         trailing={
-          <View style={stacked ? styles.stacked : styles.inline}>
+          <View style={stacked ? [styles.stacked, under && styles.stackedUnder] : styles.inline}>
             {before}
             <View ref={gap} onLayout={place} style={size ?? styles.guess} />
           </View>
@@ -91,6 +97,9 @@ const styles = themed(() => ({
   stacked: {
     alignItems: 'flex-end',
     gap: Spacing.one,
+  },
+  stackedUnder: {
+    alignItems: 'flex-start',
   },
   // Until the button has been measured: the usual size of a small button with a short word.
   guess: {

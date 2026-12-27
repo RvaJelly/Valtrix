@@ -15,7 +15,8 @@
 //      npm test --prefix site (--train: node site/tests/e2e.mjs); build.mjs --functions and the function tests;
 //      node store/check.mjs.
 //   4. node supabase/tests/run.mjs; node e2e/tools/schema.mjs (writes e2e/fake/schema.json); node --test
-//      'e2e/tests/**/*.test.mjs'; node e2e/tools/contract.mjs.
+//      'e2e/tests/**/*.test.mjs'; node e2e/tools/contract.mjs; node e2e/tools/presses.mjs --check (every press in
+//      e2e/screens/** by test id).
 //   5. node e2e/run.mjs smoke for both apps in en, en-XA and ar-XB; every e2e/suites/*.mjs other than smoke and
 //      sweep through run.mjs suite; node e2e/run.mjs coverage. --train: node e2e/run.mjs english --train, and the
 //      sweep of every screen in en, en-XA and ar-XB at three widths, in shards.
@@ -359,6 +360,7 @@ export function plan(opts, root = REPO) {
     ...node('--test', ...testConcurrency, 'e2e/tests/**/*.test.mjs'),
   });
   tool(4, has('e2e/tools/contract.mjs', root), 'F2c', 'e2e/tools/contract.mjs', { id: 'contract', label: 'node e2e/tools/contract.mjs', ...node('e2e/tools/contract.mjs') });
+  tool(4, has('e2e/tools/presses.mjs', root), 'F2c', 'e2e/tools/presses.mjs', { id: 'presses', label: 'node e2e/tools/presses.mjs --check', ...node('e2e/tools/presses.mjs', '--check') });
 
   // Step 5. The pseudo-locales need the apps' languages (F4); until then the harness runs English only.
   const harness = has('e2e/run.mjs', root);

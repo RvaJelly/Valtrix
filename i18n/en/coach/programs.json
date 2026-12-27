@@ -1355,9 +1355,10 @@
     "fit": "row"
   },
   "workout.details.repsPlaceholder": {
-    "text": "For example {from, number}–{to, number}",
-    "note": "Example in the empty Reps field: a range of repetitions, from {from} to {to}.",
-    "fit": "row"
+    "text": "e.g. {from, number}–{to, number}",
+    "note": "Example in the empty Reps field: a range of repetitions, from {from} to {to}. A narrow field (85 px on a small phone): use your language’s short word for “for example”, as English does with “e.g.”.",
+    "fit": "row",
+    "max": 10
   },
   "workout.details.weight": {
     "text": "Weight in {unit, select, kg {kg} other {lb}}",
@@ -1378,9 +1379,10 @@
     "fit": "row"
   },
   "workout.details.restPlaceholder": {
-    "text": "For example {seconds, number}",
-    "note": "Example in the empty “Rest in seconds” field: a number of seconds.",
-    "fit": "row"
+    "text": "e.g. {seconds, number}",
+    "note": "Example in the empty “Rest in seconds” field: a number of seconds. A narrow field (85 px on a small phone): use your language’s short word for “for example”, as English does with “e.g.”.",
+    "fit": "row",
+    "max": 10
   },
   "video.tip": {
     "text": "{platform, select, android {Short clips work best, about {seconds, plural, one {# second} other {# seconds}}.} ios {Up to {minutes, plural, one {# minute} other {# minutes}}.} other {Up to {minutes, plural, one {# minute} other {# minutes}} and {mb, number} MB.}}",

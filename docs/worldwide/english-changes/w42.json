@@ -1,0 +1,20 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.workout.details.repsPlaceholder",
+    "before": "For example {from, number}–{to, number}",
+    "after": "e.g. {from, number}–{to, number}",
+    "why": "FX-b's report 4.2 (wave 4.2, step 2, the conductor's edit at the merge): the empty field is 85 px wide on a small phone, and \"For example 8–10\" needed 130 (\"For example 90\" 116), so the example was cut in English too; \"e.g.\" is the rule for a narrow number field's example (DECISIONS.md). No harness state shows the Reps or Rest field empty, so no screen shows it.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.workout.details.restPlaceholder",
+    "before": "For example {seconds, number}",
+    "after": "e.g. {seconds, number}",
+    "why": "FX-b's report 4.2 (wave 4.2, step 2, the conductor's edit at the merge): the empty field is 85 px wide on a small phone, and \"For example 8–10\" needed 130 (\"For example 90\" 116), so the example was cut in English too; \"e.g.\" is the rule for a narrow number field's example (DECISIONS.md). No harness state shows the Reps or Rest field empty, so no screen shows it.",
+    "kind": "change"
+  }
+]

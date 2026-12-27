@@ -58,9 +58,10 @@ until checked on a real phone.
   to their own text.
 - English binding legal documents never change wording in this release, except the Privacy Policy's step counter
   paragraph (Train H's merge step, flagged for the attorney).
-- English wording defaults chosen for the freeze (Ryan may overrule): real plurals, curly apostrophes,
-  "midnight" on 12-hour clocks, "Bank transfer" instead of EFT, "Paid in cash" / "Paid by card", "Final week",
-  client tab "Food", short header titles, "{{count}} characters left", "5 years of experience".
+- English wording defaults chosen for the freeze (Ryan may overrule): real plurals, curly apostrophes, "midnight" on
+  12-hour clocks, "Bank transfer" instead of EFT, "Paid in cash" / "Paid by card", "Final week", client tab "Food",
+  short header titles, "{{count}} characters left", "5 years of experience", "e.g." for the example in a narrow number
+  field ("e.g. 250") and "For example" everywhere else (wave 4.2: FX-c's report 5.3, FX-b's 4.2).
 - Translation pipeline per language: terminology list, translators by area, automatic checks (placeholders,
   plurals, length, script), a reviewer, a fixer, and a screenshot reviewer; failing languages stay hidden.
 - Native review order: the South African languages first.

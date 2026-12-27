@@ -489,7 +489,7 @@ export function ReportView() {
                 ]
                   .filter(Boolean)
                   .join(' · ')}
-                subtitleLines={4}
+                subtitleLines={0}
                 onPress={
                   item.reporter_id
                     ? () => router.push({ pathname: '/owner/person/[id]', params: { id: String(item.reporter_id) } })

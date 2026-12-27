@@ -46,6 +46,16 @@ export const USED_NAMESPACES = ['shared', 'coach', 'client', 'language', 'errors
 
 // Digits allowed in English text (DESIGN 4.4: every other number is an argument).
 export const DIGIT_ALLOW = [
+  // Wave 4.2 (the conductor, before FZ-lock): fixed numbers of the Terms in the short legal texts, and a version name;
+  // the locked check would otherwise stop on them (legal.short.accept.important3, .community.rule1,
+  // .subscription.freeUntilPayments, .subscription.trialStart; client.health.page.missing).
+  'Android 9',
+  'under 18',
+  '14-day free trial',
+  'When 14 days end',
+  'start 14 more',
+  'R1,000',
+  'past 12 months',
   '12-hour',
   '24-hour',
   '24/7',

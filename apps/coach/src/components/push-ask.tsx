@@ -75,7 +75,7 @@ export function PushAskHost() {
               title={t(r.title)}
               titleLines={0}
               subtitle={t(r.subtitle)}
-              subtitleLines={4}
+              subtitleLines={0}
               last={i === ASK_SHEET.rows.length - 1}
             />
           ))}

@@ -929,5 +929,14 @@
     "kind": "change",
     "why": "B8: a shorter example, so a longer language's still fits its field at 360 px.",
     "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.prices.ownSpoken",
+    "before": "{name}, {price} a session",
+    "after": "{cost, select, free {{name}, {@format.app.money.free}} other {{name}, {price} a session}}",
+    "why": "What screen readers say for a client whose own price is free: “Free a session” before, “Free” now, as the row shows it. Any other price reads as it did. No harness state has a client with a free price of their own on the Prices page, so no screen shows it.",
+    "kind": "change"
   }
 ]

@@ -57,6 +57,14 @@ test('owed lines', () => {
   eq(owedLine(0, null, true), 'Owed in another currency');
 });
 
+test('a client with their own price, as a screen reader says it', () => {
+  const spoken = (cost: 'free' | 'price', price: string) =>
+    t('coach.money.prices.ownSpoken', { name: 'Thabo Khoza', cost, price });
+  // A free price is the word alone, not "Free a session".
+  eq(spoken('free', 'Free'), 'Thabo Khoza, Free');
+  eq(spoken('price', 'R500'), 'Thabo Khoza, R500 a session');
+});
+
 test('a client money page', () => {
   const since = new Date(2026, 10, 3);
   const what = (sessions: number, packs: number) => t('coach.money.client.owedWhat', { sessions, packs, since });

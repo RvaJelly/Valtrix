@@ -3137,8 +3137,8 @@ Train 3's "Follow-ups" above all).
   Train 2's Follow-ups, which named FX-a, goes to Train 5's tooling step, its files being outside FX-a's Owns list;
   the "After FX-a" bullet of wave 4.2's block, with what FX-a's report leaves to FX-b, FX-c and later trains).
 - Checks (`npm run i18n`: client 2,289 keys, coach 3,026; `pass2-static-42.sh` on 6b1578c; the gate below ran every
-  check again on pass 2's commit): `tsc`, `expo lint --no-cache` and `npm test` in both apps (client 361 tests, coach 416:
-  the seven of `text-direction.test.ts` in, one of `food-words.test.ts` out); `check.mjs` 4,475 messages, 0 errors, 0
+  check again on pass 2's commit): `tsc`, `expo lint --no-cache` and `npm test` in both apps (client 361 tests, coach
+  416: the seven of `text-direction.test.ts` in, one of `food-words.test.ts` out); `check.mjs` 4,475 messages, 0 errors, 0
   warnings; `--twins` 153 listed, 0 differ; `--locale en` 0 errors, 6 digits warnings (as before); `--glossary en` 0,
   0; `--glossary af` only "this language has no glossary"; `literals --check` 514 files in scope, i18n-ignore 82;
   `provenance.mjs --base 0da265b` over the one changed catalogue with `fx-a.json`: no added or changed text (FX-a's

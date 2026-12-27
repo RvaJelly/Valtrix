@@ -707,7 +707,14 @@ function WeekRow({
   );
   if (!item) {
     return (
-      <ListRow compact title={t('client.workouts.plan.week.rest')} titleTone="tertiary" leading={leading} last={last} />
+      <ListRow
+        compact
+        title={t('client.workouts.plan.week.rest')}
+        titleLines={0}
+        titleTone="tertiary"
+        leading={leading}
+        last={last}
+      />
     );
   }
   return (

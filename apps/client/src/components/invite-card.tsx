@@ -66,7 +66,7 @@ export function InviteDetails({ invite, code }: { invite: Invite; code?: string 
           {t('client.trainers.invite.label')}
         </Text>
         <View style={styles.top}>
-          <Avatar url={invite.trainer_avatar} name={name} size={48} />
+          <Avatar url={invite.trainer_avatar} name={full || null} size={48} />
           <View style={{ flex: 1 }}>
             <Text variant="headline">{name}</Text>
             {business ? (

@@ -42,7 +42,6 @@ import {
   markDone,
   personArgs,
   repsArgs,
-  trainerLabel,
   trainerNameOf,
   undoDone,
   weightArgs,
@@ -227,7 +226,7 @@ export default function PlanWorkout() {
             {item.workout_name}
           </Text>
           <View style={styles.meta}>
-            <Avatar url={item.trainer_avatar} name={trainerLabel(item)} size={24} />
+            <Avatar url={item.trainer_avatar} name={named || null} size={24} />
             <Text variant="footnote" tone="secondary" style={{ flex: 1 }}>
               {t('client.workouts.workout.from', {
                 ...personArgs(named),

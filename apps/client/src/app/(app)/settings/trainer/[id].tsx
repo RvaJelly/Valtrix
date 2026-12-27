@@ -117,7 +117,7 @@ export default function TrainerSettings() {
     <SettingsPage>
       <Stack.Screen options={{ title: '' }} />
       <View style={{ alignItems: 'center', gap: Spacing.two }}>
-        <Avatar url={trainer.trainer_avatar} name={name} size={72} />
+        <Avatar url={trainer.trainer_avatar} name={full || null} size={72} />
         <Text variant="title" style={{ textAlign: 'center', marginTop: Spacing.two }}>
           {name}
         </Text>

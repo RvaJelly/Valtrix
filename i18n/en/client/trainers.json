@@ -516,9 +516,10 @@
     "fit": "row"
   },
   "list.searchPlaceholder": {
-    "text": "Name, city or specialty",
-    "note": "Grey text in the empty search field at the top of the Trainers screen.",
-    "fit": "row"
+    "text": "Name or city",
+    "note": "Grey text in the empty search field at the top of the Trainers screen, beside two buttons: what to type. The search finds a specialty too, but the narrow field has no room to say so.",
+    "fit": "row",
+    "max": 19
   },
   "list.search": {
     "text": "Search trainers",

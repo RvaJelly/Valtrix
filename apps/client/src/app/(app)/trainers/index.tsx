@@ -423,7 +423,7 @@ function TrainerCard({ trainer, mine, distanceKm }: { trainer: ListedTrainer; mi
         })
       }>
       <View style={styles.cardInner}>
-        <Avatar url={trainer.avatar_url} name={name} size={72} />
+        <Avatar url={trainer.avatar_url} name={fullNameOf(trainer) || null} size={72} />
         <Text variant="rowTitle" numberOfLines={2} style={styles.cardName}>
           {name}
           <VerifiedMark id={trainer.id} />
@@ -434,11 +434,11 @@ function TrainerCard({ trainer, mine, distanceKm }: { trainer: ListedTrainer; mi
           </Text>
         ) : null}
         {mine ? (
-          <View style={{ marginTop: Spacing.one }}>
+          <View style={styles.cardStatus}>
             <StatusPill tone="success" label={t('client.trainers.list.mine')} />
           </View>
         ) : !trainer.accepting_clients ? (
-          <View style={{ marginTop: Spacing.one }}>
+          <View style={styles.cardStatus}>
             <StatusPill
               tone="neutral"
               label={t('client.trainers.list.notTaking')}
@@ -526,6 +526,11 @@ const styles = themed(() => ({
   cardInner: {
     alignItems: 'center',
     gap: Spacing.one,
+  },
+  // Never wider than the card, so a long status wraps in its pill.
+  cardStatus: {
+    maxWidth: '100%',
+    marginTop: Spacing.one,
   },
   cardName: {
     textAlign: 'center',

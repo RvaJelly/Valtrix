@@ -562,9 +562,9 @@
     "fit": "row"
   },
   "today.water.add": {
-    "text": "+{amount, number} {unit, select, oz {oz} other {ml}}",
-    "note": "Small button under the water tile on the Today card: adds a glass of water ({amount}: 250 ml, or 8 oz for someone who uses pounds) to today. {unit} is oz (fluid ounces) or ml (millilitres).",
-    "args": { "unit": {"code": ["ml", "oz"]} },
+    "text": "{change} {unit, select, oz {oz} other {ml}}",
+    "note": "Small button under the water tile on the Today card: adds a glass of water to today. {change} is the amount with its plus sign (“+250”, or “+8” for someone who uses pounds); {unit} is oz (fluid ounces) or ml (millilitres).",
+    "args": { "change": "text", "unit": {"code": ["ml", "oz"]} },
     "fit": "chip"
   },
   "today.water.addSpoken": {

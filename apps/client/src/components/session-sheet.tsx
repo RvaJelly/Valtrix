@@ -149,7 +149,7 @@ export function SessionSheet({
             leading={
               // As wide as the icon tiles below, so the rows' lines start together.
               <View style={{ width: 36, alignItems: 'center' }}>
-                <Avatar url={s.trainer_avatar} name={name} size={28} />
+                <Avatar url={s.trainer_avatar} name={s.trainer_name || s.business_name || null} size={28} />
               </View>
             }
             compact

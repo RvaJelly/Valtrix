@@ -382,6 +382,9 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
   );
 }
 
+// The least room a time's words keep beside "Book".
+const BLOCK_WORDS = 120;
+
 // One free or booked time: when it starts, a bar (outlined when free, filled when booked) a little
 // longer for a longer time, and the words. A free time the person can book opens the Book screen.
 function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: () => void }) {
@@ -405,29 +408,31 @@ function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: 
         {startWords(block, now)}
       </Text>
       <View style={[styles.bar, free ? styles.barFree : styles.barBooked]} />
-      <View style={styles.blockText}>
-        <View style={styles.blockTitle}>
-          <Text variant="rowTitle" tone={free ? 'primary' : 'secondary'}>
-            {free ? t('client.trainers.week.free') : t('client.trainers.week.booked')}
-          </Text>
-          {length ? (
-            <Text variant="footnote" tone="secondary" style={Tabular}>
-              {length}
+      <View style={styles.blockMain}>
+        <View style={styles.blockText}>
+          <View style={styles.blockTitle}>
+            <Text variant="rowTitle" tone={free ? 'primary' : 'secondary'}>
+              {free ? t('client.trainers.week.free') : t('client.trainers.week.booked')}
             </Text>
-          ) : null}
-        </View>
-        <Text variant="footnote" tone="secondary" style={Tabular}>
-          {blockLine(block)}
-        </Text>
-      </View>
-      {onBook ? (
-        <View style={styles.bookLink}>
-          <Text variant="footnote" style={{ ...fontOf('textMedium') }}>
-            {t('client.trainers.week.book')}
+            {length ? (
+              <Text variant="footnote" tone="secondary" style={Tabular}>
+                {length}
+              </Text>
+            ) : null}
+          </View>
+          <Text variant="footnote" tone="secondary" style={Tabular}>
+            {blockLine(block)}
           </Text>
-          <DirIcon name="chevron-forward" size={14} color={Colors.textTertiary} />
         </View>
-      ) : null}
+        {onBook ? (
+          <View style={styles.bookLink}>
+            <Text variant="footnote" style={{ ...fontOf('textMedium') }}>
+              {t('client.trainers.week.book')}
+            </Text>
+            <DirIcon name="chevron-forward" size={14} color={Colors.textTertiary} />
+          </View>
+        ) : null}
+      </View>
     </View>
   );
   if (!onBook) {
@@ -540,8 +545,20 @@ const styles = themed(() => ({
     borderWidth: 1.5,
     borderColor: Colors.text,
   },
-  blockText: {
+  // "Book" stands beside the words while they keep room to read, and under them when they wouldn't (a longer word, a
+  // narrow phone): the layout decides, so nothing is measured.
+  blockMain: {
     flex: 1,
+    minWidth: 0,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignContent: 'flex-start',
+    columnGap: Spacing.tight,
+  },
+  blockText: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: BLOCK_WORDS,
     minWidth: 0,
     paddingVertical: 1,
     gap: 2,

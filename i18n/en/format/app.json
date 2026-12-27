@@ -35,24 +35,6 @@
     "note": "In place of a night's sleep that was not written down, where hours of sleep show.",
     "fit": "chip"
   },
-  "weight.written": {
-    "text": "{weight} {unit, select, kg {kg} other {lb}}",
-    "args": { "weight": "text", "unit": { "code": ["kg", "lb"] } },
-    "note": "A weight the trainer wrote for an exercise, as they wrote it ({weight}: “40”, “20-25”), with its unit: kilograms (kg) or pounds (lb). Use your language's short unit words.",
-    "fit": "chip"
-  },
-  "weight.about": {
-    "text": "≈ {amount, number} {unit, select, kg {kg} other {lb}}",
-    "args": { "unit": { "code": ["kg", "lb"] } },
-    "note": "Under a weight the trainer wrote in other units: about how much it is in the client's units (“≈ 88 lb”). Use your language's short unit words.",
-    "fit": "chip"
-  },
-  "weight.aboutRange": {
-    "text": "≈ {low, number}–{high, number} {unit, select, kg {kg} other {lb}}",
-    "args": { "unit": { "code": ["kg", "lb"] } },
-    "note": "Under a range of weights the trainer wrote in other units: about how much it is in the client's units (“≈ 44–55 lb”). Use your language's short unit words.",
-    "fit": "chip"
-  },
   "units.kg": {
     "text": "Kilograms",
     "note": "A choice in Settings, Units and formats: weights in kilograms. Whole words, so the choice fits at large text sizes.",

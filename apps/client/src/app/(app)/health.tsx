@@ -263,9 +263,9 @@ export default function Health() {
         </View>
 
         {anyYes ? (
-          <View testID="health-yes">
-            <Notice tone="warning">{t('client.progress.health.answeredYes', audience)}</Notice>
-          </View>
+          <Notice tone="warning" testID="health-yes">
+            {t('client.progress.health.answeredYes', audience)}
+          </Notice>
         ) : null}
 
         <TextField

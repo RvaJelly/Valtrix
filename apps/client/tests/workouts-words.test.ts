@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { en } from '@/i18n/generated/en';
 import { activate, t } from '@/i18n/runtime';
 import { KEPT } from '@/i18n/storage';
-import { restLabel, weightLabel, type WeightUnit } from '@/lib/units';
+import { restLabel, type WeightUnit } from '@/lib/units';
 
 process.env.TZ = 'Africa/Johannesburg';
 // lib/plan.ts makes the Supabase client when it loads, which needs an address and a key; nothing is sent.
@@ -18,7 +18,21 @@ const { daysArgs, daysLabel, kindArgs, repsArgs, weightArgs } = await import('@/
 activate('en', en, { formats: { ...KEPT }, device: { region: null, hourCycle: null, firstDay: null } });
 
 // ---------------------------------------------------------------------------------------------------------------
-// The code at the train base (workouts/[id].tsx prescription, lib/plan.ts daysLabel).
+// The code at the train base (workouts/[id].tsx prescription, lib/plan.ts daysLabel, lib/units.ts weightLabel).
+
+function weightLabel(weight: string, written: WeightUnit, mine: WeightUnit): { value: string; also?: string } {
+  const text = weight.trim();
+  const numbers = /^(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?$/.exec(text);
+  if (!numbers) return { value: weight };
+  const value = `${text} ${written}`;
+  if (written === mine) return { value };
+  const convert = (n: string) => {
+    const amount = Number(n.replace(',', '.'));
+    return mine === 'lb' ? Math.round(amount * 2.20462) : Math.round((amount / 2.20462) * 2) / 2;
+  };
+  const low = convert(numbers[1]);
+  return { value, also: `≈ ${numbers[2] ? `${low}–${convert(numbers[2])}` : low} ${mine}` };
+}
 
 const BEFORE = {
   prescription(

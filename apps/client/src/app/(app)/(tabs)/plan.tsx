@@ -23,10 +23,11 @@ import {
   SkeletonRows,
   StatusPill,
   Text,
+  textTools,
   useDelayed,
 } from '@/components/ui';
 import { WaitingSheet } from '@/components/waiting-sheet';
-import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { charWidth, Colors, fontOf, Layout, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { fmt, parts, T, t, type ArgList, type Key, type RichPart } from '@/i18n';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
@@ -58,6 +59,7 @@ import {
   weekdayName,
   WEEKDAYS,
   weekProgress,
+  withoutMarks,
   type PlanItem,
   type PlanProgram,
 } from '@/lib/plan';
@@ -646,6 +648,15 @@ function WorkoutCard({
   );
 }
 
+// The width of the day column, the same in every row, so the workouts start on one line: room for "Today" and each
+// weekday in the reader's language, measured from their letters (design-worldwide 6.4), and never narrower than 44.
+function dayColumnWidth(): number {
+  const count = (day: string) => textTools().count(withoutMarks(day));
+  const days = [t('client.workouts.plan.week.today'), ...WEEKDAYS.map(weekdayName)];
+  const size = Number(Type.footnote.fontSize ?? 13);
+  return Math.max(44, Math.ceil(Math.max(...days.map(count)) * charWidth('footnote') * size));
+}
+
 function WeekRow({
   kind,
   date,
@@ -667,7 +678,7 @@ function WeekRow({
   const { fontScale } = useWindowDimensions();
   const today = kind === 'today';
   const leading = (
-    <View style={[styles.weekDay, { minWidth: Math.round(44 * Math.min(Math.max(fontScale, 1), 2)) }]}>
+    <View style={[styles.weekDay, { width: Math.round(dayColumnWidth() * Math.min(Math.max(fontScale, 1), 2)) }]}>
       {showDay && date ? (
         <>
           <Text variant="footnote" tone={today ? 'primary' : 'secondary'} style={today && styles.today}>
@@ -697,7 +708,14 @@ function WeekRow({
   );
   if (!item) {
     return (
-      <ListRow compact title={t('client.workouts.plan.week.rest')} titleTone="tertiary" leading={leading} last={last} />
+      <ListRow
+        compact
+        title={t('client.workouts.plan.week.rest')}
+        titleLines={0}
+        titleTone="tertiary"
+        leading={leading}
+        last={last}
+      />
     );
   }
   return (

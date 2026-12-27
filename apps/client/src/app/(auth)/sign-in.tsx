@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { View, type TextInput } from 'react-native';
+import { type TextInput } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { EmailCodePage, RESEND_SECONDS, resendProblem, sentTo, waitSeconds } from '@/components/email-code';
@@ -131,9 +131,9 @@ export default function SignIn() {
         <>
           {problem?.unconfirmed ? (
             resend.done ? (
-              <View testID="sign-in-link-sent">
-                <Notice tone="success">{t('client.start.signIn.linkSent', { email: problem.unconfirmed })}</Notice>
-              </View>
+              <Notice tone="success" testID="sign-in-link-sent">
+                {t('client.start.signIn.linkSent', { email: problem.unconfirmed })}
+              </Notice>
             ) : (
               <Notice
                 tone="danger"

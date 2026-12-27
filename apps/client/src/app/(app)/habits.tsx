@@ -420,7 +420,7 @@ export default function Habits() {
             </View>
           </HabitCard>
 
-          <Section title={t('client.progress.habits.lastWeek')}>
+          <Section title={t('client.progress.habits.lastWeek', { days: 7 })}>
             <Card style={{ gap: Spacing.four }}>
               <WeekBars
                 title={t('client.progress.habits.water')}

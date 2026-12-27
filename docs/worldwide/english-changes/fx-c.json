@@ -1,0 +1,994 @@
+[
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-older",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-older",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-switch",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless",
+    "key": "",
+    "before": "YT",
+    "after": "V",
+    "why": "A person with no name has a plain “V” in the circle, not the first letters of the words that stand in for a name (C11, as A8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled-two",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-accept-failed",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-accept-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-decline",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-invite-decline",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "YT",
+    "after": "V",
+    "why": "A person with no name has a plain “V” in the circle, not the first letters of the words that stand in for a name (C11, as A8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-mine-nameless",
+    "key": "",
+    "before": "T",
+    "after": "V",
+    "why": "A person with no name has a plain “V” in the circle, not the first letters of the words that stand in for a name (C11, as A8).",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-mine-nameless",
+    "key": "",
+    "before": "- text: T",
+    "after": "- text: V",
+    "why": "A person with no name has a plain “V” in the circle, not the first letters of the words that stand in for a name (C11, as A8).",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-experience",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-failed",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-in-town",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-nearest",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-nearest-denied",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-nearest-failed",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-nearest-miles",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-not-taking",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-search-none",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-sort",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-specialty",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-towns",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "call",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-home",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-bad-barcode",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-bad-barcode",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-bad-macros",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-bad-macros",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-bad-serving",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-bad-serving",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-barcode",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-barcode",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-kj",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-no-calories",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-no-calories",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-no-energy",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-no-energy",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-no-name",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-no-name",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-save-failed",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-save-failed",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-saved",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-saved",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-too-much",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-too-much",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-way-too-much",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-custom-way-too-much",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-scan-no-calories",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-scan-no-calories",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-scan-unknown",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-scan-unknown",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-scan-unnamed",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "food-scan-unnamed",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved-older",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home-no-language-columns",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-home",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "client.food.custom.example",
+    "before": "For example 250",
+    "after": "e.g. 250",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "client.food.custom.example",
+    "before": "For example 30",
+    "after": "e.g. 30",
+    "why": "The energy field is 112 px wide on a small phone and cut the words “For example 250” off; “e.g. 250” fits, with room for other languages (C2). One serving’s field uses the same message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "",
+    "before": "YT",
+    "after": "V",
+    "why": "A person with no name has a plain “V” in the circle, not the first letters of the words that stand in for a name (C11, as A8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-afternoon",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-code",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-code",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-email-copied",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-email-copied",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-evening",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-failed",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-invited",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-invited",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-lerato",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-long-email",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-long-email",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-new",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-new",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-no-names",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-no-names",
+    "key": "",
+    "before": "YT",
+    "after": "V",
+    "why": "A person with no name has a plain “V” in the circle, not the first letters of the words that stand in for a name (C11, as A8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-nothing-booked",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-pounds",
+    "key": "client.home.today.water.add",
+    "before": "+8 oz",
+    "after": "⁨+8⁩ oz",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-answered",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-answered",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-withdraw",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-request-withdraw",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-sessions-failed",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-today-failed",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-account",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-account",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The same words. A trainer’s business name or specialty under the round photo takes two lines where it was cut off with “…” (“Lindiwe Active”) (C3).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-trainer-books",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting-two",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-discard",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-going",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-old",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-unsaved",
+    "key": "client.home.today.water.add",
+    "before": "+250 ml",
+    "after": "⁨+250⁩ ml",
+    "why": "The same words. The plus sign and the number are one argument now, as on the Habits screen, so a right-to-left language shows “+250” and not “250+” (C1). English gains the two invisible marks that messages put round an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "stories-nameless",
+    "key": "",
+    "before": "VM",
+    "after": "V",
+    "why": "A person with no name has a plain “V” in the circle, not the first letters of the words that stand in for a name (C11, as A8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainers",
+    "key": "client.trainers.list.searchPlaceholder",
+    "before": "Name, city or specialty",
+    "after": "Name or city",
+    "why": "The search field stands beside two buttons and cut “Name, city or specialty” off on a small phone (C2). The specialties are the buttons under the field, and the search still finds them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.progress.habits.lastWeek",
+    "before": "Last 7 days",
+    "after": "{days, plural, one {Last # day} other {Last # days}}",
+    "why": "The number of days is an argument with a plural, as in the four spoken messages of the same charts (FZ-c’s review). The page still reads “Last 7 days”.",
+    "kind": "change"
+  }
+]

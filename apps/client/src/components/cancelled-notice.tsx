@@ -1,7 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
 
 import { EnterUp, Notice } from '@/components/ui';
 import { t } from '@/i18n';
@@ -74,18 +73,17 @@ export function CancelledNotice({ sessions, testID }: { sessions: Session[] | nu
 
   return (
     <EnterUp>
-      <View testID={testID}>
-        <Notice
-          action={{
-            label: t('client.booking.cancelled.see'),
-            onPress: () => {
-              setShown(null);
-              router.navigate({ pathname: '/plan', params: { view: 'sessions' } });
-            },
-          }}>
-          {words}
-        </Notice>
-      </View>
+      <Notice
+        testID={testID}
+        action={{
+          label: t('client.booking.cancelled.see'),
+          onPress: () => {
+            setShown(null);
+            router.navigate({ pathname: '/plan', params: { view: 'sessions' } });
+          },
+        }}>
+        {words}
+      </Notice>
     </EnterUp>
   );
 }

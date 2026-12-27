@@ -1,5 +1,4 @@
 import { useIsFocused } from 'expo-router';
-import { View } from 'react-native';
 
 import { useAppLocked } from '@/components/app-lock';
 import { InviteCodeSheet } from '@/components/invite-code-sheet';
@@ -44,10 +43,10 @@ export function BrokenInviteNotice({ testID }: { testID: string }) {
   const { broken } = usePendingInvite();
   if (!broken) return null;
   return (
-    <View testID={testID}>
-      <Notice action={{ label: t('client.start.invite.ok'), onPress: dismissBrokenInvite, testID: `${testID}-ok` }}>
-        {t(BROKEN_INVITE)}
-      </Notice>
-    </View>
+    <Notice
+      testID={testID}
+      action={{ label: t('client.start.invite.ok'), onPress: dismissBrokenInvite, testID: `${testID}-ok` }}>
+      {t(BROKEN_INVITE)}
+    </Notice>
   );
 }

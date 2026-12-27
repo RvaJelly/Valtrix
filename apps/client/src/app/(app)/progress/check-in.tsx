@@ -139,9 +139,9 @@ export default function CheckInScreen() {
             {t('client.progress.checkIn.title', { week: fromDayKey(week) })}
           </Text>
           {sent ? (
-            <View testID="check-in-sent">
-              <Notice tone="success">{t('client.progress.checkIn.sent', { sent })}</Notice>
-            </View>
+            <Notice tone="success" testID="check-in-sent">
+              {t('client.progress.checkIn.sent', { sent })}
+            </Notice>
           ) : null}
           <CheckInForm
             // A check-in that turns up (sent here or on another phone) fills the form again.
@@ -325,7 +325,7 @@ function PastCheckIn({ checkIn, unit }: { checkIn: CheckIn; unit: WeightUnit }) 
       ) : null}
       {checkIn.replies.map((r) => (
         <View key={`${r.trainer_id}-${r.updated_at}`} style={styles.reply}>
-          <Avatar url={r.trainer_avatar} name={r.trainer_name || t('shared.chat.person.yourTrainer')} size={32} />
+          <Avatar url={r.trainer_avatar} name={replyWho(r.trainer_name) === 'named' ? r.trainer_name : null} size={32} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="footnote" style={{ ...fontOf('textSemi') }}>
               <T

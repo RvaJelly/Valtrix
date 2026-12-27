@@ -3138,15 +3138,16 @@ Train 3's "Follow-ups" above all).
   the "After FX-a" bullet of wave 4.2's block, with what FX-a's report leaves to FX-b, FX-c and later trains).
 - Checks (`npm run i18n`: client 2,289 keys, coach 3,026; `pass2-static-42.sh` on 6b1578c; the gate below ran every
   check again on pass 2's commit): `tsc`, `expo lint --no-cache` and `npm test` in both apps (client 361 tests, coach
-  416: the seven of `text-direction.test.ts` in, one of `food-words.test.ts` out); `check.mjs` 4,475 messages, 0 errors, 0
-  warnings; `--twins` 153 listed, 0 differ; `--locale en` 0 errors, 6 digits warnings (as before); `--glossary en` 0,
-  0; `--glossary af` only "this language has no glossary"; `literals --check` 514 files in scope, i18n-ignore 82;
-  `provenance.mjs --base 0da265b` over the one changed catalogue with `fx-a.json`: no added or changed text (FX-a's
-  catalogue change is a `max` and a note on the scanner's placeholder, pass 1's a deletion); `build.mjs --site --store
-  --native --check`, `raises --check` and `--check-map` (454 agree), `cldr.mjs --check` (105 files, CLDR 48), `node
-  --test` for e2e (141, 1 skipped), i18n (316) and scripts (35, 1 skipped), `store/check.mjs`, `contract.mjs --only
-  functions` (10 known), `scripts/legal/build.mjs --check` (41 short texts): all pass. `presses.mjs` still lists the
-  one `settings.mjs:145` fallback and `--check` fails on it, as expected until FX-c merges.
+  416: the seven of `text-direction.test.ts` in, one of `food-words.test.ts` out); `check.mjs` 4,475 messages, 0
+  errors, 0 warnings; `--twins` 153 listed, 0 differ; `--locale en` 0 errors, 6 digits warnings (as before);
+  `--glossary en` 0, 0; `--glossary af` only "this language has no glossary"; `literals --check` 514 files in scope,
+  i18n-ignore 82; `provenance.mjs --base 0da265b` over the one changed catalogue with `fx-a.json`: no added or changed
+  text (FX-a's catalogue change is a `max` and a note on the scanner's placeholder, pass 1's a deletion); `build.mjs
+  --site --store --native --check`, `raises --check` and `--check-map` (454 agree), `cldr.mjs --check` (105 files,
+  CLDR 48), `node --test` for e2e (141, 1 skipped), i18n (316) and scripts (35, 1 skipped), `store/check.mjs`,
+  `contract.mjs --only functions` (10 known), `scripts/legal/build.mjs --check` (41 short texts): all pass.
+  `presses.mjs` still lists the one `settings.mjs:145` fallback and `--check` fails on it, as expected until FX-c
+  merges.
 - `english --train` against wave 4.1's snapshots (01c34fa), each app its own background run, applying `fx-a.json` (330
   entries: 180 `pixels`, 150 `change`, all whole-line): the client all 1,959 screens the same in 39 min 58 s (02:13 to
   02:53 UTC), no DIFF, no new, none flaky; the coach all 2,379 the same in 51 min 18 s (02:13 to 03:04 UTC), no DIFF,

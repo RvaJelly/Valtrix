@@ -84,14 +84,12 @@ I looked at screenshots of these states, not of every state each defect lists. N
 ## 4. Failures on the way
 
 - The first two English runs found all changes for the list; the next two missed one entry (`social-stories`), now added.
-- The first coach shard 1/2 crashed after two screens: `ENOENT … .cache/export/coach/…/index.html`. The other shard was building the same base at
-  the same moment. Run again alone, it is the result in the table.
-
+- On `04e9153`, coach shard 1/2 crashed after two screens: `ENOENT … .cache/export/coach/…/index.html`. The other shard was building the same base at
+  the same moment. Run again, it passed.
 - **The gate failed on `04e9153`**, 17 minutes in: `suite rtl-client`, 21 `mirror` failures, all `workout-live` in `ar-XB`. The width of
   the "Set" column (C4) counted the pseudo-locale's invisible direction marks as letters, so the column was 20 px wider than in English.
   `withoutMarks` in `lib/plan.ts` leaves them out, there and in the day column of C5. In the same commit the headings use the room their
   fields really have, not the narrowest a field can be. Everything in the table was run after that.
-
 - **One stopped run.** Coach shard 1/2 on the handover commit was killed part way, when the background task that held it reached its two hour
   limit; its only difference was the closed browser. It was run again from the start, and that is the result in the table.
 

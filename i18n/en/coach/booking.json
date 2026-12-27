@@ -306,8 +306,9 @@
   },
   "place.placeholder": {
     "text": "For example: Sea Point Gym",
-    "note": "Placeholder of the place field in the sheet of “Place”. Use a gym name that fits your language’s countries.",
-    "fit": "row"
+    "note": "Placeholder of the place field in the sheet of “Place”. Use a gym name that fits your language’s countries. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "place.note": {
     "text": "Sessions clients book get this place. You can change it on any session.",

@@ -73,8 +73,9 @@
   },
   "plan.whatToEatExample": {
     "text": "For example: three eggs, two slices of brown toast, coffee",
-    "note": "Grey example text in the empty field for what to eat at a meal. Use a breakfast that is usual where your language is spoken.",
-    "fit": "row"
+    "note": "Grey example text in the empty field for what to eat at a meal. Use a breakfast that is usual where your language is spoken. It stands on three lines of a phone’s width, so keep it about as long as the English.",
+    "fit": "row",
+    "max": 66
   },
   "plan.addMeal": {
     "text": "Add a meal",
@@ -88,8 +89,9 @@
   },
   "plan.notesExample": {
     "text": "For example: drink two litres of water a day",
-    "note": "Grey example text in the empty field for the notes of a nutrition plan. Use the measure of drink usual in your language.",
-    "fit": "row"
+    "note": "Grey example text in the empty field for the notes of a nutrition plan. Use the measure of drink usual in your language. It stands on three lines of a phone’s width, so keep it about as long as the English.",
+    "fit": "row",
+    "max": 66
   },
   "plan.emptyMeals": {
     "text": "{count, plural, =1 {The meal with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.} one {Meals with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.} other {Meals with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.}}",

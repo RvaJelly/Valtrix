@@ -69,14 +69,19 @@ export function ReelView({
     p.loop = true;
     p.muted = muted;
   });
-  const [ready, setReady] = useState(false);
+  // The reel whose video could play, by id. It stays: a video that loops or waits for more keeps its last picture, so
+  // the spinner shows only until the first one.
+  const [readyId, setReadyId] = useState<string | null>(null);
+  const ready = readyId === reel.id;
   const name = reel.author_name || t('shared.social.member');
   const named = { who: whoOf(reel.author_name), name: reel.author_name ?? '' };
   // A phone reel is tall. In a landscape window (a computer) it is shown whole, with black at the
   // sides, instead of cropped to its middle.
   const landscape = useWindowDimensions().width > height;
 
-  useEventListener(player, 'statusChange', ({ status }) => setReady(status === 'readyToPlay'));
+  useEventListener(player, 'statusChange', ({ status }) => {
+    if (status === 'readyToPlay') setReadyId(reel.id);
+  });
 
   useEffect(() => {
     setPlayerMuted(player, muted);
@@ -138,8 +143,9 @@ export function ReelView({
           pointerEvents={onAuthor ? 'auto' : 'none'}
           hitSlop={6}
           style={styles.author}>
-          <Avatar url={reel.author_avatar} name={name} size={32} />
-          <Text variant="callout" numberOfLines={1} style={styles.name}>
+          <Avatar url={reel.author_avatar} name={reel.author_name} size={32} />
+          {/* A name is cut short; the app's own words ("You", someone with no name) take a second line. */}
+          <Text variant="callout" numberOfLines={reel.is_mine || named.who !== 'named' ? 2 : 1} style={styles.name}>
             {reel.is_mine ? t('shared.social.you') : name}
           </Text>
           {reel.is_mine ? null : <VerifiedMark id={reel.author_id} color={BRAND.white} standalone />}

@@ -35,7 +35,7 @@ export function ReelCard({ reel, mine }: { reel: Reel | null | undefined; mine: 
               <Text style={styles.badgeText}>{t('shared.social.card.badge')}</Text>
             </View>
             <View style={styles.author}>
-              <Avatar url={reel.author_avatar} name={name} size={26} />
+              <Avatar url={reel.author_avatar} name={reel.author_name} size={26} />
               <Text style={styles.authorName} numberOfLines={1}>
                 {name}
               </Text>

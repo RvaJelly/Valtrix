@@ -238,13 +238,9 @@ function tidy(n: number) {
   return Math.round(n * 100) / 100;
 }
 
-// Grams and millilitres with the format locale's unit patterns ("150 g", "250 ml"); servings are a plural.
+// Grams and millilitres with the format locale's unit patterns ("150 g", "250 ml").
 function measure(amount: number, unit: Exclude<Unit, 'serving'>) {
   return unitText(tidy(amount), unit === 'ml' ? 'milliliter' : 'gram');
-}
-
-export function formatAmount(amount: number, unit: Unit) {
-  return unit === 'serving' ? t('shared.food.servings', { amount: tidy(amount) }) : measure(amount, unit);
 }
 
 // The food sheet's lines of figures under a food's name: per 100 g (100 ml for a drink) and per serving, each one

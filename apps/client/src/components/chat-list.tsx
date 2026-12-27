@@ -142,19 +142,20 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
       ]}
       accessibilityRole="button"
       accessibilityLabel={t('shared.chat.list.row', { ...aboutThem(chat.other_name), preview, unread: chat.unread })}>
-      <Avatar url={chat.other_avatar} name={name} size={52} />
+      <Avatar url={chat.other_avatar} name={whoIs(chat.other_name) === 'named' ? name : null} size={52} />
       <View style={[styles.body, !last && styles.line]}>
         <View style={styles.top}>
           <Text
             variant="rowTitle"
             numberOfLines={whoIs(chat.other_name) === 'named' ? 1 : 2}
-            style={[{ flex: 1 }, unread && { ...fontOf('textSemi') }]}>
+            style={[styles.name, unread && { ...fontOf('textSemi') }]}>
             {name}
           </Text>
           {chat.last_at ? (
             <Text
               variant="footnote"
               tone={unread ? 'primary' : 'secondary'}
+              numberOfLines={1}
               style={[Tabular, styles.when, unread && { ...fontOf('textSemi') }]}>
               {shortWhen(chat.last_at)}
             </Text>
@@ -239,13 +240,20 @@ const styles = themed(() => ({
   },
   top: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'baseline',
-    gap: Spacing.two,
+    columnGap: Spacing.two,
   },
-  // When the last message was ("Yesterday", a weekday): a long one in another language wraps instead of squeezing
-  // the name.
+  // The name gives way to the time beside it down to half the line; with less, the time goes under it.
+  name: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '50%',
+    minWidth: 0,
+  },
+  // When the last message was ("Yesterday", a weekday): whole on its line.
   when: {
-    maxWidth: '40%',
+    flexShrink: 0,
   },
   bottom: {
     flexDirection: 'row',

@@ -394,8 +394,9 @@
   "scan.example": {
     "text": "For example {code}",
     "args": { "code": "ltr" },
-    "note": "Inside the empty barcode field: an example of a barcode number ({code}, 13 digits).",
-    "fit": "row"
+    "note": "Inside the empty barcode field: an example of a barcode number ({code}, 13 digits). It stands on one line of a phone's width, so keep the words before the number short; an abbreviation is fine.",
+    "fit": "row",
+    "max": 14
   },
   "scan.lookUp": {
     "text": "Look it up",

@@ -31,6 +31,7 @@ import {
   ListRow,
   Skeleton,
   Text,
+  useFieldDir,
   type IconName,
 } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
@@ -103,6 +104,7 @@ export function CommentsSheet({
   const [attempt, setAttempt] = useState(0);
   const [loadingMore, setLoadingMore] = useState(false);
   const [text, setText] = useState('');
+  const fieldDir = useFieldDir(text);
   // On the web the box is one row that grows with what is typed (up to 110).
   const [webHeight, setWebHeight] = useState(44);
   const [chosen, setChosen] = useState<PostComment | null>(null);
@@ -339,7 +341,8 @@ export function CommentsSheet({
 
   const remaining = COMMENT_MAX - text.length;
   const canSend = !!text.trim();
-  const sheetHeight = Math.round(height * (wide ? 0.8 : 0.72));
+  // On a wide window the same whole number of pixels is left above and below it, so it rests on whole pixels.
+  const sheetHeight = wide ? height - 2 * Math.round(height * 0.1) : Math.round(height * 0.72);
   // Slides up by its own height on a phone; a short rise and a fade on a wide window.
   const travel = wide ? 24 : sheetHeight;
   // The Owner centre's sheets are English (decision 19) and take the name as before.
@@ -458,12 +461,13 @@ export function CommentsSheet({
                 maxLength={COMMENT_MAX}
                 multiline
                 {...WEB_ONE_ROW}
+                {...fieldDir.props}
                 onContentSizeChange={
                   Platform.OS === 'web'
                     ? (e) => setWebHeight(Math.min(110, Math.max(44, e.nativeEvent.contentSize.height)))
                     : undefined
                 }
-                style={[styles.input, Platform.OS === 'web' && { height: text ? webHeight : 44 }]}
+                style={[styles.input, Platform.OS === 'web' && { height: text ? webHeight : 44 }, fieldDir.edge]}
                 accessibilityLabel={t('shared.social.comments.field')}
                 onKeyPress={Platform.OS === 'web' ? onKey : undefined}
               />
@@ -653,7 +657,7 @@ function CommentRow({
         accessibilityLabel={onAuthor ? t('shared.social.seeProfile', named) : undefined}
         style={styles.avatarTarget}>
         <View style={styles.avatarRing}>
-          <Avatar url={comment.author_avatar} name={name} size={36} />
+          <Avatar url={comment.author_avatar} name={named.who === 'named' ? name : null} size={36} />
         </View>
       </Pressable>
       <Pressable

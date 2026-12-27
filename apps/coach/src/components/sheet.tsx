@@ -1,4 +1,4 @@
-import { useEffect, useState, type PropsWithChildren, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 import {
   Animated,
   KeyboardAvoidingView,
@@ -28,6 +28,9 @@ type Props = PropsWithChildren<{
   footer?: ReactNode;
 }>;
 
+// Browsers lay out in 64ths of a pixel: a smaller difference is none.
+const LAYOUT_UNIT = 1 / 64;
+
 // A panel that rises from the bottom, within thumb reach, over a dimmed page. Tapping outside, the
 // back button or Esc closes it. On a wide window it is a 560 wide panel in the middle instead.
 export function Sheet({ visible, onClose, onClosed, title, footer, children }: Props) {
@@ -44,6 +47,22 @@ export function Sheet({ visible, onClose, onClosed, title, footer, children }: P
   if (visible && !open) setOpen(true);
   const [shown] = useState(() => new Animated.Value(0));
   const [sheetHeight, setSheetHeight] = useState(0);
+  // The sheet rests on whole pixels, or its text and hairlines would blur: at the foot of the window its height is
+  // whole, and in the middle of a wide one it leaves an even number of pixels, half above it and half below. Where its
+  // content comes to a fraction, a sliver of room at its foot makes up the rest. Only a browser needs the sliver: a
+  // phone puts every edge on a pixel by itself.
+  const whole = (h: number) => (wide ? height - 2 * Math.floor((height - h) / 2 + LAYOUT_UNIT) : Math.ceil(h - LAYOUT_UNIT));
+  const maxHeight = wide ? height - 2 * Math.ceil((height * 0.14) / 2 - LAYOUT_UNIT) : Math.floor(height * 0.92);
+  const box = useRef<View>(null);
+  const [sliver, setSliver] = useState(0);
+  const fit = () => {
+    const node = box.current as unknown as { getBoundingClientRect?: () => { height: number } } | null;
+    const now = Platform.OS === 'web' ? node?.getBoundingClientRect?.().height : undefined;
+    if (!now) return;
+    const natural = now - sliver;
+    const next = Math.max(0, whole(natural) - natural);
+    if (Math.abs(next - sliver) > LAYOUT_UNIT) setSliver(next);
+  };
 
   useEffect(() => {
     const anim = visible
@@ -80,18 +99,22 @@ export function Sheet({ visible, onClose, onClosed, title, footer, children }: P
         />
       </Animated.View>
       <Animated.View
-        onLayout={(e) => setSheetHeight(e.nativeEvent.layout.height)}
+        ref={box}
+        onLayout={(e) => {
+          setSheetHeight(e.nativeEvent.layout.height);
+          fit();
+        }}
         style={[
           styles.sheet,
           wide
-            ? [styles.sheetWide, { maxHeight: height * 0.86 }]
-            : { paddingBottom: insets.bottom + Spacing.three, maxHeight: height * 0.92 },
+            ? [styles.sheetWide, { paddingBottom: Spacing.gutter + sliver, maxHeight }]
+            : { paddingBottom: insets.bottom + Spacing.three + sliver, maxHeight },
           { transform: [{ translateY }] },
           reduceMotion || wide ? { opacity: shown } : null,
         ]}>
         {wide ? null : <View style={styles.grabber} />}
         {title ? (
-          <Text variant="title" accessibilityRole="header" numberOfLines={2} style={styles.title}>
+          <Text variant="title" accessibilityRole="header" style={styles.title}>
             {title}
           </Text>
         ) : null}
@@ -142,7 +165,6 @@ const styles = themed(() => ({
     maxWidth: '100%',
     alignSelf: 'center',
     paddingTop: Spacing.gutter,
-    paddingBottom: Spacing.gutter,
     borderRadius: Radius.xl,
     borderBottomWidth: Colors.scheme === 'dark' ? StyleSheet.hairlineWidth : 0,
   },

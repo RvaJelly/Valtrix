@@ -18,7 +18,6 @@ import {
   factsLines,
   foodCredit,
   FoodError,
-  formatAmount,
   formatGrams,
   formatKcal,
   formatNumber,
@@ -71,7 +70,6 @@ const AR = bundleOf('ar', {});
 // ---------------------------------------------------------------------------------------------------------------
 // The code before Release C (apps/*/src/lib/food.ts at the train base), for comparing.
 
-type Unit = 'g' | 'ml' | 'serving';
 const BEFORE = {
   formatNumber(n: number) {
     return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
@@ -85,10 +83,6 @@ const BEFORE = {
   },
   tidy(n: number) {
     return String(Math.round(n * 100) / 100);
-  },
-  formatAmount(amount: number, unit: Unit) {
-    if (unit === 'serving') return `${BEFORE.tidy(amount)} ${amount === 1 ? 'serving' : 'servings'}`;
-    return `${BEFORE.tidy(amount)} ${unit}`;
   },
   servingLabel(food: Food) {
     const size = food.serving?.size;
@@ -141,24 +135,6 @@ test('English, region ZA: numbers, kcal and grams are today’s, byte for byte',
   // The one change: 1 000 g or more of a macro is grouped, as kcal always were.
   assert.equal(BEFORE.formatGrams(1250), '1250\u00a0g');
   assert.equal(formatGrams(1250), '1\u00a0250\u00a0g');
-});
-
-// Grams and millilitres take CLDR's unit pattern (design-worldwide 4.4), whose English joins the number and the unit
-// with a no-break space where the code before wrote a plain one.
-const unitSpace = (s: string) => s.replace(/ (g|ml)\b/g, '\u00a0$1');
-
-test('English, region ZA: amounts and servings are today’s below 1 000 (g and ml with CLDR’s no-break space)', () => {
-  for (const n of NUMBERS) {
-    assert.equal(formatAmount(n, 'serving'), BEFORE.formatAmount(n, 'serving'), `formatAmount(${n}, serving)`);
-    for (const unit of ['g', 'ml'] as const) {
-      assert.equal(formatAmount(n, unit), unitSpace(BEFORE.formatAmount(n, unit)), `formatAmount(${n}, ${unit})`);
-    }
-  }
-  assert.equal(formatAmount(250, 'ml'), '250\u00a0ml');
-  assert.equal(formatAmount(1.5, 'serving'), '1.5 servings');
-  // A number of 1 000 or more is grouped the format region's way, as every other number in the app.
-  assert.equal(BEFORE.formatAmount(1500, 'ml'), '1500 ml');
-  assert.equal(formatAmount(1500, 'ml'), '1\u00a0500\u00a0ml');
 });
 
 test('English, region ZA: the food sheet’s figures are today’s, each line one message', () => {
@@ -236,7 +212,6 @@ test('another language: meal names, the credit and messages from shared.food key
 test('another language and its digits: amounts and the amount field use them, and parseNumber reads them back', () => {
   activate('ar', AR, { formats: formats({ region: 'EG', digits: 'arab' }), device: NO_DEVICE });
   assert.equal(formatKcal(1250).includes('١'), true);
-  assert.doesNotMatch(formatAmount(250, 'ml'), /[0-9]/);
   assert.doesNotMatch(factsLines(food({ per100: { kcal: 370, protein: 13, carbs: 58, fat: 7.6 } })).join(''), /[0-9]/);
   assert.doesNotMatch(formatGrams(4.5) ?? '', /[0-9]/);
   for (const n of [0.5, 1, 37.5, 125, 1500, 2.25]) {

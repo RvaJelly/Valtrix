@@ -121,7 +121,11 @@ function LanguageRow({
             </Text>
           ) : null}
         </View>
-        {language.machine ? <StatusPill tone="neutral" label={t('language.picker.machine')} /> : null}
+        {language.machine ? (
+          <View style={styles.machine}>
+            <StatusPill tone="neutral" label={t('language.picker.machine')} />
+          </View>
+        ) : null}
         <View style={styles.check}>
           {selected ? <Ionicons name="checkmark" size={20} color={Colors.accentText} /> : null}
         </View>
@@ -156,6 +160,10 @@ const styles = themed(() => ({
     flex: 1,
     minWidth: 0,
     gap: 2,
+  },
+  // The names keep room: a label longer than English's takes the pill's second line instead of their room.
+  machine: {
+    maxWidth: '45%',
   },
   check: {
     width: 20,

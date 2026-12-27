@@ -416,25 +416,24 @@ export default function Earnings() {
             ) : null}
 
             {summary && unpriced > 0 && !askForPrice ? (
-              <View testID="earnings-unpriced">
-                <Notice
-                  action={
-                    canFill
-                      ? {
-                          label: t('coach.money.earnings.usePrices'),
-                          onPress: fill,
-                          loading: filling,
-                          testID: 'earnings-fill',
-                        }
-                      : {
-                          label: t('coach.money.earnings.setYourPrice'),
-                          onPress: () => router.push('/settings/prices'),
-                          testID: 'earnings-fill',
-                        }
-                  }>
-                  {t('coach.money.earnings.unpriced', { count: unpriced })}
-                </Notice>
-              </View>
+              <Notice
+                testID="earnings-unpriced"
+                action={
+                  canFill
+                    ? {
+                        label: t('coach.money.earnings.usePrices'),
+                        onPress: fill,
+                        loading: filling,
+                        testID: 'earnings-fill',
+                      }
+                    : {
+                        label: t('coach.money.earnings.setYourPrice'),
+                        onPress: () => router.push('/settings/prices'),
+                        testID: 'earnings-fill',
+                      }
+                }>
+                {t('coach.money.earnings.unpriced', { count: unpriced })}
+              </Notice>
             ) : null}
 
             {done.length ? (
@@ -498,7 +497,8 @@ function DoneList({ sessions, now }: { sessions: Done[]; now: Date }) {
                   title={name}
                   titleLines={0}
                   subtitle={time24(start)}
-                  leading={<Avatar name={name} size={40} />}
+                  // No letters of the stand-in word in the circle.
+                  leading={<Avatar name={s.clients || s.title ? name : null} size={40} />}
                   trailing={
                     <Text variant="callout" tone={price ? 'primary' : 'tertiary'} style={Tabular}>
                       {price ?? t('coach.money.earnings.noPrice')}

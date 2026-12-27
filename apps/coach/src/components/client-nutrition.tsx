@@ -648,6 +648,7 @@ function tidy(amount: number): number {
 const styles = themed(() => ({
   row: {
     flexDirection: 'row',
+    alignItems: 'flex-end', // a label on two lines leaves the boxes on one line
     gap: Spacing.two,
   },
   multiline: {

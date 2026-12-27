@@ -8,6 +8,7 @@ import { SessionRow, timeColumnWidth } from '@/components/session-row';
 import { ToMarkSheet } from '@/components/to-mark-sheet';
 import {
   Button,
+  EmptyState,
   Group,
   IconButton,
   IconTile,
@@ -239,7 +240,7 @@ export default function CalendarScreen() {
                 accessibilityLabel={t('coach.calendar.tab.weekSpoken', { first })}>
                 {weekLabel}
               </Text>
-              <Text variant="footnote" tone="secondary" numberOfLines={1}>
+              <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
                 {Array.isArray(sessions)
                   ? t('coach.calendar.tab.summary', { sessions: counted.length, done, noShows })
                   : ' '}
@@ -331,21 +332,13 @@ export default function CalendarScreen() {
             </Group>
           ) : null}
           {sessions && dayItems.length === 0 ? (
-            // EmptyState's compact row, with a title that wraps: beside Book it has little room in a longer language.
-            <Group>
-              <ListRow
-                title={t('coach.calendar.tab.empty.title')}
-                titleLines={0}
-                subtitle={
-                  <Text variant="footnote" tone="secondary" numberOfLines={3}>
-                    {t('coach.calendar.tab.empty.message')}
-                  </Text>
-                }
-                leading={<IconTile icon="calendar-clear-outline" />}
-                trailing={<Button title={t('coach.calendar.tab.empty.book')} variant="ghost" size="small" onPress={book} />}
-                last
-              />
-            </Group>
+            <EmptyState
+              compact
+              icon="calendar-clear-outline"
+              title={t('coach.calendar.tab.empty.title')}
+              message={t('coach.calendar.tab.empty.message')}
+              action={<Button title={t('coach.calendar.tab.empty.book')} variant="ghost" size="small" onPress={book} />}
+            />
           ) : null}
           {dayItems.length > 0 ? (
             <Group>

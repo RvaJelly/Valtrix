@@ -913,16 +913,6 @@
     "note": "A small heading in the week of a client's plan, over the workouts the client can do on any day of the week; and how a workout's days read when it has no set day.",
     "fit": "header"
   },
-  "plan.everyDay": {
-    "text": "Every day",
-    "note": "How a workout's days read when it is planned on all seven days of the week.",
-    "fit": "row"
-  },
-  "plan.dayList.separator": {
-    "text": " · ",
-    "note": "Goes between the short names of the days a workout is on, on a client's plan (“Mon · Wed · Fri”), spaces included. Use the separator your language puts between items of a short list.",
-    "fit": "row"
-  },
   "plan.nothingThisWeek": {
     "text": "Nothing planned this week.",
     "note": "In the week of a client's plan when no workout is planned that week.",

@@ -773,8 +773,9 @@
   },
   "profile.city.placeholder": {
     "text": "For example: Cape Town",
-    "note": "Example text in the empty city field on Settings › Profile. Cape Town is a city in South Africa: use a big city where your language is spoken if that reads better.",
-    "fit": "row"
+    "note": "Example text in the empty city field on Settings › Profile. Cape Town is a city in South Africa: use a big city where your language is spoken if that reads better. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "profile.years.label": {
     "text": "Years of experience",

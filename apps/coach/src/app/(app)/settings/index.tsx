@@ -85,7 +85,7 @@ export default function Settings() {
         <ListRow
           title={name}
           subtitle={business || undefined}
-          leading={<Avatar url={profile?.avatar_url ?? null} name={name} size={56} />}
+          leading={<Avatar url={profile?.avatar_url ?? null} name={named || null} size={56} />}
           accessibilityLabel={t('coach.settings.profile.spoken', { who: whoOf(named), name: named })}
           onPress={() => router.push('/settings/profile')}
           last
@@ -157,7 +157,7 @@ function Rows({ rows, ctx }: { rows: SettingsRow[]; ctx: SettingsContext }) {
             subtitle={subtitleOf(row, ctx)}
             // The lines the words take on a narrow phone, with large text or in a longer language, so nothing is cut off.
             titleLines={0}
-            subtitleLines={4}
+            subtitleLines={0}
             leading={<IconTile icon={row.icon} />}
             trailing={badge ? <CountBadge count={badge} /> : undefined}
             chevron={row.chevron}

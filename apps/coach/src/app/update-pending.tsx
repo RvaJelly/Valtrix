@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { View } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { Button, Notice, TextLink } from '@/components/ui';
@@ -36,9 +35,7 @@ export default function UpdatePending() {
         </>
       }>
       {tried ? (
-        <View testID="update-tried">
-          <Notice>{t('coach.start.updatePending.notYet')}</Notice>
-        </View>
+        <Notice testID="update-tried">{t('coach.start.updatePending.notYet')}</Notice>
       ) : null}
     </AuthPage>
   );

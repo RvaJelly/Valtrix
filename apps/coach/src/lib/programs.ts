@@ -102,16 +102,6 @@ export async function unusedVideos(paths: (string | null | undefined)[]) {
   return real.filter((p) => !used.has(p));
 }
 
-// "1 week", "6 weeks".
-export function weeksLabel(weeks: number) {
-  return t('coach.programs.weeks', { weeks });
-}
-
-// "1 day a week", "3 days a week".
-export function daysLabelShort(days: number) {
-  return t('coach.programs.daysPerWeek', { days });
-}
-
 // A workout's days as the messages take them: any day (none chosen), every day, or the days' short names in order
 // ("Mon · Wed · Fri"), each the language's own (1 January 2024 was a Monday), with the language's separator.
 export function daysArgs(weekdays: number[]) {

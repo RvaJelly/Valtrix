@@ -70,7 +70,7 @@ export default function CheckFood() {
             accessibilityLabel={t('coach.nutrition.check.searchSpoken')}
             autoCapitalize="sentences"
             onSubmitEditing={search}
-            style={{ flex: 1 }}
+            style={styles.search}
           />
           <Button
             title={t('coach.nutrition.check.search')}
@@ -124,10 +124,17 @@ const styles = themed(() => ({
   or: {
     textAlign: 'center',
   },
+  // The button goes under the field when a longer word on it would leave the field too little room for its example.
   searchRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: Spacing.two,
+  },
+  search: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 200,
   },
   credit: {
     textAlign: 'center',

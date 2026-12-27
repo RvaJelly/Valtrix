@@ -356,11 +356,9 @@ export default function WorkoutEditor() {
           </View>
         )}
         {owner?.kind === 'client' ? (
-          <View testID="workout-home-note">
-            <Notice>
-              {t('coach.programs.workout.clientNote', { named: owner.name ? 'yes' : 'no', name: owner.name })}
-            </Notice>
-          </View>
+          <Notice testID="workout-home-note">
+            {t('coach.programs.workout.clientNote', { named: owner.name ? 'yes' : 'no', name: owner.name })}
+          </Notice>
         ) : owner?.direct ? (
           <Notice>{t('coach.programs.workout.directNote', { count: owner.direct })}</Notice>
         ) : null}

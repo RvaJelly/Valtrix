@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { View, type TextInput } from 'react-native';
+import { type TextInput } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { EmailCodePage, RESEND_SECONDS, resendProblem, sentTo, waitSeconds } from '@/components/email-code';
@@ -123,9 +123,9 @@ export default function SignIn() {
       footer={
         <>
           {resend.sentTo ? (
-            <View testID="sign-in-link-sent">
-              <Notice tone="success">{t('coach.start.signIn.linkSent', { email: resend.sentTo })}</Notice>
-            </View>
+            <Notice testID="sign-in-link-sent" tone="success">
+              {t('coach.start.signIn.linkSent', { email: resend.sentTo })}
+            </Notice>
           ) : problem?.field === 'form' ? (
             <Notice
               tone="danger"

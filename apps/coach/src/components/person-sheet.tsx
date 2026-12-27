@@ -201,7 +201,7 @@ export function PersonSheet({
   return (
     <Sheet visible={!!request} onClose={onClose} title={name}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.three }}>
-        <Avatar url={r.avatar_url} name={name} size={64} />
+        <Avatar url={r.avatar_url} name={fullName} size={64} />
         <View style={{ flex: 1, gap: Spacing.one }}>
           <Text variant="headline">{t('coach.clients.person.wants')}</Text>
           <Text variant="footnote" tone="secondary">

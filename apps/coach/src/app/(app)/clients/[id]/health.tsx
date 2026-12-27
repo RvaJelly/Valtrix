@@ -236,9 +236,11 @@ export default function ClientHealth() {
                     title={t('coach.records.healthForm.contact', {
                       shape: form.emergency_name ? (form.emergency_phone ? 'both' : 'name') : 'phone',
                       name: form.emergency_name ?? '',
-                      phone: form.emergency_phone ?? '',
+                      // Its groups stay together on one line: broken over two they change sides in a right-to-left
+                      // language, and a number to call in an emergency must never be misread.
+                      phone: (form.emergency_phone ?? '').trim().replace(/\s+/g, '\u00a0'),
                     })}
-                    titleLines={2}
+                    titleLines={0}
                     trailing={
                       form.emergency_phone ? (
                         <IconButton

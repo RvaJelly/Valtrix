@@ -903,31 +903,36 @@
   },
   "form.price.fromPack": {
     "text": "{person, select, named {From {first}’s pack} other {From their pack}}",
-    "note": "Placeholder of the empty price field in the booking form when the session will use the client’s pack of sessions. {first} is the client’s first name ({person} is unknown when it couldn’t be read).",
+    "note": "Placeholder of the empty price field in the booking form when the session will use the client’s pack of sessions. {first} is the client’s first name ({person} is unknown when it couldn’t be read). It stands on one line of a phone’s width, so keep it short.",
     "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
-    "fit": "row"
+    "fit": "row",
+    "max": 18
   },
   "form.price.none": {
     "text": "No price",
-    "note": "Placeholder of the empty price field when changing a session: it has no price.",
-    "fit": "row"
+    "note": "Placeholder of the empty price field when changing a session: it has no price. It stands on one line of a phone’s width, so keep it short.",
+    "fit": "row",
+    "max": 24
   },
   "form.price.theirs": {
     "text": "{cost, select, free {{@format.app.money.free} · {first}’s price} other {{amount} · {first}’s price}}",
-    "note": "Placeholder of the empty price field in the booking form: the client’s own price is used unless one is typed. {amount} is the price as the field shows it, without the currency (“400”); {cost} is free when it is 0. {first} is the client’s first name.",
+    "note": "Placeholder of the empty price field in the booking form: the client’s own price is used unless one is typed. {amount} is the price as the field shows it, without the currency (“400”); {cost} is free when it is 0. {first} is the client’s first name. It stands on one line of a phone’s width, so keep it short.",
     "args": {"cost": {"code": ["free", "amount"]}, "amount": "text", "first": "name"},
-    "fit": "row"
+    "fit": "row",
+    "max": 18
   },
   "form.price.usual": {
     "text": "{cost, select, free {{@format.app.money.free} · your usual price} other {{amount} · your usual price}}",
-    "note": "Placeholder of the empty price field in the booking form: the trainer’s usual price is used unless one is typed. {amount} is the price as the field shows it, without the currency (“400”); {cost} is free when it is 0.",
+    "note": "Placeholder of the empty price field in the booking form: the trainer’s usual price is used unless one is typed. {amount} is the price as the field shows it, without the currency (“400”); {cost} is free when it is 0. It stands on one line of a phone’s width, so keep it short.",
     "args": {"cost": {"code": ["free", "amount"]}, "amount": "text"},
-    "fit": "row"
+    "fit": "row",
+    "max": 24
   },
   "form.price.noneSet": {
     "text": "No price set",
-    "note": "Placeholder of the empty price field in the booking form when neither the client nor the trainer has a price.",
-    "fit": "row"
+    "note": "Placeholder of the empty price field in the booking form when neither the client nor the trainer has a price. It stands on one line of a phone’s width, so keep it short.",
+    "fit": "row",
+    "max": 24
   },
   "form.price.label": {
     "text": "Price",
@@ -1128,8 +1133,9 @@
   },
   "form.title.placeholder": {
     "text": "For example: Group class",
-    "note": "Placeholder of the name field for time the trainer books without a client.",
-    "fit": "row"
+    "note": "Placeholder of the name field for time the trainer books without a client. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "form.day.label": {
     "text": "Day",
@@ -1184,13 +1190,15 @@
   },
   "form.where.placeholder": {
     "text": "For example: Main gym",
-    "note": "Placeholder of the place field in the booking form.",
-    "fit": "row"
+    "note": "Placeholder of the place field in the booking form. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "form.where.placeholderOnline": {
     "text": "For example: their home gym",
-    "note": "Placeholder of the place field in the booking form for a video call: where the client will be.",
-    "fit": "row"
+    "note": "Placeholder of the place field in the booking form for a video call: where the client will be. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 28
   },
   "form.notes.label": {
     "text": "Notes",

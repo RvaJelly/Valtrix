@@ -336,7 +336,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
           <ListRow
             title={location ? t('coach.settings.profile.location.set') : t('coach.settings.profile.location.notSet')}
             titleLines={0}
-            subtitleLines={4}
+            subtitleLines={0}
             subtitle={
               location ? t('coach.settings.profile.location.private') : t('coach.settings.profile.location.why')
             }

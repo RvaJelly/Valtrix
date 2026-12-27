@@ -59,11 +59,6 @@ export function coachAccess(
   return { kind: 'none' };
 }
 
-// 'Last day', '1 day left', '10 days left': the same words on Home, in Settings and on the owner's list.
-export function trialLeft(daysLeft: number): string {
-  return t('coach.start.plan.trialLeft', { days: Math.max(0, daysLeft) });
-}
-
 // What a refusal from signing in, signing up or starting free days means for those screens, by its key (design-
 // worldwide 7.9), never by its words: a suspended account (Auth's user_banned, or the request gate); an account the
 // database wouldn't make; more free days a store build can't offer (the server's "subscribe again", which a store

@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { RowWithAction } from '@/components/row-action';
-import { Button, IconButton, ListRow, Text } from '@/components/ui';
+import { Button, IconButton, ListRow } from '@/components/ui';
 import { Spacing, themed } from '@/constants/theme';
 import { t } from '@/i18n';
 import { fullName } from '@/lib/clients';
@@ -36,11 +36,8 @@ export function NeedsYouRow({
       <RowWithAction
         title={name}
         titleLines={2}
-        subtitle={
-          <Text variant="footnote" tone="secondary">
-            {need.subtitle}
-          </Text>
-        }
+        subtitle={need.subtitle}
+        subtitleLines={0}
         leading={<Avatar name={name} size={40} />}
         onPress={() => router.push(need.href)}
         accessibilityLabel={spoken}
@@ -67,11 +64,8 @@ export function NeedsYouRow({
       <ListRow
         title={name}
         titleLines={2}
-        subtitle={
-          <Text variant="footnote" tone="secondary">
-            {need.subtitle}
-          </Text>
-        }
+        subtitle={need.subtitle}
+        subtitleLines={0}
         leading={<Avatar name={name} size={40} />}
         // Room for the button, which sits over this spot as its own button.
         trailing={need.trailing ? <View style={styles.room} /> : null}

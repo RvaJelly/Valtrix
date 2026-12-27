@@ -23,7 +23,7 @@ export default function HelpSettings() {
           leading={<IconTile icon="document-text-outline" />}
           onPress={() => router.push({ pathname: '/settings/legal/[doc]', params: { doc: 'terms' } })}
           titleLines={0}
-          subtitleLines={4}
+          subtitleLines={0}
           testID="help-terms"
         />
         <ListRow
@@ -32,7 +32,7 @@ export default function HelpSettings() {
           leading={<IconTile icon="fitness-outline" />}
           onPress={() => router.push({ pathname: '/settings/legal/[doc]', params: { doc: 'health' } })}
           titleLines={0}
-          subtitleLines={4}
+          subtitleLines={0}
           testID="help-health"
         />
         <ListRow
@@ -41,7 +41,7 @@ export default function HelpSettings() {
           leading={<IconTile icon="people-outline" />}
           onPress={() => router.push('/rules')}
           titleLines={0}
-          subtitleLines={4}
+          subtitleLines={0}
           testID="help-community"
         />
         <ListRow
@@ -50,7 +50,7 @@ export default function HelpSettings() {
           leading={<IconTile icon="shield-checkmark-outline" />}
           onPress={() => router.push('/settings/privacy-policy')}
           titleLines={0}
-          subtitleLines={4}
+          subtitleLines={0}
           testID="help-privacy"
           last
         />

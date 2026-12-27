@@ -28,8 +28,9 @@
   "plan.kcalExample": {
     "text": "For example {example}",
     "args": { "example": "ltr" },
-    "note": "Grey example text in the empty field for the daily calories. {example} is a number of calories (2000), written as it is typed.",
-    "fit": "row"
+    "note": "Grey example text in the empty field for the daily calories. {example} is a number of calories (2000), written as it is typed. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 18
   },
   "plan.macroField": {
     "text": "{macro, select, protein {Protein (g)} carbs {Carbs (g)} other {Fat (g)}}",
@@ -55,8 +56,9 @@
   },
   "plan.mealExample": {
     "text": "For example Breakfast",
-    "note": "Grey example text in the empty field for a meal's name in the nutrition plan editor.",
-    "fit": "row"
+    "note": "Grey example text in the empty field for a meal's name in the nutrition plan editor. It stands on one line of a narrow field, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 21
   },
   "plan.removeMeal": {
     "text": "{named, select, yes {Remove {name}} other {Remove meal {n, number}}}",
@@ -269,8 +271,9 @@
   },
   "check.example": {
     "text": "For example Weet-Bix",
-    "note": "Grey example text in the empty search field on Check a food. Weet-Bix is a breakfast cereal sold in South Africa; name a packaged food that is well known where your language is spoken.",
-    "fit": "row"
+    "note": "Grey example text in the empty search field on Check a food. Weet-Bix is a breakfast cereal sold in South Africa; name a packaged food that is well known where your language is spoken. It stands on one line of a phone’s width, so keep it short; an abbreviation of “For example” is fine.",
+    "fit": "row",
+    "max": 24
   },
   "check.searchSpoken": {
     "text": "Search foods",

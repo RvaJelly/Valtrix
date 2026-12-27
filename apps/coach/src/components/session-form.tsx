@@ -37,7 +37,6 @@ import {
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
 import { t } from '@/i18n';
-import { align } from '@/i18n/direction';
 import { searchMatches } from '@/i18n/runtime';
 import { useAuth } from '@/lib/auth';
 import { fullName, type Client } from '@/lib/clients';
@@ -467,10 +466,9 @@ export function SessionForm({
               title={t('coach.calendar.repeat.until.title')}
               titleLines={0}
               trailing={
-                <Text
-                  variant="callout"
-                  tone={checking && counted ? 'tertiary' : 'secondary'}
-                  style={[Tabular, { textAlign: align('end') }]}>
+                // From the start edge: beside "Until" it has one line, and under it (a longer language) its lines start
+                // where the label does.
+                <Text variant="callout" tone={checking && counted ? 'tertiary' : 'secondary'} style={Tabular}>
                   {untilValue}
                 </Text>
               }
@@ -603,7 +601,7 @@ export function SessionForm({
           {who === NO_CLIENT ? (
             <Ionicons name="time-outline" size={22} color={Colors.textSecondary} />
           ) : clientName ? (
-            <Avatar name={clientName} size={28} />
+            <Avatar name={listed ? clientName : null} size={28} />
           ) : null}
           {nameLoading ? (
             <View style={{ flex: 1 }} testID="session-form-client-loading">

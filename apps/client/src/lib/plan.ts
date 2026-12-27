@@ -135,6 +135,12 @@ export function weekdayName(weekday: number): string {
   return dateText(`2024-01-0${weekday}`, 'weekdayShort');
 }
 
+// A text without the marks that only set its direction (LRM, RLM, ALM, embeddings and isolates): they take no room, so
+// a width worked out from a label's letters leaves them out.
+export function withoutMarks(text: string): string {
+  return text.replace(/[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+}
+
 // The planned days as the messages take them: any (any day, once a week), every (all seven) or list, the short
 // weekdays joined as the language joins a list ("Mon, Wed and Fri"; "Mon, Wed, and Fri" in US English).
 export function daysArgs(weekdays: number[]) {

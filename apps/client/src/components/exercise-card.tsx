@@ -4,14 +4,14 @@ import { Pressable, StyleSheet, TextInput, useWindowDimensions, View, type TextI
 import { PlanVideo } from '@/components/plan-video';
 import { Sheet } from '@/components/sheet';
 import { Body, Button, fitFont, IconButton, StatusPill, Text, textTools, useFieldDir } from '@/components/ui';
-import { charWidth, Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { charWidth, Colors, fontOf, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { t } from '@/i18n';
 import { newId } from '@/lib/chat';
 import { exerciseName } from '@/lib/content';
 import { haptic } from '@/lib/haptics';
 import { isNewBest, plannedReps, type ActiveExercise, type ActiveSet } from '@/lib/active-workout';
 import { Ionicons } from '@/lib/ionicons';
-import { dateOf, repsArgs, weightArgs } from '@/lib/plan';
+import { dateOf, repsArgs, weightArgs, withoutMarks } from '@/lib/plan';
 import { formatNumber, formatWeight, parseNumber, restLabel, trim, type WeightUnit } from '@/lib/units';
 
 type ExerciseCardProps = {
@@ -31,6 +31,9 @@ type ExerciseCardProps = {
 };
 
 const MAX_SETS = 30;
+// The widths of the × between the fields and of the round tick.
+const TIMES = 14;
+const TICK = 44;
 
 // "Last time (9 Oct): 57.5 × 8 · 57.5 × 8 · 55 × 7 kg": last time's sets, in the person's unit, as one message. The
 // sets are numbers only (weight × reps, a weight or reps alone, ✓ for a set just done), in the person's digits.
@@ -228,7 +231,7 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
 // most 60, so the two fields keep their room on a narrow phone.
 function useSetColumn(): { width: number } {
   const scale = Math.min(Math.max(useWindowDimensions().fontScale, 1), 1.3);
-  const letters = textTools().count(t('client.workouts.card.column.set'));
+  const letters = textTools().count(withoutMarks(t('client.workouts.card.column.set')));
   const needs = Math.ceil(letters * charWidth('label') * Number(Type.label.fontSize ?? 12) * scale);
   return { width: Math.min(60, Math.max(34, needs)) };
 }
@@ -237,14 +240,18 @@ function useSetColumn(): { width: number } {
 // screen reader hears each field's own label instead.
 function Columns({ unit }: { unit: WeightUnit }) {
   const setColumn = useSetColumn();
-  const fontScale = Math.min(useWindowDimensions().fontScale, 1.3);
+  const window = useWindowDimensions();
+  const fontScale = Math.min(window.fontScale, 1.3);
+  // What the two fields share: the page's column, less its and the card's sides, the other columns and the gaps.
+  const fields =
+    Math.min(window.width, Layout.maxClient) - 4 * Spacing.gutter - setColumn.width - TIMES - TICK - 4 * Spacing.two;
   const base = Number(Type.label.fontSize ?? 12);
   const headings = [
     { words: t('client.workouts.card.column.set'), room: setColumn.width },
-    { words: t('client.workouts.card.unit', { unit }), room: styles.weightColumn.minWidth },
-    { words: t('client.workouts.card.column.reps'), room: styles.repsColumn.minWidth },
+    { words: t('client.workouts.card.unit', { unit }), room: Math.max(72, (fields * 5) / 9) },
+    { words: t('client.workouts.card.column.reps'), room: Math.max(56, (fields * 4) / 9) },
   ];
-  const size = { fontSize: Math.min(...headings.map((h) => fitFont(h.words, h.room, base, fontScale, 'label'))) };
+  const size = { fontSize: Math.min(...headings.map((h) => fitFont(withoutMarks(h.words), h.room, base, fontScale, 'label'))) };
   const [set, weight, reps] = headings;
   return (
     <View style={styles.columns} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -539,7 +546,7 @@ const styles = themed(() => ({
     minWidth: 72,
   },
   times: {
-    width: 14,
+    width: TIMES,
     textAlign: 'center',
   },
   repsColumn: {
@@ -547,7 +554,7 @@ const styles = themed(() => ({
     minWidth: 56,
   },
   tickColumn: {
-    width: 44,
+    width: TICK,
     height: 44,
     alignItems: 'center',
     justifyContent: 'center',

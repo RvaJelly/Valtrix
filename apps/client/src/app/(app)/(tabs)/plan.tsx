@@ -59,6 +59,7 @@ import {
   weekdayName,
   WEEKDAYS,
   weekProgress,
+  withoutMarks,
   type PlanItem,
   type PlanProgram,
 } from '@/lib/plan';
@@ -650,7 +651,7 @@ function WorkoutCard({
 // The width of the day column, the same in every row, so the workouts start on one line: room for "Today" and each
 // weekday in the reader's language, measured from their letters (design-worldwide 6.4), and never narrower than 44.
 function dayColumnWidth(): number {
-  const count = textTools().count;
+  const count = (day: string) => textTools().count(withoutMarks(day));
   const days = [t('client.workouts.plan.week.today'), ...WEEKDAYS.map(weekdayName)];
   const size = Number(Type.footnote.fontSize ?? 13);
   return Math.max(44, Math.ceil(Math.max(...days.map(count)) * charWidth('footnote') * size));

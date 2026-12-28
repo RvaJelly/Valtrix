@@ -1,11 +1,37 @@
 # M5b. The tools
 
-Base 6f57f41, branch `worldwide-m5b`, handover commit **2c525ef** (after the fix round; the first was e58c772). Every
-check run on it passes except one existing test, which the new check makes fail by design and whose file is not mine to
-change (section 3): the merge needs the two-line patch there. The English diffs and the sweep were run on e58c772 only
-(section 0).
+Base 6f57f41, branch `worldwide-m5b`, handover commit **a4b4713** (after the second fix round; the earlier ones were
+2c525ef and e58c772). Every check run on it passes except one existing test, which the new check makes fail by design and
+whose file is not mine to change (section 3): the merge needs the two-line patch there. The English diffs and the sweep
+were run on e58c772 only.
 
-## 0. The fix round
+## 0a. The second fix round
+
+- **Blocking, `check.test.mjs`: confirmed, still not fixed on the branch.** Neither 6f57f41 nor `worldwide-merge-5`
+  (a01300c) lends M5b the file. The conductor has to apply section 3's patch at the merge, or lend the file.
+- **Minor, a fence on a list item's own line: confirmed and fixed** in `styleSections()`. A code block may open after one
+  or more list markers ("- ", "10. ", "- 1. "), and its closing fence may be indented up to three spaces past the item's
+  text. Outside a list the limit stays three spaces. One new test in `style-guide.test.mjs`.
+- **Trial merge** of a4b4713 into a01300c, scratch worktree: the merge is clean, section 3's patch applies, and all 521
+  i18n tests pass, none skipped (20:38, 2 min 8 s). `check.mjs` gives 0 errors and 0 warnings, and so does `--glossary`
+  for each of the ten languages of wave A.
+
+Checks on a4b4713, UTC, 28 December 2026, Node 22.23.5:
+
+| Check | Result | Time |
+|---|---|---|
+| `node --test 'i18n/tests/**/*.test.*'` | **fail: 498 of 499 pass**, none skipped; the one is in section 3 | 20:36, 59 s |
+| `check.mjs` | 4,463 messages, locked, 0 errors, 0 warnings | 3.7 s |
+| `check.mjs --glossary en` | 0 errors, 0 warnings | 0.2 s |
+| `check.mjs --glossary af` | exit 1, as the spec asks: "no glossary" and "no style guide" | 0.3 s |
+| `provenance.mjs --base 6f57f41 --files "i18n/en/*/*.json"` | 0 texts | seconds |
+| `literals.mjs --check` | pass, 514 files | 2.4 s |
+| `worldwide-gate.mjs --train --strict --workers 2`, `--only` every check but `i18n-tests`, `english` and the sweep | pass, 42 checks | 20:38, 23 min 11 s |
+| `english --train` and the sweep | **not run on a4b4713**; passed on e58c772 (section 2) | |
+
+The last row was left out for the reason section 0 gives: both fix rounds change `styleSections()` and its patterns only.
+
+## 0. The first fix round
 
 - **Blocking, `check.test.mjs`: confirmed, not fixed on the branch.** PLAN.md and TRAINS.md give M5b new test files only,
   and no loan of this file is recorded at 6f57f41 or on `worldwide-merge-5` (a01300c). `i18n-tests`, and so a whole gate
@@ -45,7 +71,7 @@ calls: no app, harness or build code reaches it. The two runs took over six hour
   branches, tags and spaces must also be the same.
 - **`i18n/tests/fixtures/cldr/README.md`** (new): `record-golden.mjs` can no longer run; `append-golden.mjs` adds vectors.
 - **`i18n/README.md`**: the checks table, the `style` code, and the style guide's format.
-- New tests: `style-guide.test.mjs` (10) and `provenance-references.test.mjs` (6).
+- New tests: `style-guide.test.mjs` (11) and `provenance-references.test.mjs` (6).
 
 No English changed, and there is no english-changes file. No glossary or style guide is committed.
 
@@ -131,4 +157,4 @@ index 4b12cec..8712b4d 100644
 
 ## 4. Left
 
-The patch in section 3, and `english --train` and the sweep on 2c525ef (section 0).
+The patch in section 3, and `english --train` and the sweep on a4b4713 (section 0a).

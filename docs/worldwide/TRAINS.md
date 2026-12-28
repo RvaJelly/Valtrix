@@ -3398,9 +3398,9 @@ published: the English locked, 4,463 messages in `i18n/en.lock.json`, six review
 translates the ten South African languages other than English (DESIGN 13.1: `af`, `zu`, `xh`, `nso`, `tn`, `st`, `ts`,
 `ss`, `ve`, `nr`) in the seven steps of PLAN.md "Trains 5 to 8"; the conductor merges after each step. Step 1 (gl-a-1
 and gl-a-2) runs beside the tooling packages M5a, M5b and M5c (PLAN.md Train 5, "Before its step 1"), all from this
-base, and M5d (added from gl-a-2's report while step 1 ran) from the commit that adds its spec. Each package starts on
-`worldwide-<id>` from its step's base, reading this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet
-that names it.
+base, M5d (added from gl-a-2's report while step 1 ran) from the commit that adds its spec, and M5e (from M5d's
+report) from the commit that merges M5d. Each package starts on `worldwide-<id>` from its step's base, reading this
+section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it.
 
 ### Ownership check
 
@@ -3416,6 +3416,10 @@ that names it.
 - M5d (added 28 December) owns `i18n/tools/cldr.mjs`, `i18n/data/cldr/*.json`, `i18n/data/coverage.json` and new test
   files; nothing of M5b's (`lib/**`, README) or M5c's (`build.mjs`, `lib/**`); the English file it regenerates,
   `en/format/cldr.json`, must not change.
+- M5e (added 28 December, after M5d) owns M5d's files once M5d has merged, plus `i18n/en/format/cldr.json` and
+  `i18n/en-changes.json` for its new keys only, `i18n/locales.json` for the `formatsFrom` of `nso`, `tn` and `st`,
+  `i18n/tests/format-thin.test.mjs`'s header comment and both apps' `tests/format-locales.test.ts` where the three
+  languages' expectations change; nothing of M5b's or M5c's.
 - Steps 2 to 7: `tr-<l>-g<n>` and `tf-<l>-g<n>` own `i18n/tr/<l>/<the group's files>` (the same paths as the group's
   `en/` files), `rv-<l>-g<n>` and `tf-<l>-g<n>` `i18n/review/<l>/g<n>.json`, `sr-<l>-<app>`
   `i18n/review/<l>/screens-<app>.json` and `layout-<app>.json`, `sf-<l>` `i18n/tr/<l>/**`, `cf-a` the code files the
@@ -3434,7 +3438,7 @@ that names it.
 - Package commits may carry the agents' own model trailer beside the task's (Train 4's rule stands).
 - The ids and spec pointers of steps 2 to 7 are in PLAN.md Train 5, "Steps 2 to 7 of wave A".
 
-### Sent to M5a, M5b, M5c and M5d
+### Sent to M5a, M5b, M5c, M5d and M5e
 
 - M5a: Train 4 "Follow-ups" of wave 4.0 (`english.mjs` browser-closed stop, `removeDead()` marker), wave 4.1 (the
   coach booking form's clash text under load), wave 4.2 step 1 (the browser-closed item again, the Arabic-named
@@ -3444,6 +3448,10 @@ that names it.
 
 - M5d: gl-a-2's report 5.2 (the CLDR data of `nso`, `tn` and `st` that `gaps` does not list) and gl-a-1's report 6.2
   and 6.3 (isiZulu's `one` covering 0; siSwati and isiNdebele month names from `format/cldr.json`).
+
+- M5e: M5d's report 3.1 (root's relative-time patterns in eight wave-A languages; `coverage.json` missing "+{0} h" and
+  "+{0} d"), 3.2 (nso, tn and st date formats equal to root's: the year first) and 3.5 (the stale comment in
+  `format-thin.test.mjs`).
 
 ### Train 5 packages and reviews
 

@@ -72,7 +72,7 @@ Messages missing by `check.mjs --locale` (0 errors in all ten; `af` has 5 warnin
 | Command | Result | Time |
 |---|---|---|
 | `node i18n/tools/cldr.mjs --check` | pass, 105 files, 99 languages | 52 s |
-| `node --test --test-concurrency=2 'i18n/tests/*.test.mjs'` | pass inside the gate, 338 tests; **9 fail without the patch** | 190 s |
+| `node --test --test-concurrency=2 'i18n/tests/*.test.mjs'` | pass, 338 tests (13 new); **9 fail without the patch** | 207 s |
 | `node i18n/tools/check.mjs` | pass, locked, 0 errors, 0 warnings | 4 s |
 | `git diff --stat b1191f1 -- i18n/en` | `format/cldr.json` alone, 60 lines added | 0 s |
 | `node i18n/tools/check.mjs --locale <l>`, ten languages | pass, 0 errors | 3 to 5 s each |
@@ -83,8 +83,7 @@ Messages missing by `check.mjs --locale` (0 errors in all ten; `af` has 5 warnin
 | `npx expo lint --no-cache` in coach, client | pass | 59 s, 47 s |
 | `node scripts/worldwide-gate.mjs --strict --workers 2` | pass | 38 min 37 s |
 
-- The 9 failures without the patch come from a run of the five CLDR and format test files alone. The full i18n run before
-  the last correction to the patch had one failure, in `format-intl.test.mjs`; the gate's run is the one that passed.
+- The 9 failures without the patch come from a run of the five CLDR and format test files alone.
 - `plurals.ts`, `plural-categories.json`, `regions.json` and `zones.json` did not change.
 - Both apps' `format-locales.test.ts` needed no edit: they do not compare the three languages.
 

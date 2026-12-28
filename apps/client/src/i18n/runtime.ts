@@ -32,7 +32,7 @@ import tables from './generated/data/text-tables.json';
 import { en } from './generated/en';
 import { KEY_HASH, PEEK_HASH, type Args, type Key } from './generated/keys';
 import { LANGUAGES, type Language } from './generated/languages';
-import { bundles, peeks } from './generated/loaders';
+import { bundles, formatPacks, peeks } from './generated/loaders';
 import { resolvePrefs, type DeviceFormats, type Formats, type Listed } from './storage';
 
 export type { Args, Key, TagFns, Tags } from './generated/keys';
@@ -46,14 +46,15 @@ export type ArgList<K extends Key> = K extends keyof Args ? [args: Args[K]] : [a
 // How this platform reads an asset (an asset module id from generated/loaders, or a URL) as text.
 export type AssetReader = (asset: number | string) => Promise<string>;
 
-type Assets = { bundles: Readonly<Record<string, number | string>>; peeks: Readonly<Record<string, number | string>> };
+type AssetMap = Readonly<Record<string, number | string>>;
+type Assets = { bundles: AssetMap; peeks: AssetMap; formatPacks: AssetMap };
 
 const textTables = tables as unknown as TextTables;
 const text = textOps(textTables);
 const NO_DEVICE: DeviceFormats = { region: null, hourCycle: null, firstDay: null };
 
 let reader: AssetReader | null = null;
-let assets: Assets = { bundles, peeks };
+let assets: Assets = { bundles, peeks, formatPacks };
 
 type Active = {
   i18n: I18n;
@@ -337,23 +338,32 @@ const peeked = new Map<string, Promise<Peeked | null>>();
 // The peeks made for one active language and its formats, by language code.
 const peeksMade = new WeakMap<Active, Map<string, Peek>>();
 
-// The format pack of a peeked language. A peek bundle holds messages only, so the pack comes from the language's own
-// full bundle, read for its pack alone (its messages are not kept); English's is in the JavaScript bundle and the
-// active language's is in memory. null when that bundle cannot be read.
+// The format pack of a peeked language. A peek bundle holds messages only, so the pack is an asset of its own beside it
+// (bundles/format/<code>.i18n, about 20 KB: the `format` of the language's full bundle, which is never read for a
+// peek); English's is in the JavaScript bundle and the active language's is in memory. A language with no pack yet has
+// English's, as packOf gives the app. null when the asset cannot be read.
 async function peekPack(code: string): Promise<FormatPack | null> {
   if (code === 'en') return packOf(en);
   if (code === active.i18n.locale) return active.pack;
-  const full = await loadLanguage(code);
-  return full ? packOf(full) : null;
+  const asset = assets.formatPacks[code];
+  if (asset === undefined) return null;
+  try {
+    const data = JSON.parse(await readAsset(asset)) as { v?: unknown; locale?: unknown; format?: FormatPack | null };
+    if (data.v !== 1 || data.locale !== code) return null;
+    return data.format ?? packOf(en);
+  } catch {
+    return null;
+  }
 }
 
 async function readPeek(code: string): Promise<Peeked | null> {
   if (code === 'en') return { bundle: en, pack: packOf(en) };
   const asset = assets.peeks[code];
   if (asset === undefined) return null;
-  const bundle = readBundle(await readAsset(asset), PEEK_HASH);
-  if (!bundle) return null;
-  return { bundle, pack: await peekPack(code) };
+  // Both at once: neither needs the other.
+  const [text, pack] = await Promise.all([readAsset(asset), peekPack(code)]);
+  const bundle = readBundle(text, PEEK_HASH);
+  return bundle ? { bundle, pack } : null;
 }
 
 function peekOf(code: string, { bundle, pack }: Peeked): Peek {

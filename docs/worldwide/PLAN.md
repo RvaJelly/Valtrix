@@ -2610,6 +2610,187 @@ checks in its row rather than the whole gate, which the conductor runs after eac
   reviews, 1 screenshot fix, 1 gate): about 3,040 for the 98 languages, plus 21 glossary batches, 4 code fixers and
   KIT-A.
 
+## Train 5. Translation wave A (DESIGN 13)
+
+Starts from the commit that adds the TRAINS.md "## Train 5" entry, right after Train 4's publication (dc495bc: the
+English locked, 4,463 messages in `i18n/en.lock.json`, six review groups in `i18n/groups.json`). The steps, roles,
+owners and checks are those of "Trains 5 to 8" above. This section adds what wave A needs that the table does not say:
+three tooling packages beside step 1, the two glossary packages of step 1, and how the packages of steps 2 to 7 are
+named and briefed.
+
+Before its step 1, beside it: three M packages, M5a (the harness), M5b (the tools) and M5c (the peek's format pack),
+run from Train 5's base beside gl-a-1 and gl-a-2 and are merged with them before step 2 (the harness, the tools and
+the apps' runtime are the conductor's, lent for these items, as M2c says). Their items come from Train 4's
+"Follow-ups" in TRAINS.md and the "Before step 1 of Train 5" bullet above. None of the five packages shares a file
+with another; `i18n/tests/**` takes new test files only.
+
+#### M5a. Before step 1: the harness
+
+Starts from the Train 5 base (the commit that adds the TRAINS.md "## Train 5" entry) beside M5b, M5c, gl-a-1 and
+gl-a-2; merged by the conductor before step 2.
+
+- **Goal.** Five harness items of Train 4's Follow-ups, so the translation trains' sweeps and English diffs run
+  without a hand on them: (1) `e2e/lib/english.mjs` stops at the first "Target page, context or browser has been
+  closed" error, says so, and lists the screens still to run (it hit four runs in Train 4; each time the shard was run
+  again by hand); (2) `english --base` makes the base build under a lock, so two shards of one app started within a
+  minute with an empty `e2e/.cache` no longer break each other's export (FX-c's report 4 and 5.6); (3) `removeDead()`
+  reads the process id in a leftover `<dir>.pid.<id>.gone` marker and removes the marker when that process is gone, or
+  at least names the file in the log (M4b's second review); (4) the coach booking form's clash check can fail under
+  load and the harness records "Couldn’t check for clashes" (`calendar-book-repeat-from`): the state waits for the
+  check's answer, or `english.mjs` records a text DIFF once more before reporting it, as it does for pixels, whichever
+  is sound (wave 4.2's runs did not hit it; nothing settled it); (5) three harness states the tests lack, as one
+  fixture step: a client with a free price of their own on the coach's Prices page (`coach.money.prices.ownSpoken`'s
+  `free` branch, covered by `money-words.test.ts` alone), an invite card and a check-in reply from a person with no
+  name (C11), and a trainer with an Arabic name replying to a check-in (FX-a's report 5.8: the `<T>` case its fix
+  round settled, covered by `tests/text-direction.test.ts` alone).
+- **Read.** TRAINS.md Train 4 "Follow-ups" of waves 4.0, 4.1 and 4.2 (steps 1 and 2): every bullet that names the
+  harness or Train 5; `docs/worldwide/reports/fx-a.md` 5.8, `fx-b.md` 4.4, `fx-c.md` 4, 5.6 and 5.7, `m4b.md`; the
+  header of `e2e/run.mjs` and DESIGN 12.1 (the harness); `e2e/lib/english.mjs`, `export.mjs`, `record.mjs`,
+  `suites/sweep.mjs`, the fixtures and screens of the states it adds.
+- **Owns.** `e2e/**` (`run.mjs`, `lib/**`, `suites/**`, `checks/**`, `fake/**`, `fixtures/**`, `screens/**`,
+  `tools/**`, `tests/**`, and a new `e2e/README.md` if it writes one) except `e2e/known.json` (the conductor's),
+  `e2e/snapshots/**` (the conductor writes the new states' snapshots with `english --write` at the merge, so the
+  report lists each new state's screen ids), `e2e/fonts/**` and `e2e/package.json`. No app code, no catalogue, no
+  English (`check.mjs` and `provenance.mjs --base <base>` report no English change).
+- **Checks.** `node --test 'e2e/tests/*.test.mjs'`; `node e2e/run.mjs sweep --app <app> --screens <the new states>` in
+  `en`, `en-XA` and `ar-XB` at 360, 390 and 1280 px; `node e2e/run.mjs english --base <base> --app coach` and `--app
+  client`, as two shards each (Notes for Train 4): every screen the same, the new states "new", nothing else; a test
+  each for the two stopping behaviours (a closed browser mid-run; two base exports started together); `node
+  i18n/tools/check.mjs`; `node i18n/tools/provenance.mjs --base <base> --files "i18n/en/*/*.json"`: 0 texts; `node
+  i18n/tools/literals.mjs --check`; `node scripts/worldwide-gate.mjs --train --strict --workers 2`.
+
+#### M5b. Before step 1: the tools
+
+Starts from the Train 5 base beside M5a, M5c, gl-a-1 and gl-a-2; merged by the conductor before step 2.
+
+- **Goal.** (1) `node i18n/tools/check.mjs --glossary <code>` also checks the language's style guide,
+  `i18n/style/<code>.md`: it exists and carries the nine headings below, each with text under it, an error otherwise
+  (the glossary packages write to this list; `--glossary en` needs no style guide). (2) `i18n/tools/provenance.mjs`
+  compares a text's resolved English, its `{@key}` references replaced, with the base's resolved English before it
+  counts the text as added or changed, so a text that only gained a reference is "found" (three FZ-a texts had to be
+  listed in `w41.json`; wave 4.1's Follow-ups). (3) a new `i18n/tests/fixtures/cldr/README.md` says that
+  `record-golden.mjs` can no longer run and that `append-golden.mjs`, in the same folder, adds vectors to
+  `golden.json` (M4c; wave 4.1's Follow-ups). (4) `i18n/README.md`'s checks table says what `--glossary` checks now.
+- **The nine headings of a style guide** (DESIGN 13.2), `##` lines in this order and wording: "## You" (the form of
+  "you": friendly, polite for `ja`, `ko` and `hi`, decision 15); "## Buttons and sentences without a gendered you";
+  "## A named person as the subject" (the gender-free constructions for a named person as the subject of a verb or
+  adjective); "## Names that need an affix, a case ending or a possessive" (DESIGN 1.9); "## Month and year in a
+  sentence" (which date style a month and year take inside a sentence, DESIGN 4.3); "## Capitals in titles and
+  buttons"; "## Quotation marks and punctuation" (the marks the glossary's `quotes` repeats); "## Loanwords"; "##
+  Tone".
+- **Read.** DESIGN 13.2, 13.3 and 14; `i18n/README.md` (the checks table, the glossary formats);
+  `i18n/tools/lib/checks.mjs` (`checkGlossaryRun()`), `lib/glossary.mjs`, `lib/check-main.mjs`,
+  `i18n/tools/provenance.mjs`; TRAINS.md "Follow-ups (Train 4, wave 4.1)"; `docs/worldwide/reports/fz-a.md` (the three
+  texts) and `m4c.md`.
+- **Owns.** `i18n/tools/provenance.mjs`, `i18n/tools/lib/checks.mjs`, `lib/glossary.mjs`, `lib/check-main.mjs`,
+  `i18n/README.md`, `i18n/tests/**` (new test files, and the new `tests/fixtures/cldr/README.md`). Not `build.mjs`,
+  `lib/build-main.mjs`, `lib/app.mjs` or `lib/targets/**` (M5c's); no catalogue, no glossary or style guide (the
+  glossary packages'), no English.
+- **Checks.** `node --test 'i18n/tests/*.test.mjs'` (a test of the style-guide check with a planted guide, one of the
+  resolved-English comparison with a planted `{@key}` reference); `node i18n/tools/check.mjs` (locked: 4,463 messages,
+  0 errors); `--glossary en` passes; `--glossary af` reports "no glossary" and the missing style guide; `node
+  i18n/tools/provenance.mjs --base <base> --files "i18n/en/*/*.json"`: 0 texts; `node i18n/tools/literals.mjs
+  --check`; `node scripts/worldwide-gate.mjs --train --strict --workers 2`.
+
+#### M5c. Before step 1: the peek's format pack
+
+Starts from the Train 5 base beside M5a, M5b, gl-a-1 and gl-a-2; merged by the conductor before step 2.
+
+- **Goal.** `peekPack()` (both apps' `src/i18n/runtime.ts:343`, identical) no longer reads the peeked language's whole
+  bundle for its format pack. Either `build.mjs` writes a small format-pack asset per language beside the peek bundle
+  and `peekPack()` reads that, or `peek()` takes a `formats` opt-in that only coach `components/invite-sheet.tsx`
+  passes (TRAINS.md Train 2 "Follow-ups", M2c's review). Take the first unless it costs more than it saves, and say
+  why in the report.
+- **Read.** TRAINS.md Train 2 "Follow-ups" (the `peekPack()` bullet) and "Differences from DESIGN.md, kept" (the M2c
+  bullet); DESIGN 1.5 and 1.12 ("Loading per language": the peek); both apps' `src/i18n/runtime.ts`, the generated
+  `src/i18n/generated/loaders*.ts` (written by `i18n/tools/lib/app.mjs`), `lib/build-main.mjs`, `lib/targets/**`;
+  coach `components/invite-sheet.tsx`; `i18n/twins.json`; the runtime tests `apps/*/tests/language-runtime.test.ts`,
+  `language-loader.test.ts` and coach `tests/whatsapp-peek.test.ts`.
+- **Owns.** `i18n/tools/build.mjs`, `i18n/tools/lib/build-main.mjs`, `lib/app.mjs`, `lib/targets/**`, both apps'
+  `src/i18n/runtime.ts` (a twin: identical in both apps; the generated loaders follow from `lib/app.mjs`), coach
+  `src/components/invite-sheet.tsx` (the opt-in path only), both apps' `tests/language-runtime.test.ts`,
+  `tests/language-loader.test.ts` and coach `tests/whatsapp-peek.test.ts`, new files under `i18n/tests/`. Not
+  `checks.mjs`, `glossary.mjs` or `provenance.mjs` (M5b's), not `i18n/README.md` (M5b's: the rows on
+  `apps/<app>/src/i18n/generated/` that a new asset needs, and DESIGN 1.5's, go in the report for the conductor); no
+  English.
+- **Checks.** `npx tsc --noEmit`, `npx expo lint` and `npm test` in both apps; `npm run i18n` in both apps and `node
+  i18n/tools/check.mjs` (generated files match; `--twins` 153 listed, 0 differ); `node i18n/tools/build.mjs --check`;
+  `node --test 'i18n/tests/*.test.mjs'`; `node e2e/run.mjs sweep --app coach --screens <the invite sheet's screens>`
+  in `en`, `en-XA` and `ar-XB`; `node e2e/run.mjs english --base <base> --app coach` and `--app client` (two shards
+  each): every screen the same; `node scripts/worldwide-gate.mjs --train --strict --workers 2`.
+
+#### gl-a-1. Glossary and style guide: `zu`, `xh`, `ss`, `nr`, `ts`
+
+Step 1 of wave A (the table above). Starts from the Train 5 base (the commit that adds the TRAINS.md "## Train 5"
+entry) beside gl-a-2, M5a, M5b and M5c; merged by the conductor before step 2.
+
+- **Goal.** For each of its five languages, `i18n/glossary/<l>.json` and `i18n/style/<l>.md` (DESIGN 13.2; the formats
+  in `i18n/README.md`): an entry for each of the 164 terms of `i18n/glossary/en.json`, with `term`, `forms` where the
+  language inflects (noun-class plurals and concords, the locative where a term names a place) and a `note` where the
+  use needs saying; the `same` list of the words kept identical to English on purpose, and only those ("OK", an
+  abbreviation the language uses as it is); `quotes`, the marks the style guide uses. The style guide answers the nine
+  headings of M5b, in that order and wording, for the language, with the examples a translator will reach for. The
+  names of `en.json` stay as they are.
+- **Read.** DESIGN 1.9, 4.3, 13.2 and 13.3 (what the checks will test on the translations: a term and its forms by
+  stem, letters outside the script, `same`, punctuation against the style guide); decisions 12 and 15;
+  `i18n/glossary/en.json`, every `definition`, `shows` and `differs`; `docs/worldwide/reports/fz-g.md`;
+  `docs/worldwide/inventory/coach-texts.md` "Names that stay as they are" (`:756`); the language's record in
+  `i18n/locales.json`.
+- **Owns.** The ten files of its five languages, nothing else: no code, no English, no translation under `i18n/tr/`,
+  no other language's files.
+- **Checks.** `node i18n/tools/check.mjs --glossary <l>` for each of the five: no error (every term has an entry; once
+  M5b has merged, the nine headings too); each JSON parses with no key twice; each style guide has the nine `##`
+  headings in order, each with text under it.
+- **Quality.** Terms as a professional translator would choose them for a fitness app for the general public: the
+  everyday word over an academic coinage, the forms speakers use, one term for one thing throughout; where the
+  language has no settled word, the `note` says so and the loanword follows the style guide's policy. The languages of
+  one family share roots: keep them consistent where the languages agree and say in the `note` where they differ on
+  purpose. The report lists, per language, the terms whose choice was hard and why.
+
+#### gl-a-2. Glossary and style guide: `nso`, `tn`, `st`, `af`, `ve`
+
+Step 1 of wave A (the table above). Starts from the Train 5 base (the commit that adds the TRAINS.md "## Train 5"
+entry) beside gl-a-1, M5a, M5b and M5c; merged by the conductor before step 2.
+
+- **Goal.** For each of its five languages, `i18n/glossary/<l>.json` and `i18n/style/<l>.md` (DESIGN 13.2; the formats
+  in `i18n/README.md`): an entry for each of the 164 terms of `i18n/glossary/en.json`, with `term`, `forms` where the
+  language inflects (noun-class plurals and concords, the locative where a term names a place) and a `note` where the
+  use needs saying; the `same` list of the words kept identical to English on purpose, and only those ("OK", an
+  abbreviation the language uses as it is); `quotes`, the marks the style guide uses. The style guide answers the nine
+  headings of M5b, in that order and wording, for the language, with the examples a translator will reach for. The
+  names of `en.json` stay as they are.
+- **Read.** DESIGN 1.9, 4.3, 13.2 and 13.3 (what the checks will test on the translations: a term and its forms by
+  stem, letters outside the script, `same`, punctuation against the style guide); decisions 12 and 15;
+  `i18n/glossary/en.json`, every `definition`, `shows` and `differs`; `docs/worldwide/reports/fz-g.md`;
+  `docs/worldwide/inventory/coach-texts.md` "Names that stay as they are" (`:756`); the language's record in
+  `i18n/locales.json`.
+- **Owns.** The ten files of its five languages, nothing else: no code, no English, no translation under `i18n/tr/`,
+  no other language's files.
+- **Checks.** `node i18n/tools/check.mjs --glossary <l>` for each of the five: no error (every term has an entry; once
+  M5b has merged, the nine headings too); each JSON parses with no key twice; each style guide has the nine `##`
+  headings in order, each with text under it.
+- **Quality.** Terms as a professional translator would choose them for a fitness app for the general public: the
+  everyday word over an academic coinage, the forms speakers use, one term for one thing throughout; where the
+  language has no settled word, the `note` says so and the loanword follows the style guide's policy. The languages of
+  one family share roots: keep them consistent where the languages agree and say in the `note` where they differ on
+  purpose. The report lists, per language, the terms whose choice was hard and why.
+
+### Steps 2 to 7 of wave A: how the packages are named and briefed
+
+- Ids: `tr-<l>-g<n>`, `rv-<l>-g<n>` and `tf-<l>-g<n>` for the six groups of `i18n/groups.json` (g1 to g6; the estimate
+  of nine groups above was made before FZ-lock set six), `sr-<l>-coach` and `sr-<l>-client`, `sf-<l>`, `cf-a`,
+  `gt-<l>`, then KIT-A. Wave A: 60 translation, 60 review and 60 fix packages, 20 screenshot reviews, 10 screenshot
+  fixes, one code fixer and 10 gates.
+- Their spec is the row of the "Trains 5 to 8" table and the rules above it; the launcher's brief names the language,
+  the group's files (from `i18n/groups.json`), the glossary and style guide, and the row's checks. No heading per
+  package in this file. A translation package clears every check error (step 2); a fix package's report lists the
+  warnings it cleared and the ones it recorded with a reason (step 4, DESIGN 13.4).
+- Conductor steps: after step 2's merge, `node i18n/tools/build.mjs --memory --locale <l>` for each language (DESIGN
+  13.4), then the strict gate; after every other step's merge, the strict gate and `node i18n/tools/check.mjs --locale
+  <l>` for each language.
+- `i18n/tr/af/site/*` and `i18n/tr/ar/site/*` (Train 1's invite page) belong to `tr-af-g6` and, in wave D, `tr-ar-g6`,
+  which may rewrite them.
+
 ## Train 9. Sweeps and release
 
 #### REL-1. Full sweep and release report

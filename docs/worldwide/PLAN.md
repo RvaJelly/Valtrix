@@ -2615,14 +2615,15 @@ checks in its row rather than the whole gate, which the conductor runs after eac
 Starts from the commit that adds the TRAINS.md "## Train 5" entry, right after Train 4's publication (dc495bc: the
 English locked, 4,463 messages in `i18n/en.lock.json`, six review groups in `i18n/groups.json`). The steps, roles,
 owners and checks are those of "Trains 5 to 8" above. This section adds what wave A needs that the table does not say:
-three tooling packages beside step 1, the two glossary packages of step 1, and how the packages of steps 2 to 7 are
-named and briefed.
+four tooling packages beside step 1 (the fourth, M5d, added while it ran), the two glossary packages of step 1, and
+how the packages of steps 2 to 7 are named and briefed.
 
-Before its step 1, beside it: three M packages, M5a (the harness), M5b (the tools) and M5c (the peek's format pack),
-run from Train 5's base beside gl-a-1 and gl-a-2 and are merged with them before step 2 (the harness, the tools and
-the apps' runtime are the conductor's, lent for these items, as M2c says). Their items come from Train 4's
-"Follow-ups" in TRAINS.md and the "Before step 1 of Train 5" bullet above. None of the five packages shares a file
-with another; `i18n/tests/**` takes new test files only.
+Before its step 1, beside it: four M packages, M5a (the harness), M5b (the tools), M5c (the peek's format pack) and
+M5d (the format packs of wave A, added from gl-a-2's report while step 1 ran), run from Train 5's base (M5d from the
+commit that adds its heading) beside gl-a-1 and gl-a-2 and are merged with them before step 2 (the harness, the tools
+and the apps' runtime are the conductor's, lent for these items, as M2c says). Their items come from Train 4's
+"Follow-ups" in TRAINS.md, the "Before step 1 of Train 5" bullet above and the glossary reports. None of the six
+packages shares a file with another; `i18n/tests/**` takes new test files only.
 
 #### M5a. Before step 1: the harness
 
@@ -2718,6 +2719,52 @@ Starts from the Train 5 base beside M5a, M5b, gl-a-1 and gl-a-2; merged by the c
   `node --test 'i18n/tests/*.test.mjs'`; `node e2e/run.mjs sweep --app coach --screens <the invite sheet's screens>`
   in `en`, `en-XA` and `ar-XB`; `node e2e/run.mjs english --base <base> --app coach` and `--app client` (two shards
   each): every screen the same; `node scripts/worldwide-gate.mjs --train --strict --workers 2`.
+
+#### M5d. Beside step 1: the format packs of wave A
+
+Added on 28 December 2026 while step 1 ran, from gl-a-2's report 5.2 and gl-a-1's report 6.2 and 6.3. Starts from the
+`worldwide-merge-5` commit that adds this heading, beside the five packages of step 1; merged with them before step 2.
+
+- **Goal.** The ten wave-A format packs (`i18n/data/cldr/<l>.json`) show no English where the language has a word of
+  its own that `tools/cldr.mjs` can ask the translators for. Today a language with CLDR data of its own (`nso`, `tn`,
+  `st`, `zu`, `xh`, `af`, `ts`) keeps root's English in fields that the `formatsFrom` branch of `languageRecord()`
+  would turn into gaps: the "or" of lists ("{0} or {1}" in `nso`, `tn`, `st`, `zu` and `xh`), relative-time patterns
+  inherited from root ("+{0} min", "-{0} h", "+{0} d") and narrow weekdays that are root's English letters M T W T F S
+  S (`tn`, `st`; `nso`'s M B R N H M L and `zu`'s M B T S H M S are the languages' own). "AM" and "PM" stay as the
+  tool's comment says. (1) In the own-data branch, treat a field equal to root's as the `formatsFrom` branch does: a
+  `word` becomes a gap (`format.cldr`), `lists.or.*` equal to root become the `lists.orWord` gap, and a set of narrow
+  weekdays all seven equal to root's counts as inherited (a gap each; the two-letter test hides them today, and one
+  letter alone proves nothing: `zu`'s Sunday is root's S too); a `wordPattern` or `format` equal to root stays root's.
+  Say which rule you took and why. (2) Relative-time patterns: `i18n/core/format/index.ts` `relativeUnit()` reads
+  `relative.<unit>.<future|past>.<plural>` and shows root's "+{0} min" in `nso`, `tn` and `st`; `en/format/cldr.json`
+  has no English for those paths, so making them gaps would add English messages, which the lock forbids a package:
+  leave those fields as they are and list, in the report for the conductor, the paths, the English pack's patterns
+  ("in {0} min.", "{0} min. ago" and the hour and day ones) and which wave-A languages show root's; the conductor adds
+  the English through the lock's procedure at the merge if they are to become gaps. (3) Patterns that are the
+  language's own CLDR data (`nso` `monthYear` "y MMMM", `dayMonthYear` "y MMMM d") stay: CLDR's Sepedi contributors
+  wrote them; say so, so the style guide's "either order" sentence stands. (4) Regenerate the packs and
+  `data/coverage.json` with `node i18n/tools/cldr.mjs`; `en/format/cldr.json` must not change (a new gap path with no
+  English message is item 2's case). (5) The rules are general, so other languages' packs may change where the same
+  rule applies: report the per-language gap counts before and after for every language that changes.
+- **Read.** DESIGN 3 "Where CLDR is thin" (`formatsFrom`, gaps), 4.2 and 4.3; `i18n/tools/cldr.mjs`
+  (`languageRecord()`, `makePack()`, the header comment); `i18n/core/format/pack.ts` and the readers of `relative`,
+  `lists`, `days` and `periods`; `i18n/data/coverage.json`; `i18n/en/format/cldr.json`;
+  `docs/worldwide/reports/gl-a-2.md` 5.2 and `gl-a-1.md` 6.2 and 6.3 (on the branches `worldwide-gl-a-2` and
+  `worldwide-gl-a-1` until step 1 merges: `git fetch origin worldwide-gl-a-2` and `git show
+  FETCH_HEAD:docs/worldwide/reports/gl-a-2.md`); `i18n/tests/fixtures/cldr/` (`append-golden.mjs` adds vectors;
+  `record-golden.mjs` no longer runs).
+- **Owns.** `i18n/tools/cldr.mjs`, `i18n/data/cldr/*.json`, `i18n/data/coverage.json` (and
+  `data/plural-categories.json`, `data/plurals.ts`, `data/regions.json`, `data/zones.json` only if regeneration
+  changes them, which it should not), new files under `i18n/tests/`, DESIGN 3's "Where CLDR is thin" bullets. Not
+  `i18n/en/**` (the lock), not `i18n/tools/lib/**` (M5b's and M5c's), not `i18n/README.md` (M5b's: the lines it needs
+  go in the report), no glossary or style guide, no app code.
+- **Checks.** `node i18n/tools/cldr.mjs --check`; `node --test 'i18n/tests/*.test.mjs'` (a test per new rule, with a
+  planted language through `--out` and `--locales`); `node i18n/tools/check.mjs` (locked, 0 errors) and `git diff
+  --exit-code -- i18n/en` (no English change); `node i18n/tools/check.mjs --locale <l>` for the ten languages (the
+  `missing` count rises by the new gaps: list the counts); `node i18n/tools/provenance.mjs --base <base> --files
+  "i18n/en/*/*.json"`: 0 texts; `node i18n/tools/build.mjs --check`; `npm run i18n` and `npm test` in both apps (the
+  packs ship in the bundles); `node scripts/worldwide-gate.mjs --strict --workers 2` (the package gate; the train
+  gate, sweeps and English diffs are the conductor's at the merge).
 
 #### gl-a-1. Glossary and style guide: `zu`, `xh`, `ss`, `nr`, `ts`
 

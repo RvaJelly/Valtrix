@@ -3397,9 +3397,10 @@ Started 2026-12-28. The train base is the `worldwide` commit that adds this sect
 published: the English locked, 4,463 messages in `i18n/en.lock.json`, six review groups in `i18n/groups.json`). Wave A
 translates the ten South African languages other than English (DESIGN 13.1: `af`, `zu`, `xh`, `nso`, `tn`, `st`, `ts`,
 `ss`, `ve`, `nr`) in the seven steps of PLAN.md "Trains 5 to 8"; the conductor merges after each step. Step 1 (gl-a-1
-and gl-a-2) runs beside the three tooling packages M5a, M5b and M5c (PLAN.md Train 5, "Before its step 1"), all from
-this base. Each package starts on `worldwide-<id>` from its step's base, reading this section, "Notes for Train 5" and
-every Train 4 "Follow-ups" bullet that names it.
+and gl-a-2) runs beside the tooling packages M5a, M5b and M5c (PLAN.md Train 5, "Before its step 1"), all from this
+base, and M5d (added from gl-a-2's report while step 1 ran) from the commit that adds its spec. Each package starts on
+`worldwide-<id>` from its step's base, reading this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet
+that names it.
 
 ### Ownership check
 
@@ -3412,6 +3413,9 @@ every Train 4 "Follow-ups" bullet that names it.
   `i18n/tools/lib/targets/**`, both apps' `src/i18n/runtime.ts`, coach `src/components/invite-sheet.tsx`, both apps'
   `tests/language-runtime.test.ts` and `tests/language-loader.test.ts` and coach `tests/whatsapp-peek.test.ts`. No
   file is in two lists; `i18n/tests/**` takes new test files only from M5b and M5c.
+- M5d (added 28 December) owns `i18n/tools/cldr.mjs`, `i18n/data/cldr/*.json`, `i18n/data/coverage.json` and new test
+  files; nothing of M5b's (`lib/**`, README) or M5c's (`build.mjs`, `lib/**`); the English file it regenerates,
+  `en/format/cldr.json`, must not change.
 - Steps 2 to 7: `tr-<l>-g<n>` and `tf-<l>-g<n>` own `i18n/tr/<l>/<the group's files>` (the same paths as the group's
   `en/` files), `rv-<l>-g<n>` and `tf-<l>-g<n>` `i18n/review/<l>/g<n>.json`, `sr-<l>-<app>`
   `i18n/review/<l>/screens-<app>.json` and `layout-<app>.json`, `sf-<l>` `i18n/tr/<l>/**`, `cf-a` the code files the
@@ -3430,13 +3434,16 @@ every Train 4 "Follow-ups" bullet that names it.
 - Package commits may carry the agents' own model trailer beside the task's (Train 4's rule stands).
 - The ids and spec pointers of steps 2 to 7 are in PLAN.md Train 5, "Steps 2 to 7 of wave A".
 
-### Sent to M5a, M5b and M5c
+### Sent to M5a, M5b, M5c and M5d
 
 - M5a: Train 4 "Follow-ups" of wave 4.0 (`english.mjs` browser-closed stop, `removeDead()` marker), wave 4.1 (the
   coach booking form's clash text under load), wave 4.2 step 1 (the browser-closed item again, the Arabic-named
   trainer) and step 2 (the export lock, the three missing harness states). M5b: wave 4.1 (`provenance.mjs` and
   `{@key}` references, the cldr fixtures' README). M5c: PLAN.md "Before step 1 of Train 5" (`peekPack()`, Train 2's
   Follow-ups). The launcher text names the browser-closed failure itself (wave 4.2 step 1), not a repository file.
+
+- M5d: gl-a-2's report 5.2 (the CLDR data of `nso`, `tn` and `st` that `gaps` does not list) and gl-a-1's report 6.2
+  and 6.3 (isiZulu's `one` covering 0; siSwati and isiNdebele month names from `format/cldr.json`).
 
 ### Train 5 packages and reviews
 

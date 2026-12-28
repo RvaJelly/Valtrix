@@ -34,6 +34,10 @@ d, l, n or t in their place, and never another mark.
   any verb.
 - The past is “o” with the plain verb: “{name} o ṱanganedza khumbelo yaṋu.” The negative is “ha ngo …”: “{name} ha ngo
   ḓa.”
+- “Khasiṱama” and “mupfumbudzi” are class 1 and take the same concords as a name (“u”, “o”, “ha”, “wa”, “wawe”), so the
+  named and the unnamed branch keep one shape: “{name} o badela” and “Khasiṱama o badela”, “{name} ha ngo ḓa” and
+  “Mupfumbudzi waṋu ha ngo ḓa”. Never “khasiṱama i” or “khasiṱama ya”. The plurals “vhakhasiṱama” and “vhapfumbudzi”
+  take “vha”: “vhakhasiṱama vha khou lindela”, “vhakhasiṱama vhaṋu”.
 - Don’t use the honorific plural “vho” for a named client or trainer: “{name} o ni ramba”, not “{name} vho ni ramba”.
   It is respectful, but it reads as several people beside a first name.
 - After a name, “their” is “wawe, yawe, tshawe …”: “{name} o shandukisa fomo yawe ya mutakalo.”
@@ -74,7 +78,8 @@ d, l, n or t in their place, and never another mark.
 - **“ ”** outside and **‘ ’** inside, as in English and as `quotes` in the glossary.
 - A final mark where English has one, none where it has none. No space before “:”, “?” or “!”. The ellipsis is “…”.
 - Questions: “Ni ṱoḓa u phumula?” or “Phumula nyonyoloso iyi?” on a short title.
-- The apostrophe is only for “n’wana” and like words, as ’.
+- No apostrophe in Tshivenḓa words: the sound is written ṅ (“ṅwana”, “ṅwaha”), never n’. An English name keeps its own
+  (“Farmer's Carry”).
 - Digits stay digits and take the noun’s concord before them: “maḓuvha a 14”.
 
 ## Loanwords

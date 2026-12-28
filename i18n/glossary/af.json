@@ -111,7 +111,7 @@
     "steps": { "term": "treë", "forms": ["tree"], "note": "The steps of a form are “stappe”." },
     "sleep": { "term": "slaap", "forms": ["geslaap"] },
     "target": { "term": "teiken", "forms": ["teikens"] },
-    "goal": { "term": "doel", "forms": ["doelwit", "doelwitte"] },
+    "goal": { "term": "doelwit", "forms": ["doelwitte"], "note": "What the client wants to reach, in words; a number for each day is “teiken”. Not “doel”, which is a purpose." },
     "bodyWeight": { "term": "liggaamsgewig" },
     "measurements": { "term": "mates", "forms": ["liggaamsmates", "maat"], "note": "Header “Liggaamsmates” where it names the body." },
     "progressPhoto": { "term": "vorderingsfoto’s", "forms": ["vorderingsfoto"] },

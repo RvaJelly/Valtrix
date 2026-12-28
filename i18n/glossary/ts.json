@@ -1,0 +1,852 @@
+{
+  "terms": {
+    "trainer": {
+      "term": "muleteri",
+      "forms": ["valeteri", "muleteri wa wena", "valeteri va wena", "eka muleteri"],
+      "note": "Class 1/2, from “letela”. Not “mudyondzisi” (teacher)."
+    },
+    "personalTrainer": {
+      "term": "muleteri wa munhu hi xiyexe",
+      "forms": ["valeteri va munhu hi xiyexe", "muleteri wa wena"],
+      "note": "“Hi xiyexe” is one by one. Inside the apps write only “muleteri”."
+    },
+    "client": {
+      "term": "khasimende",
+      "forms": ["makhasimende", "khasimende ra wena", "makhasimende ya wena", "eka khasimende"],
+      "note": "Class 5/6: khasimende ra mina, makhasimende ya mina. “Muxavi” is a buyer in a shop."
+    },
+    "voltrixMember": {
+      "term": "xirho xa Voltrix",
+      "forms": ["swirho swa Voltrix", "xirho"],
+      "note": "The short label (max 10) is “Xirho”."
+    },
+    "trainersList": {
+      "term": "Nxaxamelo wa valeteri",
+      "forms": ["eka nxaxamelo wa valeteri", "enxaxamelweni wa valeteri", "nxaxamelo"],
+      "note": "“In the Trainers list”: “eka Nxaxamelo wa valeteri”."
+    },
+    "takingNewClients": {
+      "term": "u teka makhasimende lamantshwa",
+      "forms": ["ku teka makhasimende lamantshwa", "a nga teki makhasimende lamantshwa", "a teka makhasimende lamantshwa"],
+      "note": "The negative takes “sweswi” (now), so it does not sound like a refusal."
+    },
+    "specialty": {
+      "term": "vutshila",
+      "forms": ["vutshila bya wena", "vutshila byo hlawuleka"],
+      "note": "A special skill, class 14, no plural. No single settled word."
+    },
+    "yearsOfExperience": {
+      "term": "malembe ya ntokoto",
+      "forms": ["lembe ra ntokoto", "ntokoto"],
+      "note": "“Ntokoto” is the Xitsonga word for experience. Where only the years show: “malembe ya 5”."
+    },
+    "city": {
+      "term": "doroba",
+      "forms": ["madoroba", "edorobeni", "emadorobeni", "doroba ra wena"],
+      "note": "Covers a city and a town, as address forms do."
+    },
+    "invite": {
+      "term": "xirhambo",
+      "forms": ["swirhambo", "xirhambo xa wena", "u rhambile", "ku rhamba", "rhamba"],
+      "note": "Class 7/8. The verb is “rhamba”."
+    },
+    "inviteCode": {
+      "term": "khodi ya xirhambo",
+      "forms": ["tikhodi ta xirhambo", "hi khodi ya xirhambo", "khodi ya wena ya xirhambo"]
+    },
+    "request": {
+      "term": "xikombelo",
+      "forms": ["swikombelo", "xikombelo xa wena", "u komberile", "kombela"],
+      "note": "Class 7/8: a status chip about a request agrees with it (xi)."
+    },
+    "trainWith": {
+      "term": "ku leteriwa",
+      "forms": ["leteriwa hi", "a ku letela", "u n’wi letela", "u leteriwa"],
+      "note": "“Train with X” is to be trained by X: “u leteriwa hi {name}”. “Asked to train with you”: “U kombele leswaku u n’wi letela”."
+    },
+    "connected": {
+      "term": "mi hlangene",
+      "forms": ["u hlangene", "swi hlanganisiwile", "u hlanganisiwile", "hlanganisa", "hlangana", "ku hlanganisa"],
+      "note": "Two people: “U hlangene na {name}”. A phone or Health Connect: “Swi hlanganisiwile”."
+    },
+    "join": {
+      "term": "joyina",
+      "forms": ["ku joyina", "u joyinile", "u nga joyina"],
+      "note": "The loan everybody uses. To enter a video call is “nghena”."
+    },
+    "leaveTrainer": {
+      "term": "siya",
+      "forms": ["u siyile"],
+      "note": "Leaving a trainer. Leaving a page is “huma”."
+    },
+    "accept": {
+      "term": "amukela",
+      "forms": ["ku amukela", "u amukerile", "xi amukeriwile", "amukeriwile", "wa amukela"],
+      "note": "A request that was accepted: “Xi amukeriwile”. Agreeing to the Terms is “pfumela”: “Ndza pfumela…”."
+    },
+    "approve": {
+      "term": "pasisa",
+      "forms": ["ku pasisa", "u pasisile", "xi pasisiwile", "pasisiwile", "wu pasisiwile"],
+      "note": "For a time asked for. Kept apart from “amukela” (people and invites)."
+    },
+    "decline": {
+      "term": "ala",
+      "forms": ["u arile", "xi ariwile", "wu ariwile", "ariwile"],
+      "note": "Plain and neutral; “lahla” (throw out) is too hard. Keep the client’s softer sentences soft: “a nge swi koti ku ku teka sweswi”."
+    },
+    "withdraw": {
+      "term": "koka",
+      "forms": ["u kokile", "xi kokiwile", "kokiwile", "koka xikombelo"],
+      "note": "“Pull back”, always with “xikombelo”. Not “hoxa”, which sounds like throwing or being wrong. Apart from “khansela”, which is for sessions."
+    },
+    "expired": {
+      "term": "xi hundzeriwile hi nkarhi",
+      "forms": ["yi hundzeriwile hi nkarhi", "swi hundzeriwile hi nkarhi", "hundzeriwile hi nkarhi", "hundzeriwile"],
+      "note": "Agrees with the thing: xikombelo xi, khodi and linki yi. In a chip “Xi hundzeriwile” is enough."
+    },
+    "activeClient": {
+      "term": "makhasimende ya sweswi",
+      "forms": ["khasimende ra sweswi", "makhasimende ya wena ya sweswi"],
+      "note": "“Current clients”. Not a word for hard-working."
+    },
+    "markAsActive": {
+      "term": "Fungha tanihi ra sweswi",
+      "forms": ["ri funghiwile tanihi ra sweswi", "u fungha tanihi ra sweswi", "tanihi ra sweswi"],
+      "note": "“Ra sweswi” stands for “khasimende ra sweswi” (class 5). The same words wherever a sentence sends the trainer to the button."
+    },
+    "paused": {
+      "term": "wisisa",
+      "forms": ["ri wisile", "ku wisisa", "u wisisile", "swi wisisiwile", "ri wisisiwile"],
+      "note": "Chip on a client: “Ri wisile”. “Yimisa” is kept for a suspended account. It shares its root with “wisa” (rest): never leave out “khasimende” or “tisexini” in a sentence."
+    },
+    "archive": {
+      "term": "Veka evuhlayiselweni",
+      "forms": ["evuhlayiselweni", "ri le vuhlayiselweni", "ku veka evuhlayiselweni", "vuhlayiselo"],
+      "note": "“Vuhlayiselo” is a place of safe keeping. In a chip: “Vuhlayiselo”."
+    },
+    "restore": {
+      "term": "tlherisela",
+      "forms": ["ku tlherisela", "ri tlheriseriwile", "u tlheriserile", "n’wi tlherisela"]
+    },
+    "needsYou": {
+      "term": "Lava va ku lavaka",
+      "forms": ["lava ku lavaka", "lama ku lavaka", "ma ku lava", "va ku lava", "leswi ku lavaka"],
+      "note": "“Those who need you”. With “makhasimende” the concord changes: “makhasimende lama ku lavaka”."
+    },
+    "updatesList": {
+      "term": "Leswintshwa",
+      "forms": ["mahungu", "leswintshwa leswi humeleleke"],
+      "note": "“What’s new”, not new versions of an app."
+    },
+    "session": {
+      "term": "sexini",
+      "forms": ["tisexini", "sexini ya wena", "tisexini ta wena", "eka sexini", "hi sexini"],
+      "note": "Class 9/10. The loan in Xitsonga spelling: x is the sound of English sh. “Nkarhi” is only the time of day."
+    },
+    "book": {
+      "term": "bukha",
+      "forms": ["ku bukha", "u bukhile", "u bukherile", "bukhela", "ku bukhela"],
+      "note": "The loan people use; “buku” is the book you read. For somebody: “bukhela”."
+    },
+    "booking": {
+      "term": "ku bukha",
+      "forms": ["leswi bukhiweke", "ku bukha lokuntshwa", "ya ku bukha"],
+      "note": "The infinitive is the noun (class 15): “ku bukha lokuntshwa”. The appointment itself is “sexini”."
+    },
+    "onlineBooking": {
+      "term": "ku bukha eka inthanete",
+      "forms": ["bukha eka inthanete", "ku bukha hi inthanete"],
+      "note": "The booking is online, not the session."
+    },
+    "openTimes": {
+      "term": "minkarhi leyi pfulekeke",
+      "forms": ["nkarhi lowu pfulekeke", "minkarhi ya wena leyi pfulekeke", "leyi pfulekeke"]
+    },
+    "freeAndBookedTimes": {
+      "term": "minkarhi leyi pfulekeke na leyi bukhiweke",
+      "forms": ["minkarhi ya mina leyi pfulekeke na leyi bukhiweke", "minkarhi ya wena leyi pfulekeke na leyi bukhiweke", "leyi pfulekeke na leyi bukhiweke"],
+      "note": "“Pfulekeke” (open), never “ya mahala” (without cost)."
+    },
+    "workingHours": {
+      "term": "tiawara to tirha",
+      "forms": ["tiawara ta wena", "tiawara ta yena to tirha"],
+      "note": "“Your hours” is “tiawara ta wena”."
+    },
+    "booked": {
+      "term": "Bukhiwile",
+      "forms": ["yi bukhiwile", "ti bukhiwile", "ku bukhiwile", "leyi bukhiweke", "wu bukhiwile"],
+      "note": "In the 10-letter chip without its concord; in a sentence “yi bukhiwile” (sexini)."
+    },
+    "done": {
+      "term": "Endliwile",
+      "forms": ["swi endliwile", "yi endliwile", "leswi endliweke", "ku endliwile", "Hetile"],
+      "note": "One word for a session, a workout and a set, without its concord in a chip. The button “Done” is “Hetile”."
+    },
+    "noShow": {
+      "term": "A nga tanga",
+      "forms": ["ku nga ti", "lava nga tanga", "a nga ti", "loyi a nga tanga"],
+      "note": "“Didn’t come”. The chip of 10 letters is “Ku nga ti” (not coming). The plural heading is “Lava nga tanga”."
+    },
+    "missedSession": {
+      "term": "U yi hupile",
+      "forms": ["yi hupiwile", "leyi hupiweke", "leti hupiweke", "swi hupiwile", "hupa"],
+      "note": "“You missed it” (sexini), gentler than “A nga tanga”. Missed calls: “Tiqingho leti hupiweke”."
+    },
+    "cancelled": {
+      "term": "Khanseriwe",
+      "forms": ["khansela", "ku khansela", "yi khanseriwile", "ku khanseriwile", "u yi khanserile", "u khanserile", "leyi khanseriweke"],
+      "note": "The short perfect has exactly 10 letters for the chip; in a sentence “yi khanseriwile”. The button in a dialog is “Khansela”."
+    },
+    "waiting": {
+      "term": "Xa yimela",
+      "forms": ["ku yimeriwile", "swa yimela", "wa yimela", "yimela", "ku yimela", "leswi yimeleke"],
+      "note": "Xi for a request or an invite (xikombelo, xirhambo): “xa yimela”. “Waiting for {name}”: “Ku yimeriwile {name}”."
+    },
+    "upcoming": {
+      "term": "Leswi taka",
+      "forms": ["leti taka", "leyi taka", "leswi taka"],
+      "note": "With “tisexini”: “leti taka”."
+    },
+    "repeatBooking": {
+      "term": "ku bukha loku vuyelelaka",
+      "forms": ["loku vuyelelaka", "yi vuyelela vhiki na vhiki", "ku bukha ka yena loku vuyelelaka"],
+      "note": "“Repeats every week”: “Yi vuyelela vhiki na vhiki”."
+    },
+    "weeklySessions": {
+      "term": "tisexini ta vhiki na vhiki",
+      "forms": ["tisexini ta wena ta vhiki na vhiki", "vhiki na vhiki"]
+    },
+    "clash": {
+      "term": "swa tlumbana",
+      "forms": ["tlumbana", "ya tlumbana", "ta tlumbana", "ku tlumbana"],
+      "note": "“Double-booked”: “ku bukhiwile kambirhi”."
+    },
+    "blockTime": {
+      "term": "pfala nkarhi",
+      "forms": ["nkarhi lowu pfariweke", "ku pfala nkarhi", "u pfarile nkarhi"],
+      "note": "To “close” a time. A person is “sivela”."
+    },
+    "calendar": {
+      "term": "khalendara",
+      "forms": ["tikhalendara", "eka khalendara", "khalendara ya wena"],
+      "note": "Class 9/10. No prefix, so it fits the tab."
+    },
+    "calendarLink": {
+      "term": "linki ya khalendara",
+      "forms": ["linki ya wena ya khalendara", "tilinki"],
+      "note": "“Linki” is what people say."
+    },
+    "pack": {
+      "term": "phakeji",
+      "forms": ["tiphakeji", "phakeji ya wena", "eka phakeji"],
+      "note": "Class 9/10. A product’s packaging is another word: “phakete”."
+    },
+    "sessionPrice": {
+      "term": "nxavo wa sexini",
+      "forms": ["nxavo wa wena wa sexini", "minxavo ya tisexini"]
+    },
+    "usualPrice": {
+      "term": "nxavo wa ntolovelo",
+      "forms": ["nxavo wa wena wa ntolovelo", "wa ntolovelo"]
+    },
+    "ownPrice": {
+      "term": "nxavo wa yena",
+      "forms": ["lama nga na nxavo wa wona", "nxavo wa wona", "wa yena"],
+      "note": "“Wa yena” is his or her: no gender. Of several clients: “makhasimende lama nga na nxavo wa wona”."
+    },
+    "earnings": {
+      "term": "mali leyi u yi tirheleke",
+      "forms": ["u yi tirherile", "yi tirheriwile", "leyi tirheriweke", "tirheriwile"],
+      "note": "Money worked for, paid or not; “muholo” is a wage that is paid out. Where the line is short: “Yi tirheriwile”."
+    },
+    "received": {
+      "term": "Leyi ngheneke",
+      "forms": ["mali leyi ngheneke", "yi nghenile", "leyi nghenaka"],
+      "note": "Money that has come in."
+    },
+    "owe": {
+      "term": "u kolota",
+      "forms": ["ku kolota", "leyi kolotiwaka", "lava ku kolotaka", "va ku kolota", "ma kolota"],
+      "note": "“U kolota R300”. “Who owes you”: “Lava ku kolotaka”."
+    },
+    "paidUp": {
+      "term": "A nga koloti",
+      "forms": ["a va koloti", "a nga koloti nchumu", "a ku na loyi a kolotaka", "a ma koloti"],
+      "note": "“Owes nothing”. “Everyone’s paid up”: “A ku na loyi a ku kolotaka”."
+    },
+    "paid": {
+      "term": "Hakeriwile",
+      "forms": ["yi hakeriwile", "swi hakeriwile", "ti hakeriwile", "leyi hakeriweke", "u hakerile"],
+      "note": "In a chip without its concord; in a sentence “yi hakeriwile” (sexini, phakeji)."
+    },
+    "notPaid": {
+      "term": "A yi si hakeriwa",
+      "forms": ["a swi si hakeriwa", "a ti si hakeriwa", "leyi nga hakeriwangiki", "a yi hakeriwangi"],
+      "note": "“Not paid yet”: says nothing worse than that."
+    },
+    "markPaid": {
+      "term": "Fungha leswaku swi hakeriwile",
+      "forms": ["swi hakeriwile", "swi funghiwile leswaku swi hakeriwile"],
+      "note": "The button of 14 letters at most is “Swi hakeriwile”, exactly 14."
+    },
+    "paidInCash": {
+      "term": "khexe",
+      "forms": ["hi khexe", "yi hakeriwile hi khexe"],
+      "note": "In a sentence: “Swi hakeriwile hi khexe”."
+    },
+    "paidByCard": {
+      "term": "khadi",
+      "forms": ["hi khadi", "khadi ra bangi"],
+      "note": "In a sentence: “Swi hakeriwile hi khadi”."
+    },
+    "bankTransfer": {
+      "term": "ku hundzisela ebangini",
+      "forms": ["hi ku hundzisela ebangini", "yi hundziseriwile ebangini"],
+      "note": "In a sentence: “Swi hakeriwile hi ku hundzisela ebangini”. Never “EFT”."
+    },
+    "subscription": {
+      "term": "ku tsarisela",
+      "forms": ["tsarisela", "u tsariserile", "ku tsarisela ka wena"],
+      "note": "“Tsarisa” (register) is therefore never used for making an account: see signUp."
+    },
+    "freeTrial": {
+      "term": "nkarhi wo ringeta wa mahala",
+      "forms": ["nkarhi wa wena wo ringeta wa mahala", "nkarhi wo ringeta", "ku ringeta ka mahala"],
+      "note": "“Free time for trying”; “ndzingo” is a temptation."
+    },
+    "freeDays": {
+      "term": "masiku ya mahala",
+      "forms": ["siku ra mahala", "masiku ya wena ya mahala"],
+      "note": "Never “ringeta” in these store versions."
+    },
+    "freeAccess": {
+      "term": "ku tirhisa hi mahala",
+      "forms": ["ku tirhisa ka wena hi mahala", "u tirhisa hi mahala"],
+      "note": "A favour, not a trial."
+    },
+    "earlyAccess": {
+      "term": "ku tirhisa ka ha ri na nkarhi",
+      "forms": ["ka ha ri na nkarhi"],
+      "note": "No settled phrase; this one says “using it while it is still early”."
+    },
+    "plan": {
+      "term": "pulani",
+      "forms": ["tipulani", "pulani ya wena", "eka pulani"],
+      "note": "Class 9/10. A plan holds programs (minongonoko). The tab is “Pulani”."
+    },
+    "program": {
+      "term": "nongonoko",
+      "forms": ["minongonoko", "eka nongonoko", "nongonoko wa wena"],
+      "note": "Class 3/4. The tab is “Minongonoko”, 11 letters."
+    },
+    "workout": {
+      "term": "ku jima",
+      "forms": ["jima", "u jimile", "ku jima ka wena", "ya ku jima"],
+      "note": "The loan people use, from “gym”, at home too. An infinitive noun (class 15) with no plural: count with “ka-” (“u jimile kanharhu”) or “ka 3” (“ku jima ka 3”). In formal and health texts “ku tiolola”."
+    },
+    "voltrixTemplate": {
+      "term": "xivumbeko",
+      "forms": ["swivumbeko", "xivumbeko xa Voltrix", "swivumbeko swa Voltrix"],
+      "note": "“Form, pattern”; “xikombiso” is an example."
+    },
+    "exercise": {
+      "term": "ntiololo",
+      "forms": ["mitiololo", "eka ntiololo", "vutiolori", "ku tiolola"],
+      "note": "One movement, class 3/4, from “tiolola”. Being active in general is “vutiolori” or “ku tiolola”. The noun for one exercise is not settled: for native review."
+    },
+    "exerciseLibrary": {
+      "term": "Layiburari ya mitiololo",
+      "forms": ["eka layiburari ya mitiololo", "layiburari"],
+      "note": "On Home the shortcut is “Layiburari”, 10 letters."
+    },
+    "muscleGroup": {
+      "term": "ntlawa wa misiha",
+      "forms": ["mintlawa ya misiha", "misiha", "musiha"]
+    },
+    "glutes": {
+      "term": "marhaku",
+      "forms": ["rhaku", "ya marhaku", "emarhakwini"],
+      "note": "The plain word, neither vulgar nor medical. In an exercise name kept in English, “Glute” stays."
+    },
+    "core": {
+      "term": "core",
+      "note": "Loan from the gym; no prefix in Xitsonga. “Khwiri” is only the belly. Explain it where there is room: “misiha ya khwiri na nhlana wa le hansi”."
+    },
+    "fullBody": {
+      "term": "miri hinkwawo",
+      "forms": ["wa miri hinkwawo", "miri wa wena hinkwawo"]
+    },
+    "cardio": {
+      "term": "cardio",
+      "forms": ["ya cardio", "hi cardio"],
+      "note": "Loan from the gym."
+    },
+    "bodyweight": {
+      "term": "Hi miri wa wena",
+      "forms": ["miri wa wena"],
+      "note": "“With your body”. What the scale says is “ntiko wa miri”."
+    },
+    "barbell": {
+      "term": "barbell",
+      "forms": ["ti-barbell", "hi barbell", "ya barbell"],
+      "note": "Gym loan, spelled as in English."
+    },
+    "dumbbell": {
+      "term": "dumbbell",
+      "forms": ["ti-dumbbell", "hi dumbbell", "ya dumbbell"],
+      "note": "Gym loan, spelled as in English."
+    },
+    "kettlebell": {
+      "term": "kettlebell",
+      "forms": ["ti-kettlebell", "hi kettlebell", "ya kettlebell"],
+      "note": "Gym loan, spelled as in English."
+    },
+    "cable": {
+      "term": "cable",
+      "forms": ["ti-cable", "hi cable", "ya cable"],
+      "note": "The gym machine, not an electric cable (“khebulu”)."
+    },
+    "resistanceBand": {
+      "term": "bandi ra raba",
+      "forms": ["mabandi ya raba", "hi bandi ra raba", "raba"],
+      "note": "“Bandi” alone is a belt."
+    },
+    "squat": {
+      "term": "squat",
+      "forms": ["ti-squat", "ya squat"],
+      "note": "Gym loan."
+    },
+    "deadlift": {
+      "term": "deadlift",
+      "forms": ["ti-deadlift", "ya deadlift"],
+      "note": "Gym loan."
+    },
+    "set": {
+      "term": "sete",
+      "forms": ["sete ya wena", "tisete ta wena"],
+      "note": "Class 9/10. “A set of hours” is another word (“tiawara”)."
+    },
+    "rep": {
+      "term": "rep",
+      "forms": ["ti-rep ta"],
+      "note": "Gym loan. The narrow column (max 8) is “Ti-rep”."
+    },
+    "rest": {
+      "term": "ku wisa",
+      "forms": ["wisa", "u wisile"]
+    },
+    "restDay": {
+      "term": "siku ro wisa",
+      "forms": ["masiku yo wisa", "vhiki ro wisa"]
+    },
+    "weight": {
+      "term": "ntiko",
+      "forms": ["hi ntiko", "ntiko wa wena"],
+      "note": "Class 3/4."
+    },
+    "demoVideo": {
+      "term": "vhidiyo yo kombisa",
+      "forms": ["tivhidiyo to kombisa", "demo"],
+      "note": "The narrow row is “Tidemo”."
+    },
+    "workoutVideo": {
+      "term": "vhidiyo yo jima",
+      "forms": ["tivhidiyo to jima"]
+    },
+    "tickOff": {
+      "term": "thika",
+      "forms": ["ku thika", "u thikile", "swi thikiwile", "thiki", "yi thikiwile"],
+      "note": "“Fungha” is to mark in general, used in “mark as”."
+    },
+    "log": {
+      "term": "tsala",
+      "forms": ["ku tsala", "u tsarile", "swi tsariwile", "leswi tsariweke", "a ku tsariwanga"],
+      "note": "Plain “write down”. “Nghena” is signing in."
+    },
+    "workoutHistory": {
+      "term": "matimu ya ku jima",
+      "forms": ["matimu ya wena ya ku jima", "eka matimu", "matimu"]
+    },
+    "personalBest": {
+      "term": "rhekhodo",
+      "forms": ["tirhekhodo", "rhekhodo leyintshwa", "tirhekhodo letintshwa", "rhekhodo ya wena"],
+      "note": "Without a possessive it serves the client’s own page and the trainer’s view. “New best”: “Rhekhodo leyintshwa”."
+    },
+    "oneRepMax": {
+      "term": "1RM",
+      "forms": ["1RM ya wena"],
+      "note": "The name lifters use. At first mention, where there is room: “ntiko lowukulu lowu u nga wu tlakusaka kan’we”."
+    },
+    "finalWeek": {
+      "term": "vhiki ro hetelela",
+      "forms": ["hi vhiki ro hetelela"],
+      "note": "The week before this one is “vhiki leri hundzeke”."
+    },
+    "templateFoundations": {
+      "term": "Masungulo",
+      "forms": ["masungulo"],
+      "note": "“Masungulo A” in its workouts."
+    },
+    "templateStrengthBase": {
+      "term": "Xisekelo xa matimba",
+      "forms": ["xisekelo xa matimba"],
+      "note": "“Xisekelo xa matimba A, ku tika” in its workouts."
+    },
+    "templateGlutesAndLegs": {
+      "term": "Marhaku na milenge",
+      "forms": ["marhaku na milenge"]
+    },
+    "progress": {
+      "term": "nhluvuko",
+      "forms": ["nhluvuko wa wena", "wa nhluvuko", "eka nhluvuko"]
+    },
+    "checkIn": {
+      "term": "xiviko xa vhiki",
+      "forms": ["swiviko swa vhiki", "xiviko xa wena xa vhiki", "eka xiviko xa vhiki", "swiviko"],
+      "note": "No settled word: “the week’s report”, always with “xa vhiki”. The button is “Rhumela xiviko xa vhiki”. The noun for reporting a person is “xivilelo”."
+    },
+    "reply": {
+      "term": "nhlamulo",
+      "forms": ["tinhlamulo", "hlamula", "u hlamurile", "nhlamulo ya wena"]
+    },
+    "wins": {
+      "term": "Leswi fambeke kahle",
+      "forms": ["leswi fambeke kahle"],
+      "note": "“What went well”, not “ku hlula”."
+    },
+    "struggles": {
+      "term": "Leswi a swi tika",
+      "forms": ["leswi a swi tika", "leswi tikeke"],
+      "note": "“What was hard”."
+    },
+    "habit": {
+      "term": "ntolovelo",
+      "forms": ["mitolovelo", "mitolovelo ya wena", "eka mitolovelo"],
+      "note": "Class 3/4. “Wa ntolovelo” also means usual, as in the usual price."
+    },
+    "steps": {
+      "term": "magoza",
+      "forms": ["goza", "magoza ya wena"]
+    },
+    "sleep": {
+      "term": "ku etlela",
+      "forms": ["etlela", "u etlele", "vurhongo", "yo etlela"],
+      "note": "Hours: “tiawara to etlela”."
+    },
+    "target": {
+      "term": "thagete",
+      "forms": ["tithagete", "eka thagete", "thagete ya wena"],
+      "note": "A number for each day. Loan, to keep it apart from “xikongomelo”."
+    },
+    "goal": {
+      "term": "xikongomelo",
+      "forms": ["swikongomelo", "xikongomelo xa wena"],
+      "note": "What the person wants in the end."
+    },
+    "bodyWeight": {
+      "term": "ntiko wa miri",
+      "forms": ["ntiko wa miri wa wena"]
+    },
+    "measurements": {
+      "term": "mimpimo",
+      "forms": ["mpimo", "mimpimo ya miri"],
+      "note": "Class 3/4."
+    },
+    "progressPhoto": {
+      "term": "swifaniso swa nhluvuko",
+      "forms": ["xifaniso xa nhluvuko", "swifaniso swa wena swa nhluvuko"]
+    },
+    "healthForm": {
+      "term": "fomo ya rihanyo",
+      "forms": ["tifomo ta rihanyo", "fomo ya wena ya rihanyo", "eka fomo ya rihanyo"]
+    },
+    "doctorsOk": {
+      "term": "mpfumelelo wa dokodela",
+      "forms": ["mpfumelelo"],
+      "note": "Informal; “xitifikheti” would be a certificate."
+    },
+    "food": {
+      "term": "swakudya",
+      "forms": ["ya swakudya", "eka swakudya", "u dya"],
+      "note": "The tab is “Swakudya”."
+    },
+    "foodDiary": {
+      "term": "dayari ya swakudya",
+      "forms": ["dayari ya wena ya swakudya", "eka dayari", "dayari"]
+    },
+    "nutritionPlan": {
+      "term": "pulani ya swakudya",
+      "forms": ["pulani ya wena ya swakudya", "tipulani ta swakudya"],
+      "note": "Always in full."
+    },
+    "calories": {
+      "term": "tikhalori",
+      "forms": ["khalori", "tikhalori ta wena", "ta tikhalori"],
+      "note": "The unit stays “kcal”."
+    },
+    "protein": {
+      "term": "phurotheyini",
+      "forms": ["ya phurotheyini"]
+    },
+    "carbs": {
+      "term": "ti-carbs",
+      "forms": ["carbs", "tikhabohayidireti", "ti-carb"],
+      "note": "“Tikhabohayidireti” does not fit the chips."
+    },
+    "fat": {
+      "term": "mafurha",
+      "forms": ["ya mafurha", "hi mafurha"],
+      "note": "Never of a person."
+    },
+    "meal": {
+      "term": "nkarhi wa swakudya",
+      "forms": ["minkarhi ya swakudya", "eka nkarhi wa swakudya"],
+      "note": "A time of eating: “swakudya” alone is food."
+    },
+    "serving": {
+      "term": "xiphemu",
+      "forms": ["swiphemu", "xiphemu lexi"],
+      "note": "A portion. A “share” of a pack is “xiavelo”."
+    },
+    "barcode": {
+      "term": "bakhodi",
+      "forms": ["tibakhodi", "eka bakhodi"]
+    },
+    "chat": {
+      "term": "mabulo",
+      "forms": ["bulo", "eka mabulo", "bula"],
+      "note": "The tab is “Mabulo”."
+    },
+    "message": {
+      "term": "hungu",
+      "forms": ["eka hungu", "hungu ra wena"],
+      "note": "As a button: “Rhumela hungu”; in the 10-letter chip “Hungu”."
+    },
+    "videoCall": {
+      "term": "riqingho ra vhidiyo",
+      "forms": ["tiqingho ta vhidiyo", "hi riqingho ra vhidiyo"],
+      "note": "“Riqingho” is a phone and a call."
+    },
+    "voiceCall": {
+      "term": "riqingho ra rito",
+      "forms": ["tiqingho ta rito", "hi riqingho ra rito"]
+    },
+    "notification": {
+      "term": "xitiviso",
+      "forms": ["switiviso", "xitiviso lexintshwa"]
+    },
+    "reminder": {
+      "term": "xitsundzuxo",
+      "forms": ["switsundzuxo", "xitsundzuxo xa sexini"]
+    },
+    "quietHours": {
+      "term": "tiawara to miyela",
+      "forms": ["tiawara ta wena to miyela"]
+    },
+    "reel": {
+      "term": "reel",
+      "forms": ["ti-reels", "Reels", "reel ya wena"],
+      "note": "The tab is “Reels”, the name people know from social apps. In a sentence: reel, ti-reel."
+    },
+    "story": {
+      "term": "story",
+      "forms": ["ti-story", "story ya wena"],
+      "note": "“Xitori” is a tale, so the social-app loan is kept."
+    },
+    "post": {
+      "term": "post",
+      "forms": ["veka", "u vekile", "leswi vekiweke"],
+      "note": "The verb is “veka” (“Veka reel”). “Posa” is the mail."
+    },
+    "comment": {
+      "term": "vonelo",
+      "forms": ["mavonelo", "vonelo ra wena", "mavonelo ya van’wana"],
+      "note": "Class 5/6, “opinion”."
+    },
+    "likes": {
+      "term": "ti-like",
+      "forms": ["like", "yi rhandziwile", "yi rhandziwile hi", "u rhandzile"],
+      "note": "“Liked by”: “Yi rhandziwile hi”."
+    },
+    "share": {
+      "term": "avelana",
+      "forms": ["ku avelana", "u avelanile", "ku avelaniwile"],
+      "note": "“Share” as a part of a pack is “xiavelo”."
+    },
+    "report": {
+      "term": "vika",
+      "forms": ["u vikile", "loyi u n’wi vikeke", "xivilelo"],
+      "note": "The noun “your report” is “xivilelo xa wena”, so that it is not read as “xiviko xa vhiki”."
+    },
+    "blockPerson": {
+      "term": "sivela",
+      "forms": ["ku sivela", "u siveriwile", "lava siveriweke", "n’wi sivela", "pfulela", "u pfulerile"],
+      "note": "“Unblock” is “Pfulela”. A time is “pfala”."
+    },
+    "suspended": {
+      "term": "yi yimisiwile",
+      "forms": ["yimisa", "ku yimisa", "yi ta yimisiwa", "leyi yimisiweke"],
+      "note": "Firm. For good: “yi pfariwile hilaha ku nga heriki”."
+    },
+    "ghostMode": {
+      "term": "xiyimo xo tumbela",
+      "forms": ["xa xiyimo xo tumbela", "ku tumbela"],
+      "note": "“Hidden mode”: no playful phrase is in use."
+    },
+    "verified": {
+      "term": "U kamberiwile",
+      "forms": ["u kamberiwile", "yi kamberiwile", "kamberiwile", "la kamberiweke"],
+      "note": "“Has been checked”. An email address is “tiyisisa”, another word on purpose."
+    },
+    "communityRules": {
+      "term": "Milawu ya Vaaki",
+      "forms": ["eka Milawu ya Vaaki"]
+    },
+    "termsOfService": {
+      "term": "Swipimelo swa Vukorhokeri",
+      "forms": ["Swipimelo", "eka Swipimelo"]
+    },
+    "privacyPolicy": {
+      "term": "Pholisi ya Xihundla",
+      "forms": ["eka Pholisi ya Xihundla"]
+    },
+    "healthNotice": {
+      "term": "Xitiviso xa Rihanyo na Vuhlayiseki",
+      "forms": ["eka Xitiviso xa Rihanyo na Vuhlayiseki"]
+    },
+    "account": {
+      "term": "akhawunti",
+      "forms": ["tiakhawunti", "akhawunti ya wena", "eka akhawunti"],
+      "note": "Class 9/10."
+    },
+    "signIn": {
+      "term": "nghena",
+      "forms": ["ku nghena", "u nghenile", "u nghenerile"],
+      "note": "Never “tsarisa” or “sayina”."
+    },
+    "signUp": {
+      "term": "pfula akhawunti",
+      "forms": ["ku pfula akhawunti", "u pfurile akhawunti"],
+      "note": "The same words for “Create account” and “sign up”, kept apart from “tsarisela” (subscribe)."
+    },
+    "signOut": {
+      "term": "huma",
+      "forms": ["u humile"]
+    },
+    "confirmEmail": {
+      "term": "tiyisisa imeyili ya wena",
+      "forms": ["ku tiyisisa imeyili ya wena", "u tiyisisile imeyili ya wena", "tiyisisa"]
+    },
+    "profile": {
+      "term": "phurofayili",
+      "forms": ["tiphurofayili", "eka phurofayili", "phurofayili ya wena"]
+    },
+    "home": {
+      "term": "Kaya",
+      "forms": ["ekaya", "kaya"],
+      "note": "The name phones give a first page. In a sentence quote the tab: “eka “Kaya””; “ekaya” alone is at somebody’s house."
+    },
+    "settings": {
+      "term": "Malulamiselo",
+      "forms": ["eka malulamiselo", "malulamiselo ya wena"],
+      "note": "“Lulamisa” is to set right. For native review."
+    },
+    "phoneSettings": {
+      "term": "malulamiselo ya foni",
+      "forms": ["eka malulamiselo ya foni", "malulamiselo ya foni ya wena"],
+      "note": "Small first letter in a sentence, unlike Voltrix’s own page."
+    },
+    "privacy": {
+      "term": "Xihundla",
+      "forms": ["xa xihundla", "ya xihundla"]
+    },
+    "unitsAndFormats": {
+      "term": "Tiyuniti na tifomati",
+      "forms": ["tiyuniti na tifomati"]
+    },
+    "connection": {
+      "term": "vuhlanganisi",
+      "forms": ["vuhlanganisi bya wena", "vuhlanganisi bya inthanete", "bya inthanete"],
+      "note": "“Check your connection and try again.” is always “Kambela vuhlanganisi bya wena u tlhela u ringeta.”"
+    },
+    "character": {
+      "term": "maletere",
+      "forms": ["letere", "maletere ya"],
+      "note": "“Letters”; counts digits and signs too."
+    },
+    "delete": {
+      "term": "sula",
+      "forms": ["swi suriwile", "yi suriwile", "u surile"],
+      "note": "For good. Taking off a list is “susa”: one letter apart, so check each one."
+    },
+    "remove": {
+      "term": "susa",
+      "forms": ["swi susiwile", "yi susiwile", "u susile"],
+      "note": "Off a list or a plan. For good is “sula”."
+    }
+  },
+  "same": [
+    "OK",
+    "1RM",
+    "barbell",
+    "dumbbell",
+    "kettlebell",
+    "cable",
+    "squat",
+    "deadlift",
+    "core",
+    "cardio",
+    "rep",
+    "reel",
+    "reels",
+    "story",
+    "post",
+    "like",
+    "carbs",
+    "Barbell Bench Press",
+    "Incline Dumbbell Press",
+    "Dumbbell Fly",
+    "Push-Up",
+    "Cable Crossover",
+    "Pull-Up",
+    "Lat Pulldown",
+    "Barbell Row",
+    "One-Arm Dumbbell Row",
+    "Seated Cable Row",
+    "Overhead Press",
+    "Seated Dumbbell Shoulder Press",
+    "Lateral Raise",
+    "Face Pull",
+    "Rear Delt Fly",
+    "Barbell Curl",
+    "Dumbbell Hammer Curl",
+    "Tricep Pushdown",
+    "Overhead Tricep Extension",
+    "Bench Dip",
+    "Back Squat",
+    "Front Squat",
+    "Goblet Squat",
+    "Leg Press",
+    "Walking Lunge",
+    "Bulgarian Split Squat",
+    "Leg Extension",
+    "Lying Leg Curl",
+    "Standing Calf Raise",
+    "Romanian Deadlift",
+    "Hip Thrust",
+    "Glute Bridge",
+    "Cable Kickback",
+    "Plank",
+    "Side Plank",
+    "Hanging Leg Raise",
+    "Cable Crunch",
+    "Russian Twist",
+    "Dead Bug",
+    "Kettlebell Swing",
+    "Burpee",
+    "Thruster",
+    "Farmer's Carry",
+    "Mountain Climber"
+  ],
+  "quotes": "“”"
+}

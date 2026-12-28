@@ -1,0 +1,851 @@
+{
+  "terms": {
+    "trainer": {
+      "term": "umceceshi",
+      "forms": ["baceceshi", "umceceshi wakho", "baceceshi bakho", "kumceceshi", "nemceceshi", "ngumceceshi"],
+      "note": "Class 1/2. SiSwati writes “cecesha” where isiZulu has “qeqesha”."
+    },
+    "personalTrainer": {
+      "term": "umceceshi wemuntfu ngamunye",
+      "forms": ["baceceshi bemuntfu ngamunye", "umceceshi wakho"],
+      "note": "No settled phrase: “a trainer for each person”. Differs from isiZulu “siqu” on purpose. Inside the apps write only “umceceshi”."
+    },
+    "client": {
+      "term": "likilayenti",
+      "forms": ["emakilayenti", "likilayenti lakho", "emakilayenti akho", "kumakilayenti"],
+      "note": "Class 5/6: likilayenti lami, emakilayenti ami. “Likhasimende” is a shop’s or a company’s customer."
+    },
+    "voltrixMember": {
+      "term": "lilunga le-Voltrix",
+      "forms": ["emalunga e-Voltrix", "lilunga"],
+      "note": "The short label (max 10) is “Lilunga”."
+    },
+    "trainersList": {
+      "term": "Luhlu lwebaceceshi",
+      "forms": ["eluhlwini lwebaceceshi", "kuluhlu lwebaceceshi", "luhlu lwebaceceshi"],
+      "note": "“In the Trainers list” is the locative, “eluhlwini lwebaceceshi”."
+    },
+    "takingNewClients": {
+      "term": "utsatsa emakilayenti lamasha",
+      "forms": ["kutsatsa emakilayenti lamasha", "akatsatsi emakilayenti lamasha", "akawatsatsi emakilayenti lamasha"],
+      "note": "The negative takes “kwanyalo” (for now), so it does not sound like a refusal."
+    },
+    "specialty": {
+      "term": "umkhakha",
+      "forms": ["imikhakha", "emkhakheni"],
+      "note": "Class 3/4, a field somebody is good at. No single settled word."
+    },
+    "yearsOfExperience": {
+      "term": "iminyaka yesipiliyoni",
+      "forms": ["umnyaka wesipiliyoni", "iminyaka lengu", "sipiliyoni"],
+      "note": "“Sipiliyoni” is the everyday loan. Where only the years show: “iminyaka lengu-5”."
+    },
+    "city": {
+      "term": "lidolobha",
+      "forms": ["emadolobha", "edolobheni", "emadolobheni"],
+      "note": "Covers a city and a town, as address forms do."
+    },
+    "invite": {
+      "term": "simemo",
+      "forms": ["timemo", "simemo sakho", "umemile", "kumeme", "mema"],
+      "note": "Class 7/8. The verb is “mema”."
+    },
+    "inviteCode": {
+      "term": "ikhodi yesimemo",
+      "forms": ["emakhodi esimemo", "ngekhodi yesimemo", "ikhodi yakho yesimemo"]
+    },
+    "request": {
+      "term": "sicelo",
+      "forms": ["ticelo", "sicelo sakho", "ucelile", "cela"],
+      "note": "Class 7/8: a status chip about a request agrees with it (si-)."
+    },
+    "trainWith": {
+      "term": "kuceceshwa",
+      "forms": ["ceceshwa ngu", "akuceceshe", "umceceshe", "uceceshwa"],
+      "note": "“Train with X” is to be trained by X: “uceceshwa ngu-{name}”. “Asked to train with you”: “ucele kutsi umceceshe”."
+    },
+    "connected": {
+      "term": "nichumene",
+      "forms": ["uchumene", "kuchunyiwe", "uchunyiwe", "chuma"],
+      "note": "Two people: “Uchumene na-{name}”. A phone or Health Connect: “kuchunyiwe”. The c is isiZulu’s x, which siSwati does not write."
+    },
+    "join": {
+      "term": "joyina",
+      "forms": ["kujoyina", "ujoyinile", "ungajoyina", "joyine"],
+      "note": "The loan everybody uses."
+    },
+    "leaveTrainer": {
+      "term": "shiya",
+      "forms": ["ushiye", "uwashiye"],
+      "note": "Leaving a trainer. Leaving a page is “phuma”."
+    },
+    "accept": {
+      "term": "yemukela",
+      "forms": ["kwemukela", "wemukele", "semukelwe", "yemukelwe", "wemukela", "uyemukela"],
+      "note": "A request that was accepted: “Semukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”."
+    },
+    "approve": {
+      "term": "gunyata",
+      "forms": ["kugunyata", "ugunyatile", "sigunyatiwe", "kugunyatiwe", "igunyatiwe", "ugunyate"],
+      "note": "For a time asked for. Kept apart from “yemukela” (people and invites)."
+    },
+    "decline": {
+      "term": "yala",
+      "forms": ["kwala", "walile", "saliwe", "kwaliwe", "wale", "yaliwe"],
+      "note": "Plain and neutral; “lahla” (throw out) is too hard. Keep the client’s softer sentences soft: “ngeke akutsatse kwanyalo”. IsiZulu has “nqaba”, whose click siSwati does not have."
+    },
+    "withdraw": {
+      "term": "hocisa",
+      "forms": ["kuhocisa", "uhocisile", "sihocisiwe", "kuhocisiwe", "uhocise"],
+      "note": "Kept apart from “khansela”, which is for sessions."
+    },
+    "expired": {
+      "term": "siphelelwe sikhatsi",
+      "forms": ["iphelelwe sikhatsi", "kuphelelwe sikhatsi", "siphelelwe", "iphelelwe"],
+      "note": "Agrees with the thing: sicelo si-, ikhodi and ilinki i-. In a chip “Siphelelwe” is enough."
+    },
+    "activeClient": {
+      "term": "emakilayenti anyalo",
+      "forms": ["likilayenti lanyalo", "emakilayenti akho anyalo"],
+      "note": "“Current clients” (“nyalo” is now). Not a word for hard-working."
+    },
+    "markAsActive": {
+      "term": "Maka njengelanyalo",
+      "forms": ["limakwe njengelanyalo", "umake njengelanyalo", "lanyalo"],
+      "note": "“Lanyalo” stands for “likilayenti lanyalo” (class 5). The same words wherever a sentence sends the trainer to the button."
+    },
+    "paused": {
+      "term": "phumuta",
+      "forms": ["liphumule", "kuphumuta", "uphumutile", "liphumutiwe", "kuphumutiwe", "aphumule"],
+      "note": "Chip on a client: “Liphumule”. “Misa” is kept for a suspended account. It shares its root with “phumula” (rest): never leave out “likilayenti” or “emaseshini” in a sentence."
+    },
+    "archive": {
+      "term": "Gcina eceleni",
+      "forms": ["ligcinwe eceleni", "kugcina eceleni", "ugcine eceleni", "eceleni"],
+      "note": "“Keep aside”: siSwati has no everyday word for an archive. In a chip: “Eceleni”."
+    },
+    "restore": {
+      "term": "buyisela",
+      "forms": ["kubuyisela", "libuyiselwe", "ubuyisele", "mbuyisele"]
+    },
+    "needsYou": {
+      "term": "Labakudzingako",
+      "forms": ["lakudzingako", "lokudzingako", "uyakudzinga", "bayakudzinga"],
+      "note": "“Those who need you”. With “emakilayenti” the concord changes: “emakilayenti lakudzingako”."
+    },
+    "updatesList": {
+      "term": "Lokusha",
+      "forms": ["tindzaba", "lokusha lokuvelako"],
+      "note": "“What’s new”, not new versions of an app."
+    },
+    "session": {
+      "term": "iseshini",
+      "forms": ["emaseshini", "iseshini yakho", "emaseshini akho", "kuseshini", "ngeseshini"],
+      "note": "Class 9/6. “Sikhatsi” is only the time of day."
+    },
+    "book": {
+      "term": "bhukha",
+      "forms": ["kubhukha", "ubhukhile", "ubhukhe", "ubhukhele", "bhukhela", "kubhukhele"],
+      "note": "For somebody: “bhukhela”."
+    },
+    "booking": {
+      "term": "kubhukha",
+      "forms": ["lokubhukhiwe", "kubhukha lokusha", "kwekubhukha"],
+      "note": "The infinitive is the noun (class 15): “kubhukha lokusha”. The appointment itself is “iseshini”."
+    },
+    "onlineBooking": {
+      "term": "kubhukha ku-inthanethi",
+      "forms": ["bhukha ku-inthanethi", "kubhukha nge-inthanethi"],
+      "note": "The booking is online, not the session."
+    },
+    "openTimes": {
+      "term": "tikhatsi letivulekile",
+      "forms": ["sikhatsi lesivulekile", "tikhatsi takho letivulekile", "letivulekile"]
+    },
+    "freeAndBookedTimes": {
+      "term": "tikhatsi letivulekile naletibhukhiwe",
+      "forms": ["tikhatsi tami letivulekile naletibhukhiwe", "tikhatsi takho letivulekile naletibhukhiwe", "letivulekile naletibhukhiwe"],
+      "note": "“Letivulekile” (open), never “tamahhala” (without cost)."
+    },
+    "workingHours": {
+      "term": "ema-awa ekusebenta",
+      "forms": ["ema-awa akho", "ema-awa akhe ekusebenta"],
+      "note": "“Your hours” is “ema-awa akho”. IsiZulu says “amahora”; siSwati “li-awa, ema-awa”."
+    },
+    "booked": {
+      "term": "Ibhukhiwe",
+      "forms": ["kubhukhiwe", "tibhukhiwe", "abhukhiwe", "lesibhukhiwe", "lebhukhiwe"],
+      "note": "Agrees with “iseshini” (i-). 9 letters, inside the chip’s 10."
+    },
+    "done": {
+      "term": "Kwentiwe",
+      "forms": ["yentiwe", "lokwentiwe", "sekwentiwe"],
+      "note": "One word for a session, a workout and a set, and for the button."
+    },
+    "noShow": {
+      "term": "Akafikanga",
+      "forms": ["labangafikanga", "akafiki", "longafikanga", "kungafiki"],
+      "note": "“Didn’t come”, exactly 10 letters for the chip. The plural heading is “Labangafikanga”."
+    },
+    "missedSession": {
+      "term": "Uphutselwe",
+      "forms": ["uphutselwe", "kuphutselwe", "lephutselwe", "iphutselwe", "laphutselwe"],
+      "note": "Gentler than “Akafikanga”: the session passed you by. Missed calls: “Emakholi laphutselwe”."
+    },
+    "cancelled": {
+      "term": "Ikhanselwe",
+      "forms": ["khansela", "kukhansela", "kukhanseliwe", "ikhanseliwe", "uyikhansele", "ukhansele"],
+      "note": "The short perfect fits the chip’s 10 letters. The button in a dialog is “Khansela”."
+    },
+    "waiting": {
+      "term": "Silindzile",
+      "forms": ["kulindzile", "ilindzile", "alindzile", "kulindvwe", "ulindzele", "lelindzile", "lindza"],
+      "note": "Si- for a request or an invite (sicelo, simemo). “Waiting for {name}”: “Kulindvwe {name}”."
+    },
+    "upcoming": {
+      "term": "Lokutako",
+      "forms": ["latako", "letitako", "lokutako"],
+      "note": "With “emaseshini”: “latako”."
+    },
+    "repeatBooking": {
+      "term": "kubhukha lokuphindzako",
+      "forms": ["lokuphindzako", "iphindza njalo ngeliviki", "kubhukha kwakhe lokuphindzako"],
+      "note": "“Repeats every week”: “Iphindza njalo ngeliviki”."
+    },
+    "weeklySessions": {
+      "term": "emaseshini emaviki onkhe",
+      "forms": ["emaseshini akho emaviki onkhe", "njalo ngeliviki"],
+      "note": "“Liviki”, not “lisontfo”, which is also Sunday and church."
+    },
+    "clash": {
+      "term": "kuyashayisana",
+      "forms": ["shayisana", "iyashayisana", "ayashayisana", "kushayisana"],
+      "note": "“Double-booked”: “kubhukhwe kabili”."
+    },
+    "blockTime": {
+      "term": "vala sikhatsi",
+      "forms": ["sikhatsi lesivaliwe", "kuvala sikhatsi", "uvale sikhatsi"],
+      "note": "To “close” a time. A person is “vimba”."
+    },
+    "calendar": {
+      "term": "likhalenda",
+      "forms": ["emakhalenda", "ekhalendeni", "kulikhalenda", "likhalenda lakho"],
+      "note": "Class 5/6."
+    },
+    "calendarLink": {
+      "term": "ilinki yelikhalenda",
+      "forms": ["ilinki yelikhalenda lakho", "ilinki yakho yelikhalenda", "emalinki"],
+      "note": "“Ilinki” is what people say."
+    },
+    "pack": {
+      "term": "liphakheji",
+      "forms": ["emaphakheji", "liphakheji lakho", "kuliphakheji"],
+      "note": "Class 5/6. A product’s packaging is another word: “liphakethe”."
+    },
+    "sessionPrice": {
+      "term": "intsengo yeseshini",
+      "forms": ["intsengo yakho yeseshini", "tintsengo temaseshini"],
+      "note": "“Linani” also means a number."
+    },
+    "usualPrice": {
+      "term": "intsengo leyetayelekile",
+      "forms": ["intsengo yakho leyetayelekile", "leyetayelekile"]
+    },
+    "ownPrice": {
+      "term": "intsengo yakhe",
+      "forms": ["lanentsengo yawo", "intsengo yawo", "lenentsengo yakhe"],
+      "note": "“Yakhe” is his or her: no gender. Of several clients: “emakilayenti lanentsengo yawo”."
+    },
+    "earnings": {
+      "term": "imali loyisebentele",
+      "forms": ["loyisebentele", "uyisebentele", "lesetjentelwe"],
+      "note": "Money worked for, paid or not; “inzuzo” would be profit. Where the line is short: “Loyisebentele”."
+    },
+    "received": {
+      "term": "Lengenile",
+      "forms": ["imali lengenile", "lengenako", "ingenile"],
+      "note": "Money that has come in."
+    },
+    "owe": {
+      "term": "ukweleta",
+      "forms": ["kukweleta", "lokukweletwako", "labakukweletako", "akweleta", "lekweletwako", "bakukweleta"],
+      "note": "“Ukweleta R300”. “Who owes you”: “Labakukweletako”."
+    },
+    "paidUp": {
+      "term": "Akakweleti",
+      "forms": ["abakweleti", "akakweleti lutfo", "kute lokweletako", "awakweleti"],
+      "note": "“Owes nothing”. “Everyone’s paid up”: “Kute lokukweletako”."
+    },
+    "paid": {
+      "term": "Ikhokhiwe",
+      "forms": ["kukhokhiwe", "likhokhiwe", "akhokhiwe", "ikhokhelwe", "lekhokhiwe"],
+      "note": "Agrees with the thing: iseshini i-, liphakheji li-; with nothing named, ku-."
+    },
+    "notPaid": {
+      "term": "Ayikakhokhwa",
+      "forms": ["akukakhokhwa", "alikakhokhwa", "ayikhokhiwe", "lengakakhokhwa", "awakakhokhwa"],
+      "note": "“Not paid yet”: says nothing worse than that."
+    },
+    "markPaid": {
+      "term": "Maka njengalokukhokhiwe",
+      "forms": ["kukhokhiwe", "kumakwe njengalokukhokhiwe", "njengalokukhokhiwe"],
+      "note": "The button of 14 letters at most is “Kukhokhiwe”."
+    },
+    "paidInCash": {
+      "term": "kheshi",
+      "forms": ["ngekheshi", "ikhokhwe ngekheshi"],
+      "note": "In a sentence: “Kukhokhwe ngekheshi”."
+    },
+    "paidByCard": {
+      "term": "likhadi",
+      "forms": ["ngelikhadi", "emakhadi", "likhadi lasebhange"],
+      "note": "In a sentence: “Kukhokhwe ngelikhadi”."
+    },
+    "bankTransfer": {
+      "term": "kudlulisela ebhange",
+      "forms": ["ngekudlulisela ebhange", "idluliselwe ebhange"],
+      "note": "In a sentence: “Kukhokhwe ngekudlulisela ebhange”. Never “EFT”."
+    },
+    "subscription": {
+      "term": "kubhalisela",
+      "forms": ["bhalisela", "ubhalisele", "lokubhaliselwe", "kubhalisela kwakho"],
+      "note": "“Bhalisa” is therefore never used for making an account: see signUp."
+    },
+    "freeTrial": {
+      "term": "sivivinyo samahhala",
+      "forms": ["sivivinyo sakho samahhala", "sivivinyo"]
+    },
+    "freeDays": {
+      "term": "emalanga amahhala",
+      "forms": ["lilanga lamahhala", "emalanga akho amahhala"],
+      "note": "Never “sivivinyo” in these store versions."
+    },
+    "freeAccess": {
+      "term": "kusebentisa mahhala",
+      "forms": ["kusebentisa kwakho mahhala", "usebentisa mahhala"],
+      "note": "A favour, not a trial."
+    },
+    "earlyAccess": {
+      "term": "kusebentisa kusenesikhatsi",
+      "forms": ["kusenesikhatsi"],
+      "note": "No settled phrase; this one says “using it while it is still early”."
+    },
+    "plan": {
+      "term": "lipulani",
+      "forms": ["emapulani", "lipulani lakho", "kulipulani", "epulanini"],
+      "note": "Class 5/6. Kept apart from “luhlelo” (program): a plan holds programs. The tab is “Lipulani”."
+    },
+    "program": {
+      "term": "luhlelo",
+      "forms": ["tinhlelo", "eluhlelweni", "luhlelo lwakho", "kuluhlelo"],
+      "note": "Class 11/10. The tab is “Tinhlelo”."
+    },
+    "workout": {
+      "term": "kujima",
+      "forms": ["jima", "ujime", "kujima kwakho", "kwekujima", "lwekujima", "yekujima"],
+      "note": "From “ijimu”, the word people use, at home too. An infinitive noun (class 15) with no plural: count with “ka-” (“ujime ka-3”) or “lokungu-” (“kujima lokungu-3”). In formal and health texts “kutivocavoca”."
+    },
+    "voltrixTemplate": {
+      "term": "sifanekiso",
+      "forms": ["tifanekiso", "sifanekiso se-Voltrix", "tifanekiso te-Voltrix"]
+    },
+    "exercise": {
+      "term": "umvivinyo",
+      "forms": ["imivivinyo", "emvivinyweni", "kutivocavoca"],
+      "note": "One movement, class 3/4. Being active in general is “kutivocavoca”. “Sivivinyo” (class 7) is a trial: watch the prefix."
+    },
+    "exerciseLibrary": {
+      "term": "Umtapo wemivivinyo",
+      "forms": ["emtapweni wemivivinyo", "umtapo"],
+      "note": "On Home the shortcut is “Umtapo”."
+    },
+    "muscleGroup": {
+      "term": "licembu lemisipha",
+      "forms": ["emacembu emisipha", "imisipha", "umsipha"]
+    },
+    "glutes": {
+      "term": "ema-glutes",
+      "forms": ["glute", "kuma-glutes"],
+      "note": "Gym loan, on purpose: the everyday siSwati words are too blunt for a screen and “tinyonga” are the hips. IsiZulu and isiXhosa have a plain word. For native review."
+    },
+    "core": {
+      "term": "i-core",
+      "forms": ["core", "nge-core"],
+      "note": "Loan from the gym. “Sisu” is only the belly. Explain it where there is room: “imisipha yesisu nemhlane longentasi”."
+    },
+    "fullBody": {
+      "term": "umtimba wonkhe",
+      "forms": ["wemtimba wonkhe", "umtimba wakho wonkhe"]
+    },
+    "cardio": {
+      "term": "i-cardio",
+      "forms": ["cardio", "ye-cardio", "nge-cardio"],
+      "note": "Loan from the gym."
+    },
+    "bodyweight": {
+      "term": "Ngemtimba wakho",
+      "forms": ["ngemtimba", "umtimba wakho"],
+      "note": "“With your body”. What the scale says is “sisindvo semtimba”."
+    },
+    "barbell": {
+      "term": "i-barbell",
+      "forms": ["barbell", "ema-barbell", "nge-barbell", "ye-barbell"],
+      "note": "Gym loan, spelled as in English."
+    },
+    "dumbbell": {
+      "term": "i-dumbbell",
+      "forms": ["dumbbell", "ema-dumbbell", "nge-dumbbell", "ye-dumbbell"],
+      "note": "Gym loan, spelled as in English."
+    },
+    "kettlebell": {
+      "term": "i-kettlebell",
+      "forms": ["kettlebell", "ema-kettlebell", "nge-kettlebell", "ye-kettlebell"],
+      "note": "Gym loan, spelled as in English."
+    },
+    "cable": {
+      "term": "i-cable",
+      "forms": ["cable", "ema-cable", "nge-cable", "ye-cable"],
+      "note": "The gym machine. “Ikhebuli” is an electric cable."
+    },
+    "resistanceBand": {
+      "term": "libhande lerabha",
+      "forms": ["emabhande erabha", "ngelibhande lerabha", "irabha"],
+      "note": "“Libhande” alone is a belt."
+    },
+    "squat": {
+      "term": "i-squat",
+      "forms": ["squat", "ema-squat", "ye-squat"],
+      "note": "Gym loan."
+    },
+    "deadlift": {
+      "term": "i-deadlift",
+      "forms": ["deadlift", "ema-deadlift", "ye-deadlift"],
+      "note": "Gym loan."
+    },
+    "set": {
+      "term": "isethi",
+      "forms": ["emasethi", "isethi yakho", "emasethi akho"],
+      "note": "Class 9/6. “A set of hours” is another word (“ema-awa”)."
+    },
+    "rep": {
+      "term": "i-rep",
+      "forms": ["rep", "ema-rep langu"],
+      "note": "Gym loan. The narrow column (max 8) is “Ema-rep”."
+    },
+    "rest": {
+      "term": "kuphumula",
+      "forms": ["phumula", "uphumule", "lekuphumula"]
+    },
+    "restDay": {
+      "term": "lilanga lekuphumula",
+      "forms": ["emalanga ekuphumula", "liviki lekuphumula"],
+      "note": "“Lilanga” for a day; isiZulu and isiXhosa say “usuku”."
+    },
+    "weight": {
+      "term": "sisindvo",
+      "forms": ["tisindvo", "ngesisindvo", "sisindvo sakho"],
+      "note": "Class 7/8."
+    },
+    "demoVideo": {
+      "term": "ividiyo yekukhombisa",
+      "forms": ["emavidiyo ekukhombisa", "emademo", "idemo"],
+      "note": "The narrow row is “Emademo”."
+    },
+    "workoutVideo": {
+      "term": "ividiyo yekujima",
+      "forms": ["emavidiyo ekujima"]
+    },
+    "tickOff": {
+      "term": "thikha",
+      "forms": ["kuthikha", "uthikhe", "kuthikhiwe", "ithikhi", "uthikhile"]
+    },
+    "log": {
+      "term": "bhala",
+      "forms": ["ubhale", "kubhaliwe", "lebhaliwe", "akukabhalwa", "ubhalile"],
+      "note": "Plain “write down”. “Ngena” is signing in."
+    },
+    "workoutHistory": {
+      "term": "umlandvo wekujima",
+      "forms": ["umlandvo wakho wekujima", "emlandvweni", "umlandvo"]
+    },
+    "personalBest": {
+      "term": "lirekhodi",
+      "forms": ["emarekhodi", "lirekhodi lelisha", "emarekhodi lamasha", "lirekhodi lakho"],
+      "note": "Without a possessive it serves the client’s own page and the trainer’s view. “New best”: “Lirekhodi lelisha”."
+    },
+    "oneRepMax": {
+      "term": "i-1RM",
+      "forms": ["1RM", "i-1RM yakho"],
+      "note": "The name lifters use. At first mention, where there is room: “sisindvo lesikhulu kunato tonkhe longasiphakamisa kanye”."
+    },
+    "finalWeek": {
+      "term": "liviki lekugcina",
+      "forms": ["ngeliviki lekugcina"],
+      "note": "The week before this one is “liviki leliphelile”."
+    },
+    "templateFoundations": {
+      "term": "Tisekelo",
+      "forms": ["tisekelo"],
+      "note": "“Tisekelo A” in its workouts."
+    },
+    "templateStrengthBase": {
+      "term": "Sisekelo semandla",
+      "forms": ["sisekelo semandla"],
+      "note": "“Sisekelo semandla A, lokusindzako” in its workouts."
+    },
+    "templateGlutesAndLegs": {
+      "term": "Ema-glutes nemilente",
+      "forms": ["ema-glutes nemilente"]
+    },
+    "progress": {
+      "term": "intfutfuko",
+      "forms": ["intfutfuko yakho", "yentfutfuko", "entfutfukweni"],
+      "note": "Short enough for the tab; “inchubekelembili” is not."
+    },
+    "checkIn": {
+      "term": "umbiko weliviki",
+      "forms": ["imibiko yemaviki", "umbiko wakho weliviki", "embikweni weliviki", "imibiko"],
+      "note": "No settled word: “the week’s report”, always with “weliviki”. The button is “Tfumela umbiko weliviki”. The noun for reporting a person is “sikhalo”."
+    },
+    "reply": {
+      "term": "imphendvulo",
+      "forms": ["timphendvulo", "phendvula", "uphendvule", "imphendvulo yakho"]
+    },
+    "wins": {
+      "term": "Lokuhambe kahle",
+      "forms": ["lokuhambe kahle"],
+      "note": "“What went well”, not “kuncoba”."
+    },
+    "struggles": {
+      "term": "Lobekumatima",
+      "forms": ["lobekumatima", "lokube matima"],
+      "note": "“What was hard”."
+    },
+    "habit": {
+      "term": "umkhuba",
+      "forms": ["imikhuba", "imikhuba yakho", "emikhubeni"],
+      "note": "“Umkhuba” alone can be a bad habit: say “imikhuba lemihle” where the sentence could be misread."
+    },
+    "steps": {
+      "term": "tinyatselo",
+      "forms": ["sinyatselo", "tinyatselo takho"]
+    },
+    "sleep": {
+      "term": "kulala",
+      "forms": ["ulale", "butfongo", "kwekulala"],
+      "note": "Hours: “ema-awa ekulala”."
+    },
+    "target": {
+      "term": "ithagethi",
+      "forms": ["emathagethi", "kuthagethi", "ithagethi yakho"],
+      "note": "A number for each day. Loan, to keep it apart from “umgomo”."
+    },
+    "goal": {
+      "term": "umgomo",
+      "forms": ["imigomo", "umgomo wakho"],
+      "note": "What the person wants in the end. IsiZulu has “inhloso”, because “Imigomo” is the Terms there; here the Terms are “Imibandzela”."
+    },
+    "bodyWeight": {
+      "term": "sisindvo semtimba",
+      "forms": ["sisindvo semtimba wakho"]
+    },
+    "measurements": {
+      "term": "tilinganiso",
+      "forms": ["silinganiso", "tilinganiso temtimba"]
+    },
+    "progressPhoto": {
+      "term": "titfombe tentfutfuko",
+      "forms": ["sitfombe sentfutfuko", "titfombe takho tentfutfuko"]
+    },
+    "healthForm": {
+      "term": "lifomu letemphilo",
+      "forms": ["emafomu etemphilo", "lifomu lakho letemphilo", "kulifomu letemphilo"]
+    },
+    "doctorsOk": {
+      "term": "imvume yadokotela",
+      "forms": ["imvume"],
+      "note": "Informal; “sitifiketi” would be a certificate."
+    },
+    "food": {
+      "term": "kudla",
+      "forms": ["kwekudla", "ekudleni", "udle"],
+      "note": "The tab is “Kudla”."
+    },
+    "foodDiary": {
+      "term": "idayari yekudla",
+      "forms": ["idayari yakho yekudla", "kudayari", "idayari"]
+    },
+    "nutritionPlan": {
+      "term": "lipulani lekudla",
+      "forms": ["lipulani lakho lekudla", "emapulani ekudla"],
+      "note": "Always in full."
+    },
+    "calories": {
+      "term": "emakhalori",
+      "forms": ["ikhalori", "emakhalori akho", "wemakhalori"],
+      "note": "The unit stays “kcal”."
+    },
+    "protein": {
+      "term": "iphrotheni",
+      "forms": ["emaphrotheni", "yephrotheni"]
+    },
+    "carbs": {
+      "term": "ema-carbs",
+      "forms": ["carbs", "emakhabhohayidrethi", "ema-carb"],
+      "note": "“Emakhabhohayidrethi” does not fit the chips."
+    },
+    "fat": {
+      "term": "emafutsa",
+      "forms": ["wemafutsa", "ngemafutsa"],
+      "note": "Never of a person."
+    },
+    "meal": {
+      "term": "sidlo",
+      "forms": ["tidlo", "esidlweni"],
+      "note": "Class 7/8."
+    },
+    "serving": {
+      "term": "sabelo",
+      "forms": ["tabelo", "sabelo lesi"],
+      "note": "A “share” of a pack is “incenye”."
+    },
+    "barcode": {
+      "term": "ibhakhodi",
+      "forms": ["emabhakhodi", "kubhakhodi"]
+    },
+    "chat": {
+      "term": "tingcoco",
+      "forms": ["ingcoco", "engcocweni", "coca"],
+      "note": "The tab is “Tingcoco”. The c is isiZulu’s x."
+    },
+    "message": {
+      "term": "umlayeto",
+      "forms": ["imilayeto", "emlayetweni", "umlayeto wakho"],
+      "note": "As a button: “Tfumela umlayeto”; in the 10-letter chip “Umlayeto”."
+    },
+    "videoCall": {
+      "term": "ikholi yevidiyo",
+      "forms": ["emakholi evidiyo", "ngekholi yevidiyo"]
+    },
+    "voiceCall": {
+      "term": "ikholi yelivi",
+      "forms": ["emakholi elivi", "ngekholi yelivi"]
+    },
+    "notification": {
+      "term": "satiso",
+      "forms": ["tatiso", "satiso lesisha"]
+    },
+    "reminder": {
+      "term": "sikhumbuto",
+      "forms": ["tikhumbuto", "sikhumbuto seseshini"]
+    },
+    "quietHours": {
+      "term": "ema-awa ekuthula",
+      "forms": ["ema-awa akho ekuthula"]
+    },
+    "reel": {
+      "term": "i-reel",
+      "forms": ["reel", "ema-reel", "ema-reels", "Reels", "i-reel yakho"],
+      "note": "The tab is “Reels”, the name people know from social apps. In a sentence: i-reel, ema-reel."
+    },
+    "story": {
+      "term": "i-story",
+      "forms": ["story", "ema-story", "i-story yakho"],
+      "note": "“Indzaba” is news or a matter, so the social-app loan is kept."
+    },
+    "post": {
+      "term": "i-post",
+      "forms": ["post", "ema-post", "faka", "ufake", "lokufakiwe"],
+      "note": "The verb is “faka” (“Faka i-reel”). “Posa” is the mail."
+    },
+    "comment": {
+      "term": "umbono",
+      "forms": ["imibono", "umbono wakho", "imibono yalabanye"]
+    },
+    "likes": {
+      "term": "ema-like",
+      "forms": ["like", "itsandvwe", "kutsandvwe ngu", "utsandze"],
+      "note": "“Liked by”: “Itsandvwe ngu-”."
+    },
+    "share": {
+      "term": "yabelana",
+      "forms": ["kwabelana", "yabelane", "kwabelwene", "wabelane"],
+      "note": "“Share” as a part of a pack is “incenye”."
+    },
+    "report": {
+      "term": "bika",
+      "forms": ["ubikile", "ubike", "lobikile", "sikhalo"],
+      "note": "The noun “your report” is “sikhalo sakho”, so that it is not read as “umbiko weliviki”."
+    },
+    "blockPerson": {
+      "term": "vimba",
+      "forms": ["uvinjiwe", "labavinjiwe", "umvimbe", "vulela", "uvulele"],
+      "note": "“Unblock” is “Vulela”. A time is “vala”."
+    },
+    "suspended": {
+      "term": "imisiwe",
+      "forms": ["kumisiwe", "misa", "itawumiswa", "kumiswa"],
+      "note": "Firm. For good: “ivaliwe unomphela”."
+    },
+    "ghostMode": {
+      "term": "imodi yekubhaca",
+      "forms": ["yemodi yekubhaca", "kubhaca"],
+      "note": "“Hidden mode”: no playful phrase is in use."
+    },
+    "verified": {
+      "term": "Uhloliwe",
+      "forms": ["uhloliwe", "ihloliwe", "kuhloliwe", "lohloliwe"],
+      "note": "“Has been checked”. An email address is “cinisekisa”, another word on purpose."
+    },
+    "communityRules": {
+      "term": "Imitsetfo Yemmango",
+      "forms": ["Mitsetfo Yemmango", "kuMitsetfo Yemmango"]
+    },
+    "termsOfService": {
+      "term": "Imibandzela Yensita",
+      "forms": ["Mibandzela Yensita", "Imibandzela", "kuMibandzela"],
+      "note": "“Imibandzela” (conditions), because “imigomo” is a person’s goals here."
+    },
+    "privacyPolicy": {
+      "term": "Inchubomgomo Yebumfihlo",
+      "forms": ["Nchubomgomo Yebumfihlo", "kuNchubomgomo Yebumfihlo"]
+    },
+    "healthNotice": {
+      "term": "Satiso Setemphilo Nekuphepha",
+      "forms": ["satiso setemphilo nekuphepha"]
+    },
+    "account": {
+      "term": "i-akhawunti",
+      "forms": ["akhawunti", "ema-akhawunti", "i-akhawunti yakho", "ku-akhawunti"],
+      "note": "Class 9/6."
+    },
+    "signIn": {
+      "term": "ngena",
+      "forms": ["ungenile", "ungene", "sewungenile"],
+      "note": "Never “bhalisa” or “sayina”."
+    },
+    "signUp": {
+      "term": "vula i-akhawunti",
+      "forms": ["kuvula i-akhawunti", "uvule i-akhawunti"],
+      "note": "The same words for “Create account” and “sign up”, kept apart from “bhalisela” (subscribe)."
+    },
+    "signOut": {
+      "term": "phuma",
+      "forms": ["uphumile", "uphume"]
+    },
+    "confirmEmail": {
+      "term": "cinisekisa i-imeyili yakho",
+      "forms": ["kucinisekisa i-imeyili yakho", "ucinisekise i-imeyili yakho", "cinisekisa"]
+    },
+    "profile": {
+      "term": "iphrofayili",
+      "forms": ["emaphrofayili", "kuphrofayili", "iphrofayili yakho"]
+    },
+    "home": {
+      "term": "Likhaya",
+      "forms": ["Ekhaya"],
+      "note": "The name phones give a first page. In a sentence quote the tab: “ku-“Likhaya””; “ekhaya” alone is at somebody’s house."
+    },
+    "settings": {
+      "term": "Tilungiselelo",
+      "forms": ["etilungiselelweni", "kutilungiselelo", "tilungiselelo takho"]
+    },
+    "phoneSettings": {
+      "term": "tilungiselelo tefoni",
+      "forms": ["etilungiselelweni tefoni", "tilungiselelo tefoni yakho", "kutilungiselelo tefoni"],
+      "note": "Small first letter in a sentence, unlike Voltrix’s own page."
+    },
+    "privacy": {
+      "term": "Bumfihlo",
+      "forms": ["bebumfihlo", "yebumfihlo"]
+    },
+    "unitsAndFormats": {
+      "term": "Emayunithi nemafomethi",
+      "forms": ["emayunithi nemafomethi"]
+    },
+    "connection": {
+      "term": "luchumano",
+      "forms": ["luchumano lwakho", "luchumano lwe-inthanethi", "kwe-inthanethi"],
+      "note": "“Check your connection and try again.” is always “Hlola luchumano lwakho uphindze utame.”"
+    },
+    "character": {
+      "term": "tinhlamvu",
+      "forms": ["luhlamvu", "tinhlamvu letingu"],
+      "note": "Counts digits and signs too."
+    },
+    "delete": {
+      "term": "sula",
+      "forms": ["kusuliwe", "isuliwe", "usule"],
+      "note": "For good. Taking off a list is “susa”: one letter apart, so check each one."
+    },
+    "remove": {
+      "term": "susa",
+      "forms": ["kususiwe", "isusiwe", "ususe", "sisuse"],
+      "note": "Off a list or a plan. For good is “sula”."
+    }
+  },
+  "same": [
+    "OK",
+    "1RM",
+    "barbell",
+    "dumbbell",
+    "kettlebell",
+    "cable",
+    "squat",
+    "deadlift",
+    "core",
+    "cardio",
+    "rep",
+    "reel",
+    "reels",
+    "story",
+    "post",
+    "like",
+    "carbs",
+    "Barbell Bench Press",
+    "Incline Dumbbell Press",
+    "Dumbbell Fly",
+    "Push-Up",
+    "Cable Crossover",
+    "Pull-Up",
+    "Lat Pulldown",
+    "Barbell Row",
+    "One-Arm Dumbbell Row",
+    "Seated Cable Row",
+    "Overhead Press",
+    "Seated Dumbbell Shoulder Press",
+    "Lateral Raise",
+    "Face Pull",
+    "Rear Delt Fly",
+    "Barbell Curl",
+    "Dumbbell Hammer Curl",
+    "Tricep Pushdown",
+    "Overhead Tricep Extension",
+    "Bench Dip",
+    "Back Squat",
+    "Front Squat",
+    "Goblet Squat",
+    "Leg Press",
+    "Walking Lunge",
+    "Bulgarian Split Squat",
+    "Leg Extension",
+    "Lying Leg Curl",
+    "Standing Calf Raise",
+    "Romanian Deadlift",
+    "Hip Thrust",
+    "Glute Bridge",
+    "Cable Kickback",
+    "Plank",
+    "Side Plank",
+    "Hanging Leg Raise",
+    "Cable Crunch",
+    "Russian Twist",
+    "Dead Bug",
+    "Kettlebell Swing",
+    "Burpee",
+    "Thruster",
+    "Farmer's Carry",
+    "Mountain Climber"
+  ],
+  "quotes": "“”"
+}

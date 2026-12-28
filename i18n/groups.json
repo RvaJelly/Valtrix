@@ -1,0 +1,10 @@
+{
+  "groups": [
+    { "id": "g1", "messages": 561, "files": ["shared/account.json", "shared/blocks.json", "shared/calendarLink.json", "shared/chat.json", "shared/food.json", "shared/hold.json", "shared/notices.json", "shared/notify.json", "shared/offline.json", "shared/social.json"] },
+    { "id": "g2", "messages": 561, "files": ["coach/booking.json", "coach/calendar.json", "coach/clients.json", "coach/exercises.json", "coach/frame.json", "coach/home.json"] },
+    { "id": "g3", "messages": 737, "files": ["coach/money.json", "coach/nutrition.json", "coach/programs.json", "coach/records.json"] },
+    { "id": "g4", "messages": 618, "files": ["coach/settings.json", "coach/social.json", "coach/start.json", "client/booking.json", "client/food.json", "client/health.json", "client/home.json", "client/progress.json"] },
+    { "id": "g5", "messages": 617, "files": ["client/settings.json", "client/social.json", "client/start.json", "client/trainers.json", "client/workouts.json", "format/app.json", "format/cldr.json", "language/offer.json", "language/picker.json", "language/settings.json", "language/start.json", "errors/app.json", "errors/server.json"] },
+    { "id": "g6", "messages": 434, "files": ["server/calendar.json", "server/email.json", "server/push.json", "content/exercises.json", "content/health.json", "content/reportReasons.json", "content/specialties.json", "content/templates.json", "legal/chrome.json", "legal/short.json", "native/permissions.json", "site/invite.json", "store/listing.json", "store/whatsNew.json"] }
+  ]
+}

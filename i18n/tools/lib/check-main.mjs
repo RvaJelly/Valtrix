@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
-  checkAll, checkContext, checkEnglish, checkGlossaryRun, checkLocale, computeStatus,
+  checkAll, checkContext, checkEnglish, checkGlossaryRun, checkLocale, checkStyleRun, computeStatus,
 } from './checks.mjs';
 import { groupId, makeGroups } from './groups.mjs';
 import { nextTwins, checkTwins, twinsText } from './twins.mjs';
@@ -12,7 +12,7 @@ import { I18N_DIR, ROOT, UsageError, catalogText, parseArgs, prettyJson, textHas
 const USAGE = `usage: node i18n/tools/check.mjs [--group <n>]       every catalogue (DESIGN 1.2 to 1.4; DESIGN 14 once locked)
        node i18n/tools/check.mjs --locale <code> [--group <n>]   one language (DESIGN 13.3); "en" for English
        node i18n/tools/check.mjs --twins [--write [--allow <path>]...]
-       node i18n/tools/check.mjs --glossary <code>
+       node i18n/tools/check.mjs --glossary <code>            the glossary and, but for "en", the style guide (DESIGN 13.2)
        node i18n/tools/check.mjs --status <code> [--write]
        node i18n/tools/check.mjs --lock
 options:
@@ -121,6 +121,7 @@ export async function main(argv, { log = console.log, error = console.error, tod
   try {
     if (a.glossary !== undefined) {
       const P = checkGlossaryRun(ctx, a.glossary);
+      P.list.push(...checkStyleRun(ctx, a.glossary).list);
       print(P, { log, error });
       log(`glossary ${a.glossary}: ${summary(P)}`);
       return P.errors.length ? 1 : 0;

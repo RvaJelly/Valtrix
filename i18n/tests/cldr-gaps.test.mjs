@@ -53,11 +53,13 @@ describe('planted languages', { skip: !fs.existsSync(path.join(I18N, 'node_modul
     for (const code of ['haw', 'nd', 'pap', 'nr']) {
       const p = planted(code);
       assert.ok(p.gaps.includes('lists.orWord'), code);
-      assert.deepEqual([p.lists.or.two, p.lists.or.end, p.lists.orWord], ['{0} {w} {1}', '{0} {w} {1}', 'or'], code);
+      // Root's own pattern with the word taken out, comma included; the formatsFrom branch has none.
+      const comma = code === 'nr' ? '' : ',';
+      assert.deepEqual([p.lists.or.two, p.lists.or.end, p.lists.orWord], ['{0} {w} {1}', `{0}${comma} {w} {1}`, 'or'], code);
       assert.ok(sources(code)['format.cldr'].includes('lists.orWord'), code);
       const f = formattersOf(translated(p));
       assert.equal(f.list(['a', 'b'], 'or'), 'a «lists.orWord» b', code);
-      assert.equal(f.list(['a', 'b', 'c'], 'or'), 'a, b «lists.orWord» c', code);
+      assert.equal(f.list(['a', 'b', 'c'], 'or'), `a, b${comma} «lists.orWord» c`, code);
     }
     for (const [code, two] of [['pcm', '{0} ọ {1}'], ['nn', '{0} eller {1}'], ['en', '{0} or {1}']]) {
       const p = planted(code);

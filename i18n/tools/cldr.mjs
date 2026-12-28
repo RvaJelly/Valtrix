@@ -804,10 +804,12 @@ const rootNarrowDays = (own, root) => WEEKDAYS.every((d) => own[`days.standalone
 
 // The "or" of a list is a word inside a pattern: one argument-free gap, lists.orWord, makes each pattern that only
 // root gives. A pattern of the language's own stays (ps has "{0}, یا {1}" for the end of a list and none for two).
-function addOrGap(record, coverage, gaps) {
+// `patternOf` gives the pattern around the word: a language with CLDR data keeps root's, comma included, which is what
+// Intl shows for it (the apps' format-locales tests compare zu); a formatsFrom language has one without the comma.
+function addOrGap(record, coverage, gaps, patternOf) {
   const inherited = OR_PATTERNS.filter((p) => coverage[p] === 'root');
   if (!inherited.length) return;
-  for (const p of inherited) record[p] = '{0} {w} {1}';
+  for (const p of inherited) record[p] = patternOf(p);
   record['lists.orWord'] = 'or';
   gaps.push('lists.orWord');
   coverage['lists.orWord'] = 'format.cldr';
@@ -857,7 +859,7 @@ function languageRecord(lang, english, root) {
         } else coverage[p] = 'root';
       }
     }
-    addOrGap(record, coverage, gaps);
+    addOrGap(record, coverage, gaps, (p) => root[p].replace(' or ', ' {w} '));
     return { id, record, coverage, gaps };
   }
   const fromId = cldrIdOf(lang.formatsFrom);
@@ -889,7 +891,7 @@ function languageRecord(lang, english, root) {
       coverage[p] = 'en';
     }
   }
-  addOrGap(record, coverage, gaps);
+  addOrGap(record, coverage, gaps, () => '{0} {w} {1}');
   for (const key of Object.keys(record)) if (record[key] === undefined) delete record[key];
   return { id, record, coverage, gaps };
 }

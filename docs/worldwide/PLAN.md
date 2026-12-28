@@ -2810,7 +2810,7 @@ and is merged with step 1 before step 2: its new gaps are in `format/cldr.json`,
   i18n/tools/check.mjs` locked, 0 errors (the added keys covered by `en-changes.json`); `git diff --stat <base> --
   i18n/en` lists `format/cldr.json` alone; `node i18n/tools/check.mjs --locale <l>` for the ten languages; `node
   i18n/tools/provenance.mjs --base <base> --files "i18n/en/*/*.json"` lists exactly the added keys (say how many, no
-  changed text); `node i18n/tools/build.mjs --check`; `npm run i18n` and `npm test` in both apps; `node
+  changed text); `node i18n/tools/build.mjs --site --store --native --check`; `npm run i18n` and `npm test` in both apps; `node
   scripts/worldwide-gate.mjs --strict --workers 2`.
 
 #### gl-a-1. Glossary and style guide: `zu`, `xh`, `ss`, `nr`, `ts`

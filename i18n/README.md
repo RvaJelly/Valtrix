@@ -100,6 +100,8 @@ and `ar-XB`, made from English by `tools/pseudo.mjs`.
 A format pack is F1b's `data/cldr/<code>.json` (a pseudo-locale takes its `formatsFrom`'s; a regional code its
 language's). Each path in its `gaps` list is filled with the language's message `format.cldr.<path>`, English when
 it has no usable translation: the compiled string of a message without arguments, the text as written otherwise.
+A relative-time gap (`format.cldr.relative.<minute|hour|day>.<future|past>.<plural category>`, since M5e) keeps its
+`{0}` exactly as written: the formatter puts the number in its place.
 
 Budgets: an app bundle over 400 KB and a peek bundle over 8 KB fail (DESIGN 1.12).
 
@@ -169,10 +171,10 @@ recorded a reason for.
 ### What each code means
 
 Errors: `shape` (a file or field is malformed), `locales`, `parse`, `empty`, `stale`, `missing` (with `--group`),
-`max`, `args`, `tags`, `refs`, `code-bare` (a code argument shown as it is), `plural-categories`, `count-dropped`
-(a branch shows neither `#` nor the argument where English shows the count and the category covers more than one
-number in 0 to 1000), `select-branch`, `native-unchecked`, `note`, `lock`, `unused` (locked), `groups`, `glossary`, `style` (the style guide, with
-`--glossary`).
+`max`, `args`, `tags`, `refs`, `code-bare` (a code argument shown as it is), `plural-categories`, `count-dropped` (a
+branch shows neither `#` nor the argument where English shows the count and the category covers more than one number
+in 0 to 1000), `select-branch`, `native-unchecked`, `note`, `lock`, `unused` (locked), `groups`, `glossary`, `style`
+(the style guide, with `--glossary`).
 
 Warnings: `length` and `long-word` (below), `script` (letters outside the language's script, leaving out brand
 names and the glossary's `same` words), `same-as-english` (two or more words, identical, not in `same`), `glossary`

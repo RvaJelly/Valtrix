@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { checkAll, checkContext, checkEnglish, checkGlossaryRun, checkLocale, computeStatus } from '../tools/lib/checks.mjs';
 import { main } from '../tools/lib/check-main.mjs';
 import { writeCsv } from '../tools/lib/csv.mjs';
+import { STYLE_HEADINGS } from '../tools/lib/glossary.mjs';
 import { makeGroups } from '../tools/lib/groups.mjs';
 import { textHash } from '../tools/lib/util.mjs';
 import { REPO, output, put, read, tmpRepo } from './fixtures/engine/helpers.mjs';
@@ -388,6 +389,7 @@ test('--glossary: every English term has an entry; unknown ids and bad fields ar
     files: {
       ...GLOSSARY,
       'i18n/glossary/zu.json': { terms: { coach: { term: 'umqeqeshi' }, trainer: { word: 'x' } }, same: 'no' },
+      'i18n/style/ru.md': STYLE_HEADINGS.map((h) => `## ${h}\nТекст.\n`).join(''),
     },
   });
   try {

@@ -60,8 +60,9 @@ d, l, n or t in their place, and never another mark.
 - The language data has no Tshivenḓa names, so the `format.cldr` messages give them. Use these everywhere:
   - months: Phando, Luhuhi, Ṱhafamuhwe, Lambamai, Shundunthule, Fulwi, Fulwana, Ṱhangule, Khubvumedzi, Tshimedzi, Ḽara,
     Nyendavhusiku; short: Pha, Luh, Ṱhf, Lam, Shu, Lwi, Lwa, Ṱha, Khu, Tsh, Ḽar, Nye;
-  - days from Monday: Musumbuluwo, Ḽavhuvhili, Ḽavhuraru, Ḽavhuṋa, Ḽavhuṱanu, Mugivhela, Swondaha; short: Mus, Vhi, Rar,
-    Ṋa, Ṱan, Mug, Swo;
+  - days from Monday: Musumbuluwo, Ḽavhuvhili, Ḽavhuraru, Ḽavhuṋa, Ḽavhuṱanu, Mugivhela, Swondaha; short: Mus, Vhi,
+    Rar, Ṋa, Ṱan, Mug, Swo; one letter (`days.standalone.narrow`, from the short names): M, V, R, Ṋ, Ṱ, M, S;
+  - `periods.am` and `periods.pm` stay “AM” and “PM”, as in the other South African languages’ data;
   - “ṋamusi” today, “matshelo” tomorrow, “mulovha” yesterday, “zwino” now, “kana” or.
 
 ## Capitals in titles and buttons

@@ -55,6 +55,8 @@ No circumflex on e and o.
   that either order reads well, and never type a month’s name yourself. The app writes the Setswana months (“Ferikgong”,
   “Diphalane”): use no English month beside them.
 - “ka Labotlhano” for “on Friday”; “gompieno” today, “kamoso” tomorrow, “maabane” yesterday, as the app’s dates say.
+- “jaanong” for now, “gone jaanong” where the sentence stresses it (the glossary’s words): the language data lacks the
+  word, so it is the `format.cldr` message `relative.now`; write it there as in a sentence.
 
 ## Capitals in titles and buttons
 

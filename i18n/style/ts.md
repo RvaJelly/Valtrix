@@ -57,12 +57,13 @@ never the locative “-eni” on a name.
 | by, about | hi {name} | U leteriwa hi {name} |
 | of, ’s | the class concord | below |
 
-Possessive, by the class of the thing owned: **wa** classes 1 and 3; **ya** 4, 6 and 9; **ra** 5; **xa** 7; **swa** 8; **ta** 10;
-**bya** 14.
+Possessive, by the class of the thing owned: **wa** classes 1 and 3; **va** 2; **ya** 4, 6 and 9; **ra** 5; **xa** 7;
+**swa** 8; **ta** 10; **bya** 14; **ka** 15 (the infinitive nouns “ku jima” and “ku bukha”).
 
 - {first}’s pack: “phakeji ya {first}”; plan: “pulani ya {first}”; price: “nxavo wa {first}”
 - sessions: “tisexini ta {first}”; program: “nongonoko wa {first}”; photos: “swifaniso swa {first}”
 - request: “xikombelo xa {first}”; clients: “makhasimende ya {first}”
+- workouts: “ku jima ka {first}”; booking: “ku bukha ka {first}”; trainers: “valeteri va {first}”
 
 The name of a thing (a program, a workout, an exercise, a pack) reads better after its kind, or in quotes: “nongonoko
 “{program}””, “Susa “{name}””. Brand names take no prefix: “Voltrix”, “eka Voltrix”, “ya WhatsApp”.

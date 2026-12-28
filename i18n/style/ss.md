@@ -56,12 +56,14 @@ Only these forms put something before the name, always with a hyphen, whatever l
 | about | nga-{name} | Umbuto nga-{name} |
 | of, ’s | the class concord | below |
 
-Possessive: the concord of the thing owned, straight before the name, without isiZulu’s “-ka-”: **wa-** classes 1 and 3; **ya-**
-4 and 9; **la-** 5; **a-** 6; **sa-** 7; **ta-** 8 and 10; **lwa-** 11.
+Possessive: the concord of the thing owned, straight before the name, without isiZulu’s “-ka-”: **wa-** classes 1 and
+3; **ba-** 2 and 14; **ya-** 4 and 9; **la-** 5; **a-** 6; **sa-** 7; **ta-** 8 and 10; **lwa-** 11; **kwa-** 15 (the
+infinitive nouns “kujima” and “kubhukha”).
 
 - {first}’s pack: “liphakheji la-{first}”; plan: “lipulani la-{first}”; price: “intsengo ya-{first}”
 - sessions: “emaseshini a-{first}”; program: “luhlelo lwa-{first}”; photos: “titfombe ta-{first}”
 - request: “sicelo sa-{first}”; clients: “emakilayenti a-{first}”
+- workouts: “kujima kwa-{first}”; booking: “kubhukha kwa-{first}”; trainers: “baceceshi ba-{first}”
 
 The name of a thing (a program, a workout, an exercise, a pack) takes the kind of thing before it, or quotes: “luhlelo
 “{program}””, “Susa “{name}””. Brand names take class 9 with a hyphen: “i-Voltrix”, “ku-Voltrix”, “ye-WhatsApp”.

@@ -67,6 +67,12 @@ until checked on a real phone.
 - Translation pipeline per language: terminology list, translators by area, automatic checks (placeholders,
   plurals, length, script), a reviewer, a fixer, and a screenshot reviewer; failing languages stay hidden.
 - Native review order: the South African languages first.
+- Gym exercise names stay in English in nine of the ten wave-A languages, listed in each glossary’s `same` (44 names
+  in the Nguni and Xitsonga glossaries; the Sotho-Tswana and Tshivenḓa ones also keep the equipment loanwords
+  dumbbell, kettlebell and barbell); Afrikaans, which has its own words for most, keeps fourteen (deadlift, squat,
+  kettlebell, Goblet Squat and Hip Thrust among them). The gym, the videos and the machines use the English names, so
+  a translated name would not be found. Later waves decide per language; the default is to keep them (gl-a-1 and
+  gl-a-2, 28 December 2026).
 
 ## Lessons
 

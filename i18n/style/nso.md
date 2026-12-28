@@ -55,6 +55,8 @@ or a plain s): “katišo”, “tšhelete”. No circumflex on e and o.
   that either order reads well, and never type a month’s name yourself.
 - “ka Labohlano” for “on Friday”, “ka moso” or “gosasa” for tomorrow (one of them throughout: “gosasa”, as the app’s
   dates say), “maabane” for yesterday, “lehono” for today.
+- “gabjale” for now (the glossary’s word): the language data lacks it, so it is the `format.cldr` message
+  `relative.now`; write it there as in a sentence.
 
 ## Capitals in titles and buttons
 

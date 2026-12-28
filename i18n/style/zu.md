@@ -56,12 +56,14 @@ The prefix never touches the name: always a hyphen, whatever letter or script th
 | about | ngo-{name} | Umbuzo ngo-{name} |
 | of, ’s | ka-{name} | below |
 
-Possessive, by the class of the thing owned: **ka-** after classes 1, 3, 4, 6 and 9; **lika-** 5; **sika-** 7; **zika-** 8
-and 10; **luka-** 11; **buka-** 14.
+Possessive, by the class of the thing owned: **ka-** after classes 1, 3, 4, 6 and 9; **baka-** 2; **lika-** 5;
+**sika-** 7; **zika-** 8 and 10; **luka-** 11; **buka-** 14; **kuka-** 15 (the infinitive nouns “ukujima” and
+“ukubhukha”).
 
 - {first}’s pack: “iphakheji ka-{first}”; plan: “ipulani ka-{first}”; price: “intengo ka-{first}”
 - sessions: “amaseshini ka-{first}”; program: “uhlelo luka-{first}”; photos: “izithombe zika-{first}”
 - request: “isicelo sika-{first}”; clients: “amaklayenti ka-{first}”
+- workouts: “ukujima kuka-{first}”; booking: “ukubhukha kuka-{first}”; trainers: “abaqeqeshi baka-{first}”
 
 The name of a thing (a program, a workout, an exercise, a pack) is not a person: no u- and no ka-. Put the kind of thing
 before it, or quote it: “uhlelo “{program}””, “Susa “{name}””. Brand names take class 9 with a hyphen: “i-Voltrix”,

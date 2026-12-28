@@ -58,13 +58,15 @@ The prefix never touches the name: always a hyphen, whatever letter or script th
 | about | ngo-{name} | Umbuzo ngo-{name} |
 | of, ’s | ka-{name} | below |
 
-Possessive, by the class of the thing owned: **ka-** after classes 1, 3, 4, 6 and 9; **laka-** 5; **saka-** 7; **zaka-** 8 and
-10. isiNdebele has “-a-” where isiZulu has “-i-” (“zaka-”, not “zika-”). Native review checks these first; where a sentence would
-stack two of them, use a label instead: “{first}: amaseshini”.
+Possessive, by the class of the thing owned: **ka-** after classes 1, 3, 4, 6 and 9; **baka-** 2 and 14; **laka-** 5;
+**saka-** 7; **zaka-** 8 and 10; **kwaka-** 15 (the infinitive nouns “ukujima” and “ukubhuka”). isiNdebele has “-a-”
+where isiZulu has “-i-” (“zaka-”, not “zika-”). Native review checks these first; where a sentence would stack two of
+them, use a label instead: “{first}: amaseshini”.
 
 - {first}’s pack: “iphakheji ka-{first}”; plan: “iplani ka-{first}”; price: “intengo ka-{first}”
 - sessions: “amaseshini ka-{first}”; program: “ihlelo laka-{first}”; photos: “iinthombe zaka-{first}”
 - request: “isibawo saka-{first}”; clients: “amaklayenti ka-{first}”
+- workouts: “ukujima kwaka-{first}”; booking: “ukubhuka kwaka-{first}”; trainers: “ababanduli baka-{first}”
 
 The name of a thing (a program, a workout, an exercise, a pack) is not a person: no u- and no ka-. Put the kind of thing
 before it, or quote it: “ihlelo “{program}””, “Susa “{name}””. Brand names take class 9 with a hyphen: “i-Voltrix”,

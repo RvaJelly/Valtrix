@@ -3449,3 +3449,5 @@ that names it.
 
 | Package | Handover | Report | Review |
 |---|---|---|---|
+| gl-a-1 glossary and style guide: `zu`, `xh`, `ss`, `nr`, `ts` | 15045b7 | f800a66 | merge on the first review, with three minor findings for the conductor (the class 15, 2 and 14 possessive concords missing from the five guides; xh.md’s `monthYear` example and the styles that take no prefix; the `resistanceBand` chip’s form), applied at the merge. |
+| gl-a-2 glossary and style guide: `nso`, `tn`, `st`, `af`, `ve` | 126bcfd | f2fd5cc | fix on the first review (report 2511669: Tshivenḓa “client” in two noun classes; three minors: the ṅ apostrophe rule, the no-show heading, one word per term in ve `comment` and af `goal`), merge on the second, with two minor findings for the conductor (the word for “now” in nso.md and tn.md as the `relative.now` gap; ve.md’s one-letter weekdays and AM/PM), applied at the merge. |

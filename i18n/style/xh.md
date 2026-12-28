@@ -56,12 +56,14 @@ The prefix never touches the name: always a hyphen, whatever letter or script th
 | about | ngo-{name} | Umbuzo ngo-{name} |
 | of, ’s | ka-{name} | below |
 
-Possessive, by the class of the thing owned: **ka-** after classes 1, 3, 4, 6 and 9; **lika-** 5; **sika-** 7; **zika-** 8
-and 10; **luka-** 11; **buka-** 14.
+Possessive, by the class of the thing owned: **ka-** after classes 1, 3, 4, 6 and 9; **baka-** 2; **lika-** 5;
+**sika-** 7; **zika-** 8 and 10; **luka-** 11; **buka-** 14; **kuka-** 15 (the infinitive nouns “ukujima” and
+“ukubhukisha”).
 
 - {first}’s pack: “iphakheji ka-{first}”; plan: “iplani ka-{first}”; price: “ixabiso lika-{first}”
 - sessions: “iiseshoni zika-{first}”; program: “inkqubo ka-{first}”; photos: “iifoto zika-{first}”
 - request: “isicelo sika-{first}”; clients: “iiklayenti zika-{first}”
+- workouts: “ukujima kuka-{first}”; booking: “ukubhukisha kuka-{first}”; trainers: “abaqeqeshi baka-{first}”
 
 The name of a thing (a program, a workout, an exercise, a pack) is not a person: no u- and no ka-. Put the kind of thing
 before it, or quote it: “inkqubo “{program}””, “Susa “{name}””. Brand names take class 9 with a hyphen: “i-Voltrix”,
@@ -70,11 +72,12 @@ before it, or quote it: “inkqubo “{program}””, “Susa “{name}””. 
 ## Month and year in a sentence
 
 - Use `monthYear`, never `monthYearGenitive`: isiXhosa needs no other form of the month. It comes without a prefix
-  (“Okthoba 2026”), and every month takes **ngo-**: “Uyiklayenti ukususela ngo-{since, date, monthYear}”.
+  (“Okthobha 2026”), and every month takes **ngo-**: “Uyiklayenti ukususela ngo-{since, date, monthYear}”.
 - `dayMonth`, `dayMonthShort` and `dayMonthYear` start with the month too: “ngo-{ends, date, dayMonth}” (“ngo-Okthobha 9”).
-- `medium` starts with a month when the year is this one and with a weekday when it is not, and `long` and `full` hold a
-  weekday without its prefix (“Lwesihlanu”): never put a prefix before them. Use a colon, a comma or a dot: “U-{name}
-  ubhukishe iseshoni: {when, date, medium}, ngo-{when, time, short}.”
+- `medium` starts with a month when the year is this one and with a weekday when it is not; `weekdayDayMonth` always
+  starts with the month (“Okt 9, Hla”), unlike isiZulu’s; `long`, `full` and `weekday` hold a weekday without its
+  prefix (“Lwesihlanu”): never put a prefix before any of them. Use a colon, a comma or a dot: “U-{name} ubhukishe
+  iseshoni: {when, date, medium}, ngo-{when, time, short}.”
 - Times: “ngo-{when, time, short}”.
 - Weekdays chosen by `select`: ngoMvulo, ngoLwesibini, ngoLwesithathu, ngoLwesine, ngoLwesihlanu, ngoMgqibelo, ngeCawa.
   “Every Friday”: “rhoqo ngoLwesihlanu”.

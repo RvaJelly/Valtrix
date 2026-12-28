@@ -411,6 +411,11 @@ export const noOwnPrices = (db) => {
   for (const c of db.rows('clients')) if (c.trainer_id === ids.thandi) c.session_price_cents = null;
 };
 
+// Naledi trains for free: a price of her own of nothing, which her row says as "free".
+export const nalediFree = (db) => {
+  db.rows('clients').find((c) => c.id === m.naledi).session_price_cents = 0;
+};
+
 // Nothing that happened has a price.
 export const nothingPriced = (db) => {
   for (const x of db.rows('sessions')) if (x.trainer_id === ids.thandi) x.price_cents = null;

@@ -292,6 +292,18 @@ export const photoLinksFail = {
   expectConsole: [/Failed to load resource: net::ERR_FAILED/],
 };
 
+// Thandi, who answered Sipho's last two check-ins, under another name (null: none, and no business name either), from the
+// app's first read of the check-ins.
+const thandiNamed = (full_name) => ({
+  rpc(fn, _args, req) {
+    if (fn !== 'my_check_ins') return;
+    const thandi = req.ctx.db.rows('profiles').find((p) => p.id === ids.thandi);
+    Object.assign(thandi, { full_name, business_name: full_name && thandi.business_name });
+  },
+});
+export const replyNameless = thandiNamed(null);
+export const replyArabicName = thandiNamed('ليلى حسن');
+
 // ---------- What the phone keeps ----------
 
 // Pounds and inches (lib/settings.tsx STORAGE_KEY): the phone's own settings, as Settings › Units saves them.

@@ -26,6 +26,8 @@ import {
   press,
   pressText,
   refused,
+  replyArabicName,
+  replyNameless,
   run,
   sheet,
   sheetButton,
@@ -339,6 +341,9 @@ export default [
   // A year of weights, measurements on four days, photos and check-ins with replies; in pounds and inches; nothing
   // yet; part of it not loaded.
   progress({ name: 'progress-full' }),
+  // The replies in the check-in card, from a trainer with no name and from one whose name is in Arabic.
+  progress({ name: 'progress-reply-nameless', hooks: replyNameless }),
+  progress({ name: 'progress-reply-arabic', hooks: replyArabicName }),
   progress({ name: 'progress-pounds', storage: poundsAndInches }),
   progress({ name: 'progress-empty', as: kagiso }),
   progress({ name: 'progress-failed', hooks: refused('body_measurements', 'GET') }),
@@ -392,6 +397,10 @@ export default [
 
   // Sipho's sent check-in (two trainers, replies from both); updated.
   checkIn({ name: 'progress-check-in-full' }),
+  // The same replies from a trainer with no name, and from one whose name is in Arabic: the line under it ("name · day")
+  // still reads in the app's direction (FX-a's report 5.8).
+  checkIn({ name: 'progress-check-in-reply-nameless', hooks: replyNameless }),
+  checkIn({ name: 'progress-check-in-reply-arabic', hooks: replyArabicName }),
   checkIn({
     name: 'progress-check-in-updated',
     act: async (page) => {

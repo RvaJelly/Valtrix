@@ -190,6 +190,9 @@ export const instant = (cancel) => change((db) => Object.assign(rules(db), { mod
 // Thandi with neither a name nor a business name: the sentences say "your trainer" (the `unknown` person).
 export const nameless = change((db) => Object.assign(profile(db, base.thandi), { full_name: null, business_name: null }));
 
+// Lindiwe, who invited Kagiso, with neither: the invite card says "A trainer" and "Your trainer".
+export const inviterNameless = change((db) => Object.assign(profile(db, base.lindiwe), { full_name: null, business_name: null }));
+
 // ---------- Answers ----------
 
 // book_slot answers as the database does (round3.sql: `kind`, the id and the time), whatever the trainer's mode.

@@ -2832,6 +2832,7 @@ Train 3's "Follow-ups" above all).
 | FX-a layout fixes in the files identical in both apps | cb9df5a | 1209979 | fix on the first review (one blocking finding: a `Text` holding a `<T>` could not see its words, so a check-in reply under an Arabic trainer's name still turned round as a whole in English; three minors: the `servings` key left for the glossary's sake, no unit test for `paragraphDir`, the open `peekPack()` item), fixed in the fix round at cb9df5a with a `text-direction.test.ts` in both apps; the second review at 1209979 found the code ready (gate 15 min 19 s, four `english --base` shards the same, 59 defect states looked at in `en-XA` and `ar-XB`) and gave fix for ownership alone, the two new test files; settled by the conductor's loan ("Loans (wave 4.2, step 1)") and merged without a third review |
 | FX-b layout fixes in the coach's files | b6d056c | 5e72595 | fix on the first review (one blocking finding: the English of `coach.money.prices.ownSpoken` changed with no entry in `fx-b.json`, so `provenance.mjs` failed on it; one minor: no test of the free branch), fixed in the fix round at b6d056c (the entry, two assertions in `money-words.test.ts`); merge on the second review of 5e72595, with one minor finding: the coach's two example placeholders outside B8, cut at 360 even in English, settled by the conductor in pass 1 |
 | FX-c layout fixes in the client's files | d062da9 | 4eae1d9 | merge on the first review, with two minor findings for the conductor ("e.g." beside the catalogue's "For example", now a rule in DECISIONS.md; `trainerLabel` deleted against the spec's letter, recorded below) |
+| FZ-lock lock English | 6297e6f | e42b0ae | merge on the first review, with one minor finding (`ENGLISH-CHANGES.md` line 523 left out c3.json's "1 steps" to "1 step" of `coach.records.habits.rowSpoken`; the conductor added it to the row at the merge, the count of 280 unchanged). The reviewer regenerated the three lock files from `check.mjs --lock` and found them identical, saw the locked mode refuse a changed text, a removed note and an unused key in a scratch copy, planted a component to see the six rules report errors in both apps, and ran the gate in parts: part 1 17 min 17 s, `english --train` 1,959 and 2,379 the same, eight sweep shards 13,014 ok with 116 `known:` lines |
 
 ### Wave 4.0 merge
 
@@ -3312,3 +3313,54 @@ Train 3's "Follow-ups" above all).
   rows; FX-b's 4.3), which look right and B12 does not name.
 - On a phone (FX-b's 4.5): Home's shortcuts at large text, a request's button under its words, and "Until" in a long
   language. REL-3's on-device check (Train 9), with step 1's items.
+
+### Wave 4.3 merge (FZ-lock)
+
+- FZ-lock (`worldwide-fz-lock` at e42b0ae, handover 6297e6f; review: merge on the first review, one minor finding in
+  Ryan's list, settled at the merge) merged as b79091f on `worldwide-merge-4` from 09f1e97 (wave 4.2 published).
+  `merge-tree --write-tree` found no conflict: the package touches seven files, none of them changed since its base
+  (`i18n/en.lock.json`, `i18n/en-changes.json` and `i18n/groups.json` new; `apps/client/eslint.config.js`,
+  `apps/coach/eslint.config.js`, `docs/worldwide/DECISIONS.md` and `docs/worldwide/ENGLISH-CHANGES.md`, new).
+- What the lock is (DESIGN 14): `i18n/en.lock.json`, written by `node i18n/tools/check.mjs --lock`, holds every
+  English message (4,463 keys) as it reads at this commit; `i18n/en-changes.json` is the empty list a change to
+  English must now go through; `i18n/groups.json` names the six review groups of the translation trains (DESIGN 13.4),
+  whole catalogue files, g1 561 (all of `shared/`), g2 561 (`coach/` booking, calendar, clients, exercises, frame,
+  home), g3 737 (`coach/` money, nutrition, programs, records), g4 618 (`coach/` settings, social, start; `client/`
+  booking, food, health, home, progress), g5 617 (`client/` settings, social, start, trainers, workouts; `format/`,
+  `language/`, `errors/`), g6 434 (`server/`, `content/`, `legal/`, `native/`, `site/`, `store/`): 3,528 distinct
+  translatable texts of the 4,463 keys (a text repeated in several keys counts once, in the group of its first
+  occurrence; untranslated keys not at all); the six `voltrix` lint rules are errors in both apps (four were warnings
+  until now) and `expo lint` reports nothing; `node i18n/tools/literals.mjs --check` reports every count at zero in
+  scope, the `i18n-ignore` lines with a reason apart; DECISIONS.md carries the wave 4.1 rule ("couldn’t" and every
+  other contraction with the curly apostrophe) beside the "e.g." rule.
+- `docs/worldwide/ENGLISH-CHANGES.md`, for Ryan (DESIGN 16): 280 changes, 177 on 43 screens and pages, 4 in emails,
+  notifications and the stores, 99 under "Texts no screen shows". The report's section 2 accounts for every entry: the
+  45 english-changes files hold 11,862 entries, 2,334 of them in the rows, 7,619 only direction marks, 789 the same
+  words put together another way, 519 `pixels`, 178 test-only pages and test data (m2a, m3a), 402 reversed (the
+  weekday in dates, X2 and X5, put back by M4c) and 21 reversed otherwise (midnight, the time range, grouped reps, the
+  app-lock states); a text changed twice is one row from the first English to today's, a row of several texts (the 95
+  time-zone city names) counts as one, and each "Now" text was compared with the locked catalogues and
+  `e2e/snapshots/en`. The conductor publishes it as a private page after the train's gate.
+- What the report leaves to the conductor (reports/fz-lock.md): merge the branch and publish Ryan's list; from now on
+  an English change needs its entry in `i18n/en-changes.json` and a new row in Ryan's list (the rule for Trains 5 to
+  9); the commits carry the Opus trailer (allowed, "Notes for Train 4"); the machine's node 22.23.5 against `.nvmrc`'s
+  22.23.4 is noted by the gate and passes. Its own checks (report section 3): the locked `check.mjs` 4,463 messages, 0
+  errors, 0 warnings; `--locale en` 0 and 0; `literals.mjs --check --zero` 514 files, the 82 `i18n-ignore` lines each
+  with a reason (the baseline was at zero already); `expo lint` clean in both apps (a text planted in a coach file
+  made lint and literals fail, then was removed); gate part 1 in 18 min 00 s on 7b4441f and steps 1 to 3 again on the
+  handover commit; `english --train` client 1,959 the same in 39 min 55 s, coach 2,379 in 52 min 22 s; the eight sweep
+  shards 13,014 screens ok with 116 `known:` lines, no rerun needed. Nothing of the spec is left.
+- Checks on the merge commit (`pass2-static-43.sh`, the merge-step list of every wave, with the three lock files
+  checked unchanged after it): all pass: tsc, `expo lint` and `npm test` in both apps (client 359 tests, coach 416),
+  `check.mjs` in its locked mode (4,463 messages, 0 errors, 0 warnings; `check.mjs --lock` itself now refuses to run
+  while `en.lock.json` exists, as designed, so the proof that the three files regenerate identically is the
+  reviewer's), `--twins` (153 listed, 0 differ), `--locale en` (0 errors, 0 warnings), `--glossary en`, `literals
+  --check` (514 files, no count above the zero baseline, 82 `i18n-ignore` lines), `provenance.mjs --base 09f1e97` (0
+  added or changed texts in 55 catalogue files), `build.mjs --check`, `raises --check` and `--check-map`, `cldr
+  --check`, the e2e, i18n and scripts tests, the store, contract (10 known rows) and legal (41 texts) checks, and
+  `presses.mjs --check` (204 steps, 0 missing).
+- `english --train` against wave 4.2's snapshots, one background run per app, with no english-changes file newer than
+  the snapshots: client 1,959 screens the same, 0 DIFF, 0 new, 0 flaky, in 40 min 02 s; coach 2,379 the same, 0 DIFF,
+  0 new, 0 flaky, in 51 min 47 s (both at once, 08:54 to 09:46 UTC). The lock changed no English, so no snapshot
+  changes and no `english --write`.
+- The merge commit carries the log entries of this wave; the train's gate ran on it (next entry).

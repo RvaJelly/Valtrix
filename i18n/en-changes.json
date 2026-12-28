@@ -1,1 +1,14 @@
-[]
+[
+  {"key":"format.cldr.relative.day.future.one","old":null,"new":"fe34f85c","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.day.future.other","old":null,"new":"331efcd2","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.day.past.one","old":null,"new":"f953a25f","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.day.past.other","old":null,"new":"bef5eece","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.hour.future.one","old":null,"new":"e041e9ca","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.hour.future.other","old":null,"new":"f583918e","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.hour.past.one","old":null,"new":"27441a3a","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.hour.past.other","old":null,"new":"d8431d4e","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.minute.future.one","old":null,"new":"e3717ad2","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.minute.future.other","old":null,"new":"e3717ad2","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.minute.past.one","old":null,"new":"6f3c09fd","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"},
+  {"key":"format.cldr.relative.minute.past.other","old":null,"new":"6f3c09fd","reason":"New gap (M5e): relative times that only CLDR’s root gives (\"+{0} min\") are translated; English readers see no change.","date":"2026-12-28"}
+]

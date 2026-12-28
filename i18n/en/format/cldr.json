@@ -429,9 +429,29 @@
     "note": "Marks a time after noon on a 12-hour clock, as in “9:00 AM”. CLDR has no data for some languages; this is shown in their dates.",
     "fit": "row"
   },
+  "relative.day.future.one": {
+    "text": "in {0} day",
+    "note": "A time from now counted in days, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for the numbers the language’s plural form “one” takes. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.day.future.other": {
+    "text": "in {0} days",
+    "note": "A time from now counted in days, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for every number the language’s other plural forms do not take. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
   "relative.day.next": {
     "text": "tomorrow",
     "note": "A time relative to now, on its own: day next. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "relative.day.past.one": {
+    "text": "{0} day ago",
+    "note": "A time before now counted in days, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for the numbers the language’s plural form “one” takes. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.day.past.other": {
+    "text": "{0} days ago",
+    "note": "A time before now counted in days, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for every number the language’s other plural forms do not take. CLDR has no data for some languages; this is shown in their relative times.",
     "fit": "row"
   },
   "relative.day.prev": {
@@ -442,6 +462,46 @@
   "relative.day.this": {
     "text": "today",
     "note": "A time relative to now, on its own: day this. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "relative.hour.future.one": {
+    "text": "in {0} hour",
+    "note": "A time from now counted in hours, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for the numbers the language’s plural form “one” takes. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.hour.future.other": {
+    "text": "in {0} hours",
+    "note": "A time from now counted in hours, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for every number the language’s other plural forms do not take. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.hour.past.one": {
+    "text": "{0} hour ago",
+    "note": "A time before now counted in hours, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for the numbers the language’s plural form “one” takes. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.hour.past.other": {
+    "text": "{0} hours ago",
+    "note": "A time before now counted in hours, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for every number the language’s other plural forms do not take. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.minute.future.one": {
+    "text": "in {0} min.",
+    "note": "A time from now counted in minutes, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for the numbers the language’s plural form “one” takes. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.minute.future.other": {
+    "text": "in {0} min.",
+    "note": "A time from now counted in minutes, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for every number the language’s other plural forms do not take. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.minute.past.one": {
+    "text": "{0} min. ago",
+    "note": "A time before now counted in minutes, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for the numbers the language’s plural form “one” takes. CLDR has no data for some languages; this is shown in their relative times.",
+    "fit": "row"
+  },
+  "relative.minute.past.other": {
+    "text": "{0} min. ago",
+    "note": "A time before now counted in minutes, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. The form for every number the language’s other plural forms do not take. CLDR has no data for some languages; this is shown in their relative times.",
     "fit": "row"
   },
   "relative.now": {

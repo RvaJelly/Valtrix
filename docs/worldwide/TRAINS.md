@@ -3271,6 +3271,31 @@ Train 3's "Follow-ups" above all).
   snapshots, so the gate's `english --train` applies nothing and compares the checkout with them as they are.
 - Pass 2 is the commit that carries the snapshot files, the filled log and this line; the gate ran on it (next entry).
 
+### Train 4 wave 4.2 step 2 gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on the pass-2 commit fda598b, in parts as at step 1
+  (each part a background command of this thread, at most three at a time), 2026-12-28 00:00 UTC to 2026-12-28 03:22
+  UTC. Part 1 (`--only 1 --only 2 --only 3 --only 4` and step 5's `coach-smoke`, `client-smoke`, `suite-language`,
+  `suite-rtl`, `suite-rtl-client`, `suite-rtl-coach`, `suite-scripts` and `coverage`), 43 checks now that `presses.mjs
+  --check` is in step 4 (1.1 s), passed in 16 min 03 s (the two smokes 26.7 s and 27.3 s; the suites 2 min 53 s, 2 min
+  08 s, 1 min 22 s, 1 min 53 s and 1 min 31 s; `cldr.mjs --check` 28.5 s; the two `expo export`s 23.3 s and 19.5 s;
+  the e2e tests 1 min 11 s). `english --train`, one command per app: the client all 1,959 screens the same in 37 min
+  26 s, the coach all 2,379 the same in 49 min 45 s; no DIFF, no new, none flaky (pass 2's `--write` put FX-b's,
+  FX-c's and w42's 209 entries into the snapshots, so every screen compares with its own).
+- The sweep as eight shards (`--shards 8 --only sweep-<i>of8`): all eight passed (33 min 01 s, 32 min 53 s, 33 min 14
+  s, 33 min 44 s, 32 min 40 s, 33 min 41 s, 33 min 41 s and 31 min 58 s), 13,014 screens ok (coach 7,137, client
+  5,877; the same screens as step 1: FX-b and FX-c added no state), no FAIL; 116 failures on those screens matched
+  entries of `e2e/known.json` (the seven elements; the log prints each as a `known:` line and the screen stays `ok`).
+
+### Wave 4.2 step 2 published
+
+- `worldwide` fast-forwarded from 151572b (step 1 published) to the commit that adds this entry (docs only after
+  fda598b). Wave 4.2 is complete: FX-a, FX-b and FX-c merged, every defect of `freeze/defects.md` fixed, withdrawn or
+  recorded as settled; `presses.mjs --check` in the gate; the snapshots carry the three packages' changes. Wave 4.3
+  (FZ-lock) launches from this commit with `train.js`, reading this log's wave 4.2 entries and their follow-ups,
+  `docs/worldwide/english-changes/*.json` (every file, `w41.json` and `w42.json` among them) and DESIGN 14 and 16; the
+  translation trains follow its merge.
+
 ### Follow-ups (Train 4, wave 4.2, step 2)
 
 - Two `english --base` shards of one app started within a minute of each other with an empty `e2e/.cache` can break

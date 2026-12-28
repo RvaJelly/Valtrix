@@ -5,13 +5,12 @@ const expoConfig = require('eslint-config-expo/flat');
 const voltrix = require('../../i18n/eslint/index.cjs');
 const scope = require('../../i18n/eslint/scope.cjs');
 
-// Warnings until the freeze, errors after it (DESIGN 10.2, 14). The fonts' rules are errors already: neither app has a
-// place left that they report (PLAN M03b).
+// All errors since the English freeze (DESIGN 10.2, 14): neither app has a place left that they report.
 const rules = {
-  'voltrix/no-literal-text': 'warn',
-  'voltrix/no-plural-ternary': 'warn',
-  'voltrix/no-concat-text': 'warn',
-  'voltrix/no-top-level-t': 'warn',
+  'voltrix/no-literal-text': 'error',
+  'voltrix/no-plural-ternary': 'error',
+  'voltrix/no-concat-text': 'error',
+  'voltrix/no-top-level-t': 'error',
   'voltrix/no-physical-sides': 'error',
   'voltrix/no-static-fonts': 'error',
   'voltrix/font-with-weight': 'error',

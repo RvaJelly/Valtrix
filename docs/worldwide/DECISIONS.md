@@ -61,7 +61,9 @@ until checked on a real phone.
 - English wording defaults chosen for the freeze (Ryan may overrule): real plurals, curly apostrophes, "midnight" on
   12-hour clocks, "Bank transfer" instead of EFT, "Paid in cash" / "Paid by card", "Final week", client tab "Food",
   short header titles, "{{count}} characters left", "5 years of experience", "e.g." for the example in a narrow number
-  field ("e.g. 250") and "For example" everywhere else (wave 4.2: FX-c's report 5.3, FX-b's 4.2).
+  field ("e.g. 250") and "For example" everywhere else (wave 4.2: FX-c's report 5.3, FX-b's 4.2), "couldn’t" (never
+  "could not") and every other contraction with the curly apostrophe (’) in every message (wave 4.1: FZ-a, FZ-b and
+  FZ-c).
 - Translation pipeline per language: terminology list, translators by area, automatic checks (placeholders,
   plurals, length, script), a reviewer, a fixer, and a screenshot reviewer; failing languages stay hidden.
 - Native review order: the South African languages first.

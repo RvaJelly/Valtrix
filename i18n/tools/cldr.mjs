@@ -779,8 +779,8 @@ function extract(id) {
 }
 
 // Which fields are words (names a translator writes: never borrowed, a gap when CLDR lacks them), word patterns
-// (CLDR patterns made of words around a number: taken from root when CLDR lacks them, since a gap message must have
-// no placeholder), display names (English when CLDR lacks them, DESIGN 2.2), or formats (patterns and symbols:
+// (CLDR patterns made of words around a number: taken from root when CLDR lacks them, except the relative times, which
+// become gaps, see addRelativeGaps), display names (English when CLDR lacks them, DESIGN 2.2), or formats (patterns and symbols:
 // taken from formatsFrom when CLDR lacks them).
 function kindOf(p) {
   if (/^(months|days|periods)\./.test(p)) return 'word';
@@ -815,8 +815,31 @@ function addOrGap(record, coverage, gaps, patternOf) {
   coverage['lists.orWord'] = 'format.cldr';
 }
 
+// Relative times ("in {0} min.", "{0} days ago") that only root gives ("+{0} min", "-{0} d") are gaps, one for every
+// plural category of the language: root has only "other", and a language may need another form for one. The message
+// keeps the pattern's {0}, where relative() puts the number. A pattern of the language's own stays, and a category it
+// leaves out reads as its own "other".
+function addRelativeGaps(categories, own, record, coverage, gaps, english, root) {
+  for (const unit of Object.keys(RELATIVE)) {
+    for (const dir of ['future', 'past']) {
+      const at = `relative.${unit}.${dir}`;
+      for (const cat of categories) {
+        const p = `${at}.${cat}`;
+        const mine = own?.[p] ?? own?.[`${at}.other`];
+        if (mine !== undefined && mine !== root[`${at}.other`]) continue;
+        record[p] = gapText(p, english);
+        gaps.push(p);
+        coverage[p] = 'format.cldr';
+      }
+    }
+  }
+}
+
+// The English of a gap: the English pack's own text, and for a plural form English lacks its "other".
+const gapText = (p, english) => (p === 'lists.orWord' ? 'or' : english[p] ?? english[p.replace(/^(relative\.\w+\.(?:future|past))\.\w+$/, '$1.other')]);
+
 // The fields of an app language: CLDR's own, then (for a language with formatsFrom) the fallbacks of DESIGN 3.
-function languageRecord(lang, english, root) {
+function languageRecord(lang, categories, english, root) {
   const id = cldrIdOf(lang.code);
   if (!lang.formatsFrom && (!id || !hasOwnData(id))) {
     const stub = id ? ': CLDR lists it, but only with root\'s month names ("M01")' : '';
@@ -845,13 +868,13 @@ function languageRecord(lang, english, root) {
         (kind === 'word' || kind === 'wordPattern') &&
         v === root[p] &&
         v !== null &&
-        /[A-Za-z]{2}/.test(v) &&
+        (kind === 'word' ? /[A-Za-z]{2}/ : /[A-Za-z]/).test(v) &&
         (english[p] !== v || (p.startsWith('relative.') && !isEnglish))
       ) {
         // English words that only root gives ("now", "next month"): a gap, translated like any other message. Names
         // of days and AM and PM that English shares with root stay: languages write them so ("Sat" in ig, "AM" in de),
-        // and resolved data cannot tell those from inherited ones. A word pattern stays root's ("+{0} min"): its
-        // message would need a placeholder.
+        // and resolved data cannot tell those from inherited ones. A word pattern stays root's ("{0} h", one letter
+        // counts), but for the relative times, which addRelativeGaps makes gaps below.
         if (kind === 'word') {
           record[p] = english[p];
           gaps.push(p);
@@ -860,14 +883,19 @@ function languageRecord(lang, english, root) {
       }
     }
     addOrGap(record, coverage, gaps, (p) => root[p].replace(' or ', ' {w} '));
+    if (!isEnglish) addRelativeGaps(categories, own, record, coverage, gaps, english, root);
     return { id, record, coverage, gaps };
   }
   const fromId = cldrIdOf(lang.formatsFrom);
   if (!fromId || !hasOwnData(fromId)) fail(`${lang.code}: formatsFrom ${lang.formatsFrom} has no CLDR data.`);
   const from = extract(fromId);
+  // A language with names of its own beside a formatsFrom (ts, nso, tn, st) keeps what names it has: narrow weekdays
+  // are judged as a set here too (nso's Monday is an "M" of its own), and its cities keep their spelling.
+  const hasNames = !!id && hasOwnData(id);
+  const ownLetters = hasNames && !rootNarrowDays(own, root);
   for (const p of Object.keys(english)) {
     const mine = own?.[p] ?? null;
-    const lacks = mine === null || mine === undefined || mine === root[p];
+    const lacks = mine === null || (mine === root[p] && !(ownLetters && narrowDays(p)) && !(hasNames && p.startsWith('zoneCities.')));
     if (!lacks) {
       record[p] = mine;
       continue;
@@ -892,6 +920,7 @@ function languageRecord(lang, english, root) {
     }
   }
   addOrGap(record, coverage, gaps, () => '{0} {w} {1}');
+  addRelativeGaps(categories, own, record, coverage, gaps, english, root);
   for (const key of Object.keys(record)) if (record[key] === undefined) delete record[key];
   return { id, record, coverage, gaps };
 }
@@ -1092,8 +1121,8 @@ function defaultContentRegion(id) {
   return null;
 }
 
-function makePack(lang, english, root) {
-  const { id, record, coverage, gaps } = languageRecord(lang, english, root);
+function makePack(lang, categories, english, root) {
+  const { id, record, coverage, gaps } = languageRecord(lang, categories, english, root);
   computeSpace(record);
   // Names follow the language, not the region: a region's record takes the pack's names (currency names aside).
   const withNames = (rec) => {
@@ -1103,11 +1132,13 @@ function makePack(lang, english, root) {
     }
     // A gap of the language is one in its regions too: a region that also has only root's English takes the base's
     // field, which the build fills, and no overlay puts the English back over the translation (tn in BW, st in LS).
-    for (const p of gaps.includes('lists.orWord') ? [...gaps, ...OR_PATTERNS] : gaps) if (rec[p] === root[p]) out[p] = record[p];
+    // With a formatsFrom the same holds for every field: what the region has only from root, the base has filled.
+    const filled = lang.formatsFrom ? Object.keys(record) : gaps.includes('lists.orWord') ? [...gaps, ...OR_PATTERNS] : gaps;
+    for (const p of filled) if (rec[p] === root[p]) out[p] = record[p];
     return out;
   };
   const fulls = new Map();
-  if (id && !lang.formatsFrom) {
+  if (id && hasOwnData(id)) {
     for (const [region, rid] of [...regionalLocales(id)].sort(([a], [b]) => (a < b ? -1 : 1))) {
       const rec = { ...extract(rid) };
       computeSpace(rec);
@@ -1329,16 +1360,25 @@ const GAP_NOTES = {
   months: (p) => `${p.includes('.abbr.') ? 'Short name' : 'Name'} of the month ${p.split('.m')[1]} of 12 (${p.includes('standalone') ? 'on its own, as in a calendar heading' : 'inside a date, as in “9 October”'}).`,
   days: (p) => `${p.includes('.narrow.') ? 'One-letter name' : p.includes('.abbr.') ? 'Short name' : 'Name'} of a weekday (${p.split('.').pop()}), ${p.includes('standalone') ? 'on its own, as in a week strip' : 'inside a date'}.`,
   periods: (p) => `Marks a time ${p.endsWith('am') ? 'before noon' : 'after noon'} on a 12-hour clock, as in “9:00 AM”.`,
-  relative: (p) => `A time relative to now, on its own: ${p === 'relative.now' ? 'this moment' : p.replace('relative.', '').replace('.', ' ')}.`,
+  relative: (p) => relativeNote(p) ?? `A time relative to now, on its own: ${p === 'relative.now' ? 'this moment' : p.replace('relative.', '').replace('.', ' ')}.`,
   lists: () => 'The word between the last two choices of a list, as in “kg or lb”.',
 };
+
+// The note of a relative-time pattern, or undefined for "now", "today", "yesterday" and "tomorrow".
+function relativeNote(p) {
+  const m = /^relative\.(minute|hour|day)\.(future|past)\.(\w+)$/.exec(p);
+  if (!m) return undefined;
+  const [, unit, dir, cat] = m;
+  const form = cat === 'other' ? 'The form for every number the language’s other plural forms do not take' : `The form for the numbers the language’s plural form “${cat}” takes`;
+  return `A time ${dir === 'future' ? 'from now' : 'before now'} counted in ${unit}s, on its own or inside a sentence. {0} is the number: keep it exactly as {0}. ${form}.`;
+}
 
 function gapCatalogue(allGaps, english) {
   const out = {};
   for (const p of [...allGaps].sort()) {
-    const text = p === 'lists.orWord' ? 'or' : english[p];
+    const text = gapText(p, english);
     if (typeof text !== 'string') fail(`no English for gap ${p}.`);
-    const note = GAP_NOTES[p.split('.')[0]](p) + ' CLDR has no data for some languages; this is shown in their dates.';
+    const note = GAP_NOTES[p.split('.')[0]](p) + ` CLDR has no data for some languages; this is shown in their ${relativeNote(p) ? 'relative times' : 'dates'}.`;
     out[p] = { text, note, fit: 'row' };
   }
   return out;
@@ -1407,7 +1447,7 @@ async function build() {
   const coverage = {};
   const allGaps = new Set();
   for (const lang of locales.languages) {
-    const { pack, coverage: cov, gaps, fields } = makePack(lang, english, root);
+    const { pack, coverage: cov, gaps, fields } = makePack(lang, plurals.categories[lang.code], english, root);
     if (lang.code === 'en') {
       const problem = englishNamesProblem(pack, APP_CODES);
       if (problem) fail(problem);

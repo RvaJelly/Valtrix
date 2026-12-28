@@ -97,10 +97,8 @@ describe('planted languages', { skip: !fs.existsSync(path.join(I18N, 'node_modul
     assert.equal(f.date(new Date('2026-10-09T14:05:00Z'), 'weekdayNarrow'), '«days.standalone.narrow.fri»');
   });
 
-  test('AM and PM stay, and so do root\'s relative patterns, which a gap could only ask for with a placeholder', () => {
-    const p = planted('nd');
-    for (const gap of p.gaps) assert.doesNotMatch(gap, /^periods\.|^relative\.\w+\.(future|past)/);
-    assert.equal(at(p, 'relative.minute.future.other'), '+{0} min');
+  test('AM and PM stay in a language with CLDR data and no formatsFrom', () => {
+    for (const gap of planted('nd').gaps) assert.doesNotMatch(gap, /^periods\./);
   });
 
   test('every gap a planted language can have has its English in the locked catalogue', () => {

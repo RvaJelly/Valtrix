@@ -11,10 +11,10 @@
 // - ny, from en-MW: "dd/MM/y", "EEE, d MMM", "EEEE, d MMMM", decimal ".", group ",", "ZAR" and "US$".
 // - rw, its own CLDR data (Ukwakira, "Kuwa gatanu", "y MMMM d, EEEE", decimal ",", group "."), with "ejo" for both
 //   tomorrow and yesterday.
-// - All six: units, unit lists and relative times from root ("2 kg", "2 l", "7 h, 30 min", "+5 min", "-5 d"), as no
-//   source has them in words; "AM"/"PM", "or", "now", "tomorrow", "yesterday" and the one-letter weekday names are
-//   gaps (English until translated) where the language has none (rw's are root's "S M T W T F S", which English shares);
-//   names CLDR lacks are English (DESIGN 2.2).
+// - All six: units and unit lists from root ("2 kg", "2 l", "7 h, 30 min"), as no source has them in words; relative
+//   times ("in 5 min.", "5 days ago"), "AM"/"PM", "or", "now", "tomorrow", "yesterday" and the one-letter weekday names
+//   are gaps (English until translated) where the language has none (rw's letters are root's "S M T W T F S", so all
+//   seven are gaps, and its "AM"/"PM" are its own data's); names CLDR lacks are English (DESIGN 2.2).
 // - All six: timers with ":" (CLDR's time separator in en-ZA, zu, en-MW and rw), "0:42" and "1:02:03" (PLAN F1d).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

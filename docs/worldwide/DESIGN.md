@@ -743,8 +743,10 @@ no format data for them (their plural rules exist); `Intl.PluralRules('rw')` res
 plural rules for Kinyarwanda (its format data exists). Every other language of the list resolves to itself. So:
 
 - `formatsFrom` names the locale whose patterns and number symbols a language takes when CLDR has none: `ss` and `nr`
-  from `zu` (Nguni languages like isiZulu), `ve` and `ts` from `en-ZA`, `ny` from `en-MW` (Malawi). Names (months,
-  weekdays, day periods, relative-day words, unit words) are never borrowed: missing names become messages in
+  from `zu` (Nguni languages like isiZulu), `ve` and `ts` from `en-ZA`, `ny` from `en-MW` (Malawi). `nso`, `tn` and
+  `st` have CLDR data, but their date formats are root's, the year first ("2026 Oktobore 9"), so they take `en-ZA`'s
+  too, with its decimal comma ("9 Oktobore 2026", "1 250,5"); their own names, cities and regional data stay. Names
+  (months, weekdays, day periods, relative-day words, unit words) are never borrowed: missing names become messages in
   `i18n/en/format/cldr.json`, translated like any other message, and the generator puts the translated names into
   that language's format data.
 - A language with CLDR data of its own (`zu`, `tn`, `ps`) can still show root's English, which cldr-json fills in
@@ -752,8 +754,11 @@ plural rules for Kinyarwanda (its format data exists). Every other language of t
   "today", "yesterday" and "tomorrow", the "or" of a list (`lists.orWord`, which takes the word's place in each
   `lists.or` pattern equal to root's), and the narrow weekdays when all seven equal root's "S M T W T F S" (one equal
   letter proves nothing: isiZulu's Sunday is "S" too). Weekday names and "AM" and "PM" equal to root's stay, as many
-  languages write them so. Relative-time patterns ("+{0} min") and date patterns equal to root's ("y MMMM") stay
-  root's. A regional overlay never puts root's English back over a gap.
+  languages write them so. Date patterns equal to root's ("y MMMM") stay root's unless `formatsFrom` replaces them.
+- Relative times that only root gives ("+{0} min", "-{0} d") are gaps in every language, with or without
+  `formatsFrom`: one message for each plural category of the language (`relative.hour.past.one`, "{0} hour ago"),
+  which keeps `{0}` where the number goes. A language with patterns of its own (`af`, `zu`) keeps them.
+- A regional overlay never puts root's English back over a gap.
 - `pluralFrom` names the plural rules a language takes when CLDR has none: `rw` takes Swahili's (`one` for 1 with no
   visible fraction, `other` for the rest, as in `sw` and `lg`); its native review confirms it (13.5).
 - `tools/cldr.mjs` fails for a language with neither CLDR data nor `formatsFrom`; it records per locale every field

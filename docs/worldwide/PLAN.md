@@ -2539,14 +2539,18 @@ The message keys below are M4c's, not FZ-a's, in this wave.
 
 ### Wave 4.3: FZ-lock
 
+#### FZ-lock. Lock English
+
 - **Goal.** Lock English (DESIGN 14).
 - **Owns.** `i18n/en.lock.json` (written by `node i18n/tools/check.mjs --lock`), `i18n/en-changes.json` (an empty
   list), `i18n/groups.json` (groups of 300 to 800 messages made of whole catalogue files, the same groups for every
   language; a distinct English text counts in the group of its first occurrence), `apps/*/eslint.config.js` (the six
   `voltrix` rules at `error`), `docs/worldwide/ENGLISH-CHANGES.md` (every entry of
   `docs/worldwide/english-changes/*.json`, grouped by screen, for Ryan; an entry that a later package reversed shows
-  the later English or is left out: the weekday X2 and X5 put in dates, which M4c's styles drop, and the last entry of
-  `m2b.json`, which M4c's midnight reverses).
+  the later English or is left out: the weekday X2 and X5 put in dates, which M4c's styles drop, the last entry of
+  `m2b.json`, which M4c's midnight reverses, and the four of `m4b.json`, which explain the app-lock state and change
+  no wording); `docs/worldwide/DECISIONS.md` (the wave 4.1 rule, "couldn’t" with the curly apostrophe in every
+  message, beside the "e.g." rule of wave 4.2).
 - **Checks.** `node i18n/tools/check.mjs` in its locked mode (notes required; unused keys as errors in `shared`,
   `coach`, `client`, `language`, `errors.app` and `format.app`, minus `dynamic` keys); `node i18n/tools/check.mjs
   --locale en`; `node i18n/tools/literals.mjs --check` with every count 0 in scope, except `i18n-ignore` lines with a

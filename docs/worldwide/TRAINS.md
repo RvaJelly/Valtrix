@@ -2830,6 +2830,8 @@ Train 3's "Follow-ups" above all).
 | FZ-s the pseudo-locale sweep | 0d4bc73 | 3c4ed77 | fix on the first review (four blocking findings in `defects.md`: a `shot` command that does not exist, fixes under the wrong package, four cut placeholders missing from B8 and C2, entries without a line), merge on the second at 9fecebc with four minors (an `unused.md` count, A1's list, A7's "Yesterday", B12's list) applied by the conductor |
 | M4c midnight, two date styles, the range argument's loose ends | abb99ba | eb409fb | fix on the first review (one blocking finding: three test files outside its Owns list, settled by the conductor's loan; three minors: no entries for the midnight change, DESIGN 4.3 without the two styles, three "Tuesday" comments), merge on the second at c952d56 with no finding (the fix round added the two midnight entries to `m4c.json`; the other two minors were the conductor's) |
 | FX-a layout fixes in the files identical in both apps | cb9df5a | 1209979 | fix on the first review (one blocking finding: a `Text` holding a `<T>` could not see its words, so a check-in reply under an Arabic trainer's name still turned round as a whole in English; three minors: the `servings` key left for the glossary's sake, no unit test for `paragraphDir`, the open `peekPack()` item), fixed in the fix round at cb9df5a with a `text-direction.test.ts` in both apps; the second review at 1209979 found the code ready (gate 15 min 19 s, four `english --base` shards the same, 59 defect states looked at in `en-XA` and `ar-XB`) and gave fix for ownership alone, the two new test files; settled by the conductor's loan ("Loans (wave 4.2, step 1)") and merged without a third review |
+| FX-b layout fixes in the coach's files | b6d056c | 5e72595 | fix on the first review (one blocking finding: the English of `coach.money.prices.ownSpoken` changed with no entry in `fx-b.json`, so `provenance.mjs` failed on it; one minor: no test of the free branch), fixed in the fix round at b6d056c (the entry, two assertions in `money-words.test.ts`); merge on the second review of 5e72595, with one minor finding: the coach's two example placeholders outside B8, cut at 360 even in English, settled by the conductor in pass 1 |
+| FX-c layout fixes in the client's files | d062da9 | 4eae1d9 | merge on the first review, with two minor findings for the conductor ("e.g." beside the catalogue's "For example", now a rule in DECISIONS.md; `trainerLabel` deleted against the spec's letter, recorded below) |
 
 ### Wave 4.0 merge
 
@@ -3208,3 +3210,80 @@ Train 3's "Follow-ups" above all).
 - FX-a's report 5.9: on a phone, look at a notice with a long button, a row with a status, a one-line button at large
   text and Arabic names in English lists (phones have no `max-content`, so a row there moves its status down at 46%
   whatever its words need). REL-3's on-device check (Train 9).
+
+### Wave 4.2 merge, step 2 (FX-b, FX-c)
+
+- FX-c (`worldwide-fx-c` at 4eae1d9, handover d062da9; review: merge) merged first, as 5a92bdc on `worldwide-merge-4`
+  from 151572b (step 1 published), while FX-b's fix round ran; FX-b (`worldwide-fx-b` at 5e72595 after its fix round,
+  handover b6d056c; reviews: fix, then merge on the second review of 5e72595, with one minor finding: the coach's two
+  example placeholders outside B8, cut at 360 even in English, settled by the conductor in pass 1) merged as 3cedc9b.
+  `merge-tree --write-tree` before each, no conflict: the one file both touch is `i18n/en/format/app.json`, where FX-b
+  deletes `hours.closedEveryDay` and FX-c the three `weight.*` keys. FX-c's 38 files (the client files of C1 to C15,
+  `habits.tsx`, `settings-parts.tsx`, `lib/units.ts`, `lib/plan.ts`, the tests of `weightLabel`, the client
+  catalogues, `fx-c.json`, its report) and FX-b's 54 (the coach files of B1 to B14 and `prices.tsx`, the coach
+  catalogues, `fx-b.json`, its report, the fix round's test) are all in their Owns lists; neither touches a
+  `twins.json` file.
+- What the reviews left to the conductor. FX-c: "e.g. 250" (was "For example 250") in the number fields of "Enter it
+  yourself" and "Name or city" (was "Name, city or specialty") in the Trainers search are confirmed; "e.g." for the
+  example in a narrow number field, "For example" everywhere else, is now a wording default in DECISIONS.md.
+  `trainerLabel` (`lib/plan.ts`) and its key `client.workouts.trainer.unnamed` are deleted although the spec kept the
+  stand-in for the words: its only caller was the `Avatar` C11 changed, nothing else used it, and an unused key is an
+  error under FZ-lock; accepted as the report states it. FX-b: the `ownSpoken` finding was a missing record, not wrong
+  code; the "Until" value sits at the row's end beside the word and at the start edge once the row puts it under the
+  word, because `suite rtl-coach` requires the first. Both packages' commits carry their own session's trailer, as
+  K5's did.
+- Pass 1, the conductor's commit after the merges: d5d9bb5. The two rows of B12 FX-b could not reach,
+  `components/push-ask.tsx:78` and `components/owner/reports.tsx:492` in both apps (`twins.json` files), now
+  `subtitleLines={0}`. `node e2e/tools/presses.mjs --check` joins the gate's step 4 (M4b's report 4; FX-c's
+  `testIDPrefix="reminder-"` made it pass). FX-b's report 4.2: `coach.programs.workout.details.repsPlaceholder` and
+  `.restPlaceholder` were cut at 360 in English too ("For example 8–10" needed 130 px in an 85 px field, "For example
+  90" 116), so they read "e.g. 8–10" and "e.g. 90" with `max` 10, under the new rule. The report said no harness state
+  shows either field empty, but `programs-workout-sets` does (the English diff found both at every width), so
+  `english-changes/w42.json` lists them on that screen as the diff reads them. `e2e/known.json` is unchanged: neither
+  package made an entry needless (both reports say so), and step 1's gate matched all seven elements (116 matches: the
+  client's "Thandi Mokoena" 68, the coach's "Sipho Ndlovu" 24, "Can we move Thursday to 6?" 9, the two boathouse
+  replies 6 and 3, the expo-audio warning 3, the `bidi` "Home Strength" 3). A preview of the lock on the merged tree
+  (`node i18n/tools/check.mjs --lock`, the file it wrote discarded) stopped on five errors, all `digits`: the four
+  short legal texts with the Terms' fixed numbers ("18 or older", "14-day", "R1,000", "12 months": generated from
+  `scripts/legal/content`, where a number argument would mean rebuilding the legal pipeline) and "Android 9" in
+  `client.health.page.missing`, a version name; DESIGN 4.4 and 13.3 keep a short allow-list for such digits, so
+  `DIGIT_ALLOW` in `i18n/tools/lib/checks.mjs` gains seven phrases (whole phrases, not bare numbers; "18 or older" was
+  there for the invite page), and the preview then passes with no error: FZ-lock starts from a tree that locks.
+- Checks (`npm run i18n`: client 2,284 keys, coach 3,015; `pass2-static-42s2.sh` on d5d9bb5): all pass: tsc, `expo
+  lint` and `npm test` in both apps (client 359 tests, coach 416), `check.mjs` (4,463 messages, 0 errors, 0 warnings),
+  `--twins` (153 listed, 0 differ), `--locale en` (0 errors, 0 warnings: the five digits warnings are gone),
+  `--glossary en`, `literals --check`, `provenance.mjs --base 151572b` over the three entry files (10 texts, 10
+  listed, 0 neither), `build.mjs --check`, `raises --check` and `--check-map`, `cldr --check`, the e2e, i18n and
+  scripts tests, the store, contract (10 known rows) and legal (41 texts) checks, `presses.mjs --check` (204 steps, 0
+  missing) and `worldwide-gate.mjs --list` naming it. The locked preview (`check.mjs --lock`, its three files
+  discarded) wrote a lock of 4,463 keys and six groups of 434 to 737 keys with no error.
+- `english --train` against step 1's snapshots (f4787a9), each app its own background run, applying `fx-b.json` (97
+  entries), `fx-c.json` (110) and `w42.json` (2): client 1,959 same, 0 DIFF, 0 new, 0 flaky (21:43 to 22:23 UTC; a
+  first start died at once because the static script's `npm run i18n` was still rewriting `src/i18n/generated`, which
+  the export refuses); coach 2,376 same, 3 DIFF, 0 new, 0 flaky (21:42 to 22:33): the three were
+  `programs-workout-sets` at 360, 390 and 1280, where the Reps and Rest fields stand empty and show pass 1's
+  placeholders, so FX-b's report was wrong that no harness state shows them; `w42.json`'s two entries, written with no
+  screen on that word, now name the screen with the text as the diff reads it ("For example 8–10" to "e.g. 8–10", "For
+  example 90" to "e.g. 90"), and the screen's rerun reads 3 same. `english --write` then rewrote 76 client snapshot
+  files (22:40 to 23:11 UTC: every client screen `fx-c.json` names) and 47 coach files (23:13 to 23:59: the 46 coach
+  screens with a word entry in `fx-b.json` plus `programs-workout-sets`; the 29 screens whose entries are all `pixels`
+  keep their text), no new files, and no added line carries the registered address. The entries are now in the
+  snapshots, so the gate's `english --train` applies nothing and compares the checkout with them as they are.
+- Pass 2 is the commit that carries the snapshot files, the filled log and this line; the gate ran on it (next entry).
+
+### Follow-ups (Train 4, wave 4.2, step 2)
+
+- Two `english --base` shards of one app started within a minute of each other with an empty `e2e/.cache` can break
+  each other's export (`ENOENT … .cache/export/<app>/…/index.html`; FX-c's report 4 and 5.6): the base build should be
+  made under a lock, or the second shard wait for the first's first screen. Harness, before Train 5, with the
+  browser-closed item above.
+- Harness states still missing (FX-b's 4.4, FX-c's 5.7): a client with a free price of their own on the coach's Prices
+  page (`coach.money.prices.ownSpoken`'s `free` branch is covered by `money-words.test.ts` alone), an invite card and
+  a check-in reply from a person with no name (C11 checked by a script that took the name out), and the Arabic-named
+  trainer of step 1's item. One fixture step for all of them: Train 5's tooling step.
+- Left as they are, on purpose: a trainer's own words used as a set field's example ("30 s each side") are still cut
+  in the field, the full text being at the top of the card (FX-c's 5.8; not catalogue text); a few coach rows draw
+  their second line as a `Text` with no limit (`visibility.tsx`, `workouts/[id].tsx`, `client-overview.tsx`'s price
+  rows; FX-b's 4.3), which look right and B12 does not name.
+- On a phone (FX-b's 4.5): Home's shortcuts at large text, a request's button under its words, and "Until" in a long
+  language. REL-3's on-device check (Train 9), with step 1's items.

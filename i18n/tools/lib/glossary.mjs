@@ -121,8 +121,11 @@ export const STYLE_HEADINGS = [
   'Tone',
 ];
 
-// An opening or closing code fence; a backtick fence has no other backtick on its line (```x``` is inline code).
-const FENCE_RE = /^ {0,3}(`{3,}(?!.*`)|~{3,})/;
+// An opening code fence, also on a list item's own line ("- ```": the item's markers are group 1); a backtick fence has
+// no other backtick on its line (```x``` is inline code).
+const FENCE_RE = /^(?: {0,3}|([ \t]*(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)+))(`{3,}(?!.*`)|~{3,})/;
+// A closing one: nothing else on its line.
+const FENCE_END_RE = /^([ \t]*)(`{3,}|~{3,})[ \t]*$/;
 // Inline code, a whole comment, or the start of one that goes on after the line.
 const CODE_OR_COMMENT_RE = /(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|<!--.*?(?:-->|$)/g;
 
@@ -142,13 +145,15 @@ export function styleSections(text) {
       comment = false;
       line = line.slice(end + 3);
     } else {
-      const mark = FENCE_RE.exec(line)?.[1];
       if (fence) {
-        if (mark && mark.startsWith(fence) && line.trim() === mark) fence = null;
+        // Indented by three spaces at most, counted from where the text of the fence's list item starts.
+        const end = FENCE_END_RE.exec(line);
+        if (end && end[2].startsWith(fence.mark) && end[1].length <= fence.indent + 3) fence = null;
         return;
       }
-      if (mark) {
-        fence = mark;
+      const open = FENCE_RE.exec(line);
+      if (open) {
+        fence = { mark: open[2], indent: open[1]?.length ?? 0 };
         return;
       }
     }

@@ -106,6 +106,21 @@ test('inline code in three backticks opens no code block', async () => {
   assert.deepEqual(await run(guide().replace('So.', '```x``` marks')), { exit: 0, errors: [] });
 });
 
+test("a code block that opens on a list item's own line hides its own lines only", async () => {
+  for (const [mark, pad] of [['- ', '  '], ['* ', '  '], ['10. ', '    '], ['1) ', '   '], ['  - ', '    '], ['- 1. ', '     ']]) {
+    for (const f of ['```', '~~~~']) {
+      const block = `${mark}${f}\n${pad}code\n## Tone\n${pad}${f}\n`;
+      assert.deepEqual(await run(guide().replace('So.\n', `So.\n${block}`)), { exit: 0, errors: [] }, JSON.stringify(block));
+      const alone = await run(guide().replace('So.\n', block));
+      assert.equal(alone.errors.length, 1, JSON.stringify(block));
+      assert.match(alone.errors[0], /## You: no text under the heading/);
+    }
+  }
+  assert.deepEqual(await run(guide().replace('So.', '- ```x``` marks')), { exit: 0, errors: [] }, 'inline code in an item');
+  const deep = '```\n    ```\n## You\n```\n## Tone\nSo.\n';
+  assert.deepEqual(styleSections(deep).map((s) => s.heading), ['Tone'], 'four spaces close no fence outside a list');
+});
+
 test('a comment mark in inline code or in a code block starts no comment', async () => {
   for (const body of ['Write `<!--` so.', 'Write ``a ` <!--`` so.', 'So.\n```\n<!--\n```', '`<!--` so. <!-- to\ncheck --> And `-->`.']) {
     assert.deepEqual(await run(guide().replace('So.', body)), { exit: 0, errors: [] }, JSON.stringify(body));

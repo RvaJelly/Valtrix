@@ -3364,3 +3364,29 @@ Train 3's "Follow-ups" above all).
   0 new, 0 flaky, in 51 min 47 s (both at once, 08:54 to 09:46 UTC). The lock changed no English, so no snapshot
   changes and no `english --write`.
 - The merge commit carries the log entries of this wave; the train's gate ran on it (next entry).
+
+### Train 4 gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on the wave 4.3 merge commit 410e9b8, the locked
+  tree, in parts as in every wave of this train (each part a background command of this thread, at most three at a
+  time), 2026-12-28 09:47 UTC to 2026-12-28 12:45 UTC. Part 1 (`--only 1 --only 2 --only 3 --only 4` and step 5's
+  `coach-smoke`, `client-smoke`, `suite-language`, `suite-rtl`, `suite-rtl-client`, `suite-rtl-coach`, `suite-scripts`
+  and `coverage`), 43 checks, passed in 16 min 42 s (the two smokes 28.5 s and 29.1 s; the suites 3 min 03 s, 2 min 12
+  s, 1 min 25 s, 1 min 52 s and 1 min 34 s; `cldr.mjs --check` 30.7 s; the two `expo export`s 20.9 s and 18.4 s; the
+  e2e tests 1 min 14 s; `presses.mjs --check` 1.4 s). `english --train`, one command per app: the client all 1,959
+  screens the same in 38 min 01 s, the coach all 2,379 the same in 53 min 17 s; no DIFF, no new, none flaky (FZ-lock
+  changed no English and no english-changes file, so every screen compares with the snapshot wave 4.2 wrote).
+- The sweep as eight shards (`--shards 8 --only sweep-<i>of8`): all eight passed (33 min 27 s, 34 min 32 s, 35 min 10
+  s, 36 min 38 s, 36 min 02 s, 34 min 50 s, 35 min 21 s and 33 min 30 s), 13,014 screens ok (coach 7,137, client
+  5,877; the same screens as wave 4.2), no FAIL; 116 failures on those screens matched entries of `e2e/known.json` (as
+  at wave 4.2; the log prints each as a `known:` line and the screen stays `ok`).
+
+### Train 4 published
+
+- `worldwide` fast-forwarded from 09f1e97 (wave 4.2 published) to the commit that adds this entry (docs only after
+  410e9b8). Train 4 is complete: waves 4.0 to 4.3 merged (M4a, M4b, FZ-g; FZ-a, FZ-b, FZ-c, FZ-s, M4c; FX-a, FX-b,
+  FX-c; FZ-lock). English is locked (DESIGN 14): `i18n/en.lock.json` holds every message, `i18n/en-changes.json` is
+  empty, `i18n/groups.json` names the review groups, the six `voltrix` lint rules are errors in both apps, and
+  `docs/worldwide/ENGLISH-CHANGES.md` lists every change for Ryan. From here a change to English goes through
+  `i18n/en-changes.json` only. Train 5 (translation wave A, DESIGN 13) starts from the next commit, which adds its
+  start entry.

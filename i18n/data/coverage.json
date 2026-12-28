@@ -23,6 +23,8 @@
    "cldr": "zu",
    "from": {
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "units.centimeter.long.other",
      "units.centimeter.narrow.other",
      "units.inch.long.other",
@@ -35,6 +37,9 @@
      "units.mile.long.other",
      "units.milliliter.long.other",
      "units.pound.long.other"
+    ],
+    "format.cldr": [
+     "lists.orWord"
     ]
    }
   },
@@ -42,6 +47,8 @@
    "cldr": "xh",
    "from": {
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -89,6 +96,9 @@
      "languageNames.ve",
      "languageNames.wo",
      "languageNames.yo"
+    ],
+    "format.cldr": [
+     "lists.orWord"
     ]
    }
   },
@@ -466,6 +476,8 @@
      "regionNames.ZW"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -491,6 +503,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
+     "lists.orWord",
      "relative.now"
     ]
    }
@@ -498,6 +511,11 @@
   "tn": {
    "cldr": "tn",
    "from": {
+    "format.cldr": [
+     "days.standalone.narrow.*",
+     "lists.orWord",
+     "relative.now"
+    ],
     "en": [
      "currencies.AED.name",
      "currencies.AUD.name",
@@ -868,6 +886,8 @@
      "regionNames.ZW"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -891,15 +911,20 @@
      "units.minute.narrow.other",
      "units.pound.long.other",
      "units.pound.narrow.other"
-    ],
-    "format.cldr": [
-     "relative.now"
     ]
    }
   },
   "st": {
    "cldr": "st",
    "from": {
+    "format.cldr": [
+     "days.standalone.narrow.*",
+     "lists.orWord",
+     "relative.day.next",
+     "relative.day.prev",
+     "relative.day.this",
+     "relative.now"
+    ],
     "en": [
      "currencies.AED.name",
      "currencies.AUD.name",
@@ -1269,6 +1294,8 @@
      "regionNames.ZW"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -1292,12 +1319,6 @@
      "units.minute.narrow.other",
      "units.pound.long.other",
      "units.pound.narrow.other"
-    ],
-    "format.cldr": [
-     "relative.day.next",
-     "relative.day.prev",
-     "relative.day.this",
-     "relative.now"
     ]
    }
   },
@@ -2093,6 +2114,9 @@
   "ig": {
    "cldr": "ig",
    "from": {
+    "format.cldr": [
+     "days.standalone.narrow.*"
+    ],
     "root": [
      "relative.minute.future.other",
      "relative.minute.past.other",
@@ -2153,6 +2177,8 @@
      "regionNames.CQ"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "units.centimeter.long.other",
      "units.centimeter.narrow.other",
      "units.fluid-ounce.long.other",
@@ -2174,6 +2200,9 @@
      "units.minute.narrow.other",
      "units.pound.long.other",
      "units.pound.narrow.other"
+    ],
+    "format.cldr": [
+     "lists.orWord"
     ]
    }
   },
@@ -2185,6 +2214,11 @@
    "cldr": "rw",
    "pluralFrom": "sw",
    "from": {
+    "format.cldr": [
+     "days.standalone.narrow.*",
+     "lists.orWord",
+     "relative.now"
+    ],
     "en": [
      "currencies.AED.name",
      "currencies.AUD.name",
@@ -2480,6 +2514,8 @@
      "regionNames.ZW"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -2503,9 +2539,6 @@
      "units.minute.narrow.other",
      "units.pound.long.other",
      "units.pound.narrow.other"
-    ],
-    "format.cldr": [
-     "relative.now"
     ]
    }
   },
@@ -2611,6 +2644,8 @@
      "regionNames.XK"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -2636,6 +2671,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
+     "lists.orWord",
      "relative.now"
     ]
    }
@@ -2643,7 +2679,12 @@
   "ps": {
    "cldr": "ps",
    "from": {
+    "format.cldr": [
+     "days.standalone.narrow.*",
+     "lists.orWord"
+    ],
     "root": [
+     "lists.or.two",
      "units.kilocalorie.narrow.other",
      "units.kilometer.narrow.other",
      "units.mile.narrow.other",
@@ -2672,6 +2713,8 @@
      "regionNames.IO"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -2697,6 +2740,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
+     "lists.orWord",
      "relative.day.next",
      "relative.day.prev",
      "relative.day.this",
@@ -2727,6 +2771,8 @@
      "regionNames.IO"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "units.centimeter.long.other",
      "units.centimeter.narrow.other",
      "units.fluid-ounce.long.other",
@@ -2748,12 +2794,19 @@
      "units.minute.narrow.other",
      "units.pound.long.other",
      "units.pound.narrow.other"
+    ],
+    "format.cldr": [
+     "lists.orWord"
     ]
    }
   },
   "sw": {
    "cldr": "sw",
-   "from": {}
+   "from": {
+    "format.cldr": [
+     "days.standalone.narrow.*"
+    ]
+   }
   },
   "am": {
    "cldr": "am",
@@ -3050,6 +3103,8 @@
      "regionNames.XK"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -3075,6 +3130,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
+     "lists.orWord",
      "relative.now"
     ]
    }
@@ -3180,6 +3236,8 @@
      "regionNames.XK"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -3205,6 +3263,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
+     "lists.orWord",
      "relative.now"
     ]
    }
@@ -3213,6 +3272,8 @@
    "cldr": "wo",
    "from": {
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "units.centimeter.long.other",
      "units.centimeter.narrow.other",
      "units.inch.long.other",
@@ -3247,6 +3308,9 @@
      "languageNames.ts",
      "languageNames.xh",
      "languageNames.zu"
+    ],
+    "format.cldr": [
+     "lists.orWord"
     ]
    }
   },
@@ -3344,6 +3408,8 @@
      "regionNames.XK"
     ],
     "root": [
+     "lists.or.end",
+     "lists.or.two",
      "relative.minute.future.other",
      "relative.minute.past.other",
      "units.centimeter.long.other",
@@ -3369,6 +3435,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
+     "lists.orWord",
      "relative.now"
     ]
    }
@@ -3866,6 +3933,9 @@
   "ur": {
    "cldr": "ur",
    "from": {
+    "format.cldr": [
+     "days.standalone.narrow.*"
+    ],
     "root": [
      "units.kilocalorie.narrow.other",
      "units.milliliter.narrow.other"

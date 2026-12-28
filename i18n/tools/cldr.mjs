@@ -793,6 +793,28 @@ function kindOf(p) {
 
 // ---------- Packs ----------
 
+// The two patterns of a list with "or" that hold the word.
+const OR_PATTERNS = ['lists.or.two', 'lists.or.end'];
+
+// Narrow weekdays count as root's English only as a set, when all seven are root's "S M T W T F S": one equal letter
+// proves nothing (zu's Sunday is an "S" of its own). A language that does write all seven so is asked too, and its
+// translator gives the same letters.
+const narrowDays = (p) => /^days\.\w+\.narrow\./.test(p);
+const rootNarrowDays = (own, root) => WEEKDAYS.every((d) => own[`days.standalone.narrow.${d}`] === root[`days.standalone.narrow.${d}`]);
+
+// The "or" of a list is a word inside a pattern: one argument-free gap, lists.orWord, makes each pattern that only
+// root gives. A pattern of the language's own stays (ps has "{0}, یا {1}" for the end of a list and none for two).
+// `patternOf` gives the pattern around the word: a language with CLDR data keeps root's, comma included, which is what
+// Intl shows for it (the apps' format-locales tests compare zu); a formatsFrom language has one without the comma.
+function addOrGap(record, coverage, gaps, patternOf) {
+  const inherited = OR_PATTERNS.filter((p) => coverage[p] === 'root');
+  if (!inherited.length) return;
+  for (const p of inherited) record[p] = patternOf(p);
+  record['lists.orWord'] = 'or';
+  gaps.push('lists.orWord');
+  coverage['lists.orWord'] = 'format.cldr';
+}
+
 // The fields of an app language: CLDR's own, then (for a language with formatsFrom) the fallbacks of DESIGN 3.
 function languageRecord(lang, english, root) {
   const id = cldrIdOf(lang.code);
@@ -806,21 +828,30 @@ function languageRecord(lang, english, root) {
   const gaps = [];
   if (!lang.formatsFrom) {
     Object.assign(record, own);
+    const isEnglish = lang.code === 'en';
+    const lettersFromRoot = !isEnglish && rootNarrowDays(own, root);
     for (const [p, v] of Object.entries(own)) {
       const kind = kindOf(p);
       if (v === null && kind === 'name' && english[p] !== null && !p.startsWith('zoneCities.')) {
         record[p] = english[p];
         coverage[p] = 'en';
+      } else if (narrowDays(p) && lettersFromRoot) {
+        record[p] = english[p];
+        gaps.push(p);
+        coverage[p] = 'format.cldr';
+      } else if (OR_PATTERNS.includes(p) && v === root[p] && !isEnglish) {
+        coverage[p] = 'root'; // "{0} or {1}": addOrGap below puts the language's word in it
       } else if (
         (kind === 'word' || kind === 'wordPattern') &&
         v === root[p] &&
         v !== null &&
         /[A-Za-z]{2}/.test(v) &&
-        (english[p] !== v || (p.startsWith('relative.') && lang.code !== 'en'))
+        (english[p] !== v || (p.startsWith('relative.') && !isEnglish))
       ) {
         // English words that only root gives ("now", "next month"): a gap, translated like any other message. Names
         // of days and AM and PM that English shares with root stay: languages write them so ("Sat" in ig, "AM" in de),
-        // and resolved data cannot tell those from inherited ones.
+        // and resolved data cannot tell those from inherited ones. A word pattern stays root's ("+{0} min"): its
+        // message would need a placeholder.
         if (kind === 'word') {
           record[p] = english[p];
           gaps.push(p);
@@ -828,6 +859,7 @@ function languageRecord(lang, english, root) {
         } else coverage[p] = 'root';
       }
     }
+    addOrGap(record, coverage, gaps, (p) => root[p].replace(' or ', ' {w} '));
     return { id, record, coverage, gaps };
   }
   const fromId = cldrIdOf(lang.formatsFrom);
@@ -859,14 +891,7 @@ function languageRecord(lang, english, root) {
       coverage[p] = 'en';
     }
   }
-  // The "or" of a list is a word inside a pattern: one argument-free gap, lists.orWord, makes the patterns.
-  if (coverage['lists.or.two'] === 'root' || coverage['lists.or.end'] === 'root') {
-    record['lists.orWord'] = 'or';
-    record['lists.or.two'] = '{0} {w} {1}';
-    record['lists.or.end'] = '{0} {w} {1}';
-    gaps.push('lists.orWord');
-    coverage['lists.orWord'] = 'format.cldr';
-  }
+  addOrGap(record, coverage, gaps, () => '{0} {w} {1}');
   for (const key of Object.keys(record)) if (record[key] === undefined) delete record[key];
   return { id, record, coverage, gaps };
 }
@@ -1076,6 +1101,9 @@ function makePack(lang, english, root) {
     for (const p of Object.keys(record)) {
       if (kindOf(p) === 'name' && (!p.startsWith('currencies.') || out[p] === null || out[p] === undefined)) out[p] = record[p];
     }
+    // A gap of the language is one in its regions too: a region that also has only root's English takes the base's
+    // field, which the build fills, and no overlay puts the English back over the translation (tn in BW, st in LS).
+    for (const p of gaps.includes('lists.orWord') ? [...gaps, ...OR_PATTERNS] : gaps) if (rec[p] === root[p]) out[p] = record[p];
     return out;
   };
   const fulls = new Map();

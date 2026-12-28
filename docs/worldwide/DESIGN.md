@@ -747,6 +747,13 @@ plural rules for Kinyarwanda (its format data exists). Every other language of t
   weekdays, day periods, relative-day words, unit words) are never borrowed: missing names become messages in
   `i18n/en/format/cldr.json`, translated like any other message, and the generator puts the translated names into
   that language's format data.
+- A language with CLDR data of its own (`zu`, `tn`, `ps`) can still show root's English, which cldr-json fills in
+  where the language has nothing. `tools/cldr.mjs` makes a gap of it where one word can take its place: "now",
+  "today", "yesterday" and "tomorrow", the "or" of a list (`lists.orWord`, which takes the word's place in each
+  `lists.or` pattern equal to root's), and the narrow weekdays when all seven equal root's "S M T W T F S" (one equal
+  letter proves nothing: isiZulu's Sunday is "S" too). Weekday names and "AM" and "PM" equal to root's stay, as many
+  languages write them so. Relative-time patterns ("+{0} min") and date patterns equal to root's ("y MMMM") stay
+  root's. A regional overlay never puts root's English back over a gap.
 - `pluralFrom` names the plural rules a language takes when CLDR has none: `rw` takes Swahili's (`one` for 1 with no
   visible fraction, `other` for the rest, as in `sw` and `lg`); its native review confirms it (13.5).
 - `tools/cldr.mjs` fails for a language with neither CLDR data nor `formatsFrom`; it records per locale every field

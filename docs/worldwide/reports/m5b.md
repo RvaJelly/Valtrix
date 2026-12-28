@@ -1,8 +1,38 @@
 # M5b. The tools
 
-Base 6f57f41, branch `worldwide-m5b`, handover commit **e58c772**. Every check passes on it except one existing test,
-which the new check makes fail by design and whose file is not mine to change (section 3): the merge needs the
-three-line patch there.
+Base 6f57f41, branch `worldwide-m5b`, handover commit **2c525ef** (after the fix round; the first was e58c772). Every
+check run on it passes except one existing test, which the new check makes fail by design and whose file is not mine to
+change (section 3): the merge needs the two-line patch there. The English diffs and the sweep were run on e58c772 only
+(section 0).
+
+## 0. The fix round
+
+- **Blocking, `check.test.mjs`: confirmed, not fixed on the branch.** PLAN.md and TRAINS.md give M5b new test files only,
+  and no loan of this file is recorded at 6f57f41 or on `worldwide-merge-5` (a01300c). `i18n-tests`, and so a whole gate
+  run, still fail on the branch alone. The patch of section 3 was tested again in scratch worktrees: on 2c525ef the i18n
+  tests have no failure; on a trial merge of 2c525ef into a01300c the merge is clean, the patch applies, and
+  `check.test.mjs`, `style-guide.test.mjs` and `provenance-references.test.mjs` pass (34 of 34).
+- **Minor, `styleSections()`: confirmed and fixed.** Inline code in three backticks opens no code block, and `<!--` in
+  inline code starts no comment. A third case of the same fault is fixed too: `<!--` inside a code block. Two new tests in
+  `style-guide.test.mjs`. A comment that is really never closed still hides the rest of the file.
+- In the same trial merge `--glossary` gives 0 errors and 0 warnings for all ten languages of wave A.
+
+Checks on 2c525ef, UTC, 28 December 2026, Node 22.23.5:
+
+| Check | Result | Time |
+|---|---|---|
+| `node --test 'i18n/tests/**/*.test.*'` | **fail: 497 of 498 pass**, none skipped; the one is in section 3 | 19:29, 1 min 29 s |
+| the same with section 3's patch, scratch worktree | 490 pass, 0 fail, 8 skipped (not everything is installed there; the 8 pass in the row above) | 19:30, 1 min 33 s |
+| `check.mjs` | 4,463 messages, locked, 0 errors, 0 warnings | seconds |
+| `check.mjs --glossary en` | 0 errors, 0 warnings | seconds |
+| `check.mjs --glossary af` | exit 1, as the spec asks: "no glossary" and "no style guide" | seconds |
+| `provenance.mjs --base 6f57f41 --files "i18n/en/*/*.json"` | 0 texts | seconds |
+| `literals.mjs --check` | pass, 514 files | 2.7 s |
+| `worldwide-gate.mjs --train --strict --workers 2`, `--only` every check but `i18n-tests`, `english` and the sweep | pass | 19:32, 28 min 49 s |
+| `english --train` and the sweep | **not run on 2c525ef**; passed on e58c772 (section 2) | |
+
+The last row was left out because the fix changes one function, `styleSections()`, which only `check.mjs --glossary`
+calls: no app, harness or build code reaches it. The two runs took over six hours on e58c772.
 
 ## 1. What changed
 
@@ -15,7 +45,7 @@ three-line patch there.
   branches, tags and spaces must also be the same.
 - **`i18n/tests/fixtures/cldr/README.md`** (new): `record-golden.mjs` can no longer run; `append-golden.mjs` adds vectors.
 - **`i18n/README.md`**: the checks table, the `style` code, and the style guide's format.
-- New tests: `style-guide.test.mjs` (8) and `provenance-references.test.mjs` (6).
+- New tests: `style-guide.test.mjs` (10) and `provenance-references.test.mjs` (6).
 
 No English changed, and there is no english-changes file. No glossary or style guide is committed.
 
@@ -27,7 +57,7 @@ No English changed, and there is no english-changes file. No glossary or style g
 - The reference rule comes after the english-changes list, so a listed text stays "listed" and old totals do not move.
   Such a text still counts in "added or changed", and is found whether or not `--files` names its catalogue.
 
-## 2. Checks
+## 2. Checks of the first handover
 
 UTC, 28 December 2026, on e58c772, Node 22.23.5 (`.nvmrc` says 22.23.4). Up to two long parts ran at once.
 
@@ -101,4 +131,4 @@ index 4b12cec..8712b4d 100644
 
 ## 4. Left
 
-Only the patch in section 3.
+The patch in section 3, and `english --train` and the sweep on 2c525ef (section 0).

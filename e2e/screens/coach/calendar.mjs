@@ -245,6 +245,10 @@ export default [
       await pressTime(page, '12:00');
     },
   },
+  // The form asks about a repeat's clashes 400 ms after it is filled in, about as long as a screen must be quiet to be
+  // ready. So a state with a repeat waits for the answer on the form: otherwise the question can go out just as the screen
+  // is taken as ready, and the recording's jump to its moment (harness.mjs pauseClock) runs out the app's 15 seconds for
+  // it: the form then says it couldn't check.
   // Every week: no clashes, then two weeks that clash (one with a session that has no name), shown, and booked anyway.
   { name: 'calendar-book-repeat', ...book(repeatSipho), act: (page) => expectShown(page, 'session-form-no-clashes') },
   {
@@ -266,7 +270,14 @@ export default [
     act: (page) => expectShown(page, 'session-form-clash-retry'),
   },
   // Until: its sheet, four weeks chosen, and the last day picked on a month's grid.
-  { name: 'calendar-book-until', ...book(repeatSipho), act: (page) => press(page, 'session-form-until') },
+  {
+    name: 'calendar-book-until',
+    ...book(repeatSipho),
+    act: async (page) => {
+      await expectShown(page, 'session-form-no-clashes');
+      await press(page, 'session-form-until');
+    },
+  },
   {
     name: 'calendar-book-until-weeks',
     ...book(repeatSipho),
@@ -280,14 +291,22 @@ export default [
     name: 'calendar-book-until-day',
     ...book(repeatSipho),
     act: async (page) => {
+      await expectShown(page, 'session-form-no-clashes');
       await press(page, 'session-form-until');
       await press(page, 'until-pick');
     },
   },
   // The trainer's clock is in another zone than this phone's: the repeat says whose clock it keeps.
-  { name: 'calendar-book-repeat-zone', ...book(repeatSipho), act: trainerInLagos },
+  {
+    name: 'calendar-book-repeat-zone',
+    ...book(repeatSipho),
+    act: async (page, s) => {
+      await trainerInLagos(page, s);
+      await expectShown(page, 'session-form-no-clashes');
+    },
+  },
   // Repeat every week from a session (the week after it), and from one that is gone.
-  { name: 'calendar-book-repeat-from', ...book(`?repeatFrom=${ids.sessionTomorrow}`) },
+  { name: 'calendar-book-repeat-from', ...book(`?repeatFrom=${ids.sessionTomorrow}`), act: (page) => expectShown(page, 'session-form-no-clashes') },
   { name: 'calendar-book-repeat-from-gone', ...book(`?repeatFrom=${c.gone}`) },
   // Booked every week: back on the Calendar, with what was booked.
   {

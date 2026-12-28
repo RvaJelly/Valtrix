@@ -13,6 +13,11 @@
 // message (one branch chosen in each plural and select) is; or when the package's english-changes file lists it, by
 // key or by its `after`.
 //
+// A text that quotes a label by reference where it had the words typed (or the other way round, or through another key)
+// has changed but its English has not: when the text at the base, its references replaced by the base's texts, equals the
+// new one with today's, it is found, whether or not --files names the catalogue. Everything else in the message
+// (arguments, their styles, branches, tags, spaces) must be the same.
+//
 // The base copies give: string literals, template literals, JSX texts and whole JSX elements read as one text
 // (expressions as `{}`, so `Tap <Text>Save</Text>` gives "Tap Save"), in .ts, .tsx, .js, .jsx, .mjs and .cjs files;
 // single-quoted strings in .sql files; string values in .json files; lines of any other file. Whitespace runs count as
@@ -34,6 +39,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { MessageError, compileText } from '../core/message.ts';
 import { changeTextProblems } from './lib/checks.mjs';
 
 const require = createRequire(import.meta.url);
@@ -323,6 +329,33 @@ export function catalogueTexts(relPath, json) {
   return out;
 }
 
+// A key's English in the compiled form the apps run (DESIGN 1.3), its references replaced from the same catalogues, as
+// one string to compare; null when it cannot be read (a syntax error, an unknown reference, a cycle).
+export function resolvedEnglish(texts, key) {
+  const compiled = (k, stack) => {
+    if (!Object.hasOwn(texts, k)) throw new MessageError(`unknown reference {@${k}}`, 0);
+    if (stack.includes(k)) throw new MessageError(`reference cycle through {@${k}}`, 0);
+    return compileText(texts[k], {}, (ref) => {
+      const target = compiled(ref, [...stack, k]);
+      if (typeof target !== 'string') throw new MessageError(`{@${ref}} names a message with arguments or tags`, 0);
+      return target;
+    });
+  };
+  try {
+    return JSON.stringify(compiled(key, []));
+  } catch (e) {
+    if (e instanceof MessageError) return null;
+    throw e;
+  }
+}
+
+// Whether a key's text changed only in how it quotes other keys: one side has a reference, and both read the same.
+function onlyReferencesChanged(before, after, key) {
+  if (!Object.hasOwn(before, key) || !(before[key].includes('{@') || after[key].includes('{@'))) return false;
+  const was = resolvedEnglish(before, key);
+  return was !== null && was === resolvedEnglish(after, key);
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // Git
 
@@ -567,6 +600,10 @@ export function check({ root = REPO_ROOT, base, head = null, files = [], changes
     const text = after.texts[key];
     if (listedKeys.has(key) || listedTexts.has(normalize(text))) {
       listed++;
+      continue;
+    }
+    if (onlyReferencesChanged(before.texts, after.texts, key)) {
+      found++;
       continue;
     }
     let parts;

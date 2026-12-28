@@ -155,7 +155,7 @@ A module `tools/lib/targets/<target>.mjs` exports `default` (or `build`), an asy
 | `--locale <code> [--group <n>]` | one language, DESIGN 13.3: English errors, then every error and warning on its translations; with `--group`, a message of the group left untranslated is an error too |
 | `--locale en` | English: a `note` on every message with arguments or of three words or fewer (error), digits in the text (warning; an error once locked) |
 | `--twins [--write [--allow <path>]...]` | the twins list (below) |
-| `--glossary <code>` | `glossary/en.json`, and the language's glossary against it: every term has an entry |
+| `--glossary <code>` | `glossary/en.json`; the language's glossary against it: every term has an entry; and the language's style guide, `style/<code>.md`: it exists and has the nine headings below, each with text under it. `--glossary en` checks `glossary/en.json` alone |
 | `--status <code> [--write]` | the fields of DESIGN 13.6, printed; written to `status/<code>.json` with `--write` |
 | `--lock` | writes `en.lock.json` (key to hash), `en-changes.json` (`[]`) and `groups.json` when absent; refuses while the locked checks have errors, and refuses once the lock exists |
 
@@ -171,7 +171,8 @@ recorded a reason for.
 Errors: `shape` (a file or field is malformed), `locales`, `parse`, `empty`, `stale`, `missing` (with `--group`),
 `max`, `args`, `tags`, `refs`, `code-bare` (a code argument shown as it is), `plural-categories`, `count-dropped`
 (a branch shows neither `#` nor the argument where English shows the count and the category covers more than one
-number in 0 to 1000), `select-branch`, `native-unchecked`, `note`, `lock`, `unused` (locked), `groups`, `glossary`.
+number in 0 to 1000), `select-branch`, `native-unchecked`, `note`, `lock`, `unused` (locked), `groups`, `glossary`, `style` (the style guide, with
+`--glossary`).
 
 Warnings: `length` and `long-word` (below), `script` (letters outside the language's script, leaving out brand
 names and the glossary's `same` words), `same-as-english` (two or more words, identical, not in `same`), `glossary`
@@ -217,6 +218,22 @@ key must lead from its locked hash to its current one.
 ["coach.clients.title"], "differs": [keys] } }, "names": ["Voltrix", "Voltrix Coach"] }`.
 `glossary/<locale>.json`: `{ "terms": { "<id>": { "term": "umqeqeshi", "forms": ["abaqeqeshi"], "note": "…" } },
 "same": ["OK"], "quotes": "«»" }` (`quotes`, optional: the opening and closing marks the style guide uses).
+
+`style/<locale>.md`: Markdown with these nine `## ` headings, each once, in this order and wording, with text under
+each (DESIGN 13.2; `STYLE_HEADINGS` in `tools/lib/glossary.mjs`). Deeper headings, code blocks and HTML comments do not
+count as text; other `## ` sections are allowed.
+
+```
+## You
+## Buttons and sentences without a gendered you
+## A named person as the subject
+## Names that need an affix, a case ending or a possessive
+## Month and year in a sentence
+## Capitals in titles and buttons
+## Quotation marks and punctuation
+## Loanwords
+## Tone
+```
 
 `review/<locale>/g<n>.json`, `screens-<app>.json`, `layout-<app>.json`: `{ "findings": [ { "key", "screen",
 "problem", "suggestion", "severity": "high" | "medium" | "low", "disposition": "accepted" | "rejected", "reason" } ],

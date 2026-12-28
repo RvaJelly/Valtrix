@@ -20,6 +20,7 @@
 //   lock              (once English is locked) English changed without an i18n/en-changes.json entry (DESIGN 14)
 //   unused            (once English is locked) a key no code uses, in the namespaces of DESIGN 10.3
 //   groups, glossary  i18n/groups.json or a glossary is malformed
+//   style             (--glossary) a language's style guide is missing, or lacks a heading or the text under one
 //   english-changes   a docs/worldwide/english-changes file is not a list of entries in the shape of DESIGN 12.1
 // Warnings (DESIGN 13.3; a reviewer clears each one or records why it stands):
 //   length, long-word, script, same-as-english, glossary, name-touch, punctuation; on English: digits (an error
@@ -33,7 +34,7 @@ import { APP_NAMESPACES, FITS, Problems, SERVER_NAMESPACES, keysOf, loadAll } fr
 import { Compiler } from './compile.mjs';
 import { readCsvObjects } from './csv.mjs';
 import { DEFAULT_FIT, FIT, allLiteral, budget, graphemes, longestLiteral, longestWord, scriptClass, text as textOps, width } from './fit.mjs';
-import { BRAND_NAMES, hasWord, missingTerms, readEnglishGlossary, readGlossary } from './glossary.mjs';
+import { BRAND_NAMES, checkStyleGuide, hasWord, missingTerms, readEnglishGlossary, readGlossary } from './glossary.mjs';
 import { groupKeys, groupProblems, readGroups } from './groups.mjs';
 import { loadPlurals } from './plurals.mjs';
 import { missingSelectCases, plurals, showsCount } from './shape.mjs';
@@ -712,6 +713,13 @@ export function checkGlossaryRun(ctx, code) {
     const g = readGlossary(ctx.i18nDir, code, en, P);
     if (!g) P.error(`i18n/glossary/${code}.json`, null, 'this language has no glossary', { code: 'glossary' });
   }
+  return P;
+}
+
+// The language's style guide, the other half of --glossary <code> (DESIGN 13.2). English has none.
+export function checkStyleRun(ctx, code) {
+  const P = new Problems();
+  if (code !== 'en') checkStyleGuide(ctx.i18nDir, code, P);
   return P;
 }
 

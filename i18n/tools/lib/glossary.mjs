@@ -1,5 +1,5 @@
-// Glossaries (DESIGN 13.2): i18n/glossary/en.json, made at the freeze, and i18n/glossary/<locale>.json per language.
-// i18n/README.md gives both formats.
+// Glossaries (DESIGN 13.2): i18n/glossary/en.json, made at the freeze, and i18n/glossary/<locale>.json per language;
+// and each language's style guide, i18n/style/<locale>.md. i18n/README.md gives the formats.
 //
 //   en.json:       { "terms": { "<id>": { "word", "forms"?, "definition", "shows": [keys], "differs"?: [keys] } },
 //                    "names": ["Voltrix", "Voltrix Coach", ...] }
@@ -104,6 +104,77 @@ export function readGlossary(i18nDir, code, english, problems) {
     for (const id of english.terms.keys()) if (!terms.has(id) && !(id in g.terms)) problems.error(file, `terms.${id}`, 'this term of i18n/glossary/en.json has no entry', { code: 'glossary' });
   }
   return { terms, same: strings(g.same) ? g.same : [], quotes: typeof g.quotes === 'string' ? [...g.quotes] : null };
+}
+
+// ---------- Style guides (DESIGN 13.2) ----------
+
+// The nine headings of i18n/style/<locale>.md, as `## ` lines in this order and wording (PLAN M5b).
+export const STYLE_HEADINGS = [
+  'You',
+  'Buttons and sentences without a gendered you',
+  'A named person as the subject',
+  'Names that need an affix, a case ending or a possessive',
+  'Month and year in a sentence',
+  'Capitals in titles and buttons',
+  'Quotation marks and punctuation',
+  'Loanwords',
+  'Tone',
+];
+
+// The `## ` sections of a Markdown text: [{ heading, line, body }]. A section ends at the next `# ` or `## ` line;
+// deeper headings, code fences and HTML comments are left out of `body`, and a `## ` line inside a fence or a comment
+// is no heading.
+export function styleSections(text) {
+  const lines = text
+    .replace(/^\ufeff/, '')
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, (c) => c.replace(/[^\n]/g, ''))
+    .split(/\r?\n/);
+  const out = [];
+  let section = null;
+  let fence = null;
+  lines.forEach((line, i) => {
+    const mark = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      if (mark && mark.startsWith(fence) && line.trim() === mark) fence = null;
+      return;
+    }
+    if (mark) {
+      fence = mark;
+      return;
+    }
+    const h = /^(#{1,6})\s+(.*?)\s*$/.exec(line);
+    if (!h) {
+      if (section) section.body += `${line}\n`;
+    } else if (h[1].length === 2) out.push((section = { heading: h[2], line: i + 1, body: '' }));
+    else if (h[1].length === 1) section = null;
+  });
+  return out;
+}
+
+// A language's style guide (`--glossary <code>`): it exists, and carries each of the nine headings once, in order, with
+// text under it. Other `## ` sections are allowed.
+export function checkStyleGuide(i18nDir, code, problems) {
+  const file = `i18n/style/${code}.md`;
+  const path = join(i18nDir, 'style', `${code}.md`);
+  const error = (key, message) => problems.error(file, key, message, { code: 'style' });
+  if (!existsSync(path)) {
+    error(null, 'this language has no style guide');
+    return;
+  }
+  const sections = styleSections(readFileSync(path, 'utf8'));
+  let last = null;
+  for (const heading of STYLE_HEADINGS) {
+    const where = `## ${heading}`;
+    const found = sections.filter((s) => s.heading === heading);
+    if (!found.length) {
+      error(where, 'the style guide has no such heading (wording and capitals exactly as here)');
+      continue;
+    }
+    if (found.length > 1) error(where, `the heading appears ${found.length} times (lines ${found.map((s) => s.line).join(', ')})`);
+    if (!found.some((s) => /[\p{L}\p{N}]/u.test(s.body))) error(where, `no text under the heading (line ${found[0].line})`);
+    if (last && found[0].line < last.line) error(where, `out of order: it comes after "## ${last.heading}"`);
+    else last = found[0];
+  }
 }
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

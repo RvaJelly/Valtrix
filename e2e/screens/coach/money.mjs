@@ -577,7 +577,7 @@ export default [
       await toastShown(page);
     },
   },
-  // One client pays a price of their own, another nothing.
+  // The one client with a price of their own trains for free.
   { name: 'money-prices-own-free', ...prices, act: (page, s) => changeRows(page, s, nalediFree) },
   { name: 'money-prices-none', ...prices, act: (page, s) => changeRows(page, s, noOwnPrices) },
   { name: 'money-prices-failed', ...prices, hooks: failedRead('clients') },

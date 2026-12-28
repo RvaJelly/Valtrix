@@ -2,7 +2,8 @@
 
 - **Package.** gl-a-2 (PLAN.md "#### gl-a-2.", Train 5, step 1 of wave A).
 - **Branch.** `worldwide-gl-a-2`, from 6f57f41.
-- **Handover commit.** `079c0700026c22c1dfdf4f61e753c0862724cc15`.
+- **Handover commit.** `126bcfd9cdb168c7080aeaba4a850143b9aecb64`, after the review (section 6). The first handover was
+  `079c0700026c22c1dfdf4f61e753c0862724cc15`.
 - **Files.** Ten new files, nothing else: `i18n/glossary/<l>.json` and `i18n/style/<l>.md` for the five languages. No
   English change.
 
@@ -13,8 +14,8 @@
 | `nso` | 164 | 160 | 113 | 64 | “ ” |
 | `tn` | 164 | 161 | 117 | 64 | “ ” |
 | `st` | 164 | 161 | 119 | 64 | “ ” |
-| `af` | 164 | 156 | 104 | 14 | “ ” |
-| `ve` | 164 | 161 | 115 | 64 | “ ” |
+| `af` | 164 | 156 | 105 | 14 | “ ” |
+| `ve` | 164 | 160 | 116 | 64 | “ ” |
 
 Each style guide has the nine headings of M5b, in that order and wording.
 
@@ -87,7 +88,8 @@ Where the three differ on purpose (each is in a `note`):
 
 - **You** is "inwi/ni", between the familiar "iwe" (rude to an unknown adult) and the honorific "vha" of official letters.
   This is the reading of decision 15 for Tshivenḓa. **(check)**
-- **Trainer**: "mupfumbudzi"; "mugudisi" is a teacher. **Client**: "khasiṱama", a customer in general. **(check)**
+- **Trainer**: "mupfumbudzi"; "mugudisi" is a teacher. **Client**: "khasiṱama", a customer in general,
+  in class 1/2 with the concords of a person. **(check)**
 - **Session**: "mutangano" (a meeting), because "vhupfumbudzi" (training) has no plural.
 - **Workout and exercise**: "nyonyoloso" and "ndowendowe", the same split as in the Sotho-Tswana languages. **(check)**
 - **Booking**: "mubhuko", made from the loan verb "bhuka". **(check)**
@@ -116,18 +118,21 @@ same reasons, and "Goblet Squat" and "Hip Thrust", which have no Afrikaans name.
 
 ## 4. Checks
 
-UTC, 28 December 2026, on the handover commit.
+UTC, 28 December 2026, on the files of the handover commit (its message alone was completed after the checks).
 
 | Check | Command | Result | Time |
 |---|---|---|---|
-| Each glossary | `node i18n/tools/check.mjs --glossary <l>` for `nso`, `tn`, `st`, `af`, `ve` | pass: 0 errors, 0 warnings each (it also refuses a key that appears twice) | 13:04 |
-| Style guides | a scratch script (not committed): the nine `##` headings, in order, each with text | pass for the five; M5b's own check was not in this base | 13:04 |
-| Catalogues, locked | `node i18n/tools/check.mjs` | pass: 4,463 messages, 0 errors, 0 warnings | 13:04 |
-| English untouched | `node i18n/tools/provenance.mjs --base 6f57f41 --files "i18n/en/*/*.json"` | pass: 0 added or changed texts | 13:04 |
-| Gate, step 1 only | `node scripts/worldwide-gate.mjs --only 1 --workers 2` | pass: 10 checks | 13:04, 2 min 29 s |
+| Each glossary | `node i18n/tools/check.mjs --glossary <l>` for `nso`, `tn`, `st`, `af`, `ve` | pass: 0 errors, 0 warnings each (it also refuses a key that appears twice) | 13:15 |
+| The same with M5b's tools | the same command in a scratch copy of `origin/worldwide-m5b` at e58c772, not merged yet | pass: 0 errors, 0 warnings each | 13:15 |
+| Style guides | a scratch script (not committed): the nine `##` headings, in order, each with text | pass for the five | 13:15 |
+| Catalogues, locked | `node i18n/tools/check.mjs` | pass: 4,463 messages, 0 errors, 0 warnings | 13:15 |
+| Afrikaans seed | `node i18n/tools/check.mjs --locale af` | pass: 0 errors, the 5 warnings of section 5, item 4 | 13:15 |
+| English untouched | `node i18n/tools/provenance.mjs --base 6f57f41 --files "i18n/en/*/*.json"` | pass: 0 added or changed texts | 13:15 |
+| Gate, step 1 only | `node scripts/worldwide-gate.mjs --only 1 --strict --workers 2` | pass: 10 checks | 13:16, 3 min 01 s |
 
-Not run: steps 2 to 5 of the gate. The "Trains 5 to 8" rules have a package run its row's checks and the conductor the
-whole gate after the merge; no code, catalogue or screen changed here.
+The gate ran with the main checkout's `node_modules` linked in. Not run: steps 2 to 5 of the gate. The "Trains 5 to 8"
+rules have a package run its row's checks and the conductor the whole gate after the merge; no code, catalogue or
+screen changed here.
 
 ## 5. For the conductor
 
@@ -142,3 +147,15 @@ whole gate after the merge; no code, catalogue or screen changed here.
 4. **`af` site seed.** `check.mjs --locale af` now gives five `glossary` warnings on `site.invite.iosNote` and `openNote`,
    0 errors: the words come from `{@…}` references to labels not translated yet, and should go once group files land.
 5. **Long tab.** `nso` "Dipoledišano" (Chats) is 12 letters, over the tab's 10: a `long-word` warning for the reviewer.
+
+## 6. Review fixes
+
+All four findings held and are fixed. They were judged from the author's own knowledge of the languages, like the terms.
+
+1. **Blocking, `ve` client.** "Khasiṱama" is class 1/2. The `client` note states the singular, the plural and the subject
+   and possessive concords; "mukhasiṱama" is dropped; `activeClient` has "khasiṱama wa zwino" and "wa zwino". The style
+   guide has a bullet on "khasiṱama" and "mupfumbudzi" in the unnamed branch.
+2. **`ve` apostrophe.** The guide now says ṅ ("ṅwana"), never n’; an English name keeps its own apostrophe.
+3. **`ve` no-show heading.** The note gives "Vha songo ḓaho", a form the entry already lists, so the check accepts it.
+4. **One word per term.** `ve` `comment` is "vhupfiwa" for one and many, without "mahumbulwa". `af` `goal` is
+   "doelwit/doelwitte", without "doel". Each has a note.

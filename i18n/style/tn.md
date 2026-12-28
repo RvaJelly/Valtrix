@@ -51,12 +51,16 @@ No circumflex on e and o.
 - Months have one form: use `monthYear` inside a sentence too. “Client since {since, date, monthYear}”: “Modirelwa go
   simolola ka {since, date, monthYear}”.
 - “ka” before a month or a day: “Ga go na lotseno ka {month, date, monthYear}”, “ka {day, date, dayMonth}”.
-- The app’s formats decide the order of the parts (the language data may put the year first). Write the sentence so
-  that either order reads well, and never type a month’s name yourself. The app writes the Setswana months (“Ferikgong”,
-  “Diphalane”): use no English month beside them.
+- The app writes the day first and then the month’s name (“9 Diphalane 2026”, “Diphalane 2026”, since M5e), with the
+  Setswana months (“Ferikgong”, “Diphalane”): never type a month’s name yourself, and use no English month beside
+  them.
 - “ka Labotlhano” for “on Friday”; “gompieno” today, “kamoso” tomorrow, “maabane” yesterday, as the app’s dates say.
 - “jaanong” for now, “gone jaanong” where the sentence stresses it (the glossary’s words): the language data lacks the
   word, so it is the `format.cldr` message `relative.now`; write it there as in a sentence.
+- AM and PM (`periods.am`, `periods.pm`) and the relative times (“in {0} min.”, “{0} days ago”, “in {0} hours”:
+  `format.cldr.relative.*`) are `format.cldr` messages for this language too: keep “AM” and “PM” unless the native
+  review gives words, and keep `{0}` exactly as it is in the relative times.
+
 
 ## Capitals in titles and buttons
 

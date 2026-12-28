@@ -1,8 +1,8 @@
 {
   "note": "The 99 languages and 2 pseudo-locales of DESIGN 3, as tools/cldr.mjs needs them (code, formatsFrom, pluralFrom, pseudo). tools/cldr.mjs reads i18n/locales.json (F1a) when it exists and this file only until then; tests/cldr-data.test.mjs checks that both agree.",
   "languages": [
-    { "code": "en" }, { "code": "af" }, { "code": "zu" }, { "code": "xh" }, { "code": "nso" }, { "code": "tn" },
-    { "code": "st" }, { "code": "ts", "formatsFrom": "en-ZA" }, { "code": "ss", "formatsFrom": "zu" },
+    { "code": "en" }, { "code": "af" }, { "code": "zu" }, { "code": "xh" }, { "code": "nso", "formatsFrom": "en-ZA" },
+    { "code": "tn", "formatsFrom": "en-ZA" }, { "code": "st", "formatsFrom": "en-ZA" }, { "code": "ts", "formatsFrom": "en-ZA" }, { "code": "ss", "formatsFrom": "zu" },
     { "code": "ve", "formatsFrom": "en-ZA" }, { "code": "nr", "formatsFrom": "zu" },
     { "code": "ha" }, { "code": "yo" }, { "code": "ig" }, { "code": "so" }, { "code": "om" }, { "code": "ti" },
     { "code": "rw", "pluralFrom": "sw" }, { "code": "sn" }, { "code": "ps" }, { "code": "ckb" }, { "code": "ga" },

@@ -145,7 +145,8 @@ function compare(name, check, service = Intl.DateTimeFormat) {
       if (!supports(service, c.tag)) continue;
       const gaps = gapTexts(c.p);
       check(c, (what, ours, theirs) => {
-        if (gaps.some((g) => ours.includes(g))) return;
+        // A pattern's gap ("in {0} min.") shows with a number in it: each part of it is looked for.
+        if (gaps.some((g) => g.split('{0}').every((part) => ours.includes(part)))) return;
         const same = spaces(ours) === spaces(theirs);
         const entry = entries.find((d) => d.tags.includes(c.tag) && (!d.only || d.only.test(what)));
         if (entry) {

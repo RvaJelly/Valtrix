@@ -51,11 +51,14 @@ For translators and reviewers. Terms are in `i18n/glossary/st.json`; this guide 
 - Months have one form: use `monthYear` inside a sentence too. “Client since {since, date, monthYear}”: “Tlelaente ho
   tloha ka {since, date, monthYear}”.
 - “ka” before a month or a day: “Ha ho lekeno ka {month, date, monthYear}”, “ka {day, date, dayMonth}”.
-- The app’s formats decide the order of the parts (the language data may put the year first). Write the sentence so
-  that either order reads well, and never type a month’s name yourself. The app writes the Sesotho months (“Pherekgong”,
-  “Mphalane”): use no English month beside them.
+- The app writes the day first and then the month’s name (“9 Mphalane 2026”, “Mphalane 2026”, since M5e), with the
+  Sesotho months (“Pherekgong”, “Mphalane”): never type a month’s name yourself, and use no English month beside them.
 - “ka Labohlano” for “on Friday”; “kajeno” today, “hosane” tomorrow, “maobane” yesterday, “hona jwale” now. These four
   are also the `format.cldr` messages the language data lacks: translate them with these words.
+- AM and PM (`periods.am`, `periods.pm`) and the relative times (“in {0} min.”, “{0} days ago”, “in {0} hours”:
+  `format.cldr.relative.*`) are `format.cldr` messages for this language too: keep “AM” and “PM” unless the native
+  review gives words, and keep `{0}` exactly as it is in the relative times.
+
 
 ## Capitals in titles and buttons
 

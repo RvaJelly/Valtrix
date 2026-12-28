@@ -11,11 +11,14 @@
 // - ny, from en-MW: "dd/MM/y", "EEE, d MMM", "EEEE, d MMMM", decimal ".", group ",", "ZAR" and "US$".
 // - rw, its own CLDR data (Ukwakira, "Kuwa gatanu", "y MMMM d, EEEE", decimal ",", group "."), with "ejo" for both
 //   tomorrow and yesterday.
-// - All six: units and unit lists from root ("2 kg", "2 l", "7 h, 30 min"), as no source has them in words; relative
+// - nso, tn and st, from en-ZA since M5e, where their own CLDR data equals root's: "d MMMM y", "MMMM y", decimal ","
+//   and group U+00A0, with their own names (Oktobore, Labohlano, gosasa), nso's own "dd-MM-y" and letter H, and tn's
+//   own group mark "'"; st has no word for tomorrow or yesterday (their expectations are further down).
+// - All nine: units and unit lists from root ("2 kg", "2 l", "7 h, 30 min"), as no source has them in words; relative
 //   times ("in 5 min.", "5 days ago"), "AM"/"PM", "or", "now", "tomorrow", "yesterday" and the one-letter weekday names
 //   are gaps (English until translated) where the language has none (rw's letters are root's "S M T W T F S", so all
 //   seven are gaps, and its "AM"/"PM" are its own data's); names CLDR lacks are English (DESIGN 2.2).
-// - All six: timers with ":" (CLDR's time separator in en-ZA, zu, en-MW and rw), "0:42" and "1:02:03" (PLAN F1d).
+// - All nine: timers with ":" (CLDR's time separator in en-ZA, zu, en-MW and rw), "0:42" and "1:02:03" (PLAN F1d).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gapEnglish, localeList, pack, regions, requireCldr48, textOps } from './fixtures/cldr/helpers.mjs';
@@ -54,10 +57,10 @@ const EXPECTED = {
     usd: 'US$12,50',
     and: 'a, b, c',
     or: 'a or b',
-    inMinutes: '+5 min',
+    inMinutes: 'in 5 min.',
     tomorrow: 'tomorrow',
     yesterday: 'yesterday',
-    daysAgo: '-5 d',
+    daysAgo: '5 days ago',
     now: 'now',
     region: 'South Africa',
     language: 'Tsonga',
@@ -92,10 +95,10 @@ const EXPECTED = {
     usd: '$12,50',
     and: 'a, b, c',
     or: 'a or b',
-    inMinutes: '+5 min',
+    inMinutes: 'in 5 min.',
     tomorrow: 'tomorrow',
     yesterday: 'yesterday',
-    daysAgo: '-5 d',
+    daysAgo: '5 days ago',
     now: 'now',
     region: 'South Africa',
     language: 'siSwati',
@@ -130,10 +133,10 @@ const EXPECTED = {
     usd: 'US$12,50',
     and: 'a, b, c',
     or: 'a or b',
-    inMinutes: '+5 min',
+    inMinutes: 'in 5 min.',
     tomorrow: 'tomorrow',
     yesterday: 'yesterday',
-    daysAgo: '-5 d',
+    daysAgo: '5 days ago',
     now: 'now',
     region: 'South Africa',
     language: 'Venda',
@@ -168,10 +171,10 @@ const EXPECTED = {
     usd: 'US$12.50',
     and: 'a, b, c',
     or: 'a or b',
-    inMinutes: '+5 min',
+    inMinutes: 'in 5 min.',
     tomorrow: 'tomorrow',
     yesterday: 'yesterday',
-    daysAgo: '-5 d',
+    daysAgo: '5 days ago',
     now: 'now',
     region: 'South Africa',
     language: 'Nyanja',
@@ -206,10 +209,10 @@ const EXPECTED = {
     usd: 'US$\u00a012,50',
     and: 'a, b, c',
     or: 'a or b',
-    inMinutes: '+5 min',
+    inMinutes: 'in 5 min.',
     tomorrow: 'ejo',
     yesterday: 'ejo',
-    daysAgo: '-5 d',
+    daysAgo: '5 days ago',
     now: 'now',
     region: 'South Africa',
     language: 'Ikinyarwanda',
@@ -224,6 +227,44 @@ const EXPECTED = {
 };
 // nr reads as ss: both take zu's patterns and have the same symbols of their own; only its own name differs.
 EXPECTED.nr = { ...EXPECTED.ss, language: 'South Ndebele' };
+// nso, tn and st read as ts, with CLDR data of their own for the names (Oktobore, Labohlano, gosasa, Afrika Borwa),
+// nso's own "dd-MM-y" and letter H, and tn's own group mark "'"; st has no word for tomorrow or yesterday.
+EXPECTED.nso = {
+  ...EXPECTED.ts,
+  short: '09-10-2026',
+  medium: 'Hla, 09 Okt',
+  long: 'Labohlano, 09 Oktobore',
+  full: 'Labohlano, 9 Oktobore 2026',
+  monthYear: 'Oktobore 2026',
+  tomorrow: 'gosasa',
+  yesterday: 'maabane',
+  region: 'Afrika Borwa',
+  language: 'Sesotho sa Leboa',
+  weekdayNarrow: 'H',
+};
+EXPECTED.tn = {
+  ...EXPECTED.ts,
+  medium: 'Labt, 09 Dip',
+  long: 'Labotlhano, 09 Diphalane',
+  full: 'Labotlhano, 9 Diphalane 2026',
+  monthYear: 'Diphalane 2026',
+  number: "1'234'567,891",
+  zar: "R\u00a01'250,50",
+  zarNeg: "-R\u00a01'250",
+  tomorrow: 'kamoso',
+  yesterday: 'maabane',
+  region: 'Aforika Borwa',
+  language: 'Setswana',
+};
+EXPECTED.st = {
+  ...EXPECTED.ts,
+  medium: 'Hla, 09 Mph',
+  long: 'Labohlano, 09 Mphalane',
+  full: 'Labohlano, 9 Mphalane 2026',
+  monthYear: 'Mphalane 2026',
+  region: 'Afrika Borwa',
+  language: 'Sesotho',
+};
 
 function outputs(lang) {
   const p = pack(lang);
@@ -284,14 +325,14 @@ test('ICU has no format data for ts, ss, ve, nr and ny, and no plural rules for 
 test('the language list names these sources (DESIGN 3)', () => {
   const byCode = Object.fromEntries(localeList().map((l) => [l.code, l]));
   assert.deepEqual(
-    Object.fromEntries(['ts', 'ss', 've', 'nr', 'ny'].map((c) => [c, byCode[c].formatsFrom])),
-    { ts: 'en-ZA', ss: 'zu', ve: 'en-ZA', nr: 'zu', ny: 'en-MW' },
+    Object.fromEntries(['ts', 'ss', 've', 'nr', 'ny', 'nso', 'tn', 'st'].map((c) => [c, byCode[c].formatsFrom])),
+    { ts: 'en-ZA', ss: 'zu', ve: 'en-ZA', nr: 'zu', ny: 'en-MW', nso: 'en-ZA', tn: 'en-ZA', st: 'en-ZA' },
   );
   assert.equal(byCode.rw.pluralFrom, 'sw');
   // The pseudo-locales name sources too (en-XA from en; ar-XB with Arabic plurals), but they are made from English at
   // build time (DESIGN 11) and need no CLDR expectations of their own.
   const others = localeList().filter(
-    (l) => !l.pseudo && (l.formatsFrom || l.pluralFrom) && !['ts', 'ss', 've', 'nr', 'ny', 'rw'].includes(l.code),
+    (l) => !l.pseudo && (l.formatsFrom || l.pluralFrom) && !['ts', 'ss', 've', 'nr', 'ny', 'rw', 'nso', 'tn', 'st'].includes(l.code),
   );
   assert.deepEqual(others.map((l) => l.code), [], 'a thin language without hand-written expectations');
 });

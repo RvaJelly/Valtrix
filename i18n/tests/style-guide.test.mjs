@@ -102,6 +102,18 @@ test('a heading inside a code block or a comment is not one', () => {
   assert.deepEqual(styleSections(text).map((s) => [s.heading, s.line, s.body.trim()]), [['Loanwords', 7, 'So.']]);
 });
 
+test('inline code in three backticks opens no code block', async () => {
+  assert.deepEqual(await run(guide().replace('So.', '```x``` marks')), { exit: 0, errors: [] });
+});
+
+test('a comment mark in inline code or in a code block starts no comment', async () => {
+  for (const body of ['Write `<!--` so.', 'Write ``a ` <!--`` so.', 'So.\n```\n<!--\n```', '`<!--` so. <!-- to\ncheck --> And `-->`.']) {
+    assert.deepEqual(await run(guide().replace('So.', body)), { exit: 0, errors: [] }, JSON.stringify(body));
+  }
+  const text = '## You\nSo `<!--` <!-- a --> b <!-- c\n## Tone\n--> d\n## Loanwords\nSo.\n';
+  assert.deepEqual(styleSections(text).map((s) => [s.heading, s.line, s.body]), [['You', 1, 'So `<!--`  b \n d\n'], ['Loanwords', 5, 'So.\n\n']]);
+});
+
 test('a glossary of every real term and a nine-heading guide pass for a language of the real list', async () => {
   const real = (p) => readFileSync(join(I18N_DIR, p), 'utf8');
   const en = JSON.parse(real('glossary/en.json'));

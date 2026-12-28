@@ -121,27 +121,42 @@ export const STYLE_HEADINGS = [
   'Tone',
 ];
 
+// An opening or closing code fence; a backtick fence has no other backtick on its line (```x``` is inline code).
+const FENCE_RE = /^ {0,3}(`{3,}(?!.*`)|~{3,})/;
+// Inline code, a whole comment, or the start of one that goes on after the line.
+const CODE_OR_COMMENT_RE = /(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|<!--.*?(?:-->|$)/g;
+
 // The `## ` sections of a Markdown text: [{ heading, line, body }]. A section ends at the next `# ` or `## ` line;
 // deeper headings, code fences and HTML comments are left out of `body`, and a `## ` line inside a fence or a comment
-// is no heading.
+// is no heading. A `<!--` in inline code or in a fence starts no comment.
 export function styleSections(text) {
-  const lines = text
-    .replace(/^\ufeff/, '')
-    .replace(/<!--[\s\S]*?(?:-->|$)/g, (c) => c.replace(/[^\n]/g, ''))
-    .split(/\r?\n/);
   const out = [];
   let section = null;
   let fence = null;
-  lines.forEach((line, i) => {
-    const mark = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
-    if (fence) {
-      if (mark && mark.startsWith(fence) && line.trim() === mark) fence = null;
-      return;
+  let comment = false;
+  text.replace(/^\ufeff/, '').split(/\r?\n/).forEach((raw, i) => {
+    let line = raw;
+    if (comment) {
+      const end = line.indexOf('-->');
+      if (end < 0) return;
+      comment = false;
+      line = line.slice(end + 3);
+    } else {
+      const mark = FENCE_RE.exec(line)?.[1];
+      if (fence) {
+        if (mark && mark.startsWith(fence) && line.trim() === mark) fence = null;
+        return;
+      }
+      if (mark) {
+        fence = mark;
+        return;
+      }
     }
-    if (mark) {
-      fence = mark;
-      return;
-    }
+    line = line.replace(CODE_OR_COMMENT_RE, (m, ticks) => {
+      if (ticks) return m;
+      if (!m.endsWith('-->')) comment = true;
+      return '';
+    });
     const h = /^(#{1,6})\s+(.*?)\s*$/.exec(line);
     if (!h) {
       if (section) section.body += `${line}\n`;

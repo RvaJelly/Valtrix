@@ -1,6 +1,9 @@
 # tr-nr-g5: isiNdebele, group g5
 
-Base e29db85, branch `worldwide-tr-nr-g5`. Handover commit: d1bbbe9a1d1fd1167fc824fefcf5339649385580.
+Base e29db85, branch `worldwide-tr-nr-g5`. Handover commit: 01bfec947984a8b7a089af06a9054517848d8c29.
+
+Two attempts: the first translated the group and wrote this report but its commits were never pushed; the second found them
+on the local branch, pushed them, read all 971 entries again beside the English and its notes, and reworded 42 (01bfec9).
 
 ## 1. What changed
 
@@ -14,10 +17,10 @@ changed. English changes: none.
 
 | Command | Result | Time |
 |---|---|---|
-| `node i18n/tools/check.mjs --locale nr --group 5` | exit 0: 971 translated, 0 missing, 0 stale, 0 broken; 0 errors, 223 warnings | 2026-12-29 06:37 UTC, 4 s |
+| `node i18n/tools/check.mjs --locale nr --group 5` | exit 0: 971 translated, 0 missing, 0 stale, 0 broken; 0 errors, 197 warnings | 2026-12-29 08:52 UTC, 4 s |
 
-Beside it, the client bundle was built to a scratch folder and 36 renderings of messages with dates, times, relative
-times, plurals and selects were made with the isiNdebele format pack and read. No screen was looked at. **No speaker,
+Beside it, the client bundle was built to a scratch folder (`EXPO_PUBLIC_I18N_ALL=1`) and about 40 renderings of messages with
+dates, times, relative times, plurals and selects were made with the isiNdebele format pack and read. No screen was looked at. **No speaker,
 dictionary or corpus was consulted**: the isiNdebele comes from the model's own knowledge, and it is one of the least sure
 languages of the wave. The words marked (check) are guesses at the usual word.
 
@@ -46,7 +49,7 @@ languages of the wave. The words marked (check) are guesses at the usual word.
   (kg in all). The chip `history.log.newBests` leaves out “new”.
 - **Reps**: the word stands before the number, so in “ama-rep ama-8–12” {repsFrom} moved inside the plural on {repsTo};
   a range typed with a hyphen is shown with a dash. `packHoldsSessions` and `showDaysTime` do the same with {min}.
-- **Screen-reader labels with an exercise** put it first (“{name}: ngezelela isethi”), so no prefix touches it. A workout or
+- **Screen-reader labels with an exercise** put it first (“{name}: faka isethi”), so no prefix touches it. A workout or
   program in a sentence is quoted (“Thoma “{name}””).
 - **Consent texts** (`ask.shares`, `invite.shares`) keep every item. “Ni-” stands only in “Ningathumelelana imilayezo
   nifowunelane”, where it means the client and the trainer. “Accept” there is “uyavuma”, as in the style guide's example.
@@ -55,6 +58,13 @@ languages of the wave. The words marked (check) are guesses at the usual word.
 - **`post.rules.intro`** says “agree to follow these rules:”, because the rules under it are orders.
 - **`alreadyTrainerChangeLeave`** names the page “Iinlungiselelo” in words, as its English has no reference.
 - **Database** (`delete.owner`) stays “ku-database” and **app** “i-app”: neither is in the glossary or its `same` list.
+- **Second reading, for meaning**: “Not now” is “Hayi okwanjesi” (“Hayi nje” reads as “just no”); the earlier and next week are
+  “Iveke edlulileko” and “Iveke ezako” (“engaphambili” can mean ahead); “earlier than it” is “elingaphambi kwalo”; “including”
+  is “kufaka hlangana na-” in the consent texts; Clear on the Trainers screen is “Susa koke”, since “sula” is for good; to name
+  something is “thiya ibizo” (check).
+- **Second reading, for length**: Add set is “Faka isethi” (the spoken label says the same words), Add a photo “Faka isithombe”,
+  Load more “Bona okhunye”, Profile saved “Kubulungiwe”; password lengths are “amaledere ama-8 nangaphezulu” everywhere; the
+  lock screen says “Vula i-Voltrix nge-Face ID.” (open Voltrix with Face ID).
 
 ## 4. For the reviewer and native review
 
@@ -67,9 +77,9 @@ just now “nje, khonokho nje”, first “qangi”, or “namkha”. The glossa
 Read first: “akhange” against “ayika-” for “didn't”, “mamavidiyo” (are videos), “zizoke”, “esekoteni ye-iri” (on the quarter
 hour), “okungasenani” (at least), “nakuphele”, and the possessives before names.
 
-## 5. Warnings left, for the fixer (223)
+## 5. Warnings left, for the fixer (197)
 
-- **glossary, 128**. Read one by one: nearly all are the right word behind a prefix that the stem match does not see
+- **glossary, 129**. Read one by one: nearly all are the right word behind a prefix that the stem match does not see
   (“wombanduli”, “kweseshini”, “lephakheji”, “neenkulumo”, “yokudla”, “iimemo”), or a reference to a label of a
   group not merged here (Settings, Home, Notifications, Community Rules, Profile, Calendar link), which should clear at the
   merge. The rest are the English word in another sense (rest of today, sets of hours, sets your baseline, in
@@ -77,16 +87,16 @@ hour), “okungasenani” (at least), “nakuphele”, and the possessives befor
 - **punctuation, 2**: `client.settings.calendar.inCoach` and `client.trainers.page.isMe` keep the English “›” of a menu path.
 - **same-as-english, 4**: `client.social.ago.days` (“2d”, beside the pack's own “m” and “h”), `post.rules.title` (a reference
   only), `card.unit` (kg, lb), `duration.minutes` (min).
-- **length, 89**. Mostly a few units over. The fixed phrases “Akukakghoneki ukulayisha …” and “Ragela phambili” (Continue)
-  make many of them. To look at on screen first: the chips `card.newBest`, `equipment.band` (expected, by the glossary),
-  `profile.photo.saved`, `profile.saved`; the buttons `card.addSet`, `picker.continue`, `page.h23`, `page.h12`.
+- **length, 62** (89 before the second reading). Mostly a few units over. The fixed phrases “Akukakghoneki ukulayisha …” and
+  “Ragela phambili” (Continue) make many of them. To look at on screen first: the chips `card.newBest`, `equipment.band`
+  (expected, by the glossary), `profile.photo.saved`; the buttons `picker.continue`, `code.continue`, `invite.notNow`,
+  `page.h23`, `page.h12`.
 
 The whole list, as the check prints it:
 
 ```
 [glossary] client.settings.account.note: English "Settings", lacks "Iinlungiselelo"
 [glossary] client.settings.blocked.empty.title: English "block", lacks "vimba"
-[length] client.settings.blocked.loadFailed: 39.4 width units, over the body budget of 38.5
 [glossary] client.settings.blocked.loadFailed: English "block", lacks "vimba"
 [glossary] client.settings.calendar.inCoach: English "calendar", lacks "ikhalenda"
 [glossary] client.settings.calendar.inCoach: English "Settings", lacks "Iinlungiselelo"
@@ -95,51 +105,42 @@ The whole list, as the check prints it:
 [glossary] client.settings.delete.deleting: English "delete", lacks "sula"
 [glossary] client.settings.delete.owner: English "remove", lacks "susa"
 [glossary] client.settings.delete.photosFailed: English "progress", lacks "ituthuko"
-[length] client.settings.password.short: 28.3 width units, over the body budget of 26.0
 [glossary] client.settings.privacy.trainersSee.text: English "food", lacks "ukudla"
 [glossary] client.settings.privacy.trainersSee.text: English "chats", lacks "iinkulumo"
-[length] client.settings.profile.photo.add: 14.1 width units, over the button budget of 13.1
 [length] client.settings.profile.photo.change: 14.9 width units, over the button budget of 14.3
 [length] client.settings.profile.photo.saved: 15.6 width units, over the chip budget of 12.3
-[length] client.settings.profile.saved: 16.4 width units, over the chip budget of 14.5
+[glossary] client.settings.profile.saved: English "profile", lacks "iphrofayili"
 [glossary] client.settings.reminder.blockedWeb: English "block", lacks "vimba"
 [glossary] client.settings.reminder.title: English "session", lacks "iseshini"
 [glossary] client.settings.rows.calendar.title: English "calendar", lacks "ikhalenda"
 [glossary] client.settings.rows.notifications: English "notification", lacks "isaziso"
-[length] client.settings.theme.note: 25.3 width units, over the body budget of 25.0
 [glossary] client.settings.trainers.code.subtitle: English "trainer", lacks "umbanduli"
 [glossary] client.settings.trainers.none.message: English "Home", lacks "Ikhaya"
 [glossary] client.settings.wait.calendar: English "calendar", lacks "ikhalenda"
-[same-as-english] client.social.ago.days: identical to the English
+[same-as-english] client.social.ago.days: identical to the English; if it stays so on purpose, add its words to "same" in the glossary
 [glossary] client.social.chats.empty.invites: English "Home", lacks "Ikhaya"
 [length] client.social.chats.empty.message: 25.3 width units, over the button budget of 23.8
 [glossary] client.social.chats.empty.noTrainer: English "trainer", lacks "umbanduli"
 [glossary] client.social.chats.empty.title: English "chats", lacks "iinkulumo"
-[length] client.social.post.rules.intro: 96.7 width units, over the body budget of 95.8
-[same-as-english] client.social.post.rules.title: identical to the English
+[same-as-english] client.social.post.rules.title: identical to the English; if it stays so on purpose, add its words to "same" in the glossary
 [glossary] client.social.post.rules.title: English "Community Rules", lacks "Imithetho Yomphakathi"
-[length] client.social.post.shareFailed: 32.7 width units, over the body budget of 30.2
 [glossary] client.social.post.storyIntro: English "Home", lacks "Ikhaya"
 [glossary] client.social.post.uploading: English "done", lacks "Kwenziwe"
 [length] client.social.reels.loadFailed: 25.3 width units, over the body budget of 20.8
 [glossary] client.social.stories.likesSpokenUnknown: English "likes", lacks "ama-like"
 [length] client.social.stories.loadFailed: 26.0 width units, over the body budget of 22.9
-[length] client.social.stories.more: 14.9 width units, over the button budget of 14.3
 [length] client.social.stories.next: 13.4 width units, over the button budget of 11.9
 [glossary] client.social.stories.profile: English "Voltrix member", lacks "ilunga le-Voltrix"
 [glossary] client.social.stories.spoken: English "Voltrix member", lacks "ilunga le-Voltrix"
-[length] client.social.stories.unlike: 14.9 width units, over the button budget of 14.3
-[length] client.start.auth.password.short: 28.3 width units, over the body budget of 26.0
+[glossary] client.social.stories.unlike: English "story", lacks "i-story"
 [glossary] client.start.forgot.enter: English "sign up", lacks "vula i-akhawunti"
 [glossary] client.start.invite.broken: English "invite", lacks "isimemo"
-[length] client.start.lock.use: 35.7 width units, over the body budget of 33.3
 [glossary] client.start.paste.lead: English "invite", lacks "isimemo"
 [glossary] client.start.paste.nothing: English "trainer", lacks "umbanduli"
 [glossary] client.start.paste.nothing: English "invite", lacks "isimemo"
 [glossary] client.start.paste.nothing: English "invite code", lacks "ikhowudi yesimemo"
 [glossary] client.start.signUp.codeNote: English "invite", lacks "isimemo"
 [glossary] client.start.signUp.codeNote: English "Home", lacks "Ikhaya"
-[length] client.start.signUp.inviteIntro: 87.8 width units, over the body budget of 80.2
 [glossary] client.start.signUp.inviteIntro: English "trainer", lacks "umbanduli"
 [glossary] client.start.signUp.inviteIntro: English "Home", lacks "Ikhaya"
 [glossary] client.start.welcome.invite.code: English "invite", lacks "isimemo"
@@ -162,12 +163,12 @@ The whole list, as the check prints it:
 [glossary] client.trainers.code.fromInvite: English "invite", lacks "isimemo"
 [glossary] client.trainers.code.inviteTitle: English "trainer", lacks "umbanduli"
 [glossary] client.trainers.code.label: English "invite", lacks "isimemo"
-[length] client.trainers.code.noMatch: 95.2 width units, over the body budget of 93.7
 [glossary] client.trainers.code.noMatch: English "trainer", lacks "umbanduli"
 [glossary] client.trainers.code.oldDatabase: English "invite", lacks "isimemo"
 [glossary] client.trainers.code.title: English "invite", lacks "isimemo"
 [length] client.trainers.distance: 19.3 width units, over the row budget of 18.0
 [glossary] client.trainers.invite.goneTitle: English "trainer", lacks "umbanduli"
+[length] client.trainers.invite.notNow: 10.4 width units, over the button budget of 10.0
 [glossary] client.trainers.invite.shares: English "habits", lacks "umukghwa"
 [glossary] client.trainers.invite.shares: English "food", lacks "ukudla"
 [glossary] client.trainers.invite.shares: English "chats", lacks "iinkulumo"
@@ -202,20 +203,16 @@ The whole list, as the check prints it:
 [glossary] client.trainers.week.emptyToday: English "rest", lacks "ukuphumula"
 [length] client.trainers.week.failed: 35.7 width units, over the body budget of 35.4
 [glossary] client.trainers.week.failed: English "trainer", lacks "umbanduli"
-[length] client.trainers.week.next: 11.9 width units, over the button budget of 10.7
-[length] client.trainers.week.noHours: 74.4 width units, over the body budget of 69.8
-[length] client.trainers.week.zoneNote: 87.8 width units, over the body budget of 76.0
-[length] client.workouts.card.addSet: 11.9 width units, over the button budget of 10.0
+[length] client.trainers.week.noHours: 70.7 width units, over the body budget of 69.8
+[length] client.trainers.week.zoneNote: 81.8 width units, over the body budget of 76.0
 [glossary] client.workouts.card.firstTime: English "sets", lacks "isethi"
 [length] client.workouts.card.newBest: 11.9 width units, over the chip budget of 10.0
-[same-as-english] client.workouts.card.unit: identical to the English
+[same-as-english] client.workouts.card.unit: identical to the English; if it stays so on purpose, add its words to "same" in the glossary
 [length] client.workouts.equipment.band: 11.2 width units, over the chip budget of 10.0
 [glossary] client.workouts.finish.checkSets: English "sets", lacks "isethi"
 [glossary] client.workouts.history.best.e1rm: English "reps", lacks "i-rep"
 [glossary] client.workouts.history.e1rmNote: English "sets", lacks "isethi"
 [glossary] client.workouts.history.e1rmNote: English "reps", lacks "i-rep"
-[length] client.workouts.history.loadMore: 11.2 width units, over the button budget of 10.7
-[length] client.workouts.history.recent: 24.6 width units, over the row budget of 21.4
 [glossary] client.workouts.live.conflict.kicker: English "progress", lacks "ituthuko"
 [glossary] client.workouts.live.empty.title: English "progress", lacks "ituthuko"
 [glossary] client.workouts.live.finishSummary: English "sets", lacks "isethi"
@@ -228,9 +225,6 @@ The whole list, as the check prints it:
 [length] client.workouts.plan.ahead.restWeek: 12.6 width units, over the header budget of 12.0
 [glossary] client.workouts.plan.declined.title: English "booked", lacks "Ibhukiwe"
 [length] client.workouts.plan.messageTrainer: 25.3 width units, over the button budget of 23.8
-[length] client.workouts.plan.past.emptyMessage: 28.3 width units, over the body budget of 28.1
-[length] client.workouts.plan.restDay.message: 49.8 width units, over the body budget of 49.0
-[glossary] client.workouts.plan.restDay.message: English "rest day", lacks "ilanga lokuphumula"
 [glossary] client.workouts.plan.sessions.empty: English "booked", lacks "Ibhukiwe"
 [length] client.workouts.rest.addSpoken: 18.6 width units, over the button budget of 14.3
 [length] client.workouts.rest.skipSpoken: 11.2 width units, over the button budget of 10.7
@@ -239,16 +233,11 @@ The whole list, as the check prints it:
 [length] client.workouts.workout.loadFailed: 29.0 width units, over the body budget of 28.1
 [length] client.workouts.workout.undoTitle: 18.6 width units, over the header budget of 17.9
 [glossary] client.workouts.workout.undoTitle: English "done", lacks "Kwenziwe"
-[length] errors.app.auth.signupsOff: 58.8 width units, over the body budget of 56.2
 [length] errors.app.code.forbidden: 28.3 width units, over the body budget of 28.1
-[length] errors.app.code.slow: 32.0 width units, over the body budget of 31.2
-[length] errors.app.gate.update: 30.5 width units, over the body budget of 28.1
 [glossary] errors.app.signedOut: English "sign out", lacks "phuma"
-[length] errors.app.timeout: 32.0 width units, over the body budget of 31.2
 [glossary] errors.server.addWorkoutProgramsWeeks: English "program", lacks "ihlelo"
 [glossary] errors.server.bookedLotTodayTry: English "booked", lacks "Ibhukiwe"
 [glossary] errors.server.cantReportYourself: English "report", lacks "bika"
-[length] errors.server.chooseOnOrOff: 22.3 width units, over the body budget of 17.7
 [glossary] errors.server.clientAlreadyConnected: English "connected", lacks "nihlangene"
 [glossary] errors.server.clientCantBooked: English "booked", lacks "Ibhukiwe"
 [length] errors.server.clientCantGetPack: 38.7 width units, over the body budget of 34.4
@@ -260,12 +249,10 @@ The whole list, as the check prints it:
 [length] errors.server.messageCancel: 20.8 width units, over the body budget of 19.8
 [glossary] errors.server.messageCancel: English "message", lacks "umlayezo"
 [glossary] errors.server.messageCancelNoName: English "message", lacks "umlayezo"
-[length] errors.server.nameBusinessFirst: 26.8 width units, over the body budget of 26.0
 [length] errors.server.nothingSave: 17.9 width units, over the body budget of 16.7
 [glossary] errors.server.onlyVoltrixCoachAccount: English "free trial", lacks "ukulinga simahla"
 [glossary] errors.server.packEndsBeforeSession: English "session", lacks "iseshini"
 [length] errors.server.packHoldsSessions: 30.5 width units, over the body budget of 28.1
-[length] errors.server.packNoSessionsLeft: 32.7 width units, over the body budget of 32.3
 [length] errors.server.packSessionsBookedOr: 63.2 width units, over the body budget of 56.2
 [glossary] errors.server.phoneNumberCantUsedOn: English "leave", lacks "tjhiya"
 [glossary] errors.server.phonesNotificationAddressIsnt: English "notification", lacks "isaziso"
@@ -284,13 +271,12 @@ The whole list, as the check prints it:
 [length] errors.server.showDaysTime: 37.9 width units, over the body budget of 26.0
 [length] errors.server.skipUpWeeks: 25.3 width units, over the body budget of 18.7
 [length] errors.server.timeTooSoonBook: 52.1 width units, over the body budget of 51.0
-[length] errors.server.typeFullNameSign: 32.7 width units, over the body budget of 29.2
 [glossary] errors.server.versionTermsIsntPublished: English "Terms of Service", lacks "Imibandela Yesevisi"
 [glossary] errors.server.voltrixCoachAccountDelete: English "delete", lacks "sula"
 [length] format.app.check.got: 8.2 width units, over the body budget of 6.0
 [length] format.app.check.title: 16.4 width units, over the header budget of 14.5
 [length] format.app.check.zones: 13.4 width units, over the header budget of 12.0
-[same-as-english] format.app.duration.minutes: identical to the English
+[same-as-english] format.app.duration.minutes: identical to the English; if it stays so on purpose, add its words to "same" in the glossary
 [length] format.app.hours.badTime: 46.1 width units, over the body budget of 43.7
 [length] format.app.hours.tooMany: 29.0 width units, over the body budget of 24.0
 [glossary] format.app.hours.tooMany: English "sets", lacks "isethi"
@@ -305,7 +291,6 @@ The whole list, as the check prints it:
 [length] format.cldr.relative.hour.past.other: 18.6 width units, over the row budget of 18.0
 [length] format.cldr.relative.minute.past.other: 19.3 width units, over the row budget of 18.0
 [length] language.picker.continue: 11.2 width units, over the button budget of 10.0
-[length] language.picker.later: 41.7 width units, over the body budget of 39.6
 [glossary] language.picker.later: English "Settings", lacks "Iinlungiselelo"
 ```
 

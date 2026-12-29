@@ -46,7 +46,7 @@ The first draft had 1 error and 120 warnings. The gate was not run (Notes for Tr
 - **Template names.** Upper Lower "Nṱha na fhasi"; Lean and Fit "Muvhili wo khwaṱhaho" (a firm, strong body: "lean" is
   not said); Push "U sukumedza"; Pull "U kokodza"; circuit "sekithi". Triceps, biceps, quads, hamstrings, calves and
   bench stay in English.
-- **Exercises.** The 45 names in `same` stay in English. Translated: Chest Press Machine, Treadmill Run, Rowing Machine,
+- **Exercises.** The 44 names in `same` stay in English. Translated: Chest Press Machine, Treadmill Run, Rowing Machine,
   Stationary Bike, Jump Rope. "Plank" stays too; it is not in `same`.
 - **Specialties.** Mobility is "U sudzuluwa" (moving about), a loose fit; Bodybuilding and Boxing stay in English.
 - **Self-harm** is "u ḓihuvhadza", **suicide** "u ḓivhulaha", **hate** "vengo", **harassment** "u tambudza".

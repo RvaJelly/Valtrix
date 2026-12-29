@@ -82,7 +82,7 @@
   "quietHoursNeedStart": { "t": "Iiyure zokuthula kufuneka ziqale zize ziphele ngamaxesha ahlukeneyo.", "h": "7c1b4f2b", "by": "mt" },
   "reelCantShared": { "t": "Akunakwabelwana ngale reel", "h": "f6966198", "by": "mt" },
   "repeatBookingNoLonger": { "t": "Oko kubhukisha okuphindayo akusafumaneki.", "h": "7dc46df4", "by": "mt" },
-  "repeatBookingsStopNo": { "t": "Unokubhukisha okuphindayo {count, plural, one {oku-#} other {okuyi-#}}. Misa okunye ongasakusebenzisiyo kuqala.", "h": "cc773412", "by": "mt" },
+  "repeatBookingsStopNo": { "t": "Kukho ukubhukisha kwakho okuphindayo {count, plural, one {oku-#} other {okuyi-#}}. Misa okunye ongasakusebenzisiyo kuqala.", "h": "cc773412", "by": "mt" },
   "requestExpiredTimePassed": { "t": "Esi sicelo siphelelwe lixesha: ixesha laso lidlulile.", "h": "b9780910", "by": "mt" },
   "requestNoLongerAvailable": { "t": "Esi sicelo asisafumaneki.", "h": "5d115973", "by": "mt" },
   "requestWithdrawn": { "t": "Esi sicelo sirhoxisiwe.", "h": "86362957", "by": "mt" },

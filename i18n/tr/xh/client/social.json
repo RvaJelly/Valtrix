@@ -54,7 +54,7 @@
   "stories.header": { "t": "{who, select, mine {I-story yakho} other {Ilungu le-Voltrix}}", "h": "317cdf54", "by": "mt" },
   "stories.more": { "t": "Okunye ongakwenza", "h": "bc79cdff", "by": "mt" },
   "stories.close": { "t": "Vala", "h": "7d9eb7ac", "by": "mt" },
-  "stories.likes": { "t": "{count, plural, one {i-like e-{count, number, compact}} other {ii-like eziyi-{count, number, compact}}}", "h": "7f8b314c", "by": "mt" },
+  "stories.likes": { "t": "{count, plural, one {I-like e-{count, number, compact}} other {Ii-like eziyi-{count, number, compact}}}", "h": "7f8b314c", "by": "mt" },
   "stories.noLikes": { "t": "Akukabikho like", "h": "27d00ca7", "by": "mt" },
   "stories.seeLikes": { "t": "Bona ii-like", "h": "011b2a61", "by": "mt" },
   "stories.likesSpoken": { "t": "{count, plural, one {Bona abathande i-story yakho, i-like e-{count, number}} other {Bona abathande i-story yakho, ii-like eziyi-{count, number}}}", "h": "abc3f64a", "by": "mt" },

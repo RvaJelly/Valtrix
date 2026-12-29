@@ -180,11 +180,13 @@ in 0 to 1000), `select-branch`, `native-unchecked`, `note`, `lock`, `unused` (lo
 Warnings: `length` and `long-word` (below), `script` (letters outside the language's script, leaving out brand
 names and the glossary's `same` words), `same-as-english` (two or more words, identical, not in `same`), `glossary`
 (an English term without the chosen term in the translation: the term, its forms, their common prefix of three
-letters or more, or a form of six letters or more without its last two), `name-touch` (letters straight before or
+letters or more, or a form of six letters or more without its last two; a term inside a longer kept name, from
+`names` or `same`, does not count: "Health Connect" is not `connect`), `name-touch` (letters straight before or
 after a `name` argument), `punctuation` (final mark against English, spaces at the ends, two spaces in a row,
-brackets that do not pair, quotation marks missing or straight, or not the glossary's `quotes`), `digits` (English),
-`unused` (before the lock), `dynamic` (a `dynamic` file neither app has), `args` (an English `args` entry the message
-does not use; a `code` may be declared for translations to select on).
+brackets that do not pair, quotation marks missing or straight, or not the glossary's `quotes`; a `›` or `‹` the
+English holds too is a path sign), `digits` (English), `unused` (before the lock), `dynamic` (a `dynamic` file neither
+app has), `args` (an English `args` entry the message does not use; a `code` may be declared for translations to select
+on).
 
 Width units: graphemes times the script class's factor (DESIGN 6.4), times 1.2 where the class is drawn in capitals
 (Latin, Cyrillic with Greek, Armenian; not for `tr`, `az`, `ga`, `el`). A translation may take the fit class's ratio

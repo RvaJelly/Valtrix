@@ -347,8 +347,10 @@ export function punctuationProblems(enText, trText, enC, trC, glossary) {
     const bal = (s) => s.split(o).length - s.split(c).length;
     if (bal(trAll) !== 0 && bal(enAll) === 0) out.push(`brackets ${o}${c} do not pair up`);
   }
-  const enQ = enAll.match(QUOTE_RE) || [];
-  const trQ = trAll.match(QUOTE_RE) || [];
+  // A › or ‹ the English holds too is the sign of a path ("Settings › Notifications"), not a quotation mark.
+  const quotesIn = (s) => (s.match(QUOTE_RE) || []).filter((q) => !('‹›'.includes(q) && enAll.includes(q)));
+  const enQ = quotesIn(enAll);
+  const trQ = quotesIn(trAll);
   if (enQ.length > 0 && trQ.length === 0) out.push('the English quotes something and the translation has no quotation marks');
   if (trQ.includes('"') && !enQ.includes('"')) out.push('straight quotation marks (") where the English uses none');
   if (glossary && glossary.quotes) {

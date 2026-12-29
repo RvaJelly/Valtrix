@@ -1838,9 +1838,12 @@ Warnings (a reviewer clears each one or records why it stands):
   body and long 24 width units; 6.4);
 - letters outside the language's script (ignoring arguments and kept names);
 - identical to English with two or more words and not in `same`;
-- a glossary term in the English without its chosen term in the translation (stem match);
+- a glossary term in the English without its chosen term in the translation (stem match); a term inside a longer kept
+  name (`names` of `glossary/en.json`, `same` of the language's glossary) does not count, in either text: "Health
+  Connect" is not the term `connect`;
 - letters touching a `name` argument with no space or punctuation between them (1.9);
-- punctuation (final mark, quotation marks, spaces, brackets) against the style guide.
+- punctuation (final mark, quotation marks, spaces, brackets) against the style guide; a `›` or `‹` that the English
+  holds too is a path sign, not a quotation mark.
 
 On English (`--locale en`, from the freeze): digits written into a message outside a short allow-list (4.4); a
 message with arguments, or of three words or fewer, without a `note`.

@@ -19,9 +19,9 @@
   "confirmNew.message": { "t": "Linki ya kale i ḓo litsha u shuma zwenezwo. Engedzani ntswa kha khalenda yaṋu hafhu.", "h": "82102f8d", "by": "mt" },
   "confirmNew.button": { "t": "Ita linki ntswa", "h": "7630d846", "by": "mt" },
   "confirmOff.title": { "t": "Dzima linki yaṋu ya khalenda?", "h": "4f87ac35", "by": "mt" },
-  "confirmOff.message": { "t": "Khalenda dzine dza i shumisa dzi ḓo litsha u vusuludzwa.", "h": "67007866", "by": "mt" },
+  "confirmOff.message": { "t": "Khalenda dzi i shumisaho a dzi tsha vusuludzwa.", "h": "67007866", "by": "mt" },
   "toast.off": { "t": "Linki ya khalenda yo dzimiwa", "h": "145165c7", "by": "mt" },
-  "toast.new": { "t": "Linki ntswa yo lugela u shumiswa", "h": "3ea245ed", "by": "mt" },
+  "toast.new": { "t": "Linki ntswa yo luga", "h": "3ea245ed", "by": "mt" },
   "toast.copied": { "t": "Linki yo kopololwa", "h": "d12860c2", "by": "mt" },
   "toast.copyFailed": { "t": "Ro kundelwa u kopolola linki. Lingedzani hafhu.", "h": "0188ab79", "by": "mt" },
   "toast.addElsewhere": { "t": "Kopololani linki ni i engedze kha app yaṋu ya khalenda.", "h": "ebfc13e6", "by": "mt" }

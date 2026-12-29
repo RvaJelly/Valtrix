@@ -18,7 +18,7 @@
   "leave.unsaved": { "t": "Tshanduko dzaṋu a dzo ngo vhulungwa.", "h": "cad6ce33", "by": "mt" },
   "leave.leave": { "t": "Bva", "h": "fc6e4a40", "by": "mt" },
   "notFound.title": { "t": "Siaṱari iḽi a ḽi ho", "h": "7ab4e747", "by": "mt" },
-  "notFound.message": { "t": "Linki i nga vha i ya kale kana yo ṅwalwa zwi si zwone.", "h": "60b5b1a1", "by": "mt" },
+  "notFound.message": { "t": "Khamusi linki ndi ya kale kana yo khakhea.", "h": "60b5b1a1", "by": "mt" },
   "notFound.start": { "t": "Iya mathomoni", "h": "50589847", "by": "mt" },
   "notAvailable.title": { "t": "Siaṱari iḽi a ḽi wanali", "h": "5fe743c8", "by": "mt" },
   "notAvailable.message": { "t": "Ndi ḽa vhathu vhane vha langa Voltrix fhedzi.", "h": "b0f49bdd", "by": "mt" },

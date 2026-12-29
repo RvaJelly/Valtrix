@@ -6,8 +6,8 @@ Handover: `7029028f9ad12a3bf2363052813f179986368d31` on `worldwide-tr-xh-g4`, fr
 
 Eight new files in `i18n/tr/xh/`: `coach/settings.json`, `social.json`, `start.json`; `client/booking.json`,
 `food.json`, `health.json`, `home.json`, `progress.json`. 846 messages, all `by: "mt"`: every message of the group
-except `coach.start.plan.card.name`, which is `translate: false`. (The eight English files hold 847 messages;
-`groups.json` and the brief say 618.) No English change, no code, no other file.
+except `coach.start.plan.card.name`, which is `translate: false`. (The eight English files hold 847 keys;
+the 618 of `groups.json` counts a repeated English text once.) No English change, no code, no other file.
 
 ## Check
 
@@ -282,8 +282,7 @@ Nothing of the group is untranslated. The warnings above are left to step 4.
 
 ## For the conductor
 
-1. The brief's 618 messages for g4 does not match the files (847); `i18n/groups.json` carries the same count.
-2. The glossary check reads the name "Health Connect" as the term `connected`, and the punctuation check reads "›" in a
+1. The glossary check reads the name "Health Connect" as the term `connected`, and the punctuation check reads "›" in a
    path as a quotation mark: both will warn in every language.
-3. For the glossary or style guide: on and off (vula, vala), app, browser, password (ipasiwedi), theme (umxholo), "X of Y"
+2. For the glossary or style guide: on and off (vula, vala), app, browser, password (ipasiwedi), theme (umxholo), "X of Y"
    (kwi-), the form for a label named by reference (ku-“…”) and P, C, A, so that the other groups use the same words.

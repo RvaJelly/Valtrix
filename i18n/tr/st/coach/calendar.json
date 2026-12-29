@@ -172,7 +172,7 @@
   "form.price.fromPack": { "t": "{person, select, named {Sephuthelo sa {first}} other {Ka sephuthelo}}", "h": "bf714196", "by": "mt" },
   "form.price.none": { "t": "Ha ho theko", "h": "438bd865", "by": "mt" },
   "form.price.theirs": { "t": "{cost, select, free {{@format.app.money.free} · theko ya {first}} other {{amount} · theko ya {first}}}", "h": "509067f0", "by": "mt" },
-  "form.price.usual": { "t": "{cost, select, free {{@format.app.money.free} · theko ya kamehla} other {{amount} · theko ya kamehla}}", "h": "1afae1bb", "by": "mt" },
+  "form.price.usual": { "t": "{cost, select, free {{@format.app.money.free} · ya kamehla} other {{amount} · ya kamehla}}", "h": "1afae1bb", "by": "mt" },
   "form.price.noneSet": { "t": "Theko ha e a behwa", "h": "c21d106c", "by": "mt" },
   "form.price.label": { "t": "Theko", "h": "93c91c85", "by": "mt" },
   "form.price.setUsual": { "t": "Beha theko ya hao ya kamehla", "h": "b802bd1c", "by": "mt" },

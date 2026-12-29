@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "Het ’n dokter al ooit vir jou gesê dat jy ’n harttoestand of hoë bloeddruk het?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "Voel jy pyn, beklemming of druk in jou bors, terwyl jy rus of wanneer jy aktief is?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "Het jy in die afgelope {months, plural, one {# maand} other {# maande}} flou geword, of jou balans verloor omdat jy duiselig gevoel het?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "Het jy ’n ander chroniese mediese toestand, soos diabetes, asma, epilepsie, of ’n long- of niertoestand?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "Gebruik jy voorgeskrewe medisyne vir ’n chroniese toestand?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "Het jy ’n probleem met jou beendere, gewrigte of spiere (byvoorbeeld jou rug, knieë, heupe of skouers) wat deur oefening kan vererger?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "Het ’n dokter vir jou gesê om te beperk hoe aktief jy is, of om net onder mediese toesig oefening te doen?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "Is jy swanger, of het jy in die afgelope {months, plural, one {# maand} other {# maande}} geboorte gegee?", "h": "3a1b2488", "by": "mt" }
+}

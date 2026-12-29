@@ -20,7 +20,7 @@
   "plan.wholeNumbers": { "t": "Faka tinombolo letiphelele temakhalori, iphrotheni, ema-carbs nemafutsa.", "h": "9de3f505", "by": "mt" },
   "plan.kcalRange": { "t": "Emakhalori elilanga kufanele abe semkhatsini wa-{min, number} na-{max, number}.", "h": "23bf0ed4", "by": "mt" },
   "plan.gramsHigh": { "t": "Lamagremu abonakala amanyenti kakhulu. Wahlole.", "h": "42aa0fb5", "by": "mt" },
-  "plan.nothing": { "t": "Cala ngekufaka emakhalori elilanga, sidlo nobe linothi.", "h": "6fab4081", "by": "mt" },
+  "plan.nothing": { "t": "Cala ngekufaka emakhalori elilanga, sidlo nobe inothi.", "h": "6fab4081", "by": "mt" },
   "plan.save": { "t": "Londvolota", "h": "ff092576", "by": "mt" },
   "plan.cancel": { "t": "Khansela", "h": "19766ed6", "by": "mt" },
   "plan.remove": { "t": "Susa lipulani", "h": "6421a03a", "by": "mt" },

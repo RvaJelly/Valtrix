@@ -1,0 +1,11 @@
+{
+  "title": { "t": "Khetsa lulwimi lwakho", "h": "8e2d0664", "by": "mt" },
+  "suggested": { "t": "Lesikuphakamisako", "h": "93b63bab", "by": "mt" },
+  "all": { "t": "Tonkhe tilwimi", "h": "acce3d0e", "by": "mt" },
+  "search": { "t": "Sesha tilwimi", "h": "98cdcf4f", "by": "mt" },
+  "none": { "t": "Kute lulwimi lolufanana na-“{query}”.", "h": "f78ed724", "by": "mt" },
+  "machine": { "t": "Kwentiwe ngumshini", "h": "eb828b3c", "by": "mt" },
+  "rowLabel": { "t": "{own}, {name}", "h": "965e6274", "by": "mt" },
+  "continue": { "t": "Chubeka", "h": "31fbef16", "by": "mt" },
+  "later": { "t": "Ungakushintja loku kamuva ku-“{@shared.notify.label.settings}”.", "h": "1b9295d8", "by": "mt" }
+}

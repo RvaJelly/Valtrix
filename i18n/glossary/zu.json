@@ -850,7 +850,7 @@
     },
     "search": {
       "term": "sesha",
-      "forms": ["ukusesha", "useshe", "seshiwe"],
+      "forms": ["ukusesha", "useshe"],
       "note": "Every group that met the word chose it."
     },
     "average": {
@@ -881,7 +881,7 @@
     "load": {
       "term": "layisha",
       "forms": ["ukulayisha", "iyalayisha", "layishwa", "ilayishiwe"],
-      "note": "Every group that met the word chose it. Alone on the screen, “Loading” is “Iyalayisha”; g2 wrote “Kuyalayishwa”."
+      "note": "Most groups chose it; g3 wrote “ukuvula” in coach.programs.video.error.load. Alone on the screen, “Loading” is “Iyalayisha”; g2 wrote “Kuyalayishwa”."
     },
     "refresh": {
       "term": "vuselela",

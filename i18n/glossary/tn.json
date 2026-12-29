@@ -37,7 +37,7 @@
     "workingHours": { "term": "diura tsa tiro", "forms": ["ura ya tiro", "diura tsa gago"], "note": "“Your hours”: “diura tsa gago”." },
     "booked": { "term": "beeleditswe", "forms": ["beeleditsweng", "e beeleditswe", "beelediwa", "beelediwe", "beelediwang"] },
     "done": { "term": "feditswe", "forms": ["fedile", "feditse", "weditswe"], "note": "A session that took place: “E fedile”. The button: “Ke feditse”." },
-    "noShow": { "term": "ga a a tla", "forms": ["ga ba a tla", "go sa tlang ope", "ba ba sa tlang", "sa tle", "sa tla"], "note": "Said of the client: “Ga a a tla”, both “a” written. The heading over a count: “Ba ba sa tlang”." },
+    "noShow": { "term": "ga a a tla", "forms": ["ga ba a tla", "go sa tlang ope", "ba ba sa tlang", "a sa tle", "go sa tle"], "note": "Said of the client: “Ga a a tla”, both “a” written. The heading over a count: “Ba ba sa tlang”." },
     "missedSession": { "term": "fositswe", "forms": ["fosa", "fositse", "fositsweng"], "note": "“O fositse katiso”; calls: “Megala e e fositsweng”. Never “ga a a tla” to the client." },
     "cancelled": { "term": "khansetswe", "forms": ["khansela", "khansetse", "khanselwa"], "note": "The dialog button “Cancel” is “Khansela” too, or “Boela morago” beside “Cancel session”." },
     "waiting": { "term": "e sa letile", "forms": ["letile", "letetse", "leta", "letetswe"] },

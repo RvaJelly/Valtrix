@@ -171,7 +171,7 @@
     "paste": { "term": "kgomaretsa", "forms": ["kgomaretse"], "note": "Every group that met the word chose it." },
     "undo": { "term": "etsolla", "forms": ["etsolotse", "etsolotswe", "etsoloha", "tlosa letshwao"], "note": "Not “busetsa”, which is restore. Every group that met the word chose it. For a tick that is taken off, “Tlosa letshwao” is right too." },
     "turnOn": { "term": "bula", "forms": ["bule", "butswe", "bulehile", "bulela"], "note": "Most groups chose it; the word for open serves here too. The state is “butswe”." },
-    "turnOff": { "term": "kwala", "forms": ["kwale", "kwetswe", "kwetse"], "note": "The word for close serves here too, beside “bula”. The state is “kwetswe”." },
+    "turnOff": { "term": "kwala", "forms": ["kwale", "kwetswe"], "note": "The word for close serves here too, beside “bula”. The state is “kwetswe”." },
     "timeZone": { "term": "nako ya sebaka", "forms": ["dinako tsa sebaka", "nako eo ya sebaka", "dinako tsa dibaka"], "note": "Literally the time of a place. Every group that met the word chose it." },
     "version": { "term": "phetolelo", "forms": ["diphetolelo"], "note": "Every group that met the word chose it." },
     "badge": { "term": "letshwao", "forms": ["matshwao"], "note": "“Letshwao la Netefaditswe”. Every group that met the word chose it." },

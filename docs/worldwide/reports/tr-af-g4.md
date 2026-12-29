@@ -5,8 +5,9 @@ Base e29db85. Handover commit: f476d07d887ad52e64d637bf42dfa56d414a4f02.
 ## 1. What changed
 
 Eight new files, all `by: "mt"`: `i18n/tr/af/coach/` `settings`, `social`, `start` and `i18n/tr/af/client/` `booking`,
-`food`, `health`, `home`, `progress`. They hold 846 messages (the 618 of `groups.json` counts a repeated English text
-once). `coach.start.plan.card.name` is `translate: false` and has no entry. No English change; nothing else touched.
+`food`, `health`, `home`, `progress`. They hold 846 messages, every one of the
+group's 847 but one (752 different English texts; the 618 of `groups.json` leaves out more repeats, presumably those
+already counted in earlier groups). `coach.start.plan.card.name` is `translate: false` and has no entry. No English change; nothing else touched.
 
 ## 2. Checks
 

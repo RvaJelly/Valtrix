@@ -1,0 +1,11 @@
+{
+  "title": { "t": "Khetha ulwimi lwakho", "h": "8e2d0664", "by": "mt" },
+  "suggested": { "t": "Ezicetyiswayo", "h": "93b63bab", "by": "mt" },
+  "all": { "t": "Zonke iilwimi", "h": "acce3d0e", "by": "mt" },
+  "search": { "t": "Khangela iilwimi", "h": "98cdcf4f", "by": "mt" },
+  "none": { "t": "Alukho ulwimi oluhambelana no-“{query}”.", "h": "f78ed724", "by": "mt" },
+  "machine": { "t": "Yenziwe ngomatshini", "h": "eb828b3c", "by": "mt" },
+  "rowLabel": { "t": "{own}, {name}", "h": "965e6274", "by": "mt" },
+  "continue": { "t": "Qhubeka", "h": "31fbef16", "by": "mt" },
+  "later": { "t": "Ungakutshintsha oku kamva ku-“{@shared.notify.label.settings}”.", "h": "1b9295d8", "by": "mt" }
+}

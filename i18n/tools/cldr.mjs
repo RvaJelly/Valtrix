@@ -1085,7 +1085,12 @@ function computeSpace(record) {
 // "other" (a currency's "one" from its name), a stand-alone month from the format month, a format weekday from the stand-alone one, a narrow unit from
 // the short one, a numbering system's symbol from latn's, and so on. The generator leaves out every field that reads
 // the same that way, and writes null where a field is empty but its fallback is not.
+const fallbacks = new Map(); // the same few thousand paths are asked for in every region of every language
 function fallbackOf(p) {
+  if (!fallbacks.has(p)) fallbacks.set(p, findFallback(p));
+  return fallbacks.get(p);
+}
+function findFallback(p) {
   let m;
   if ((m = /^currencies\.(\w+)\.one$/.exec(p))) return `currencies.${m[1]}.name`;
   if ((m = /^(units\.[\w-]+\.\w+|relative\.\w+\.\w+|currencies\.\w+|numbers\.\w+\.compact\.\d+)\.(zero|one|two|few|many)$/.exec(p))) return `${m[1]}.other`;
@@ -1501,6 +1506,7 @@ async function build() {
   loadIndexes();
   const locales = readLocales();
   APP_CODES = locales.languages.map((l) => l.code);
+  const corrections = readCorrections(locales);
   const enTerritories = mainOf('cldr-localenames-full', 'en', 'territories.json').localeDisplayNames.territories;
   REGION_CODES = [
     ...Object.keys(enTerritories).filter((k) => /^[A-Z]{2}$/.test(k) && !NOT_REGIONS.has(k)).sort(),
@@ -1526,7 +1532,6 @@ async function build() {
   const root = extract('und');
   const coverage = {};
   const allGaps = new Set();
-  const corrections = readCorrections(locales);
   const problems = [];
   for (const lang of locales.languages) {
     const fixes = corrections[lang.code] ?? {};

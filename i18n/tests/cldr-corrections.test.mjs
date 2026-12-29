@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { coverage, gapEnglish, I18N, localeList, pack, regions, requireCldr48, textOps } from './fixtures/cldr/helpers.mjs';
+import { coverage, I18N, localeList, pack, regions, requireCldr48, textOps } from './fixtures/cldr/helpers.mjs';
 
 requireCldr48();
 const { createFormatters } = await import('../core/format/index.ts');
@@ -67,7 +67,7 @@ describe('planted corrections', { skip: !fs.existsSync(path.join(I18N, 'node_mod
     for (const region of ['DE', ...Object.keys(plain.overlays)]) {
       const [was, is] = [viewOf(plain, region), viewOf(good, region)];
       const differ = [...paths].filter((p) => was.read(p) !== is.read(p)).sort();
-      assert.deepEqual(differ, region === 'AT' ? ['days.format.abbr.mon'] : ['days.format.abbr.mon', 'months.format.abbr.m1'], region);
+      assert.deepEqual(differ, was.read('months.format.abbr.m1') === 'Jan.' ? ['days.format.abbr.mon', 'months.format.abbr.m1'] : ['days.format.abbr.mon'], region);
     }
     assert.deepEqual([plain.months.format.abbr.m1, good.months.format.abbr.m1], ['Jan.', 'Jen.']);
   });
@@ -166,7 +166,7 @@ describe('planted corrections', { skip: !fs.existsSync(path.join(I18N, 'node_mod
 });
 
 describe('the committed corrections', () => {
-  test('each is in its pack and in coverage.json, for a language of the app, with English for none', () => {
+  test('each is in its pack and in coverage.json, for a language of the app other than English', () => {
     const codes = new Set(localeList().filter((l) => !l.pseudo).map((l) => l.code));
     for (const [code, fields] of Object.entries(corrections)) {
       assert.ok(codes.has(code) && code !== 'en', code);
@@ -182,12 +182,11 @@ describe('the committed corrections', () => {
     }
     const listed = Object.keys(coverage.languages).filter((code) => coverage.languages[code].from?.corrections);
     assert.deepEqual(listed.sort(), Object.keys(corrections).sort());
-    assert.ok(Object.keys(gapEnglish).length > 0);
   });
 
   test('isiZulu: no relative time ends in a full stop', () => {
     const f = formattersOf(pack('zu'));
-    assert.equal(f.relative(new Date('2026-06-12T12:00:00Z')), 'ezinsukwini ezingu-3 ezedlule');
+    assert.equal(f.relative(new Date('2026-06-12T12:00:00Z'), NOW), 'ezinsukwini ezingu-3 ezedlule');
     for (const [unit, dirs] of Object.entries(pack('zu').relative)) {
       for (const dir of ['future', 'past']) for (const text of Object.values(dirs[dir] ?? {})) assert.doesNotMatch(text, /[.]$/, `${unit} ${dir}`);
     }

@@ -3,7 +3,11 @@
 //
 //   node i18n/tools/cldr.mjs            writes the generated data (after `npm ci --prefix i18n`)
 //   node i18n/tools/cldr.mjs --check    makes it in memory and fails on any difference with the files
-//   options: --out <dir> (write under another i18n folder, for tests), --locales <file> (the language list)
+//   options: --out <dir> (write under another i18n folder, for tests), --locales <file> (the language list),
+//   --corrections <file> (instead of data/cldr/corrections.json, for tests)
+//
+// Reads, besides CLDR and locales.json, data/cldr/corrections.json, which is written by hand: the plain faults of
+// CLDR 48 that the packs do not repeat (DESIGN 4.2; the rules are at readCorrections below).
 //
 // Writes, under i18n/:
 //   data/plurals.ts              one function per distinct CLDR cardinal rule set, and a table from locale to it
@@ -11,7 +15,8 @@
 //   data/cldr/<lang>.json        one format pack per app language (the shape is described in core/format/pack.ts)
 //   data/regions.json            per region: first day, hour cycle, measurement, calling code, currency
 //   data/zones.json              canonical zones with their metazone and offsets, and the aliases phones report
-//   data/coverage.json           per language, every field not taken from its own CLDR data, and from where
+//   data/coverage.json           per language, every field not taken from its own CLDR data, and from where; the
+//                                corrected fields under "corrections"
 //   en/format/cldr.json          the English of every gap path of any language (catalogue `format.cldr`)
 //
 // Only this tool and tools/fonts.mjs use packages (i18n/package.json). Node's Intl is used for two facts CLDR does
@@ -146,6 +151,78 @@ function readLocales() {
   }));
   if (!list.some((l) => l.code === 'en')) fail(`${path.relative(I18N, file)} has no English.`);
   return { file: path.relative(I18N, file), languages: list.filter((l) => !l.pseudo), pseudo: list.filter((l) => l.pseudo) };
+}
+
+// ---------- Corrections ----------
+
+// The plain faults of CLDR's data that the packs do not repeat (DESIGN 4.2), by language and pack path:
+//   { "<code>": { "<path>": { "value": "...", "was": "...", "why": "..." } } }
+// `was` is what CLDR gives today. When CLDR gives something else the tool stops, with --check and without: the
+// upgrade may have mended the fault, and somebody decides whether the correction goes. A `value` of null drops the
+// field, so that it reads as its fallback (fallbackOf). One path is one field: a month wrong both inside a date and
+// alone needs two entries. A field CLDR lacks for the language (a gap, or one borrowed or filled from elsewhere) is
+// a translator's or `formatsFrom`'s, and cannot be corrected here.
+const CORRECTIONS_NAME = 'corrections.json';
+const CORRECTIONS_FILE = path.resolve(option('--corrections') ?? path.join(I18N, 'data', 'cldr', CORRECTIONS_NAME));
+
+const isObject = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
+const quoted = (v) => (v === undefined || v === null ? 'nothing' : JSON.stringify(v));
+
+function readCorrections(locales) {
+  if (!fs.existsSync(CORRECTIONS_FILE)) fail(`${CORRECTIONS_FILE} is missing.`);
+  let all;
+  try {
+    all = JSON.parse(fs.readFileSync(CORRECTIONS_FILE, 'utf8'));
+  } catch (error) {
+    fail(`${CORRECTIONS_NAME} is not JSON: ${error.message}`);
+  }
+  if (!isObject(all)) fail(`${CORRECTIONS_NAME} is not an object of languages.`);
+  const known = new Set(locales.languages.map((l) => l.code));
+  const problems = [];
+  for (const [code, fields] of Object.entries(all)) {
+    // A language list given for a test may leave out a corrected language; the app's own may not.
+    if (!known.has(code) && !option('--locales')) problems.push(`${code} is not a language of ${locales.file}`);
+    if (code === 'en') problems.push('en: English follows CLDR and the house rules (ZA_HOUSE), and its texts are locked');
+    if (!isObject(fields)) {
+      problems.push(`${code} is not an object of pack paths`);
+      continue;
+    }
+    for (const [p, c] of Object.entries(fields)) {
+      const extra = isObject(c) ? Object.keys(c).filter((k) => !['value', 'was', 'why'].includes(k)) : [];
+      if (!isObject(c) || extra.length) problems.push(`${code} ${p}: an entry has "value", "was" and "why", and nothing else`);
+      else if (c.value !== null && (typeof c.value !== 'string' || !c.value.trim())) problems.push(`${code} ${p}: "value" is a text, or null to drop the field`);
+      else if (typeof c.was !== 'string') problems.push(`${code} ${p}: "was" is CLDR's text`);
+      else if (c.value === c.was) problems.push(`${code} ${p}: "value" and "was" are the same`);
+      else if (typeof c.why !== 'string' || !c.why.trim()) problems.push(`${code} ${p}: "why" is missing`);
+    }
+  }
+  if (problems.length) fail(`${CORRECTIONS_NAME}:\n  ${problems.join('\n  ')}`);
+  return all;
+}
+
+// A record with the language's corrections in it, as a copy. A region's record holds CLDR's fault too, inherited from
+// its language: it takes the correction wherever it reads the same as `was`, and keeps a value of its own.
+function corrected(record, fields) {
+  const out = { ...record };
+  for (const [p, c] of Object.entries(fields)) {
+    if (out[p] !== c.was) continue;
+    if (c.value === null) delete out[p];
+    else out[p] = c.value;
+  }
+  return out;
+}
+
+// What stops the corrections of one language from applying to its record, before any is applied.
+function correctionProblems(code, fields, record, coverage) {
+  const problems = [];
+  const after = corrected(record, fields);
+  for (const [p, c] of Object.entries(fields)) {
+    const at = `${code} ${p}`;
+    if (coverage[p]) problems.push(`${at}: not from the language's own CLDR data but from ${coverage[p]}, so there is no fault of CLDR's to correct`);
+    else if (record[p] !== c.was) problems.push(`${at}: "was" is ${quoted(c.was)}, but CLDR ${CLDR_VERSION} gives ${quoted(record[p])}. If CLDR has mended the fault, remove the correction`);
+    else if (c.value === null && readThrough((q) => after[q], p) === null) problems.push(`${at}: null drops the field, and no other field takes its place`);
+  }
+  return problems;
 }
 
 // ---------- Plurals ----------
@@ -1008,7 +1085,12 @@ function computeSpace(record) {
 // "other" (a currency's "one" from its name), a stand-alone month from the format month, a format weekday from the stand-alone one, a narrow unit from
 // the short one, a numbering system's symbol from latn's, and so on. The generator leaves out every field that reads
 // the same that way, and writes null where a field is empty but its fallback is not.
+const fallbacks = new Map(); // the same few thousand paths are asked for in every region of every language
 function fallbackOf(p) {
+  if (!fallbacks.has(p)) fallbacks.set(p, findFallback(p));
+  return fallbacks.get(p);
+}
+function findFallback(p) {
   let m;
   if ((m = /^currencies\.(\w+)\.one$/.exec(p))) return `currencies.${m[1]}.name`;
   if ((m = /^(units\.[\w-]+\.\w+|relative\.\w+\.\w+|currencies\.\w+|numbers\.\w+\.compact\.\d+)\.(zero|one|two|few|many)$/.exec(p))) return `${m[1]}.other`;
@@ -1121,8 +1203,11 @@ function defaultContentRegion(id) {
   return null;
 }
 
-function makePack(lang, categories, english, root) {
-  const { id, record, coverage, gaps } = languageRecord(lang, categories, english, root);
+function makePack(lang, categories, english, root, corrections) {
+  const { id, record: uncorrected, coverage, gaps } = languageRecord(lang, categories, english, root);
+  const problems = correctionProblems(lang.code, corrections, uncorrected, coverage);
+  if (problems.length) return { problems };
+  const record = corrected(uncorrected, corrections);
   computeSpace(record);
   // Names follow the language, not the region: a region's record takes the pack's names (currency names aside).
   const withNames = (rec) => {
@@ -1140,7 +1225,7 @@ function makePack(lang, categories, english, root) {
   const fulls = new Map();
   if (id && hasOwnData(id)) {
     for (const [region, rid] of [...regionalLocales(id)].sort(([a], [b]) => (a < b ? -1 : 1))) {
-      const rec = { ...extract(rid) };
+      const rec = corrected(extract(rid), corrections);
       computeSpace(rec);
       fulls.set(region, withNames(rec));
     }
@@ -1200,7 +1285,7 @@ function makePack(lang, categories, english, root) {
       pack.overlays[region] = { ...(parent ? { '^': parent } : {}), ...unflatten(flat) };
     }
   }
-  return { pack: sortPack(pack), coverage, gaps, fields: Object.keys(record) };
+  return { pack: sortPack(pack), coverage, gaps, fields: Object.keys(uncorrected), problems };
 }
 
 function sortPack(pack) {
@@ -1421,6 +1506,7 @@ async function build() {
   loadIndexes();
   const locales = readLocales();
   APP_CODES = locales.languages.map((l) => l.code);
+  const corrections = readCorrections(locales);
   const enTerritories = mainOf('cldr-localenames-full', 'en', 'territories.json').localeDisplayNames.territories;
   REGION_CODES = [
     ...Object.keys(enTerritories).filter((k) => /^[A-Z]{2}$/.test(k) && !NOT_REGIONS.has(k)).sort(),
@@ -1446,8 +1532,12 @@ async function build() {
   const root = extract('und');
   const coverage = {};
   const allGaps = new Set();
+  const problems = [];
   for (const lang of locales.languages) {
-    const { pack, coverage: cov, gaps, fields } = makePack(lang, plurals.categories[lang.code], english, root);
+    const fixes = corrections[lang.code] ?? {};
+    const { pack, coverage: cov, gaps, fields, problems: found } = makePack(lang, plurals.categories[lang.code], english, root, fixes);
+    problems.push(...found);
+    if (found.length) continue;
     if (lang.code === 'en') {
       const problem = englishNamesProblem(pack, APP_CODES);
       if (problem) fail(problem);
@@ -1461,13 +1551,15 @@ async function build() {
     if (lang.formatsFrom) entry.formatsFrom = lang.formatsFrom;
     if (lang.pluralFrom) entry.pluralFrom = lang.pluralFrom;
     entry.from = compactCoverage(cov, fields);
+    if (Object.keys(fixes).length) entry.from.corrections = Object.keys(fixes).sort(); // each by name, never "months.*"
     coverage[lang.code] = entry;
   }
+  if (problems.length) fail(`${problems.length} correction(s) of ${CORRECTIONS_NAME} do not apply:\n  ${problems.join('\n  ')}`);
   files.set('data/regions.json', `${JSON.stringify(makeRegions(), null, 1)}\n`);
   files.set('data/zones.json', `${JSON.stringify(makeZones(), null, 1)}\n`);
   files.set(
     'data/coverage.json',
-    `${JSON.stringify({ v: 1, note: 'Generated by i18n/tools/cldr.mjs. Per language, every field not taken from its own CLDR 48 data and where it came from: another locale (formatsFrom), root, en (display names CLDR lacks, DESIGN 2.2), format.cldr (a gap, translated in the catalogue), or house rules.', languages: coverage }, null, 1)}\n`,
+    `${JSON.stringify({ v: 1, note: 'Generated by i18n/tools/cldr.mjs. Per language, every field not taken from its own CLDR 48 data and where it came from: another locale (formatsFrom), root, en (display names CLDR lacks, DESIGN 2.2), format.cldr (a gap, translated in the catalogue), corrections (a plain fault of CLDR put right in data/cldr/corrections.json, DESIGN 4.2), or house rules.', languages: coverage }, null, 1)}\n`,
   );
   files.set('en/format/cldr.json', `${JSON.stringify(gapCatalogue(allGaps, english), null, 2)}\n`);
   return { files, locales };
@@ -1490,6 +1582,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const packDir = path.join(OUT, 'data', 'cldr');
   if (fs.existsSync(packDir)) {
     for (const name of fs.readdirSync(packDir)) {
+      if (name === CORRECTIONS_NAME) continue; // written by hand, read above
       if (!files.has(`data/cldr/${name}`)) {
         if (CHECK) stale.push(`data/cldr/${name} (not a language of ${locales.file})`);
         else fs.rmSync(path.join(packDir, name));
@@ -1498,11 +1591,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   }
   if (CHECK) {
     if (stale.length) {
-      console.error(`cldr: ${stale.length} generated file(s) differ from CLDR 48 regenerated in memory:\n  ${stale.join('\n  ')}`);
+      console.error(`cldr: ${stale.length} generated file(s) differ from CLDR 48 and its corrections, regenerated in memory:\n  ${stale.join('\n  ')}`);
       console.error('Run `node i18n/tools/cldr.mjs` and commit, or find who edited them by hand.');
       process.exit(1);
     }
-    console.log(`cldr: ${files.size} files match CLDR 48 (${locales.languages.length} languages from ${locales.file}).`);
+    console.log(`cldr: ${files.size} files match CLDR 48 and its corrections (${locales.languages.length} languages from ${locales.file}).`);
   } else {
     console.log(`cldr: wrote ${files.size} files for ${locales.languages.length} languages (from ${locales.file}).`);
   }

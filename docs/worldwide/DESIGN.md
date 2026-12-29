@@ -824,6 +824,17 @@ On the server (push words and calendar texts, 7.2 and 7.4), which has no phone t
   `contextTransforms`, list patterns, region names, language names, and time-zone city names. Plus `regions.json`
   (first day, hour cycle, measurement system, calling code per region) and `zones.json`. Gap fills come from
   `formatsFrom` and from `i18n/tr/<locale>/format/cldr.json` (section 3).
+- Corrections (M5h). `i18n/data/cldr/corrections.json`, written by hand, holds the few places where CLDR's own data has
+  a plain fault that a reader would take for an error of ours (June shown as "Jan" in Sesotho):
+  `{ "<locale>": { "<pack path>": { "value", "was", "why" } } }`. `tools/cldr.mjs` puts each into its language's pack and
+  into every region that inherits the fault, and `coverage.json` lists it under `corrections`; a `value` of `null` drops
+  the field, which then reads as its fallback (a format form as the stand-alone one). Each path is corrected by itself:
+  a month wrong both inside a date and alone needs two entries. A correction is allowed for a slip, a clash or a
+  spelling at odds with CLDR's other form of the word, never for a preference between two good words, which goes to the
+  native check; and only for a field of the language's own CLDR data: a gap is a translation's, a borrowed field
+  `formatsFrom`'s, and English is locked. It retires by itself: when CLDR no longer gives `was`, the tool and its
+  `--check` fail and name it, and whoever upgrades CLDR removes it or, if the fault is still there in another shape,
+  writes the new `was`.
 - The app carries English's data in the JavaScript bundle and each other language's data inside that language's
   bundle (1.12), so one read loads both; `regions.json` and `zones.json` ship in `generated/data/` (1.5).
 - `Intl` stays only where it is today, for time-zone arithmetic (`apps/*/src/lib/zones.ts:29-36,38-55,91-101`, client

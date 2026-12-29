@@ -16,6 +16,7 @@ Every tool needs Node 22.18 or newer (the repository pins 22.23.4 in `.nvmrc`): 
 | `tr/<locale>/<namespace>/<area>.json` | translations | translation packages, `build.mjs --memory`, `kit.mjs --import` |
 | `core/` | parser, renderer, isolation marks, locale matching, folding, graphemes, `createI18n` | F1a; `plural.ts` and `format/` F1b; `types.ts` P0 |
 | `data/` | CLDR packs, plural rules and categories, regions, zones, error map | `tools/cldr.mjs` (F1b), `tools/raises.mjs` (F3) |
+| `data/cldr/corrections.json` | plain faults of CLDR's data put right in the packs, each with its reason (DESIGN 4.2); after a change, run `tools/cldr.mjs` | by hand (M5h) |
 | `tools/build.mjs` | the build (below) | F1a; `tools/lib/targets/` W1 |
 | `tools/check.mjs` | the checks (below) | F1a |
 | `tools/pseudo.mjs` | the pseudo-locales `en-XA` and `ar-XB` (DESIGN 11) | F1a |

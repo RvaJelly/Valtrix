@@ -1,0 +1,337 @@
+{
+  "mode.off": {
+    "t": "E timilwe",
+    "h": "ca7981b4",
+    "by": "mt"
+  },
+  "mode.approve": {
+    "t": "Mpotse pele",
+    "h": "c9278e88",
+    "by": "mt"
+  },
+  "mode.auto": {
+    "t": "Ka tlhamalalo",
+    "h": "e2861894",
+    "by": "mt"
+  },
+  "modeNote.off": {
+    "t": "Badirelwa ba go kwalela go beeletsa.",
+    "h": "8f6d06f5",
+    "by": "mt"
+  },
+  "modeNote.approve": {
+    "t": "Dikopo di leta mo {@coach.frame.tab.home} go fitlha o di dumelela.",
+    "h": "d4d5bf1a",
+    "by": "mt"
+  },
+  "modeNote.auto": {
+    "t": "Dipeeletso di ya khalentareng ya gago ka tlhamalalo.",
+    "h": "9c25c2c0",
+    "by": "mt"
+  },
+  "onHome": {
+    "t": "Dipeeletso tse dintšhwa le dikopo di bonala mo {@coach.frame.tab.home}.",
+    "h": "e4f0ef7f",
+    "by": "mt"
+  },
+  "offExplain": {
+    "t": "Badirelwa ba o ba katisang ba tlhopha nako e o sa tshwaregang ka yone mo Voltrix. Ka “{@coach.booking.mode.approve}”, o dumelela nngwe le nngwe.",
+    "h": "2797d8a7",
+    "by": "mt"
+  },
+  "loadFailed": {
+    "t": "Ga re a kgona go laisa dithulaganyo tsa peeletso.",
+    "h": "ad5df654",
+    "by": "mt"
+  },
+  "tryAgain": {
+    "t": "Leka gape",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "save": {
+    "t": "Boloka",
+    "h": "1509f561",
+    "by": "mt"
+  },
+  "saved": {
+    "t": "Di bolokilwe",
+    "h": "b5c120b3",
+    "by": "mt"
+  },
+  "saveFailed": {
+    "t": "Ga re a kgona go boloka. Leka gape.",
+    "h": "01b8acde",
+    "by": "mt"
+  },
+  "zoneUnknown": {
+    "t": "Ga re itse sebaka seo sa nako. Tlhopha se sengwe mo lethathamong.",
+    "h": "4bf02197",
+    "by": "mt"
+  },
+  "tooLong": {
+    "t": "Karolo nngwe e telele thata. E khutshwafatse mme o leke gape.",
+    "h": "e8479e98",
+    "by": "mt"
+  },
+  "checkHours": {
+    "t": "Tlhola diura tsa gago mme o leke gape.",
+    "h": "1ff5b5c2",
+    "by": "mt"
+  },
+  "addFirst.title": {
+    "t": "Tsenya diura tsa gago pele?",
+    "h": "b91309c8",
+    "by": "mt"
+  },
+  "addFirst.body": {
+    "t": "Badirelwa ga ba bone dinako dipe go fitlha o tsenya diura tsa gago.",
+    "h": "95e4b465",
+    "by": "mt"
+  },
+  "addFirst.confirm": {
+    "t": "Tsenya diura",
+    "h": "260f780d",
+    "by": "mt"
+  },
+  "copied": {
+    "t": "Di kopisitswe: Mosupologo go fitlha Labotlhano",
+    "h": "5a61d423",
+    "by": "mt"
+  },
+  "done": {
+    "t": "Ke feditse",
+    "h": "11a6767d",
+    "by": "mt"
+  },
+  "hours.title": {
+    "t": "Diura tsa gago",
+    "h": "534bc6ce",
+    "by": "mt"
+  },
+  "hours.daySpoken": {
+    "t": "{state, select, closed {{weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}}: {@format.app.hours.closed}} other {{weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}}: {hours}}}",
+    "h": "60681bf0",
+    "by": "mt"
+  },
+  "hours.note": {
+    "t": "Ka nako ya {city}. Badirelwa ba bona fela dinako tse di mo diureng tse, tse di bulegileng mo khalentareng ya gago.",
+    "h": "425fbaab",
+    "by": "mt"
+  },
+  "hours.range": {
+    "t": "{from} go fitlha {to}",
+    "h": "ba318cc1",
+    "by": "mt"
+  },
+  "hours.rangeSpoken": {
+    "t": "{open, select, yes {{from} go fitlha {to}. Tswala} other {{from} go fitlha {to}. Fetola dinako}}",
+    "h": "c4a32b9b",
+    "by": "mt"
+  },
+  "hours.remove": {
+    "t": "Tlosa diura tse",
+    "h": "36179fff",
+    "by": "mt"
+  },
+  "hours.from": {
+    "t": "Go tloga ka",
+    "h": "21819769",
+    "by": "mt"
+  },
+  "hours.to": {
+    "t": "Go fitlha ka",
+    "h": "f4b06ef6",
+    "by": "mt"
+  },
+  "hours.closed": {
+    "t": "Go tswetswe. Ga go beelediwe ka letsatsi le.",
+    "h": "2bc83a6f",
+    "by": "mt"
+  },
+  "hours.add": {
+    "t": "Tsenya diura",
+    "h": "260f780d",
+    "by": "mt"
+  },
+  "hours.copy": {
+    "t": "Kopisetsa malatsi otlhe a tiro",
+    "h": "a64fa9ee",
+    "by": "mt"
+  },
+  "rules.title": {
+    "t": "Melao",
+    "h": "4228aeb0",
+    "by": "mt"
+  },
+  "lengths.title": {
+    "t": "Boleele jwa dikatiso",
+    "h": "487e41ce",
+    "by": "mt"
+  },
+  "lengths.keepOne": {
+    "t": "Boloka bonnye bo le bongwe.",
+    "h": "d6d7ff2d",
+    "by": "mt"
+  },
+  "lengths.note": {
+    "t": "Badirelwa ba tlhopha bongwe jwa bone fa ba beeletsa.",
+    "h": "90ca7158",
+    "by": "mt"
+  },
+  "notice.title": {
+    "t": "Beeletsa bonnye",
+    "h": "4e91940d",
+    "by": "mt"
+  },
+  "notice.ahead": {
+    "t": "{unit, select, weeks {{count, plural, one {beke e le # pele} other {dibeke di le # pele}}} days {{count, plural, one {letsatsi le le # pele} other {malatsi a le # pele}}} hours {{count, plural, one {ura e le # pele} other {diura di le # pele}}} other {{count, plural, =0 {{@coach.booking.notice.none}} one {motsotso o le # pele} other {metsotso e le # pele}}}}",
+    "h": "0e1c9f7d",
+    "by": "mt"
+  },
+  "notice.none": {
+    "t": "Nako epe fela",
+    "h": "2f6cc37d",
+    "by": "mt"
+  },
+  "notice.note": {
+    "t": "Gore badirelwa ba ka beeletsa go fitlha nako e kae pele ga katiso.",
+    "h": "d48296a8",
+    "by": "mt"
+  },
+  "horizon.title": {
+    "t": "Beeletsa go fitlha",
+    "h": "cf29e0b6",
+    "by": "mt"
+  },
+  "horizon.ahead": {
+    "t": "{unit, select, weeks {{count, plural, one {beke e le # kwa pele} other {dibeke di le # kwa pele}}} days {{count, plural, one {letsatsi le le # kwa pele} other {malatsi a le # kwa pele}}} hours {{count, plural, one {ura e le # kwa pele} other {diura di le # kwa pele}}} other {{count, plural, one {motsotso o le # kwa pele} other {metsotso e le # kwa pele}}}}",
+    "h": "a443ff02",
+    "by": "mt"
+  },
+  "horizon.note": {
+    "t": "Gore badirelwa ba bona dinako tsa gago tse di bulegileng go fitlha leng.",
+    "h": "30e6aff6",
+    "by": "mt"
+  },
+  "step.title": {
+    "t": "Dinako tsa go simolola morago ga",
+    "h": "c0743732",
+    "by": "mt"
+  },
+  "gap.title": {
+    "t": "Nako fa gare ga dikatiso",
+    "h": "db08425f",
+    "by": "mt"
+  },
+  "gap.none": {
+    "t": "Ga e yo",
+    "h": "dc937b59",
+    "by": "mt"
+  },
+  "gap.note": {
+    "t": "Nako e e sa beelediweng pele le morago ga katiso nngwe le nngwe, ya go tsamaya kgotsa go ikhutsa.",
+    "h": "4cad42e2",
+    "by": "mt"
+  },
+  "cancel.title": {
+    "t": "Khansela mo app",
+    "h": "2274a3ac",
+    "by": "mt"
+  },
+  "cancel.none": {
+    "t": "E seng mo app",
+    "h": "7169352b",
+    "by": "mt"
+  },
+  "cancel.until": {
+    "t": "{unit, select, weeks {{count, plural, one {Go fitlha beke e le # pele} other {Go fitlha dibeke di le # pele}}} days {{count, plural, one {Go fitlha letsatsi le le # pele} other {Go fitlha malatsi a le # pele}}} hours {{count, plural, one {Go fitlha ura e le # pele} other {Go fitlha diura di le # pele}}} other {{count, plural, =0 {Go fitlha e simolola} one {Go fitlha motsotso o le # pele} other {Go fitlha metsotso e le # pele}}}}",
+    "h": "fadf353b",
+    "by": "mt"
+  },
+  "cancel.note": {
+    "t": "Gore badirelwa ba ka ikhanselela katiso go fitlha leng. Morago ga foo ba go romelela molaetsa.",
+    "h": "a0a0d197",
+    "by": "mt"
+  },
+  "hold.title": {
+    "t": "Dikatiso tse modirelwa a ka nnang le tsone",
+    "h": "70bce1bb",
+    "by": "mt"
+  },
+  "hold.spoken": {
+    "t": "{@coach.booking.hold.title}: {count, plural, one {e le # e e beeleditsweng} other {di le # tse di beeleditsweng}}",
+    "h": "c5458400",
+    "by": "mt"
+  },
+  "hold.less": {
+    "t": "Fokotsa, {@coach.booking.hold.title}",
+    "h": "0c413074",
+    "by": "mt"
+  },
+  "hold.more": {
+    "t": "Oketsa, {@coach.booking.hold.title}",
+    "h": "59e1a2f0",
+    "by": "mt"
+  },
+  "hold.note": {
+    "t": "Modirelwa a ka nna le palo e ya dikatiso tse di beeleditsweng ka nako e le nngwe. Tse o mo beeletsang tsone ga di balwe.",
+    "h": "6e0fe69d",
+    "by": "mt"
+  },
+  "place.title": {
+    "t": "Lefelo",
+    "h": "e9463dcc",
+    "by": "mt"
+  },
+  "place.none": {
+    "t": "Ga go lefelo",
+    "h": "4895f731",
+    "by": "mt"
+  },
+  "place.label": {
+    "t": "Kwa o katisetsang teng",
+    "h": "0d1c5b01",
+    "by": "mt"
+  },
+  "place.placeholder": {
+    "t": "Sekao: Mahikeng Gym",
+    "h": "845d8c3d",
+    "by": "mt"
+  },
+  "place.note": {
+    "t": "Dikatiso tse badirelwa ba di beeletsang di nna fa. O ka fetola lefelo mo katisong nngwe le nngwe.",
+    "h": "5aeaa42f",
+    "by": "mt"
+  },
+  "zone.title": {
+    "t": "Sebaka sa nako",
+    "h": "b9fe1464",
+    "by": "mt"
+  },
+  "preview.title": {
+    "t": "Se badirelwa ba se bonang",
+    "h": "8bd73153",
+    "by": "mt"
+  },
+  "preview.unsaved": {
+    "t": "Boloka go bona diphetogo tsa gago.",
+    "h": "3d87d70a",
+    "by": "mt"
+  },
+  "preview.failed": {
+    "t": "Ga re a kgona go laisa dinako.",
+    "h": "29dffc2b",
+    "by": "mt"
+  },
+  "preview.empty": {
+    "t": "Ga go na dinako tse di bulegileng mo {days, plural, one {letsatsing le le # le le tlang} other {malatsing a le # a a tlang}}. Tsenya diura pele.",
+    "h": "50cd22b9",
+    "by": "mt"
+  },
+  "preview.hidden": {
+    "t": "{unit, select, weeks {{count, plural, one {Dinako tse di beeleditsweng, nako e o e tlogelang fa gare ga tsone le dinako tse di mo tlase ga beke e le # go tloga jaanong ga di bontshiwe.} other {Dinako tse di beeleditsweng, nako e o e tlogelang fa gare ga tsone le dinako tse di mo tlase ga dibeke di le # go tloga jaanong ga di bontshiwe.}}} days {{count, plural, one {Dinako tse di beeleditsweng, nako e o e tlogelang fa gare ga tsone le dinako tse di mo tlase ga letsatsi le le # go tloga jaanong ga di bontshiwe.} other {Dinako tse di beeleditsweng, nako e o e tlogelang fa gare ga tsone le dinako tse di mo tlase ga malatsi a le # go tloga jaanong ga di bontshiwe.}}} hours {{count, plural, one {Dinako tse di beeleditsweng, nako e o e tlogelang fa gare ga tsone le dinako tse di mo tlase ga ura e le # go tloga jaanong ga di bontshiwe.} other {Dinako tse di beeleditsweng, nako e o e tlogelang fa gare ga tsone le dinako tse di mo tlase ga diura di le # go tloga jaanong ga di bontshiwe.}}} other {{count, plural, =0 {Dinako tse di beeleditsweng le nako e o e tlogelang fa gare ga tsone ga di bontshiwe.} one {Dinako tse di beeleditsweng, nako e o e tlogelang fa gare ga tsone le dinako tse di mo tlase ga motsotso o le # go tloga jaanong ga di bontshiwe.} other {Dinako tse di beeleditsweng, nako e o e tlogelang fa gare ga tsone le dinako tse di mo tlase ga metsotso e le # go tloga jaanong ga di bontshiwe.}}}}",
+    "h": "b5242e12",
+    "by": "mt"
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "muscle.chest": {
+    "t": "{@coach.programs.muscle.chest}",
+    "h": "9bd46094",
+    "by": "mt"
+  },
+  "muscle.back": {
+    "t": "{@coach.programs.muscle.back}",
+    "h": "7f081e9b",
+    "by": "mt"
+  },
+  "muscle.shoulders": {
+    "t": "{@coach.programs.muscle.shoulders}",
+    "h": "3f5b0c84",
+    "by": "mt"
+  },
+  "muscle.arms": {
+    "t": "{@coach.programs.muscle.arms}",
+    "h": "fb4cf252",
+    "by": "mt"
+  },
+  "muscle.legs": {
+    "t": "{@coach.programs.muscle.legs}",
+    "h": "014b11e6",
+    "by": "mt"
+  },
+  "muscle.glutes": {
+    "t": "{@coach.programs.muscle.glutes}",
+    "h": "6c46863f",
+    "by": "mt"
+  },
+  "muscle.core": {
+    "t": "{@coach.programs.muscle.core}",
+    "h": "f2abeb46",
+    "by": "mt"
+  },
+  "muscle.fullBody": {
+    "t": "{@coach.programs.muscle.fullBody}",
+    "h": "4b35f6a7",
+    "by": "mt"
+  },
+  "muscle.cardio": {
+    "t": "{@coach.programs.muscle.cardio}",
+    "h": "6f9211f5",
+    "by": "mt"
+  },
+  "equipment.none": {
+    "t": "{@coach.programs.equipment.none}",
+    "h": "5f90671a",
+    "by": "mt"
+  },
+  "equipment.barbell": {
+    "t": "{@coach.programs.equipment.barbell}",
+    "h": "31495877",
+    "by": "mt"
+  },
+  "equipment.dumbbell": {
+    "t": "{@coach.programs.equipment.dumbbell}",
+    "h": "2cad6c03",
+    "by": "mt"
+  },
+  "equipment.kettlebell": {
+    "t": "{@coach.programs.equipment.kettlebell}",
+    "h": "3b65a4a9",
+    "by": "mt"
+  },
+  "equipment.machine": {
+    "t": "{@coach.programs.equipment.machine}",
+    "h": "c5da09fd",
+    "by": "mt"
+  },
+  "equipment.cable": {
+    "t": "{@coach.programs.equipment.cable}",
+    "h": "5eb09495",
+    "by": "mt"
+  },
+  "equipment.band": {
+    "t": "{@coach.programs.equipment.band}",
+    "h": "254a9f10",
+    "by": "mt"
+  },
+  "equipment.other": {
+    "t": "{@coach.programs.equipment.other}",
+    "h": "8f4381b3",
+    "by": "mt"
+  },
+  "library.line": {
+    "t": "{group, select, chest {{@coach.exercises.muscle.chest}} back {{@coach.exercises.muscle.back}} shoulders {{@coach.exercises.muscle.shoulders}} arms {{@coach.exercises.muscle.arms}} legs {{@coach.exercises.muscle.legs}} glutes {{@coach.exercises.muscle.glutes}} core {{@coach.exercises.muscle.core}} full_body {{@coach.exercises.muscle.fullBody}} other {{@coach.exercises.muscle.cardio}}} · {equipment, select, none {{@coach.exercises.equipment.none}} barbell {{@coach.exercises.equipment.barbell}} dumbbell {{@coach.exercises.equipment.dumbbell}} kettlebell {{@coach.exercises.equipment.kettlebell}} machine {{@coach.exercises.equipment.machine}} cable {{@coach.exercises.equipment.cable}} band {{@coach.exercises.equipment.band}} other {{@coach.exercises.equipment.other}}}",
+    "h": "a955e6e3",
+    "by": "mt"
+  },
+  "library.title": {
+    "t": "Kgobokanyo ya ditlwaetso",
+    "h": "31e95a0d",
+    "by": "mt"
+  },
+  "library.pickTitle": {
+    "t": "Tsenya tlwaetso",
+    "h": "e637763d",
+    "by": "mt"
+  },
+  "library.new": {
+    "t": "Tlwaetso e ntšhwa",
+    "h": "7073618a",
+    "by": "mt"
+  },
+  "library.search": {
+    "t": "Batla ditlwaetso",
+    "h": "b54a7814",
+    "by": "mt"
+  },
+  "library.all": {
+    "t": "Tsotlhe",
+    "h": "a52ace42",
+    "by": "mt"
+  },
+  "library.empty.title": {
+    "t": "Ga go na tlwaetso e e tshwanang",
+    "h": "73b14c4a",
+    "by": "mt"
+  },
+  "library.empty.search": {
+    "t": "Ga go na sepe se se bidiwang “{query}” fa.",
+    "h": "e4ddb57e",
+    "by": "mt"
+  },
+  "library.empty.group": {
+    "t": "Ga go ise go nne sepe mo setlhopheng se.",
+    "h": "241f6bee",
+    "by": "mt"
+  },
+  "library.newShort": {
+    "t": "E ntšhwa",
+    "h": "18fdd549",
+    "by": "mt"
+  },
+  "library.yours": {
+    "t": "Ya gago",
+    "h": "54b26f7d",
+    "by": "mt"
+  },
+  "library.addSpoken": {
+    "t": "Tsenya {name}",
+    "h": "2cc06c85",
+    "by": "mt"
+  },
+  "library.tryAgain": {
+    "t": "Leka gape",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "form.newTitle": {
+    "t": "Tlwaetso e ntšhwa",
+    "h": "7073618a",
+    "by": "mt"
+  },
+  "form.editTitle": {
+    "t": "Baakanya tlwaetso",
+    "h": "ce85d985",
+    "by": "mt"
+  },
+  "form.notFound": {
+    "t": "Ga re a kgona go bona tlwaetso e.",
+    "h": "c2f6acc0",
+    "by": "mt"
+  },
+  "form.notFoundTitle": {
+    "t": "Tlwaetso ga e a bonwa",
+    "h": "8167961c",
+    "by": "mt"
+  },
+  "form.back": {
+    "t": "Boela kwa kgobokanyong",
+    "h": "a00edce6",
+    "by": "mt"
+  },
+  "form.name": {
+    "t": "Leina",
+    "h": "dcd1d522",
+    "by": "mt"
+  },
+  "form.namePlaceholder": {
+    "t": "Sekao: Sled Push",
+    "h": "6466e811",
+    "by": "mt"
+  },
+  "form.nameMissing": {
+    "t": "Naya tlwaetso leina.",
+    "h": "cd1fba98",
+    "by": "mt"
+  },
+  "form.muscle": {
+    "t": "Setlhopha sa mesifa",
+    "h": "4c136056",
+    "by": "mt"
+  },
+  "form.muscleMissing": {
+    "t": "Tlhopha setlhopha sa mesifa.",
+    "h": "d978e086",
+    "by": "mt"
+  },
+  "form.equipment": {
+    "t": "Didirisiwa",
+    "h": "7f2465ac",
+    "by": "mt"
+  },
+  "form.how": {
+    "t": "Ka fa e dirwang ka teng",
+    "h": "5c4806c5",
+    "by": "mt"
+  },
+  "form.howPlaceholder": {
+    "t": "Dikgakololo tsa badirelwa ba gago",
+    "h": "8814a57b",
+    "by": "mt"
+  },
+  "form.video": {
+    "t": "Bidio ya tshupetso",
+    "h": "a25734b6",
+    "by": "mt"
+  },
+  "form.videoPlay": {
+    "t": "Tshameka bidio ya tshupetso",
+    "h": "04cc8439",
+    "by": "mt"
+  },
+  "form.videoLabel": {
+    "t": "Bidio ya tshupetso <optional>(ga e patelediwe)</optional>",
+    "h": "645cff60",
+    "by": "mt"
+  },
+  "form.saveChanges": {
+    "t": "Boloka diphetogo",
+    "h": "dd0ae7a5",
+    "by": "mt"
+  },
+  "form.add": {
+    "t": "Tsenya tlwaetso",
+    "h": "e637763d",
+    "by": "mt"
+  },
+  "form.delete": {
+    "t": "Phimola tlwaetso",
+    "h": "4b88ad58",
+    "by": "mt"
+  },
+  "form.deleteTitle": {
+    "t": "Phimola tlwaetso?",
+    "h": "363a7838",
+    "by": "mt"
+  },
+  "form.deleteBody": {
+    "t": "E tla tlosiwa mo kgobokanyong ya gago.",
+    "h": "148be685",
+    "by": "mt"
+  },
+  "form.deleteConfirm": {
+    "t": "Phimola",
+    "h": "e2d0a549",
+    "by": "mt"
+  },
+  "usage.title": {
+    "t": "Kwa e dirisiwang teng",
+    "h": "7055f53e",
+    "by": "mt"
+  },
+  "usage.none": {
+    "t": "Ga e tlhole e le mo boitshidilong bope jwa gago. Leka go e phimola gape.",
+    "h": "1d878444",
+    "by": "mt"
+  },
+  "usage.lead": {
+    "t": "E tlose mo maitshidilong a pele, mme morago o e phimole.",
+    "h": "bf9684fe",
+    "by": "mt"
+  },
+  "usage.failed": {
+    "t": "Ga re a kgona go tlhola kwa e dirisiwang teng.",
+    "h": "420dae15",
+    "by": "mt"
+  },
+  "usage.tryAgain": {
+    "t": "Leka gape",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "usage.workout": {
+    "t": "Boitshidilo",
+    "h": "7b3abf24",
+    "by": "mt"
+  },
+  "usage.clientPlan": {
+    "t": "{person, select, named {Leano la ga {first}} other {Leano la modirelwa}}",
+    "h": "62ed16ef",
+    "by": "mt"
+  },
+  "usage.program": {
+    "t": "Lenaneo",
+    "h": "8e3bc633",
+    "by": "mt"
+  },
+  "usage.yours": {
+    "t": "Maitshidilo a gago",
+    "h": "c9ff9e2a",
+    "by": "mt"
+  }
+}

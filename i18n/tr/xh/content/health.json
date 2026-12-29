@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "Ingaba ugqirha wakha wakuxelela ukuba unengxaki yentliziyo okanye unoxinzelelo lwegazi oluphezulu?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "Ingaba uva iintlungu, ukuqina okanye ucinezelo esifubeni, xa uphumlile okanye xa ushukumashukuma?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "{months, plural, one {Kwinyanga e-# edlulileyo} other {Kwiinyanga eziyi-# ezidlulileyo}}, ingaba ukhe wafa isiqaqa, okanye walahlekelwa yibhalansi kuba ubunesiyezi?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "Ingaba unayo enye ingxaki yempilo ehlala ixesha elide, njengesifo seswekile, umbefu, isathuthwane, okanye ingxaki yemiphunga okanye yezintso?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "Ingaba usebenzisa amayeza owabhalelwe ngugqirha ngenxa yengxaki yempilo ehlala ixesha elide?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "Ingaba unengxaki yamathambo, yamalungu omzimba okanye yezihlunu (umzekelo, umqolo, amadolo, iinyonga okanye amagxa) enokuba mandundu ngenxa yokuzilolonga?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "Ingaba ugqirha ukuxelele ukuba ubeke umda kwindlela oshukumashukuma ngayo, okanye uzilolonge kuphela phantsi kweliso labezonyango?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "Ingaba ukhulelwe, okanye ukhe wabeleka {months, plural, one {kwinyanga e-# edlulileyo} other {kwiinyanga eziyi-# ezidlulileyo}}?", "h": "3a1b2488", "by": "mt" }
+}

@@ -13,61 +13,59 @@ A package is sized for one agent session: 300 to 800 strings, or about 3,000 to 
 ## Rules for every package
 
 1. **Branch.** Start from `worldwide` at the commit the conductor names for the train or wave. Work on
-   `worldwide-<id>` (lower case, for example `worldwide-f1a`). Not `worldwide/<id>`: git cannot hold a branch
-   `worldwide` and a branch under `worldwide/` at once.
-2. **Read first.** `docs/worldwide/DECISIONS.md`, the DESIGN.md sections the package names, and the inventory sections
-   it names. Read every file before changing it.
-3. **Own only what is listed.** A package changes only the files it owns and creates new files only at the paths it
-   lists. `apps/*/x` means both apps' copies. Within one wave no two packages own the same file (the conductor checks
-   this before the wave starts). A file identical in both apps (listed in `i18n/twins.json`) has one owner, who
-   changes both copies the same way; `node i18n/tools/check.mjs --twins` fails otherwise. Where a package owns only
-   part of a file ("the units page only"), it changes nothing else in it. Everything else is read-only. A file may
-   have owners in several trains, one after another (F6b and C2 both change coach `(tabs)/_layout.tsx`): trains merge
-   in order, so each starts from the last one's result.
-4. **Catalogues.** A package writes only the catalogue files it owns (`i18n/en/<namespace>/<area>.json`). If it needs
-   a word another catalogue has, it adds its own key; identical English is merged by translation memory, not by
-   sharing keys across owners. A sentence that quotes a label of another catalogue uses a `{@key}` reference (DESIGN
-   1.3).
-5. **Never touch:** `apps/*/src/components/legal/legal-content.ts`; an existing migration (new files only); the live
-   Supabase project; any network service other than the npm registry (packages that add a dependency or fetch font
-   files) and GitHub (pushes and, in Train 9, workflow runs); the owner centre (`apps/*/src/components/owner/**`,
-   `apps/*/src/app/(app)/owner/**`, `apps/*/src/lib/owner*.ts*`, `apps/*/src/components/owner-entry.tsx`) unless
-   listed. Generated files (DESIGN.md appendix A) change only through the tool that makes them; `e2e/fake/schema.json`
-   is generated and never committed. These belong to the conductor once their first version has merged, and change
-   only at merges: `i18n/core/types.ts`, `i18n/tsconfig.json`, `i18n/legal-pin.json`, `i18n/literals-baseline.json`,
-   `i18n/twins.json`, `i18n/en/errors/server.json`, `i18n/data/error-map.json`, `e2e/snapshots/en/**`,
-   `e2e/known.json` (entries are only removed), `site/src/i/l/*.json`, `store/listings/*.json` and
-   `store/whats-new/*.txt` other than `en`, `apps/*/config/locales/*.json`, and `docs/worldwide/TRAINS.md`.
-6. **Signatures.** Never change an export that files you do not own use, unless the change is backwards compatible.
-   An exported English constant that others' files pass or compare (for example `TRY_AGAIN`,
-   `apps/coach/src/lib/errors.ts:89`) keeps its name and text; the function that receives it translates it.
-7. **Dependencies.** Only the packages that say so add dependencies: in the apps with `npx expo install <package>`
-   (`apps/*/AGENTS.md`), elsewhere with an exact version. Never install anything globally. Within one wave, at most
-   one package changes an app's `package.json` and `package-lock.json`.
-8. **English.** Moving a text into a catalogue keeps its English exactly, except what the package is told to change.
-   Any other change to English wording, any screen whose pixels change, and any sentence built from pieces that
-   becomes one message goes into `docs/worldwide/english-changes/<id>.json` (owned by that package), in the shape of
-   DESIGN 12.1: `[{ "app", "screen", "key", "before", "after", "why", "kind": "change" | "pixels" | "assembled" }]`.
-   The English diff reads only the package's own file and fails on anything not listed.
-9. **Screens in the harness.** From Train 1 on, a package that owns screens adds their states to
-   `e2e/screens/<app>/<area>.mjs` and their data to `e2e/fixtures/<app>-<area>.mjs` (both owned by that package), in a
-   first commit that changes no app code, so the English diff compares the same states before and after. A screen
-   state loads `e2e/fixtures/base.mjs` and its own area's fixture only. Ids are UUIDs that start with the area's
-   prefix. An RPC handler is defined once across all fixtures, and a fixture that adds one also exports calls for it (`export const contract = { <fn>: [{ as: <auth.users id> | null, args }] }`), which `e2e/tools/contract.mjs` replays against the real function. An error answer names a key, and its sentence comes
-   from `i18n/en/errors/server.json`, never retyped (DESIGN 12.1).
-10. **Checks.** Before the handover (rule 12), run the package's own checks and `node scripts/worldwide-gate.mjs`
-    (from wave 0.2 on; from Train 1 on with `--strict`). Packages that change screens also run `node e2e/run.mjs
-    english --base <base commit>`: in `en`, any text, dialog, accessibility-tree or pixel difference fails unless
-    `english-changes/<id>.json` lists it.
-11. **Push often.** Push work in progress to `worldwide-<id>` after every working step, with no checks needed
-    (`DECISIONS.md:69`: a container can disappear). CI on a package branch reports and blocks nothing (DESIGN 12.4).
-    Small commits with plain messages, ending with the attribution lines your session gives you. Never force-push.
-    Never commit secrets, `.env` files, `node_modules` or generated folders.
-12. **Hand over.** The handover is a commit on which rule 10's checks passed. After it, commit
-    `docs/worldwide/reports/<id>.md` alone (what changed, each check with its result and time, anything left, any
-    English change, and the SHA of the commit the checks passed on), push, and give the conductor the SHA of that
-    report commit in the final message. Translation packages of Trains 5 to 8 write no report file: their review and
-    status files are the record, and the handover commit's message carries the check results.
+`worldwide-<id>` (lower case, for example `worldwide-f1a`). Not `worldwide/<id>`: git cannot hold a branch `worldwide`
+and a branch under `worldwide/` at once. 2. **Read first.** `docs/worldwide/DECISIONS.md`, the DESIGN.md sections the
+package names, and the inventory sections it names. Read every file before changing it. 3. **Own only what is
+listed.** A package changes only the files it owns and creates new files only at the paths it lists. `apps/*/x` means
+both apps' copies. Within one wave no two packages own the same file (the conductor checks this before the wave
+starts). A file identical in both apps (listed in `i18n/twins.json`) has one owner, who changes both copies the same
+way; `node i18n/tools/check.mjs --twins` fails otherwise. Where a package owns only part of a file ("the units page
+only"), it changes nothing else in it. Everything else is read-only. A file may have owners in several trains, one
+after another (F6b and C2 both change coach `(tabs)/_layout.tsx`): trains merge in order, so each starts from the last
+one's result. 4. **Catalogues.** A package writes only the catalogue files it owns
+(`i18n/en/<namespace>/<area>.json`). If it needs a word another catalogue has, it adds its own key; identical English
+is merged by translation memory, not by sharing keys across owners. A sentence that quotes a label of another
+catalogue uses a `{@key}` reference (DESIGN 1.3). 5. **Never touch:** `apps/*/src/components/legal/legal-content.ts`;
+an existing migration (new files only); the live Supabase project; any network service other than the npm registry
+(packages that add a dependency or fetch font files) and GitHub (pushes and, in Train 9, workflow runs); the owner
+centre (`apps/*/src/components/owner/**`, `apps/*/src/app/(app)/owner/**`, `apps/*/src/lib/owner*.ts*`,
+`apps/*/src/components/owner-entry.tsx`) unless listed. Generated files (DESIGN.md appendix A) change only through the
+tool that makes them; `e2e/fake/schema.json` is generated and never committed. These belong to the conductor once
+their first version has merged, and change only at merges: `i18n/core/types.ts`, `i18n/tsconfig.json`,
+`i18n/legal-pin.json`, `i18n/literals-baseline.json`, `i18n/twins.json`, `i18n/en/errors/server.json`,
+`i18n/data/error-map.json`, `e2e/snapshots/en/**`, `e2e/known.json` (entries are only removed), `site/src/i/l/*.json`,
+`store/listings/*.json` and `store/whats-new/*.txt` other than `en`, `apps/*/config/locales/*.json`, and
+`docs/worldwide/TRAINS.md`. 6. **Signatures.** Never change an export that files you do not own use, unless the change
+is backwards compatible. An exported English constant that others' files pass or compare (for example `TRY_AGAIN`,
+`apps/coach/src/lib/errors.ts:89`) keeps its name and text; the function that receives it translates it. 7.
+**Dependencies.** Only the packages that say so add dependencies: in the apps with `npx expo install <package>`
+(`apps/*/AGENTS.md`), elsewhere with an exact version. Never install anything globally. Within one wave, at most one
+package changes an app's `package.json` and `package-lock.json`. 8. **English.** Moving a text into a catalogue keeps
+its English exactly, except what the package is told to change. Any other change to English wording, any screen whose
+pixels change, and any sentence built from pieces that becomes one message goes into
+`docs/worldwide/english-changes/<id>.json` (owned by that package), in the shape of DESIGN 12.1: `[{ "app", "screen",
+"key", "before", "after", "why", "kind": "change" | "pixels" | "assembled" }]`. The English diff reads only the
+package's own file and fails on anything not listed. 9. **Screens in the harness.** From Train 1 on, a package that
+owns screens adds their states to `e2e/screens/<app>/<area>.mjs` and their data to `e2e/fixtures/<app>-<area>.mjs`
+(both owned by that package), in a first commit that changes no app code, so the English diff compares the same states
+before and after. A screen state loads `e2e/fixtures/base.mjs` and its own area's fixture only. Ids are UUIDs that
+start with the area's prefix. An RPC handler is defined once across all fixtures, and a fixture that adds one also
+exports calls for it (`export const contract = { <fn>: [{ as: <auth.users id> | null, args }] }`), which
+`e2e/tools/contract.mjs` replays against the real function. An error answer names a key, and its sentence comes from
+`i18n/en/errors/server.json`, never retyped (DESIGN 12.1). 10. **Checks.** Before the handover (rule 12), run the
+package's own checks and `node scripts/worldwide-gate.mjs` (from wave 0.2 on; from Train 1 on with `--strict`).
+Packages that change screens also run `node e2e/run.mjs english --base <base commit>`: in `en`, any text, dialog,
+accessibility-tree or pixel difference fails unless `english-changes/<id>.json` lists it. 11. **Push often.** Push
+work in progress to `worldwide-<id>` after every working step, with no checks needed (`DECISIONS.md:69`: a container
+can disappear). CI on a package branch reports and blocks nothing (DESIGN 12.4). Small commits with plain messages,
+ending with the attribution lines your session gives you. Never force-push. Never commit secrets, `.env` files,
+`node_modules` or generated folders. 12. **Hand over.** The handover is a commit on which rule 10's checks passed.
+After it, commit `docs/worldwide/reports/<id>.md` alone (what changed, each check with its result and time, anything
+left, any English change, and the SHA of the commit the checks passed on), push, and give the conductor the SHA of
+that report commit in the final message. Translation packages of Trains 5 to 8 write a short report too (hard choices,
+the warnings left and why, words the glossary or style guide should settle): the step 3 reviewers and the conductor
+read it, and the handover commit's message carries the check results (amended 29 December 2026: their briefs asked for
+the report).
 
 ## The conductor
 
@@ -2615,8 +2613,9 @@ checks in its row rather than the whole gate, which the conductor runs after eac
 Starts from the commit that adds the TRAINS.md "## Train 5" entry, right after Train 4's publication (dc495bc: the
 English locked, 4,463 messages in `i18n/en.lock.json`, six review groups in `i18n/groups.json`). The steps, roles,
 owners and checks are those of "Trains 5 to 8" above. This section adds what wave A needs that the table does not say:
-five tooling packages beside step 1 (M5d and M5e added while it ran), the two glossary packages of step 1, and how the
-packages of steps 2 to 7 are named and briefed.
+five tooling packages beside step 1 (M5d and M5e added while it ran), the two glossary packages of step 1, three
+packages after step 2 (M5f, M5g and gl-a-3, from the translators' reports) and how the packages of steps 2 to 7 are
+named and briefed.
 
 Before its step 1, beside it: five M packages, M5a (the harness), M5b (the tools), M5c (the peek's format pack), M5d
 (the format packs of wave A, added from gl-a-2's report while step 1 ran) and M5e (relative times and the Sotho-Tswana
@@ -2869,6 +2868,113 @@ entry) beside gl-a-1, M5a, M5b and M5c; merged by the conductor before step 2.
   one family share roots: keep them consistent where the languages agree and say in the `note` where they differ on
   purpose. The report lists, per language, the terms whose choice was hard and why.
 
+#### M5f. After step 2's first round: the glossary check and kept names
+
+Added on 29 December 2026 from the step-2 reports of `af`, `zu` and `xh` (tr-af-g1, tr-af-g4, tr-zu-g1, tr-xh-g4).
+Starts from the `worldwide-merge-5` commit that adds this heading, with the first round (18 packages) merged, and is
+merged with step 2 before step 3, beside M5g and `tx-zu`.
+
+- **Goal.** (1) `missingTerms()` in `i18n/tools/lib/glossary.mjs` reads a kept name as the English term inside it:
+  "Health Connect" counts as the term `connect`, so every translation that keeps the name gets a false glossary
+  warning, in every language. Before the match, take out of the English text and of the translation every phrase of
+  the language glossary's `same` list (whole words, case ignored, a no-break space as a space), so a term inside a
+  kept name no longer counts and a kept name in the translation is not mistaken for a term. (2)
+  `punctuationProblems()` in `lib/checks.mjs` counts `›` and `‹` as quotation marks (`QUOTE_RE`), so a path such as
+  "Settings › Notifications" warns in every language whose `quotes` are other marks. A `›` or `‹` that the English
+  text also holds is a path sign, not a quotation mark; one the English lacks still counts. (3) Tests for both rules
+  (a planted glossary with `same`, planted texts), beside the existing ones. (4) Report the warning counts of `node
+  i18n/tools/check.mjs --locale <l>` for `af`, `zu` and `xh`, by code, before and after.
+- **Read.** DESIGN 13.3 (the stem match, punctuation); `i18n/tools/lib/glossary.mjs` (`hasWord()`, `stems()`,
+  `missingTerms()`, the glossary shapes in its header); `i18n/tools/lib/checks.mjs` near `QUOTE_RE` and
+  `punctuationProblems()`; the i18n tests that cover them; `docs/worldwide/reports/tr-af-g4.md` and `tr-xh-g4.md`
+  ("For the conductor").
+- **Owns.** `i18n/tools/lib/glossary.mjs`, `i18n/tools/lib/checks.mjs` (the punctuation check only), the i18n tests of
+  both, a sentence in DESIGN 13.3 if the rule needs one, a line in `i18n/README.md` if it describes the match. Not
+  `cldr.mjs` or the data, not the glossaries or style guides (gl-a-3), not `i18n/tr/**`, not `i18n/core/**` (M5g).
+- **Checks.** `node --test 'i18n/tests/*.test.mjs'`; `node i18n/tools/check.mjs` locked: no error but the two isiZulu
+  `max` errors of the base (`coach.calendar.form.price.theirs` and `.usual`, which `tx-zu` fixes beside this package);
+  `node i18n/tools/check.mjs --locale <l>` for `af`, `zu` and `xh`: the same errors only, fewer warnings; `--glossary
+  <l>` for the ten languages: 0 errors; `--locale en`: 0 errors, 0 warnings.
+
+#### M5g. After step 2's first round: month names alone and the week ranges
+
+Added on 29 December 2026 from tr-zu-g2, tr-zu-g3, tr-zu-g5, tr-xh-g2, tr-xh-g3 and tr-xh-g5. Starts from the
+`worldwide-merge-5` commit that adds this heading and is merged with step 2 before step 3, beside M5f and `tx-zu`.
+
+- **Goal.** Four messages show a week inside one month from a day number and a date, `{firstDay, number}–{last, date,
+  dayMonth}` ("16–22 November"): `coach.calendar.tab.week` (shapes `month` and `monthYear`),
+  `client.trainers.week.range` (shape `month`), `coach.money.earnings.weekRange` and `earnings.emptyWeek` (`month`
+  `same`). A language that writes the month first (`zu`, `xh`, `ss`, `nr`; `ja`, `zh`, `ko`, `hu` and others later)
+  cannot write "Novemba 16–22" from those arguments and falls back to "16 kuya ku-Nov 22". (1) Two named date styles
+  in the format core: `month`, the month's name alone (stand-alone wide: "November", "Novemba", "ноябрь"), and
+  `monthShort` (stand-alone abbreviated: "Nov"), read from the packs' `months.standalone.*` with the format names
+  where a pack has none (as `pack.ts` already falls back); in `i18n/core/format/index.ts`, `message.ts` and
+  `types.ts`, DESIGN 1.3's styles row and 4.3's skeleton table (`LLLL`, `LLL`), and wherever the tools list the
+  styles. (2) A `lastDay` number argument on `tab.week` and `week.range` and a `toDay` number argument on the two
+  Earnings messages (the week's last day's number), and the English texts rewritten so that they render exactly as
+  today: `{firstDay, number}–{lastDay, number} {last, date, month}` ("16–22 November"), the `monthYear` shape with
+  `{year}` after it, `{firstDay, number}–{lastDay, number} {last, date, monthShort}` ("12–18 Oct"), `{fromDay, number}
+  – {toDay, number} {to, date, monthShort}` ("5 – 11 Oct") and "Nothing earned in" the same. The notes name the new
+  arguments and the month-first use ("Novemba 16–22"). The lock (DESIGN 14): an `i18n/en-changes.json` entry per key
+  (the reason: the arguments; English readers see no change) and a `docs/worldwide/english-changes/m5g.json` file
+  listing the four keys with the kind `checks.mjs` gives a text whose rendering is unchanged; no ENGLISH-CHANGES.md
+  row (the conductor notes that, as for M5e). (3) The apps pass the new arguments: coach
+  `src/app/(app)/(tabs)/calendar.tsx` (`lastDay: last.getDate()`), coach `src/app/(app)/earnings.tsx` `weekArgs()`
+  (`toDay`), client `src/lib/trainer-week.ts` `rangeWords()` (`lastDay`), with their tests. (4) The twelve
+  translations of those keys in `af`, `zu` and `xh` go stale by hash: leave them to step 4's `tf` packages, and say in
+  the report how a month-first language writes each. (5) Report the rendering of every English shape before and after
+  (identical), and the two styles' output for `zu`, `xh`, `ru` and `pl` (where stand-alone and format month names
+  differ).
+- **Read.** DESIGN 1.3, 1.7, 1.9, 4.3 and 14; `i18n/core/format/index.ts` (the style table), `pack.ts` (the
+  `months.standalone` fallback), `message.ts` (the style list), `types.ts`; `i18n/tools/lib/checks.mjs` (the argument
+  rules near line 213, the lock's changed-key rule, `CHANGE_KINDS` and the english-changes shape); M5e's entries in
+  `i18n/en-changes.json` and `docs/worldwide/english-changes/m5e.json` as the pattern; the three app files above;
+  `docs/worldwide/reports/tr-zu-g2.md`, `tr-xh-g3.md` and `tr-xh-g5.md` ("For the conductor").
+- **Owns.** `i18n/core/**` and its tests; the four keys named above in `i18n/en/coach/calendar.json`,
+  `i18n/en/client/trainers.json` and `i18n/en/coach/money.json` (their `text`, `note` and `args` only);
+  `i18n/en-changes.json` (their entries) and the new `docs/worldwide/english-changes/m5g.json`; DESIGN 1.3 and 4.3
+  rows; coach `src/app/(app)/(tabs)/calendar.tsx` and `src/app/(app)/earnings.tsx`, client `src/lib/trainer-week.ts`
+  and their tests; a line in `i18n/README.md` if it lists the styles. Not `i18n/tools/lib/glossary.mjs` or the
+  punctuation check (M5f), not `cldr.mjs` or `i18n/data/**` (the packs already carry the stand-alone months), not
+  `i18n/tr/**`, no other English key.
+- **Checks.** `node --test 'i18n/tests/*.test.mjs'`; `npm run i18n` and `npm test` in both apps; `node
+  i18n/tools/check.mjs` locked: no error but the two isiZulu `max` errors of the base (`tx-zu` fixes them beside this
+  package), the four changed keys covered by `en-changes.json`; `--locale en`: 0 errors, 0 warnings; `node
+  i18n/tools/provenance.mjs --base <base> --files "i18n/en/*/*.json"`: exactly the four keys, each listed in
+  `m5g.json`; `node i18n/tools/build.mjs --site --store --native --check`; `node e2e/run.mjs english --train --app
+  <app>` for both apps as two shards each (Notes for Train 5): 0 DIFF, 0 new; `git diff --stat <base> -- i18n/en`
+  lists the three files alone.
+
+#### gl-a-3. After step 2: the words the translators asked for
+
+Added on 29 December 2026. Starts from the `worldwide-merge-5` commit that merges step 2's last round (all sixty
+`tr-<l>-g<n>` reports in `docs/worldwide/reports/`) and is merged with step 2 before step 3, so the reviewers read
+settled glossaries.
+
+- **Goal.** Each of the sixty step-2 reports ends with words the glossary or style guide should settle, words its six
+  groups chose differently, and forms the stem match misses. (1) Read all sixty; per language, list the proposed
+  terms, the words chosen differently across groups (app, password, time zone, undo, tap, turn on and off, badge,
+  browser, minutes, loading, version, device, spam, bully, self-harm, kcal, the Verified badge, the rest timer and the
+  rest) and the forms. (2) `i18n/glossary/en.json`: add the English terms the reports show the languages need, about
+  ten to twenty, each with `word`, `forms`, `definition` and a `shows` list computed from the English messages
+  (`hasWord()` over `i18n/en/**`), only where two or more languages ask for it or a language's groups disagreed. (3)
+  Each of the ten glossaries gets an entry for every new term (the form the majority of that language's groups used,
+  else the report's recommendation, with a `note` saying so), the root `forms` the reports list (`zu` and `xh`:
+  `klayenti`, `seshoni`, `mqeqeshi` and the others; `af`: the parts of its separable verbs), and the `same` additions
+  they ask for ("Health Connect", "Google Play", "s", "min", "m", "kg", "lb" and the like). (4) The style guides get
+  the sentences the reports ask for (`af`: CLDR's short months and weekdays end in a point, "oor" is not "left"; `zu`
+  and `xh`: an email address takes no prefix, the past-tense "you" and "he/she", store headings keep their capitals,
+  counts with `#`; and the others), under the heading each belongs to; the nine headings stay (DESIGN 13.2). (5)
+  Report, per language: terms, forms, `same` words and style lines added, and the warning counts of `node
+  i18n/tools/check.mjs --locale <l>` by code before and after.
+- **Read.** DESIGN 13.2 and 13.3; the glossary shapes in `i18n/tools/lib/glossary.mjs`'s header; the sixty reports
+  (their closing sections); the ten glossaries and style guides; TRAINS.md "Step 2 merge (Train 5)".
+- **Owns.** `i18n/glossary/*.json` (`en.json` included) and `i18n/style/*.md`. Not `i18n/tr/**`, not the tools, not
+  the English messages.
+- **Checks.** `node i18n/tools/check.mjs --glossary <l>` for the ten languages: 0 errors; `node i18n/tools/check.mjs`
+  locked; `--locale <l>` for the ten: no new error, fewer warnings; each JSON parses with no key twice; `node --test
+  'i18n/tests/*.test.mjs'`.
+
 ### Steps 2 to 7 of wave A: how the packages are named and briefed
 
 - Ids: `tr-<l>-g<n>`, `rv-<l>-g<n>` and `tf-<l>-g<n>` for the six groups of `i18n/groups.json` (g1 to g6; the estimate
@@ -2880,8 +2986,14 @@ entry) beside gl-a-1, M5a, M5b and M5c; merged by the conductor before step 2.
   package in this file. A translation package clears every check error (step 2); a fix package's report lists the
   warnings it cleared and the ones it recorded with a reason (step 4, DESIGN 13.4).
 - Conductor steps: after step 2's merge, `node i18n/tools/build.mjs --memory --locale <l>` for each language (DESIGN
-  13.4), then the strict gate; after every other step's merge, the strict gate and `node i18n/tools/check.mjs --locale
-  <l>` for each language.
+  13.4), `node i18n/tools/check.mjs --locale <l>` for each (the `tx-<l>` rule below), then, once M5f, M5g, gl-a-3 and
+  every `tx-<l>` have merged, the strict gate; after every other step's merge, the strict gate and `node
+  i18n/tools/check.mjs --locale <l>` for each language.
+- `tx-<l>`: the group check of step 2 resolves a `{@key}` reference to a group not yet translated as English, so a
+  `max` error can appear only when every group is in (`zu`: `format.app.money.free` as "Mahhala" put two
+  `coach.calendar.form.price` lines over their `max`). At step 2's merge the conductor runs `node i18n/tools/check.mjs
+  --locale <l>` for each language, and a `tx-<l>` package fixes exactly the keys that err (owns the files that hold
+  them, `by: "mt"`); check: `--locale <l>` reports no error. It runs beside M5f and M5g, before step 3.
 - `i18n/tr/af/site/*` and `i18n/tr/ar/site/*` (Train 1's invite page) belong to `tr-af-g6` and, in wave D, `tr-ar-g6`,
   which may rewrite them.
 

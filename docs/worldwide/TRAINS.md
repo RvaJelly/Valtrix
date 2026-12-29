@@ -3402,8 +3402,11 @@ translates the ten South African languages other than English (DESIGN 13.1: `af`
 `ss`, `ve`, `nr`) in the seven steps of PLAN.md "Trains 5 to 8"; the conductor merges after each step. Step 1 (gl-a-1
 and gl-a-2) runs beside the tooling packages M5a, M5b and M5c (PLAN.md Train 5, "Before its step 1"), all from this
 base, M5d (added from gl-a-2's report while step 1 ran) from the commit that adds its spec, and M5e (from M5d's
-report) from the commit that merges M5d. Each package starts on `worldwide-<id>` from its step's base, reading this
-section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it.
+report) from the commit that merges M5d. After step 2's first round (29 December) M5f (the glossary check and kept
+names), M5g (month names alone and the week ranges) and `tx-zu` run from the `worldwide-merge-5` commit that adds
+their specs, and gl-a-3 (the words the translators asked for) from the commit that merges the last round; all merge
+with step 2 before step 3 (PLAN.md Train 5). Each package starts on `worldwide-<id>` from its step's base, reading
+this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it.
 
 ### Ownership check
 
@@ -3423,6 +3426,12 @@ section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it
   `i18n/en-changes.json` for its new keys only, `i18n/locales.json` for the `formatsFrom` of `nso`, `tn` and `st`,
   `i18n/tests/format-thin.test.mjs`'s header comment and both apps' `tests/format-locales.test.ts` where the three
   languages' expectations change; nothing of M5b's or M5c's.
+- M5f (added 29 December) owns `i18n/tools/lib/glossary.mjs`, the punctuation check in `i18n/tools/lib/checks.mjs` and
+  their tests; M5g `i18n/core/**`, four English keys (`coach.calendar.tab.week`, `client.trainers.week.range`,
+  `coach.money.earnings.weekRange`, `earnings.emptyWeek`), their `i18n/en-changes.json` entries and
+  `docs/worldwide/english-changes/m5g.json`, coach `calendar.tsx` and `earnings.tsx`, client `lib/trainer-week.ts` and
+  their tests, DESIGN 1.3 and 4.3 rows; `tx-zu` `i18n/tr/zu/coach/calendar.json` for its two erring keys; gl-a-3
+  `i18n/glossary/*.json` and `i18n/style/*.md`. No file is in two lists, and none is a step-2 package's.
 - Steps 2 to 7: `tr-<l>-g<n>` and `tf-<l>-g<n>` own `i18n/tr/<l>/<the group's files>` (the same paths as the group's
   `en/` files), `rv-<l>-g<n>` and `tf-<l>-g<n>` `i18n/review/<l>/g<n>.json`, `sr-<l>-<app>`
   `i18n/review/<l>/screens-<app>.json` and `layout-<app>.json`, `sf-<l>` `i18n/tr/<l>/**`, `cf-a` the code files the
@@ -3443,9 +3452,18 @@ section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it
 - A file outside a package's Owns that its checks need (a test, a fixture): the package leaves the tested patch in its
   report's "For the conductor" section and the conductor applies it at the merge; a loan request cannot be answered
   while the package runs (step 1: M5b, M5e).
+- Translation packages write a report after all (`docs/worldwide/reports/tr-<l>-g<n>.md`: hard choices, the warnings
+  left and why, words for the glossary): PLAN.md rule 12 amended on 29 December; the step 3 reviewers read them, and
+  gl-a-3 reads all sixty.
+- `check.mjs --locale <l> --group <n>` resolves a `{@key}` reference to a group not yet translated as English, so a
+  `max` error can appear only at the merge, when every group is in: the conductor runs the whole `--locale <l>` check
+  there and a `tx-<l>` package fixes what it finds (PLAN.md "Steps 2 to 7 of wave A").
+- `i18n/groups.json` counts distinct English texts (561 for g1); the files hold more keys (608 for g1), all of them
+  translated. The packages' commits carry the Opus trailer beside or instead of the task's line, as the Train 4 rule
+  allows.
 - The ids and spec pointers of steps 2 to 7 are in PLAN.md Train 5, "Steps 2 to 7 of wave A".
 
-### Sent to M5a, M5b, M5c, M5d and M5e
+### Sent to M5a, M5b, M5c, M5d, M5e, M5f, M5g, tx-zu and gl-a-3
 
 - M5a: Train 4 "Follow-ups" of wave 4.0 (`english.mjs` browser-closed stop, `removeDead()` marker), wave 4.1 (the
   coach booking form's clash text under load), wave 4.2 step 1 (the browser-closed item again, the Arabic-named
@@ -3459,6 +3477,13 @@ section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it
 - M5e: M5d's report 3.1 (root's relative-time patterns in eight wave-A languages; `coverage.json` missing "+{0} h" and
   "+{0} d"), 3.2 (nso, tn and st date formats equal to root's: the year first) and 3.5 (the stale comment in
   `format-thin.test.mjs`).
+
+- M5f: tr-af-g4's and tr-xh-g4's "For the conductor" ("Health Connect" read as `connect`, the `›` of a path read as a
+  quotation mark; tr-af-g1 and tr-zu-g1 name the `›` too). M5g: tr-zu-g2 (`coach.calendar.tab.week`), tr-zu-g3 and
+  tr-xh-g3 (`earnings.weekRange`, `emptyWeek`), tr-zu-g5 and tr-xh-g5 (`client.trainers.week.range`), tr-xh-g2.
+  `tx-zu`: the two `max` errors of `check.mjs --locale zu` on the step-2 merge (`coach.calendar.form.price.theirs` 21
+  of 18, `.usual` 25 of 24, with `format.app.money.free` as "Mahhala"). gl-a-3: every `tr-<l>-g<n>` report's closing
+  section (glossary and style-guide suggestions, forms, `same` words).
 
 ### Train 5 packages and reviews
 

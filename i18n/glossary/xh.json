@@ -77,12 +77,12 @@
     "leaveTrainer": {
       "term": "shiya",
       "forms": ["ukushiya", "ushiye", "uwashiye", "shiye"],
-      "note": "Leaving a trainer. Leaving a page is “phuma”. To leave a page or a list is “phuma”."
+      "note": "Leaving a trainer. Leaving a page is “phuma”."
     },
     "accept": {
       "term": "yamkela",
       "forms": ["ukwamkela", "wamkele", "samkelwe", "yamkelwe", "wamkela", "uyamkela", "mkele", "mkela"],
-      "note": "A request that was accepted: “Samkelwe”. Agreeing to the Terms is “vuma”: “Ndiyavuma…”. Agreeing to the Terms is “vuma”."
+      "note": "A request that was accepted: “Samkelwe”. Agreeing to the Terms is “vuma”: “Ndiyavuma…”."
     },
     "approve": {
       "term": "phumeza",
@@ -682,7 +682,7 @@
     "blockPerson": {
       "term": "vimba",
       "forms": ["ukuvimba", "uvinjiwe", "abavinjiweyo", "umvimbe", "vulela", "uvulele", "vimbe", "vimbile", "vinjiwe"],
-      "note": "“Unblock” is “Vulela”. A time is “vala”. To block time in the calendar is “vala ixesha”."
+      "note": "“Unblock” is “Vulela”. To block time in the calendar is “vala ixesha”."
     },
     "suspended": {
       "term": "imisiwe",
@@ -819,7 +819,7 @@
     "turnOn": {
       "term": "vula",
       "forms": ["zivule", "ivuliwe", "ukuvula"],
-      "note": "The word for open serves here too. Every group that met the word chose it."
+      "note": "The word for open serves here too. Most groups chose it; g5 wrote “sebenzisa” (use), in the Face ID and fingerprint prompt."
     },
     "turnOff": {
       "term": "vala",
@@ -874,6 +874,26 @@
     "download": {
       "term": "khuphela",
       "forms": ["ukukhuphela", "ikhutshelwe", "iyakhutshelwa", "khutshelwa", "ukhuphele"],
+      "note": "Every group that met the word chose it."
+    },
+    "update": {
+      "term": "hlaziya",
+      "forms": ["uhlaziyo", "hlaziyo", "hlaziywa", "hlaziye", "hlaziyile"],
+      "note": "“Hlaziya i-Voltrix”; the noun is “uhlaziyo”. Every group that met the word chose it, also for a session or a plan that was changed. The phone’s or the store’s own button stays “Update”, in English. The heading “Updates” is news: “Okutsha”."
+    },
+    "load": {
+      "term": "layisha",
+      "forms": ["ukulayisha", "iyalayisha", "layishwa", "ilayishiwe"],
+      "note": "Every group that met the word chose it. Alone on the screen, “Loading” is “Iyalayisha”."
+    },
+    "refresh": {
+      "term": "hlaziya",
+      "forms": ["ukuhlaziya", "hlaziywa"],
+      "note": "The same verb as for a new version of the app. Every group that met the word chose it."
+    },
+    "minute": {
+      "term": "umzuzu",
+      "forms": ["imizuzu", "mizuzu", "mzuzu"],
       "note": "Every group that met the word chose it."
     }
   },

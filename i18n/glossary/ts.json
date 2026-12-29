@@ -72,17 +72,17 @@
     "join": {
       "term": "joyina",
       "forms": ["ku joyina", "u joyinile", "u nga joyina"],
-      "note": "The loan everybody uses. To enter a video call is “nghena”. To join a video call is “nghena eka”."
+      "note": "The loan everybody uses. To join a video call is “nghena eka”."
     },
     "leaveTrainer": {
       "term": "siya",
       "forms": ["u siyile"],
-      "note": "Leaving a trainer. Leaving a page is “huma”. To leave a page or a list is “huma”."
+      "note": "Leaving a trainer. Leaving a page is “huma”."
     },
     "accept": {
       "term": "amukela",
       "forms": ["ku amukela", "u amukerile", "xi amukeriwile", "amukeriwile", "wa amukela"],
-      "note": "A request that was accepted: “Xi amukeriwile”. Agreeing to the Terms is “pfumela”: “Ndza pfumela…”. Agreeing to the Terms is “pfumela”."
+      "note": "A request that was accepted: “Xi amukeriwile”. Agreeing to the Terms is “pfumela”: “Ndza pfumela…”."
     },
     "approve": {
       "term": "pasisa",
@@ -681,7 +681,7 @@
     "blockPerson": {
       "term": "sivela",
       "forms": ["ku sivela", "u siveriwile", "lava siveriweke", "n’wi sivela", "pfulela", "u pfulerile", "siveriwe"],
-      "note": "“Unblock” is “Pfulela”. A time is “pfala”. To block time in the calendar is “pfala nkarhi”."
+      "note": "“Unblock” is “Pfulela”. To block time in the calendar is “pfala nkarhi”."
     },
     "suspended": {
       "term": "yi yimisiwile",
@@ -871,6 +871,26 @@
     "download": {
       "term": "dawuniloda",
       "forms": ["dawunilode", "dawunilodiwa", "dawunilodile"],
+      "note": "Every group that met the word chose it."
+    },
+    "update": {
+      "term": "pfuxeta",
+      "forms": ["mpfuxeto", "pfuxetiwa", "pfuxetile", "pfuxetiwile"],
+      "note": "“Pfuxeta Voltrix”; the noun is “mpfuxeto”. Every group that met the word chose it. A session that was updated has been changed: “lulamisiwile”. The phone’s or the store’s own button stays “Update”, in English. The heading “Updates” is news: “Leswintshwa”."
+    },
+    "load": {
+      "term": "layicha",
+      "forms": ["layichiwa", "layichekangi", "layichiwile"],
+      "note": "Every group that met the word chose it. Alone on the screen, “Loading” is “Swa layicha”; g3 wrote “Swa layichiwa”."
+    },
+    "refresh": {
+      "term": "pfuxeta",
+      "forms": ["pfuxetiwa", "pfuxetekangi"],
+      "note": "The same verb as for a new version of the app. Every group that met the word chose it."
+    },
+    "minute": {
+      "term": "minete",
+      "forms": ["timinete"],
       "note": "Every group that met the word chose it."
     }
   },

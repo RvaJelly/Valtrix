@@ -2064,6 +2064,65 @@
         "legal.chrome.update.download",
         "site.invite.getApk"
       ]
+    },
+    "update": {
+      "word": "update",
+      "forms": [
+        "being updated",
+        "updated our"
+      ],
+      "definition": "To install a newer version of the app, and that newer version. Not a session, a plan or a location that someone changed, and not the heading “Updates”, which is news.",
+      "shows": [
+        "shared.hold.title.update",
+        "shared.hold.button.update",
+        "shared.hold.title.maintenance",
+        "errors.app.gate.update",
+        "errors.server.appSentSomethingUnexpected",
+        "legal.chrome.update.title",
+        "legal.chrome.update.download",
+        "coach.records.money.missing"
+      ]
+    },
+    "load": {
+      "word": "load",
+      "forms": [
+        "loaded",
+        "loading"
+      ],
+      "definition": "To fetch what a screen shows from the internet. “Loading” also stands alone, while the person waits.",
+      "shows": [
+        "shared.blocks.loading",
+        "coach.home.loading",
+        "coach.money.earnings.loading",
+        "client.home.loadFailed",
+        "client.workouts.history.loadMore",
+        "coach.programs.tab.loadFailed"
+      ]
+    },
+    "refresh": {
+      "word": "refresh",
+      "definition": "To fetch again what a screen already shows, so that it is up to date. Not a new version of the app.",
+      "shows": [
+        "client.social.reels.refresh",
+        "client.food.diary.refreshFailed",
+        "coach.home.today.refreshFailed",
+        "coach.programs.tab.refreshFailed"
+      ]
+    },
+    "minute": {
+      "word": "minute",
+      "forms": [
+        "minutes"
+      ],
+      "definition": "Sixty seconds, written out. The short “min” is the unit, as the app’s formats write it.",
+      "shows": [
+        "client.progress.habits.minutes",
+        "client.workouts.live.saved.minutes",
+        "coach.programs.template.stat.minutes",
+        "shared.account.code.wait",
+        "errors.app.auth.tooMany",
+        "server.email.code.worksFor"
+      ]
     }
   },
   "names": [

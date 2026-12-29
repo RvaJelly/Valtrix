@@ -14,9 +14,9 @@
     "request": { "term": "kopo", "forms": ["dikopo", "kopa", "kopile"] },
     "trainWith": { "term": "katisiwa ke", "forms": ["go katisiwa ke", "o katisiwa ke", "katisiwang ke"], "note": "To be trained by: “O batla go katisiwa ke wena”. “Itshidila le wena” would mean to exercise next to you." },
     "connected": { "term": "golagane", "forms": ["golaganya", "golagantswe", "golagana", "golaganeng"], "note": "“O golagane le mokatisi wa gago.” Sepedi and Sesotho use the root “kgokagan-/hokahan-”." },
-    "join": { "term": "ikopanya le", "forms": ["ikopantse", "ikopanya", "ikopanyang"], "note": "With a person, always “ikopanya le”. To enter a call is “tsena”. To join a video call is “tsena mogaleng”." },
+    "join": { "term": "ikopanya le", "forms": ["ikopantse", "ikopanya", "ikopanyang"], "note": "With a person, always “ikopanya le”. To join a video call is “tsena mogaleng”." },
     "leaveTrainer": { "term": "tlogela", "forms": ["tlogetse", "tlogetswe", "tlogelang"], "note": "To go off a page: “O tswa o sa boloka?”. To leave a page or a list is “tswa”." },
-    "accept": { "term": "amogela", "forms": ["amogetse", "amogetswe", "amogelwa"], "note": "“Received” money is the same verb. To agree to the Terms is “dumela”. Agreeing to the Terms is “dumela”." },
+    "accept": { "term": "amogela", "forms": ["amogetse", "amogetswe", "amogelwa"], "note": "“Received” money is the same verb. To agree to the Terms is “dumela”." },
     "approve": { "term": "dumelela", "forms": ["dumeletse", "dumeletswe", "tumelelo"], "note": "For a time only; an invite or a person is “amogela”." },
     "decline": { "term": "gana", "forms": ["ganne", "gannwe", "ganwa"], "note": "Plain in this language, not rude, and what a call uses. Where the English to the client is softer, say what cannot be done (“ga a kgone go go amogela gone jaanong”)." },
     "withdraw": { "term": "gogela morago", "forms": ["gogetse morago", "gogetswe morago", "morago"], "note": "Literally to pull back." },
@@ -71,7 +71,7 @@
     "program": { "term": "lenaneo", "forms": ["mananeo", "lenaneong"], "note": "Class 5/6." },
     "workout": { "term": "boitshidilo", "forms": ["maitshidilo", "boitshidilong", "itshidila", "itshidile"], "note": "Class 14/6: “boitshidilo jwa gago”, “maitshidilo a le 3”. Exercise in general is the same word. One exercise in the list is “tlwaetso”." },
     "voltrixTemplate": { "term": "sekao", "forms": ["dikao", "sekaong"], "note": "Class 7/8, “sekao sa Voltrix”. A model to copy; Sepedi and Sesotho say “mohlala”. “For example” is “Sekao:”, which its colon tells apart." },
-    "exercise": { "term": "tlwaetso", "forms": ["ditlwaetso", "tlwaetsong"], "note": "One movement in a workout, class 9/10; where it needs saying, “tlwaetso ya mmele”. “Ikatiso” is also heard, but “diikatiso” is too close to “dikatiso” (sessions). In health texts, being active is “go itshidila”. Exercise in general, as in the health and legal texts, is “go itshidila”." },
+    "exercise": { "term": "tlwaetso", "forms": ["ditlwaetso", "tlwaetsong"], "note": "One movement in a workout, class 9/10; where it needs saying, “tlwaetso ya mmele”. “Ikatiso” is also heard, but “diikatiso” is too close to “dikatiso” (sessions). Exercise in general, as in the health and legal texts, is “go itshidila”." },
     "exerciseLibrary": { "term": "kgobokanyo ya ditlwaetso", "forms": ["kgobokanyo", "kgobokanyong"], "note": "A collection; “laeborari” is for books." },
     "muscleGroup": { "term": "setlhopha sa mesifa", "forms": ["ditlhopha tsa mesifa", "mesifa"] },
     "glutes": { "term": "marago", "forms": ["mesifa ya marago"], "note": "The everyday word for the body part; in a sentence the full “mesifa ya marago” is more polite." },
@@ -181,7 +181,11 @@
     "average": { "term": "palogare", "forms": ["dipalogare"], "note": "Every group that met the word chose it." },
     "currency": { "term": "mofuta wa madi", "forms": ["mefuta ya madi", "madi a naga e nngwe"], "note": "Literally the kind of money. Every group that met the word chose it. “In another currency” is “ka madi a naga e nngwe”." },
     "stress": { "term": "kgatelelo ya maikutlo", "forms": ["kgatelelo"], "note": "g4 wrote it, g3 “kgatelelo ya mogopolo”; Sesotho has “maikutlo” too. A tight label may say only “Kgatelelo”." },
-    "download": { "term": "laisolola", "forms": ["laisolotse", "laisololwa"], "note": "g6 wrote “laisolola”, in most messages; g5 “jarolola”." }
+    "download": { "term": "laisolola", "forms": ["laisolotse", "laisololwa"], "note": "g6 wrote “laisolola”, in most messages; g5 “jarolola”." },
+    "update": { "term": "ntšhwafatsa", "forms": ["ntšhwafatso", "ntšhwafadiwa", "ntšhwafaditse", "ntšhwafala", "phetolelo e e latelang", "phetolelo e ntšhwa"], "note": "“Ntšhwafatsa Voltrix”; the noun is “ntšhwafatso”. Every group that met the verb chose it. “The next update” may be “phetolelo e e latelang”, the next version, as g1 and g4 wrote it. A session or a plan that was updated has been changed: “fetotswe”. The phone’s or the store’s own button stays “Update”, in English. The heading “Updates” is news: “Dikgang”." },
+    "load": { "term": "laisa", "forms": ["laisiwa", "laisega"], "note": "Every group that met the word chose it. Alone on the screen, “Loading” is “E a laisa”; g2 wrote “Re a laisa”." },
+    "refresh": { "term": "ntšhwafatsa", "forms": ["ntšhwafadiwa", "ntšhwafala"], "note": "The same verb as for a new version of the app. Every group that met the word chose it." },
+    "minute": { "term": "motsotso", "forms": ["metsotso"], "note": "Every group that met the word chose it." }
   },
   "same": [
     "OK",

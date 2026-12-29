@@ -77,12 +77,12 @@
     "leaveTrainer": {
       "term": "tjhiya",
       "forms": ["ukutjhiya", "utjhiye", "uwatjhiye"],
-      "note": "Leaving a trainer. Leaving a page is “phuma”. To leave a page or a list is “phuma”."
+      "note": "Leaving a trainer. Leaving a page is “phuma”."
     },
     "accept": {
       "term": "yamukela",
       "forms": ["ukwamukela", "wamukele", "samukelwe", "yamukelwe", "wamukela", "uyamukela", "mukele", "mukela"],
-      "note": "A request that was accepted: “Samukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”. Agreeing to the Terms is “vuma”; for an invite or a request keep this word."
+      "note": "A request that was accepted: “Samukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”; for an invite or a request keep this word."
     },
     "approve": {
       "term": "gunyaza",
@@ -684,7 +684,7 @@
     "blockPerson": {
       "term": "vimba",
       "forms": ["ukuvimba", "uvinjiwe", "abavinjiweko", "umvimbe", "vulela", "uvulele", "vimbe", "vimbile", "vinjiwe"],
-      "note": "“Unblock” is “Vulela”. A time is “vala”. To block time in the calendar is “vala isikhathi”."
+      "note": "“Unblock” is “Vulela”. To block time in the calendar is “vala isikhathi”."
     },
     "suspended": {
       "term": "ijanyisiwe",
@@ -820,7 +820,7 @@
     "turnOn": {
       "term": "vula",
       "forms": ["zivule", "ivuliwe", "vulela", "ukuvula"],
-      "note": "The word for open serves here too. Every group that met the word chose it."
+      "note": "The word for open serves here too. Most groups chose it; g5 wrote “sebenzisa” (use), in the Face ID and fingerprint prompt."
     },
     "turnOff": {
       "term": "vala",
@@ -875,6 +875,26 @@
     "download": {
       "term": "dawuniloda",
       "forms": ["ukudawuniloda", "dawunilodwa", "dawunilodiwe"],
+      "note": "Every group that met the word chose it."
+    },
+    "update": {
+      "term": "vuselela",
+      "forms": ["ukuvuselela", "vuselelwa", "sivuselele", "ivuselelwe", "inguqulo etjha"],
+      "note": "“Vuselela i-Voltrix”; the noun is “ukuvuselelwa”. Every group that met the word chose it. A session or a plan that was updated has been changed; the groups use “vuselela” or “tjhugulula” for it. The phone’s or the store’s own button stays “Update”, in English. The heading “Updates” is news: “Okutjha”."
+    },
+    "load": {
+      "term": "layisha",
+      "forms": ["ukulayisha", "kuyalayishwa", "layishwa"],
+      "note": "Every group that met the word chose it. Alone on the screen, “Loading” is “Kuyalayishwa”; g1 wrote “Kuyalayisha”."
+    },
+    "refresh": {
+      "term": "vuselela",
+      "forms": ["ukuvuselela", "vuselelwa"],
+      "note": "The same verb as for a new version of the app. Every group that met the word chose it."
+    },
+    "minute": {
+      "term": "umzuzu",
+      "forms": ["imizuzu", "mizuzu", "mzuzu"],
       "note": "Every group that met the word chose it."
     }
   },

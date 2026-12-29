@@ -77,12 +77,12 @@
     "leaveTrainer": {
       "term": "shiya",
       "forms": ["ukushiya", "ushiye", "uwashiye", "shiye"],
-      "note": "Leaving a trainer. Leaving a page is “phuma”: “Uphume ngaphandle kokulondoloza?”. To leave a page or a list is “phuma”."
+      "note": "Leaving a trainer. Leaving a page is “phuma”: “Uphume ngaphandle kokulondoloza?”."
     },
     "accept": {
       "term": "yamukela",
       "forms": ["ukwamukela", "wamukele", "samukelwe", "yamukelwe", "wamukela", "uyamukela", "mukele", "mukela"],
-      "note": "A request that was accepted: “Samukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”. Agreeing to the Terms is “vuma”."
+      "note": "A request that was accepted: “Samukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”."
     },
     "approve": {
       "term": "gunyaza",
@@ -681,7 +681,7 @@
     "blockPerson": {
       "term": "vimba",
       "forms": ["ukuvimba", "uvinjiwe", "abavinjiwe", "umvimbe", "vulela", "uvulele", "vimbe", "vimbile", "vinjiwe"],
-      "note": "“Unblock” is “Vulela”. A time is “vala”. To block time in the calendar is “vala isikhathi”."
+      "note": "“Unblock” is “Vulela”. To block time in the calendar is “vala isikhathi”."
     },
     "suspended": {
       "term": "imisiwe",
@@ -872,6 +872,26 @@
       "term": "landa",
       "forms": ["ukulanda", "iyalandwa", "landwa", "landiwe"],
       "note": "Also in “okulandwayo”, the download. Every group that met the word chose it."
+    },
+    "update": {
+      "term": "buyekeza",
+      "forms": ["isibuyekezo", "sibuyekezo", "buyekezwa", "buyekeze", "ibuyekeziwe"],
+      "note": "“Buyekeza i-Voltrix”; the noun is “isibuyekezo”. Every group that met the word chose it, also for a session or a plan that was changed. The heading “Updates” is news: “Okusha”."
+    },
+    "load": {
+      "term": "layisha",
+      "forms": ["ukulayisha", "iyalayisha", "layishwa", "ilayishiwe"],
+      "note": "Every group that met the word chose it. Alone on the screen, “Loading” is “Iyalayisha”; g2 wrote “Kuyalayishwa”."
+    },
+    "refresh": {
+      "term": "vuselela",
+      "forms": ["ukuvuselela", "vuselelwa"],
+      "note": "Every group that met the word chose it. Not “buyekeza”, which is for a new version of the app."
+    },
+    "minute": {
+      "term": "iminithi",
+      "forms": ["amaminithi", "minithi"],
+      "note": "As in the format data. g3 also wrote “imizuzu” once, in “Phumula imizuzu emibili”."
     }
   },
   "same": [

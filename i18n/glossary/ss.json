@@ -61,7 +61,7 @@
     },
     "trainWith": {
       "term": "kuceceshwa",
-      "forms": ["ceceshwa ngu", "akuceceshe", "umceceshe", "uceceshwa", "ceceshe"],
+      "forms": ["ceceshwa ngu", "akuceceshe", "umceceshe", "uceceshwa"],
       "note": "“Train with X” is to be trained by X: “uceceshwa ngu-{name}”. “Asked to train with you”: “ucele kutsi umceceshe”."
     },
     "connected": {
@@ -77,12 +77,12 @@
     "leaveTrainer": {
       "term": "shiya",
       "forms": ["ushiye", "uwashiye", "shiye"],
-      "note": "Leaving a trainer. Leaving a page is “phuma”. To leave a page or a list is “phuma”."
+      "note": "Leaving a trainer. Leaving a page is “phuma”."
     },
     "accept": {
       "term": "yemukela",
       "forms": ["kwemukela", "wemukele", "semukelwe", "yemukelwe", "wemukela", "uyemukela", "emukele", "emukela"],
-      "note": "A request that was accepted: “Semukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”. Agreeing to the Terms is “vuma”; for an invite or a request keep this word."
+      "note": "A request that was accepted: “Semukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”; for an invite or a request keep this word."
     },
     "approve": {
       "term": "gunyata",
@@ -680,7 +680,7 @@
     "blockPerson": {
       "term": "vimba",
       "forms": ["uvinjiwe", "labavinjiwe", "umvimbe", "vulela", "uvulele", "vimbe", "vimbile", "vinjiwe"],
-      "note": "“Unblock” is “Vulela”. A time is “vala”. To block time in the calendar is “vala sikhatsi”."
+      "note": "“Unblock” is “Vulela”. To block time in the calendar is “vala sikhatsi”."
     },
     "suspended": {
       "term": "imisiwe",
@@ -816,7 +816,7 @@
     "turnOn": {
       "term": "vula",
       "forms": ["tivule", "ivuliwe", "tivuliwe", "kuvula"],
-      "note": "The word for open serves here too. Every group that met the word chose it."
+      "note": "The word for open serves here too. Most groups chose it; g4 wrote “sebentisa” (use), in the Face ID and fingerprint prompt."
     },
     "turnOff": {
       "term": "vala",
@@ -871,6 +871,26 @@
     "download": {
       "term": "dawuniloda",
       "forms": ["kudawuniloda", "dawunilodwa", "dawunilodiwe"],
+      "note": "Every group that met the word chose it."
+    },
+    "update": {
+      "term": "buyeketa",
+      "forms": ["sibuyeketo", "buyeketwa", "buyekete", "lebuyeketiwe"],
+      "note": "“Buyeketa i-Voltrix”; the noun is “sibuyeketo”, also for “the next update”, where g1 and g4 wrote “lokusha lokulandzelako”. g1, g5 and g6 wrote “buyeketa”, g3 and g4 “vuselela”, which is refresh. A session or a plan that was updated has been changed: “ishintjiwe”. The phone’s or the store’s own button stays “Update”, in English. The heading “Updates” is news: “Lokusha”."
+    },
+    "load": {
+      "term": "layisha",
+      "forms": ["kulayisha", "iyalayisha", "kuyalayisha", "layishwa"],
+      "note": "Every group that met the word chose it. Alone on the screen, “Loading” is “Kuyalayisha”, as g3 wrote it; g1 wrote “Iyalayisha”, g2 “Kuyalayishwa”."
+    },
+    "refresh": {
+      "term": "vuselela",
+      "forms": ["kuvuselela", "vuselelwa"],
+      "note": "Every group that met the word chose it. Not “buyeketa”, which is for a new version of the app."
+    },
+    "minute": {
+      "term": "umzuzu",
+      "forms": ["imizuzu", "mizuzu", "mzuzu"],
       "note": "Every group that met the word chose it."
     }
   },

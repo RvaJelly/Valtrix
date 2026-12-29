@@ -126,6 +126,10 @@ before it, or quote it: “inkqubo “{program}””, “Susa “{name}””. 
 - “Update” in quotation marks stays English where it is the phone’s or the store’s own button: Cofa “Update”.
 - The names of currencies and countries come from the language data with their own prefix: never put another before
   them. Use a colon, or a noun of your own.
+- Words that stand in few messages and have no glossary entry: another device “isixhobo”, to bully
+  “ukungcungcuthekisa”, to harass “ukukhathaza”, self-harm “ukuzenzakalisa”, the rest timer “isibali-xesha
+  sokuphumla”. g1 wrote “ukuxhaphaza” for bullying, which is also to exploit, and for the timer “ixesha lokuphumla”,
+  which is the rest itself.
 
 ## Tone
 

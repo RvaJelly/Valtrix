@@ -122,6 +122,10 @@ before it, or quote it: “ihlelo “{program}””, “Susa “{name}””. B
 - Units stay kg, g, ml, cm, km, kcal.
 - “Ukujima” is this app’s word for a workout, “umthabululo” for one exercise in it: do not mix them.
 - “App” is one of the words of rule 3: “i-app”, “ama-app”, “ku-app”. “I-Voltrix” may stand for “the app”.
+- Words that stand in few messages and have no glossary entry: another device “idivayisi”, to bully “ukutlhorisa”, to
+  harass “ukutshwenya”, self-harm “ukuzilimaza”, the rest timer “iwatjhi yokuphumula”. g6 wrote “isisetjenziswa” for
+  the device, “ukuhlukumeza” for bullying and “ukutlhorisa” for harassment; g5 “ifowuni” for the other device; g1
+  “isikhathi sokuphumula” for the timer, which is the rest itself.
 
 ## Tone
 

@@ -114,6 +114,9 @@ The name of a thing (a program, a workout, an exercise, a pack) reads better aft
 - Units stay kg, g, ml, cm, km, kcal.
 - “Ku jima” is this app’s word for a workout, “ntiololo” for one exercise in it: do not mix them.
 - “App” is one of the words of rule 3: “app”, “ti-app”, “eka app”. “Voltrix” may stand for “the app”.
+- Words that stand in few messages and have no glossary entry: another device “xitirhisiwa”, to bully “ku xanisa”, to
+  harass “ku karhata”, self-harm “ku tivavisa”, the rest timer “xikhomankarhi xo wisa”. g5 wrote “foni” for the other
+  device; g1 “nkarhi wo wisa” for the timer, which is the rest itself.
 
 ## Tone
 

@@ -124,6 +124,9 @@ before it, or quote it: “uhlelo “{program}””, “Susa “{name}””. B
 - “Ukujima” is this app’s word for a workout, “umvivinyo” for one exercise in it: do not mix them.
 - “App” is one of the words of rule 3: “i-app”, “ama-app”, “ku-app”, not “uhlelo lokusebenza”. “I-Voltrix” may stand
   for “the app”.
+- Words that stand in few messages and have no glossary entry: another device “idivayisi”, bullying “ubuqhwaga”,
+  harassment “ukuhlukumeza”, self-harm “ukuzilimaza”, the rest timer “ithayima yokuphumula”. g6 wrote “isibali-sikhathi
+  sokuphumula” for the timer.
 
 ## Tone
 

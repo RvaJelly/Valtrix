@@ -95,6 +95,9 @@ No circumflex on e and o.
 - Shared with Sepedi and Sesotho where the three agree (“lenaneo”, “leano”, “kgatelopele”, “sephuthelo”); the `note` of a
   term says where they part (“tlhwatlhwa”, “kitsiso”, “dikgang”, “duela”).
 - “app” and “apps” are the words for an app.
+- Words that stand in few messages and have no glossary entry: another device “sedirisiwa”, to bully “go sotla”, to
+  harass “go tshwenya”, self-harm “go ikgobatsa”, the rest timer “sesupanako sa boikhutso”. g6 wrote “kgokgontsho” for
+  bullying; g1 “go ikutlwisa botlhoko” for self-harm, and for the timer “nako ya boikhutso”, which is the rest itself.
 
 ## Tone
 

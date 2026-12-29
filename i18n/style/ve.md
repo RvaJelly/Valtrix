@@ -97,6 +97,11 @@ d, l, n or t in their place, and never another mark.
   Names made of everyday words are translated: “U gidima kha treadmill”.
 - Don’t invent a word where an English one is what trainers say, and don’t explain a loan in brackets.
 - “app” and “apps” are the words for an app.
+- Words that stand in few messages and have no glossary entry: another device “tshishumiswa”, to bully “u shengedza”,
+  to harass “u tambudza”, self-harm “u ḓihuvhadza”, the rest timer “tshifhinga tsha u awela”. g1 wrote “u tambudza”
+  for bullying and “u dina muthu lu sa fheli” for harassment, and “founu kana khomphiyutha” for the other device.
+- “Loading” alone on the screen is “I khou vulea”, not “Lindelani”; a minute is “muthethe”, “mithethe”, not “mineti”;
+  to refresh, and to update the app, is “vusuludza”, not “vusulusa” or “khwinisa”.
 
 ## Tone
 

@@ -88,7 +88,10 @@ Spelling follows the *Afrikaanse Woordelys en Spelreëls*.
   kept lift name as the core of the name (“Goblet squat”, “Roemeense deadlift”).
 - Don’t coin words and don’t put a translation in brackets after a loanword.
 - “app” and “apps” are the words for an app. “Voltrix” may stand for “the app” where that reads better.
-- Training as an activity is “oefenwerk”; weight lifted is “gelig”; kcal is written “kkal”.
+- Training as an activity is “oefenwerk”; weight lifted is “gelig”; kcal is written “kkal.”, with its
+  point, as the formats write it.
+- Words that stand in few messages and have no glossary entry: another device “toestel”, to bully “boelie”, to harass
+  “teister”, self-harm “selfbesering”, the rest timer “rustydhouer”. g6 wrote “afknouery” for bullying.
 
 ## Tone
 

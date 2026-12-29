@@ -98,6 +98,9 @@ or a plain s): “katišo”, “tšhelete”. No circumflex on e and o.
 - Shared with Setswana and Sesotho where the three agree (“lenaneo”, “leano”, “kgatelopele”, “sephuthelo”); the `note`
   of a term says where they part.
 - “app” and “apps” are the words for an app. English is “Seisimane”.
+- Words that stand in few messages and have no glossary entry: another device “sedirišwa”, to bully “go tlaiša”, to
+  harass “go hloriša”, self-harm “go ikgobatša”, the rest timer “sešupanako sa boikhutšo”. g1 wrote “nako ya
+  boikhutšo” for the timer, which is the rest itself.
 
 ## Tone
 

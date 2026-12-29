@@ -125,6 +125,9 @@ The name of a thing (a program, a workout, an exercise, a pack) takes the kind o
 - Units stay kg, g, ml, cm, km, kcal.
 - “Kujima” is this app’s word for a workout, “umvivinyo” for one exercise in it: do not mix them.
 - “App” is one of the words of rule 3: “i-app”, “ema-app”, “ku-app”. “I-Voltrix” may stand for “the app”.
+- Words that stand in few messages and have no glossary entry: another device “idivayisi”, to bully “kuhlupha”, to
+  harass “kuhlukumeta”, self-harm “kutilimata”, the rest timer “sikhatsi sekuphumula”. Every group that met these
+  words chose them.
 
 ## Tone
 

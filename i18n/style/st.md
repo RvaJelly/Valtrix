@@ -94,6 +94,10 @@ For translators and reviewers. Terms are in `i18n/glossary/st.json`; this guide 
 - Shared with Sepedi and Setswana where the three agree (“lenaneo”, “leano”, “kgatelopele”, “sephuthelo”); the `note` of
   a term says where they part (“tlelaente”, “setho”, “memo”, “phomolo”, “tlaleho”).
 - A word in English spelling takes the English plural, never “di-”: “apps”, “screenshots”.
+- Words that stand in few messages and have no glossary entry: another device “sesebediswa”, to bully “ho sotla”, to
+  harass “ho hlorisa”, self-harm “ho ikutlwisa bohloko”, the rest timer “sebali sa phomolo”. g6 wrote “ho hlorisa” for
+  bullying and “tlhekefetso” for harassment; g1 “ho intsha kotsi” for self-harm, and for the timer “nako ya phomolo”,
+  which is the rest itself.
 
 ## Tone
 

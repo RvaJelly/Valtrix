@@ -1,0 +1,11 @@
+{
+  "title": { "t": "Khetha ulimi lwakho", "h": "8e2d0664", "by": "mt" },
+  "suggested": { "t": "Eziphakanyisiwe", "h": "93b63bab", "by": "mt" },
+  "all": { "t": "Zonke izilimi", "h": "acce3d0e", "by": "mt" },
+  "search": { "t": "Sesha izilimi", "h": "98cdcf4f", "by": "mt" },
+  "none": { "t": "Alukho ulimi olufana no-“{query}”.", "h": "f78ed724", "by": "mt" },
+  "machine": { "t": "Ngomshini", "h": "eb828b3c", "by": "mt" },
+  "rowLabel": { "t": "{own}, {name}", "h": "965e6274", "by": "mt" },
+  "continue": { "t": "Qhubeka", "h": "31fbef16", "by": "mt" },
+  "later": { "t": "Ungalushintsha kamuva ku-“{@shared.notify.label.settings}”.", "h": "1b9295d8", "by": "mt" }
+}

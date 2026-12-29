@@ -12,7 +12,7 @@ language was touched. No English change is needed.
 
 | Command | Result |
 |---|---|
-| `node i18n/tools/check.mjs --locale ts --group 6` | pass, about a second: 467 translated, 0 missing, 0 stale, 0 broken, 0 errors, 133 warnings |
+| `node i18n/tools/check.mjs --locale ts --group 6` | pass, 4 seconds: 467 translated, 0 missing, 0 stale, 0 broken, 0 errors, 133 warnings |
 | `node store/check.mjs` (extra) | pass, but it reads the English `store/` files, not these translations |
 
 No Xitsonga speaker has read these texts. The health questions, legal texts and report reasons matter most.

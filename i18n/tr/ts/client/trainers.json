@@ -1,0 +1,757 @@
+{
+  "unnamed": {
+    "t": "Muleteri",
+    "h": "9f085ee9",
+    "by": "mt"
+  },
+  "distance": {
+    "t": "{size, select, under {Hansi ka {distance}} other {{distance} ku suka laha}}",
+    "h": "21049fd6",
+    "by": "mt"
+  },
+  "years": {
+    "t": "{years, plural, one {Lembe ra #} other {Malembe ya #}}",
+    "h": "c4229bbc",
+    "by": "mt"
+  },
+  "week.now": {
+    "t": "Sweswi",
+    "h": "fe18013d",
+    "by": "mt"
+  },
+  "week.until": {
+    "t": "Ku fika hi {to, time, short}",
+    "h": "38c80321",
+    "by": "mt"
+  },
+  "week.blockSpoken": {
+    "t": "{kind, select, free {{when, select, now {Wu pfulekile sweswi, ku fika hi {to, time, short}} other {Wu pfulekile ku sukela hi {from, time, short} ku fika hi {to, time, short}, {length}}}} other {{when, select, now {Wu bukhiwile sweswi, ku fika hi {to, time, short}} other {Wu bukhiwile ku sukela hi {from, time, short} ku fika hi {to, time, short}, {length}}}}}",
+    "h": "c19a541b",
+    "by": "mt"
+  },
+  "week.summary": {
+    "t": "{shape, select, both {Ku pfulekile {free} · ku bukhiwile {booked}} free {Ku pfulekile {free}} full {Hinkwawo wu bukhiwile} other {Ku bukhiwile {booked}}}",
+    "h": "db4b5196",
+    "by": "mt"
+  },
+  "week.emptyToday": {
+    "t": "{hours, select, yes {A ka ha ri na nchumu namuntlha.} other {A ku na leswi bukhiweke eka nkarhi lowu saleke namuntlha.}}",
+    "h": "a56440ee",
+    "by": "mt"
+  },
+  "week.emptyDay": {
+    "t": "{hours, select, yes {A ku na tiawara to tirha hi {weekday, select, mon {Musumbhunuku} tue {Ravumbirhi} wed {Ravunharhu} thu {Ravumune} fri {Ravuntlhanu} sat {Mugqivela} other {Sonta}}.} other {A ku na leswi bukhiweke hi {weekday, select, mon {Musumbhunuku} tue {Ravumbirhi} wed {Ravunharhu} thu {Ravumune} fri {Ravuntlhanu} sat {Mugqivela} other {Sonta}}.}}",
+    "h": "19a1c365",
+    "by": "mt"
+  },
+  "week.range": {
+    "t": "{shape, select, month {{firstDay, number}–{last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort}}}",
+    "h": "e8cb3096",
+    "by": "mt"
+  },
+  "week.zoneNote": {
+    "t": "{person, select, unknown {{shape, select, changes {Minkarhi yi ya hi zoni ya nkarhi ya wena. Muleteri wa wena u letela hi nkarhi wa {city}.} ahead {Minkarhi yi ya hi zoni ya nkarhi ya wena. Muleteri wa wena u letela hi nkarhi wa {city}, lowu nga emahlweni ka wa wena hi {amount}.} other {Minkarhi yi ya hi zoni ya nkarhi ya wena. Muleteri wa wena u letela hi nkarhi wa {city}, lowu nga endzhaku ka wa wena hi {amount}.}}} other {{shape, select, changes {Minkarhi yi ya hi zoni ya nkarhi ya wena. {name} u letela hi nkarhi wa {city}.} ahead {Minkarhi yi ya hi zoni ya nkarhi ya wena. {name} u letela hi nkarhi wa {city}, lowu nga emahlweni ka wa wena hi {amount}.} other {Minkarhi yi ya hi zoni ya nkarhi ya wena. {name} u letela hi nkarhi wa {city}, lowu nga endzhaku ka wa wena hi {amount}.}}}}",
+    "h": "d6c9e352",
+    "by": "mt"
+  },
+  "ask.title": {
+    "t": "{person, select, unknown {Kombela muleteri loyi a ku letela} other {Kombela {name} a ku letela}}",
+    "h": "8ea5cef6",
+    "by": "mt"
+  },
+  "ask.shares": {
+    "t": "{person, select, unknown {Loko muleteri loyi a amukela, u ta vona dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki na mitolovelo, ku katsa na leswi u swi tsaleke khale, fomo ya wena ya rihanyo loko u yi tatile, tisexini ta wena na yena na mabulo ya n’wina. Mi nga rhumelana mahungu ni ku fonelana. U nga n’wi siya nkarhi wihi na wihi eka {@shared.notify.label.settings}.} other {Loko {name} a amukela, {name} u ta vona dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki na mitolovelo, ku katsa na leswi u swi tsaleke khale, fomo ya wena ya rihanyo loko u yi tatile, tisexini ta wena na yena na mabulo ya n’wina. Mi nga rhumelana mahungu ni ku fonelana. U nga n’wi siya nkarhi wihi na wihi eka {@shared.notify.label.settings}.}}",
+    "h": "ad169ded",
+    "by": "mt"
+  },
+  "ask.sees": {
+    "t": "{person, select, unknown {Muleteri loyi u vona vito ra wena, xifaniso xa wena na notsi leyi, na nomboro ya wena loko u yi engetela. Imeyili ya wena yi avelaniwa ntsena loko a amukela.} other {{name} u vona vito ra wena, xifaniso xa wena na notsi leyi, na nomboro ya wena loko u yi engetela. Imeyili ya wena yi avelaniwa ntsena loko {name} a amukela.}}",
+    "h": "6852a3ec",
+    "by": "mt"
+  },
+  "ask.noteLabel": {
+    "t": "{person, select, unknown {Notsi yo ya eka muleteri loyi} other {Notsi yo ya eka {name}}}",
+    "h": "bc5f07aa",
+    "by": "mt"
+  },
+  "ask.notePlaceholder": {
+    "t": "Xikongomelo xa wena na masiku lama ku fanelaka",
+    "h": "2555c66c",
+    "by": "mt"
+  },
+  "ask.phoneLabel": {
+    "t": "Nomboro ya WhatsApp",
+    "h": "ec21453f",
+    "by": "mt"
+  },
+  "ask.phoneInvalid": {
+    "t": "Kambela nomboro u tlhela u ringeta.",
+    "h": "87f94c89",
+    "by": "mt"
+  },
+  "ask.send": {
+    "t": "Rhumela xikombelo",
+    "h": "3a69f897",
+    "by": "mt"
+  },
+  "ask.sent": {
+    "t": "{person, select, unknown {Xikombelo xi rhumeriwile eka muleteri loyi.} other {Xikombelo xi rhumeriwile eka {name}.}}",
+    "h": "a550feeb",
+    "by": "mt"
+  },
+  "ask.failed": {
+    "t": "A swi kotekanga ku rhumela xikombelo xa wena. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "24c24b16",
+    "by": "mt"
+  },
+  "invite.label": {
+    "t": "U lava ku va muleteri wa wena",
+    "h": "9584aab8",
+    "by": "mt"
+  },
+  "invite.spoken": {
+    "t": "{person, select, unknown {Muleteri u lava ku va muleteri wa wena} other {{business, select, yes {{name} ({businessName}) u lava ku va muleteri wa wena} other {{name} u lava ku va muleteri wa wena}}}}{invited, select, yes {, wena u rhambiwile tanihi {invitedAs}} other {}}",
+    "h": "fd20da10",
+    "by": "mt"
+  },
+  "invite.invitedAs": {
+    "t": "U rhambiwile tanihi {name}",
+    "h": "26f06d2c",
+    "by": "mt"
+  },
+  "invite.shares": {
+    "t": "{person, select, unknown {Loko u amukela, muleteri loyi u ta vona dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki na mitolovelo, ku katsa na leswi u swi tsaleke khale, fomo ya wena ya rihanyo loko u yi tatile, tisexini ta wena na yena na mabulo ya n’wina. Mi nga rhumelana mahungu ni ku fonelana. U nga n’wi siya nkarhi wihi na wihi eka {@shared.notify.label.settings}.} other {Loko u amukela, {name} u ta vona dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki na mitolovelo, ku katsa na leswi u swi tsaleke khale, fomo ya wena ya rihanyo loko u yi tatile, tisexini ta wena na yena na mabulo ya n’wina. Mi nga rhumelana mahungu ni ku fonelana. U nga n’wi siya nkarhi wihi na wihi eka {@shared.notify.label.settings}.}}",
+    "h": "c838d07a",
+    "by": "mt"
+  },
+  "invite.accept": {
+    "t": "Amukela",
+    "h": "89713b9c",
+    "by": "mt"
+  },
+  "invite.decline": {
+    "t": "Ala",
+    "h": "a2d285b3",
+    "by": "mt"
+  },
+  "invite.notNow": {
+    "t": "Ku nga ri sweswi",
+    "h": "a0e63d7c",
+    "by": "mt"
+  },
+  "invite.declineTitle": {
+    "t": "{person, select, unknown {Ala muleteri loyi?} other {Ala {name}?}}",
+    "h": "4968bfe7",
+    "by": "mt"
+  },
+  "invite.declineBody": {
+    "t": "{person, select, unknown {Muleteri loyi a nge hlanganisiwi na wena naswona a nge voni nchumu xa wena. A nga ku rhumela xirhambo nakambe hi ku famba ka nkarhi.} other {{name} a nge hlanganisiwi na wena naswona a nge voni nchumu xa wena. A nga ku rhumela xirhambo nakambe hi ku famba ka nkarhi.}}",
+    "h": "dd0072f5",
+    "by": "mt"
+  },
+  "invite.declineFailed": {
+    "t": "A swi kotekanga ku ala. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "9893e1e5",
+    "by": "mt"
+  },
+  "invite.acceptFailed": {
+    "t": "A swi kotekanga ku amukela. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "7e942098",
+    "by": "mt"
+  },
+  "invite.goneTitle": {
+    "t": "{person, select, unknown {Xirhambo xa muleteri loyi a xa ha kumeki} other {Xirhambo xa {name} a xa ha kumeki}}",
+    "h": "d09bab11",
+    "by": "mt"
+  },
+  "invite.goneBody": {
+    "t": "Swi nga endleka xi kokiwile kumbe xi hlamuriwile eka foni yin’wana.",
+    "h": "cf6c4d94",
+    "by": "mt"
+  },
+  "invite.codeGoneTitle": {
+    "t": "Khodi yoleyo a ya ha tirhi",
+    "h": "4fe6b527",
+    "by": "mt"
+  },
+  "invite.codeGoneBody": {
+    "t": "{person, select, unknown {Swi nga endleka yi tirhisiwile hi un’wana kumbe yi hundzeriwile hi nkarhi. Kombela muleteri khodi leyintshwa.} other {Swi nga endleka yi tirhisiwile hi un’wana kumbe yi hundzeriwile hi nkarhi. Kombela {name} khodi leyintshwa.}}",
+    "h": "462b8451",
+    "by": "mt"
+  },
+  "code.title": {
+    "t": "Nghenisa khodi ya xirhambo",
+    "h": "783725d0",
+    "by": "mt"
+  },
+  "code.inviteTitle": {
+    "t": "Xirhambo xa muleteri wa wena",
+    "h": "ed5c6312",
+    "by": "mt"
+  },
+  "code.where": {
+    "t": "Yi le ka hungu ra WhatsApp leri humaka eka muleteri wa wena: {count, plural, one {letere kumbe nomboro ya #} other {maletere na tinomboro ta #}}.",
+    "h": "7f0edbbb",
+    "by": "mt"
+  },
+  "code.fromInvite": {
+    "t": "Khodi leyi humaka eka xirhambo xa muleteri wa wena.",
+    "h": "b2e296d3",
+    "by": "mt"
+  },
+  "code.label": {
+    "t": "Khodi ya xirhambo",
+    "h": "c6a8991e",
+    "by": "mt"
+  },
+  "code.paste": {
+    "t": "Nameka",
+    "h": "f3380f7b",
+    "by": "mt"
+  },
+  "code.continue": {
+    "t": "Yana emahlweni",
+    "h": "31fbef16",
+    "by": "mt"
+  },
+  "code.noMatch": {
+    "t": "Khodi yoleyo a yi tirhanga. Yi kambele eka hungu ra muleteri wa wena. Khodi yi tirha kan’we naswona yi heta {days, plural, one {siku ra #} other {masiku ya #}}.",
+    "h": "1f5e93d1",
+    "by": "mt"
+  },
+  "code.oldDatabase": {
+    "t": "Tikhodi ta xirhambo a ti si tirha. Kombela muleteri wa wena a ku engetela hi imeyili ya wena.",
+    "h": "0cd2f25b",
+    "by": "mt"
+  },
+  "code.emptyClipboard": {
+    "t": "Ku hava khodi leyi u yi khopiyeke. Rhanga u yi khopiya eka hungu.",
+    "h": "820d44c3",
+    "by": "mt"
+  },
+  "code.already": {
+    "t": "Se u hlangene na muleteri loyi.",
+    "h": "bfcd1f1b",
+    "by": "mt"
+  },
+  "code.connected": {
+    "t": "{person, select, unknown {U hlangene na muleteri wa wena} other {U hlangene na {name}}}",
+    "h": "6b4efc0a",
+    "by": "mt"
+  },
+  "tryAgain": {
+    "t": "Ringeta nakambe",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "week.title": {
+    "t": "Vhiki ra yena",
+    "h": "56639e7f",
+    "by": "mt"
+  },
+  "week.failed": {
+    "t": "{person, select, unknown {A swi kotekanga ku layicha vhiki ra muleteri wa wena.} other {A swi kotekanga ku layicha vhiki ra {name}.}}",
+    "h": "4d6e16b5",
+    "by": "mt"
+  },
+  "week.pageFailed": {
+    "t": "A swi kotekanga ku layicha vhiki leri. Kambela vuhlanganisi bya wena.",
+    "h": "584986af",
+    "by": "mt"
+  },
+  "week.rangeSpoken": {
+    "t": "{first, date, long} ku fika hi {last, date, long}",
+    "h": "d5129d70",
+    "by": "mt"
+  },
+  "week.earlier": {
+    "t": "Vhiki leri rhangeke",
+    "h": "bc986dfe",
+    "by": "mt"
+  },
+  "week.next": {
+    "t": "Vhiki leri landzelaka",
+    "h": "21fbde19",
+    "by": "mt"
+  },
+  "week.daySpoken": {
+    "t": "{today, select, yes {Namuntlha, } other {}}{day, date, weekday} {day, date, dayMonth}, {state, select, loading {ya layicha} both {ku pfulekile {free} · ku bukhiwile {booked}} free {ku pfulekile {free}} full {hinkwawo wu bukhiwile} booked {ku bukhiwile {booked}} today {{hours, select, yes {A ka ha ri na nchumu namuntlha.} other {A ku na leswi bukhiweke eka nkarhi lowu saleke namuntlha.}}} other {{hours, select, yes {A ku na tiawara to tirha hi {weekday, select, mon {Musumbhunuku} tue {Ravumbirhi} wed {Ravunharhu} thu {Ravumune} fri {Ravuntlhanu} sat {Mugqivela} other {Sonta}}.} other {A ku na leswi bukhiweke hi {weekday, select, mon {Musumbhunuku} tue {Ravumbirhi} wed {Ravunharhu} thu {Ravumune} fri {Ravuntlhanu} sat {Mugqivela} other {Sonta}}.}}}}",
+    "h": "a85c8401",
+    "by": "mt"
+  },
+  "week.free": {
+    "t": "Wu pfulekile",
+    "h": "f411a1fb",
+    "by": "mt"
+  },
+  "week.booked": {
+    "t": "Wu bukhiwile",
+    "h": "fd1331d7",
+    "by": "mt"
+  },
+  "week.book": {
+    "t": "Bukha",
+    "h": "909cb811",
+    "by": "mt"
+  },
+  "week.bookHint": {
+    "t": "Swi pfula ku bukha hi siku leri",
+    "h": "f3d62926",
+    "by": "mt"
+  },
+  "week.noHours": {
+    "t": "{person, select, unknown {Muleteri wa wena a nga si engetela tiawara to tirha, kutani ku vonaka minkarhi leyi bukhiweke ntsena.} other {{name} a nga si engetela tiawara to tirha, kutani ku vonaka minkarhi leyi bukhiweke ntsena.}}",
+    "h": "8b165abc",
+    "by": "mt"
+  },
+  "settings.failed": {
+    "t": "A swi kotekanga ku layicha valeteri va wena. Kambela vuhlanganisi bya wena.",
+    "h": "427a0551",
+    "by": "mt"
+  },
+  "settings.goneTitle": {
+    "t": "A hi muleteri wa wena",
+    "h": "96aa2fd4",
+    "by": "mt"
+  },
+  "settings.goneMessage": {
+    "t": "A wa ha hlanganangi na muleteri loyi.",
+    "h": "92cacfea",
+    "by": "mt"
+  },
+  "settings.status": {
+    "t": "{status, select, archived {Vuhlayiselo} paused {Ti wisisiwile} other {Muleteri wa wena}}",
+    "h": "b089fd6e",
+    "by": "mt"
+  },
+  "settings.archived": {
+    "t": "{person, select, unknown {Muleteri wa wena u ku vekile evuhlayiselweni sweswi, kutani a nga voni dayari ya wena ya swakudya, ku jima, nhluvuko, swiviko swa vhiki, mitolovelo, fomo ya rihanyo kumbe mabulo. U ta swi vona nakambe loko a ku tlherisela. N’wi siye loko u nga swi lavi.} other {{name} u ku vekile evuhlayiselweni sweswi, kutani a nga voni dayari ya wena ya swakudya, ku jima, nhluvuko, swiviko swa vhiki, mitolovelo, fomo ya rihanyo kumbe mabulo. U ta swi vona nakambe loko a ku tlherisela. N’wi siye loko u nga swi lavi.}}",
+    "h": "b76a947b",
+    "by": "mt"
+  },
+  "settings.seesTitle": {
+    "t": "{person, select, unknown {Leswi muleteri wa wena a swi vonaka} other {Leswi {name} a swi vonaka}}",
+    "h": "ed0a3ba7",
+    "by": "mt"
+  },
+  "settings.sees": {
+    "t": "Dayari ya wena ya swakudya, ku jima, nhluvuko (ku katsa na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya wena ya rihanyo loko u yi tatile, tisexini ta wena na yena na mabulo ya wena na yena.",
+    "h": "2d46d980",
+    "by": "mt"
+  },
+  "settings.profile": {
+    "t": "Vona phurofayili",
+    "h": "d4788f25",
+    "by": "mt"
+  },
+  "settings.message": {
+    "t": "{person, select, unknown {Rhumela muleteri wa wena hungu} other {Rhumela {name} hungu}}",
+    "h": "dc7b438a",
+    "by": "mt"
+  },
+  "settings.book": {
+    "t": "Bukha sexini",
+    "h": "5ccb1462",
+    "by": "mt"
+  },
+  "settings.pack": {
+    "t": "Phakeji · ku sele {remaining, number} eka {total, number}",
+    "h": "fb2643b5",
+    "by": "mt"
+  },
+  "settings.packEnds": {
+    "t": "Yi hela hi ti {day, date, dayMonth}",
+    "h": "d98a7c41",
+    "by": "mt"
+  },
+  "settings.packNoEnd": {
+    "t": "A yi na siku ro hela",
+    "h": "6c43e839",
+    "by": "mt"
+  },
+  "settings.leave": {
+    "t": "{person, select, unknown {Siya muleteri wa wena} other {Siya {name}}}",
+    "h": "f22c08ea",
+    "by": "mt"
+  },
+  "settings.leaveSpoken": {
+    "t": "{person, select, unknown {Siya muleteri wa wena} other {Siya {name}}}",
+    "h": "f22c08ea",
+    "by": "mt"
+  },
+  "settings.leaving": {
+    "t": "Wa siya…",
+    "h": "a4c0ef65",
+    "by": "mt"
+  },
+  "settings.leaveTitle": {
+    "t": "{person, select, unknown {Siya muleteri wa wena?} other {Siya {name}?}}",
+    "h": "6a9f8a0b",
+    "by": "mt"
+  },
+  "settings.leaveBody": {
+    "t": "{person, select, unknown {Muleteri wa wena a nge he voni dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya rihanyo, mabulo kumbe tiqingho, naswona wena u nge he voni tipulani na tisexini leti a ku lulamiseleke tona. Muleteri u hlayisa tinotsi ta yena. U nga joyina nakambe loko a ku rhumela xirhambo lexintshwa.} other {{name} a nge he voni dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya rihanyo, mabulo kumbe tiqingho, naswona wena u nge he voni tipulani na tisexini leti a ku lulamiseleke tona. {name} u hlayisa tinotsi ta yena. U nga joyina nakambe loko a ku rhumela xirhambo lexintshwa.}}",
+    "h": "33d90b4a",
+    "by": "mt"
+  },
+  "settings.leaveConfirm": {
+    "t": "Siya",
+    "h": "fc6e4a40",
+    "by": "mt"
+  },
+  "settings.leaveFailed": {
+    "t": "A swi kotekanga ku siya muleteri. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "0deffbe0",
+    "by": "mt"
+  },
+  "settings.joinAgain": {
+    "t": "{person, select, unknown {U nga joyina nakambe loko muleteri wa wena a ku rhumela xirhambo lexintshwa.} other {U nga joyina nakambe loko {name} a ku rhumela xirhambo lexintshwa.}}",
+    "h": "c0fe5588",
+    "by": "mt"
+  },
+  "list.sort.az": {
+    "t": "A ku ya eka Z",
+    "h": "790e831a",
+    "by": "mt"
+  },
+  "list.sort.azDetail": {
+    "t": "Hi vito",
+    "h": "6b018256",
+    "by": "mt"
+  },
+  "list.sort.nearest": {
+    "t": "Va le kusuhi na mina",
+    "h": "e1f173d8",
+    "by": "mt"
+  },
+  "list.sort.nearestDetail": {
+    "t": "Swi tirhisa ndhawu leyi u nga eka yona",
+    "h": "9a92fd77",
+    "by": "mt"
+  },
+  "list.sort.experience": {
+    "t": "Ntokoto wo tala",
+    "h": "323d2ac0",
+    "by": "mt"
+  },
+  "list.sort.experienceDetail": {
+    "t": "Ku rhanga lava nga na malembe yo tala",
+    "h": "fb945886",
+    "by": "mt"
+  },
+  "list.sortTitle": {
+    "t": "Hlela valeteri",
+    "h": "6a725f44",
+    "by": "mt"
+  },
+  "list.townTitle": {
+    "t": "Hlawula doroba",
+    "h": "70db5eaa",
+    "by": "mt"
+  },
+  "list.sortSpoken": {
+    "t": "{sort, select, nearest {Ku hlela: {@client.trainers.list.sort.nearest}} experience {Ku hlela: {@client.trainers.list.sort.experience}} other {Ku hlela: {@client.trainers.list.sort.az}}}",
+    "h": "5e2c36bc",
+    "by": "mt"
+  },
+  "list.townSpoken": {
+    "t": "Doroba: {town}",
+    "h": "b9a4cd43",
+    "by": "mt"
+  },
+  "list.allTownsSpoken": {
+    "t": "Doroba: {@client.trainers.list.allTowns}",
+    "h": "beee450b",
+    "by": "mt"
+  },
+  "list.allTowns": {
+    "t": "Madoroba hinkwawo",
+    "h": "336257c8",
+    "by": "mt"
+  },
+  "list.townCount": {
+    "t": "{count, plural, one {muleteri wa #} other {valeteri va #}}",
+    "h": "bfc81780",
+    "by": "mt"
+  },
+  "list.filters": {
+    "t": "{sort, select, nearest {Ku rhanga va le kusuhi{inTown, select, yes { · Eka {town}} other {}}} experience {Ku rhanga va ntokoto{inTown, select, yes { · Eka {town}} other {}}} other {{inTown, select, yes {Eka {town}} other {}}}}",
+    "h": "ec65ed6a",
+    "by": "mt"
+  },
+  "list.searchPlaceholder": {
+    "t": "Vito kumbe doroba",
+    "h": "a500e09c",
+    "by": "mt"
+  },
+  "list.search": {
+    "t": "Lavisisa valeteri",
+    "h": "1d6d43eb",
+    "by": "mt"
+  },
+  "list.all": {
+    "t": "Hinkwavo",
+    "h": "a52ace42",
+    "by": "mt"
+  },
+  "list.locating": {
+    "t": "Ku laviwa valeteri va le kusuhi na wena…",
+    "h": "063b1a6a",
+    "by": "mt"
+  },
+  "list.noLocations": {
+    "t": "Valeteri lava a va si engetela ndhawu ya vona.",
+    "h": "cbdbb2e6",
+    "by": "mt"
+  },
+  "list.denied": {
+    "t": "Voltrix a yi swi koti ku vona ndhawu ya wena, kutani valeteri va kombisiwa hi A ku ya eka Z. U nga swi pfumelela eka malulamiselo ya foni ya wena.",
+    "h": "8a8bf70c",
+    "by": "mt"
+  },
+  "list.deniedWeb": {
+    "t": "Burawuza ya wena a yi avelananga ndhawu ya wena, kutani valeteri va kombisiwa hi A ku ya eka Z.",
+    "h": "0c490981",
+    "by": "mt"
+  },
+  "list.notFound": {
+    "t": "A swi kotekanga ku kuma mpfhuka wa valeteri, kutani va kombisiwa hi A ku ya eka Z. Ringeta nakambe endzhaku ka nkarhinyana.",
+    "h": "9bf636be",
+    "by": "mt"
+  },
+  "list.failed": {
+    "t": "A swi kotekanga ku layicha valeteri.",
+    "h": "6dfccc59",
+    "by": "mt"
+  },
+  "list.emptyTitle": {
+    "t": "{list, select, noMatch {Ku hava muleteri loyi a kumekeke} other {A ku si va na valeteri}}",
+    "h": "a093cb40",
+    "by": "mt"
+  },
+  "list.empty": {
+    "t": "{list, select, noMatch {Ringeta vito, doroba kumbe vutshila byin’wana.} other {Valeteri lava joyinaka Voltrix va humelela laha.}}",
+    "h": "b17e1a98",
+    "by": "mt"
+  },
+  "list.clear": {
+    "t": "Basisa",
+    "h": "83b12c22",
+    "by": "mt"
+  },
+  "list.hasTrainerTitle": {
+    "t": "U na muleteri",
+    "h": "5bb38363",
+    "by": "mt"
+  },
+  "list.hasTrainer": {
+    "t": "{person, select, unknown {U leteriwa hi muleteri wa wena. Ku kuma un’wana, rhanga u siya muleteri wa wena eka {@shared.notify.label.settings}.} other {U leteriwa hi {name}. Ku kuma un’wana, rhanga u siya {name} eka {@shared.notify.label.settings}.}}",
+    "h": "825e4856",
+    "by": "mt"
+  },
+  "list.openSettings": {
+    "t": "Pfula {@shared.notify.label.settings}",
+    "h": "dbc6791a",
+    "by": "mt"
+  },
+  "list.mine": {
+    "t": "Muleteri wa wena",
+    "h": "d70afbb5",
+    "by": "mt"
+  },
+  "list.notTaking": {
+    "t": "A nga teki makhasimende lamantshwa",
+    "h": "ec613c5d",
+    "by": "mt"
+  },
+  "list.cardFacts": {
+    "t": "{where, select, under {Hansi ka {distance}{experience, select, yes { · {years, plural, one {lembe ra #} other {malembe ya #}}} other {}}} over {{distance} ku suka laha{experience, select, yes { · {years, plural, one {lembe ra #} other {malembe ya #}}} other {}}} town {{place}{experience, select, yes { · {years, plural, one {lembe ra #} other {malembe ya #}}} other {}}} other {{experience, select, yes {{years, plural, one {Lembe ra #} other {Malembe ya #}}} other {}}}}",
+    "h": "54e47389",
+    "by": "mt"
+  },
+  "list.cardSpoken": {
+    "t": "{person, select, unknown {Muleteri} other {{name}}}{verified, select, yes {, muleteri la kamberiweke} other {}}{status, select, mine {, muleteri wa wena} notTaking {, a nga teki makhasimende lamantshwa} other {}}{where, select, under {, Hansi ka {distance}} over {, {distance} ku suka laha} town {, {place}} other {}}{experience, select, yes {, {years, plural, one {lembe ra #} other {malembe ya #}}} other {}}",
+    "h": "fbc0234e",
+    "by": "mt"
+  },
+  "circle.spoken": {
+    "t": "{person, select, unknown {Muleteri} other {{name}}}, {extra, select, under {Hansi ka {distance}} over {{distance} ku suka laha} other {{years, plural, one {lembe ra #} other {malembe ya #}}}}",
+    "h": "90653a6e",
+    "by": "mt"
+  },
+  "page.failed": {
+    "t": "A swi kotekanga ku layicha muleteri loyi. Kambela vuhlanganisi bya wena.",
+    "h": "9f447267",
+    "by": "mt"
+  },
+  "page.unavailableTitle": {
+    "t": "A nga teki makhasimende lamantshwa",
+    "h": "ec613c5d",
+    "by": "mt"
+  },
+  "page.unavailable": {
+    "t": "Muleteri loyi a nga teki makhasimende lamantshwa sweswi.",
+    "h": "49bc8398",
+    "by": "mt"
+  },
+  "page.seeAll": {
+    "t": "Vona valeteri hinkwavo",
+    "h": "4242e297",
+    "by": "mt"
+  },
+  "page.facts": {
+    "t": "{town, select, yes {{city}{experience, select, yes { · {years, plural, one {lembe ra # ra ntokoto} other {malembe ya # ya ntokoto}}} other {}}{near, select, under { · Hansi ka {distance}} over { · {distance} ku suka laha} other {}}} other {{experience, select, yes {{years, plural, one {Lembe ra # ra ntokoto} other {Malembe ya # ya ntokoto}}{near, select, under { · Hansi ka {distance}} over { · {distance} ku suka laha} other {}}} other {{near, select, under {Hansi ka {distance}} over {{distance} ku suka laha} other {}}}}}}",
+    "h": "40d52892",
+    "by": "mt"
+  },
+  "page.more": {
+    "t": "{person, select, unknown {Swin’wana hi muleteri loyi} other {Swin’wana hi {name}}}",
+    "h": "552a3d64",
+    "by": "mt"
+  },
+  "page.message": {
+    "t": "Rhumela hungu",
+    "h": "2f77668a",
+    "by": "mt"
+  },
+  "page.call": {
+    "t": "Fona",
+    "h": "d6e645b7",
+    "by": "mt"
+  },
+  "page.ask": {
+    "t": "{person, select, unknown {Kombela ku leteriwa hi muleteri loyi} other {Kombela ku leteriwa hi {name}}}",
+    "h": "3bddd5f7",
+    "by": "mt"
+  },
+  "page.addsYou": {
+    "t": "{person, select, unknown {{known, select, yes {Muleteri loyi u ku engetela eka Voltrix Coach hi imeyili ya wena, {email}. Kutani xirhambo xa yena xi humelela laha leswaku u xi amukela.} other {Muleteri loyi u ku engetela eka Voltrix Coach hi imeyili ya wena. Kutani xirhambo xa yena xi humelela laha leswaku u xi amukela.}}} other {{known, select, yes {{name} u ku engetela eka Voltrix Coach hi imeyili ya wena, {email}. Kutani xirhambo xa yena xi humelela laha leswaku u xi amukela.} other {{name} u ku engetela eka Voltrix Coach hi imeyili ya wena. Kutani xirhambo xa yena xi humelela laha leswaku u xi amukela.}}}}",
+    "h": "6d0532fc",
+    "by": "mt"
+  },
+  "page.shareEmail": {
+    "t": "{person, select, unknown {Xewani, ndzi lava ku leteriwa hi wena. Ndzi kombela u ndzi engetela eka Voltrix Coach hi {email}.} other {Xewani {name}, ndzi lava ku leteriwa hi wena. Ndzi kombela u ndzi engetela eka Voltrix Coach hi {email}.}}",
+    "h": "7cdd2521",
+    "by": "mt"
+  },
+  "page.emailCopied": {
+    "t": "{person, select, unknown {Imeyili yi khopiyiwile. Yi rhumele eka muleteri loyi.} other {Imeyili yi khopiyiwile. Yi rhumele eka {name}.}}",
+    "h": "0ba8837d",
+    "by": "mt"
+  },
+  "page.sendEmail": {
+    "t": "{person, select, unknown {Rhumela muleteri loyi imeyili ya wena: {email}} other {Rhumela {name} imeyili ya wena: {email}}}",
+    "h": "70c0eac1",
+    "by": "mt"
+  },
+  "page.isMe": {
+    "t": "Hi yona ndlela leyi makhasimende ma ku vonaka ha yona. Yi cince eka Voltrix Coach, eka {@shared.notify.label.settings} › {@coach.frame.title.profile}.",
+    "h": "5dcb5933",
+    "by": "mt"
+  },
+  "page.specialises": {
+    "t": "Vutshila",
+    "h": "89440c3f",
+    "by": "mt"
+  },
+  "page.about": {
+    "t": "{person, select, unknown {Hi muleteri loyi} other {Hi {name}}}",
+    "h": "244093a5",
+    "by": "mt"
+  },
+  "page.reels": {
+    "t": "Reels",
+    "h": "d97f1615",
+    "by": "mt"
+  },
+  "page.reel": {
+    "t": "Reel",
+    "h": "9cb145e8",
+    "by": "mt"
+  },
+  "page.reelSpoken": {
+    "t": "Reel: {caption}",
+    "h": "eb28f0ef",
+    "by": "mt"
+  },
+  "page.askFailed": {
+    "t": "{person, select, unknown {A swi kotekanga ku kambela loko u nga kombela muleteri loyi. Kambela vuhlanganisi bya wena.} other {A swi kotekanga ku kambela loko u nga kombela {name}. Kambela vuhlanganisi bya wena.}}",
+    "h": "d3708b2e",
+    "by": "mt"
+  },
+  "page.sent": {
+    "t": "{age, select, now {Xikombelo xi rhumeriwile {@format.app.ago.justNow}} recent {Xikombelo xi rhumeriwile {when, relative}} other {Xikombelo xi rhumeriwile hi ti {when, date, dayMonthShort}}}",
+    "h": "490ee2ef",
+    "by": "mt"
+  },
+  "page.seesIt": {
+    "t": "{person, select, unknown {Muleteri loyi u xi vona eka Voltrix Coach.} other {{name} u xi vona eka Voltrix Coach.}}",
+    "h": "43ff2043",
+    "by": "mt"
+  },
+  "page.withdraw": {
+    "t": "Koka xikombelo",
+    "h": "8bd07d76",
+    "by": "mt"
+  },
+  "page.withdrawTitle": {
+    "t": "Koka xikombelo xa wena?",
+    "h": "2d148e8c",
+    "by": "mt"
+  },
+  "page.withdrawBody": {
+    "t": "{person, select, unknown {Muleteri loyi a nge he xi voni. U nga kombela nakambe hi ku famba ka nkarhi.} other {{name} a nge he xi voni. U nga kombela nakambe hi ku famba ka nkarhi.}}",
+    "h": "da7e62f0",
+    "by": "mt"
+  },
+  "page.withdrawConfirm": {
+    "t": "Koka",
+    "h": "164546a9",
+    "by": "mt"
+  },
+  "page.withdrawn": {
+    "t": "Xikombelo xi kokiwile.",
+    "h": "1bff35c4",
+    "by": "mt"
+  },
+  "page.answeredAlready": {
+    "t": "{person, select, unknown {Muleteri loyi se u hlamurile.} other {{name} se u hlamurile.}}",
+    "h": "6c7e4b83",
+    "by": "mt"
+  },
+  "page.withdrawFailed": {
+    "t": "A swi kotekanga ku koka xikombelo. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "674a82d5",
+    "by": "mt"
+  },
+  "page.waiting": {
+    "t": "{person, select, unknown {{other, select, unknown {U komberile muleteri un’wana. Koka xikombelo xexo leswaku u kombela loyi.} other {U komberile {otherName}. Koka xikombelo xexo leswaku u kombela muleteri loyi.}}} other {{other, select, unknown {U komberile muleteri un’wana. Koka xikombelo xexo leswaku u kombela {name}.} other {U komberile {otherName}. Koka xikombelo xexo leswaku u kombela {name}.}}}}",
+    "h": "b45805d0",
+    "by": "mt"
+  },
+  "page.declined": {
+    "t": "{person, select, unknown {{again, select, yes {Muleteri loyi a nge swi koti ku ku teka sweswi. U nga kombela nakambe ku sukela hi ti {day, date, dayMonth}.} other {Muleteri loyi a nge swi koti ku ku teka sweswi.}}} other {{again, select, yes {{name} a nge swi koti ku ku teka sweswi. U nga kombela nakambe ku sukela hi ti {day, date, dayMonth}.} other {{name} a nge swi koti ku ku teka sweswi.}}}}",
+    "h": "409b41ea",
+    "by": "mt"
+  },
+  "page.notTaking": {
+    "t": "{person, select, unknown {Muleteri loyi a nga teki makhasimende lamantshwa sweswi.} other {{name} a nga teki makhasimende lamantshwa sweswi.}}",
+    "h": "261c7edc",
+    "by": "mt"
+  },
+  "page.unconfirmed": {
+    "t": "{person, select, unknown {Tiyisisa imeyili ya wena, kutani u nga kombela muleteri loyi a ku letela.} other {Tiyisisa imeyili ya wena, kutani u nga kombela {name} a ku letela.}}",
+    "h": "2742d4fd",
+    "by": "mt"
+  },
+  "page.limit": {
+    "t": "U rhumerile {count, plural, one {xikombelo xa #} other {swikombelo swa #}} namuntlha. Ringeta nakambe mundzuku.",
+    "h": "f5f327a9",
+    "by": "mt"
+  },
+  "page.hasTrainer": {
+    "t": "{person, select, unknown {U leteriwa hi muleteri wa wena. Ku kombela un’wana, rhanga u siya muleteri wa wena eka {@shared.notify.label.settings}.} other {U leteriwa hi {name}. Ku kombela un’wana, rhanga u siya {name} eka {@shared.notify.label.settings}.}}",
+    "h": "e686d193",
+    "by": "mt"
+  }
+}

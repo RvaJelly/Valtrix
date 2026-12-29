@@ -1,0 +1,562 @@
+{
+  "profile.yours": {
+    "t": "Phurofayili ya wena",
+    "h": "528d89ad",
+    "by": "mt"
+  },
+  "profile.spoken": {
+    "t": "{who, select, named {Phurofayili: {name}} other {Phurofayili: {@client.settings.profile.yours}}}",
+    "h": "ec386409",
+    "by": "mt"
+  },
+  "trainers.title": {
+    "t": "Valeteri va mina",
+    "h": "2b641aea",
+    "by": "mt"
+  },
+  "trainers.archivedLine": {
+    "t": "U ku vekile evuhlayiselweni sweswi",
+    "h": "ccb3b8f9",
+    "by": "mt"
+  },
+  "trainers.archived": {
+    "t": "Vuhlayiselo",
+    "h": "bdb86505",
+    "by": "mt"
+  },
+  "trainers.archivedSpoken": {
+    "t": "{who, select, named {{name}, u ku vekile evuhlayiselweni sweswi} other {Muleteri wa wena, u ku vekile evuhlayiselweni sweswi}}",
+    "h": "16447a30",
+    "by": "mt"
+  },
+  "trainers.none.title": {
+    "t": "A wu si va na muleteri",
+    "h": "b96da23d",
+    "by": "mt"
+  },
+  "trainers.none.message": {
+    "t": "A wu si joyina muleteri. Loko muleteri a ku rhamba, xirhambo xi humelela eka “{@client.home.tab.home}”.",
+    "h": "018a3d20",
+    "by": "mt"
+  },
+  "trainers.loadFailed": {
+    "t": "A swi kotekanga ku layicha valeteri va wena. Kambela vuhlanganisi bya wena.",
+    "h": "427a0551",
+    "by": "mt"
+  },
+  "trainers.code.title": {
+    "t": "Joyina muleteri hi khodi",
+    "h": "9c1af1a5",
+    "by": "mt"
+  },
+  "trainers.code.subtitle": {
+    "t": "Nghenisa khodi leyi nga eka hungu ra muleteri wa wena",
+    "h": "5607d068",
+    "by": "mt"
+  },
+  "trainerAccount": {
+    "t": "U nghenile hi akhawunti ya wena ya Voltrix Coach. Ku yi sula, tirhisa Voltrix Coach.",
+    "h": "d94d8c27",
+    "by": "mt"
+  },
+  "profileRetry.message": {
+    "t": "A swi kotekanga ku layicha vuxokoxoko bya akhawunti ya wena. Kambela vuhlanganisi bya wena.",
+    "h": "a42116de",
+    "by": "mt"
+  },
+  "profileRetry.tryAgain": {
+    "t": "Ringeta nakambe",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "rows.health.title": {
+    "t": "Fomo ya rihanyo",
+    "h": "e6e51d1b",
+    "by": "mt"
+  },
+  "rows.health.signed": {
+    "t": "Yi sayiniwile hi ti {date, date, dayMonth}",
+    "h": "64a0cc3c",
+    "by": "mt"
+  },
+  "rows.health.notFilled": {
+    "t": "A yi si tatiwa",
+    "h": "e5d2cbdf",
+    "by": "mt"
+  },
+  "rows.calendar.title": {
+    "t": "Linki ya khalendara",
+    "h": "38b57188",
+    "by": "mt"
+  },
+  "rows.calendar.inCoach": {
+    "t": "Eka Voltrix Coach",
+    "h": "79fc55ae",
+    "by": "mt"
+  },
+  "rows.calendar.on": {
+    "t": "Yi lumekiwile",
+    "h": "13001175",
+    "by": "mt"
+  },
+  "rows.calendar.off": {
+    "t": "Yi timiwile",
+    "h": "ca7981b4",
+    "by": "mt"
+  },
+  "rows.notifications": {
+    "t": "{@shared.notify.label.notifications}",
+    "h": "e373f080",
+    "by": "mt"
+  },
+  "rows.messages.title": {
+    "t": "Mahungu ya Voltrix",
+    "h": "47277ee8",
+    "by": "mt"
+  },
+  "rows.messages.unseen": {
+    "t": "{count, plural, one {# lerintshwa} other {# lamantshwa}}",
+    "h": "733d4c95",
+    "by": "mt"
+  },
+  "rows.messages.subtitle": {
+    "t": "Hi akhawunti ya wena, ku huma eka Voltrix",
+    "h": "86bbf5d7",
+    "by": "mt"
+  },
+  "rows.units.title": {
+    "t": "{@format.app.page.title}",
+    "h": "c68070fa",
+    "by": "mt"
+  },
+  "rows.units.subtitle": {
+    "t": "{weights, select, kg {{@format.app.units.kg}} other {{@format.app.units.lb}}} · {lengths, select, cm {{@format.app.lengths.cm}} other {{@format.app.lengths.in}}}",
+    "h": "544bf45a",
+    "by": "mt"
+  },
+  "rows.appearance.title": {
+    "t": "Malangutekelo",
+    "h": "3907fa7f",
+    "by": "mt"
+  },
+  "rows.appearance.subtitle": {
+    "t": "{theme, select, dark {{@client.settings.theme.dark}} light {{@client.settings.theme.light}} other {{@client.settings.theme.system}}} · {accent, select, orange {{@client.settings.accent.orange}} blue {{@client.settings.accent.blue}} green {{@client.settings.accent.green}} teal {{@client.settings.accent.teal}} purple {{@client.settings.accent.purple}} pink {{@client.settings.accent.pink}} red {{@client.settings.accent.red}} other {{@client.settings.accent.yellow}}}",
+    "h": "b5d56726",
+    "by": "mt"
+  },
+  "rows.privacy.title": {
+    "t": "Xihundla",
+    "h": "54a57c31",
+    "by": "mt"
+  },
+  "rows.privacy.subtitle": {
+    "t": "Lava siveriweke na lava vonaka leswi u swi avelanaka",
+    "h": "b2662d9b",
+    "by": "mt"
+  },
+  "rows.account.title": {
+    "t": "Akhawunti na phasiwedi",
+    "h": "03f2d786",
+    "by": "mt"
+  },
+  "rows.account.subtitle": {
+    "t": "Imeyili na phasiwedi",
+    "h": "5b29ff1b",
+    "by": "mt"
+  },
+  "rows.help.title": {
+    "t": "Mpfuno",
+    "h": "b79cac92",
+    "by": "mt"
+  },
+  "rows.help.subtitle": {
+    "t": "Swipimelo, xihundla na vhexini",
+    "h": "b3461674",
+    "by": "mt"
+  },
+  "rows.signOut": {
+    "t": "Huma",
+    "h": "48f0d3d3",
+    "by": "mt"
+  },
+  "delete.row": {
+    "t": "Sula akhawunti",
+    "h": "a2e20a33",
+    "by": "mt"
+  },
+  "delete.deleting": {
+    "t": "Ya suriwa…",
+    "h": "43b5894c",
+    "by": "mt"
+  },
+  "delete.ask.title": {
+    "t": "Sula akhawunti ya wena?",
+    "h": "e3b4e711",
+    "by": "mt"
+  },
+  "delete.ask.message": {
+    "t": "Leswi swi sula hilaha ku nga heriki akhawunti ya wena, ku jima ka wena, swifaniso swa nhluvuko na nhluvuko wun’wana, mitolovelo, ti-story, ti-reel, swifaniso na mahungu lama u ma rhumeleke. Leswi swi nge tlheriseriwi endzhaku.",
+    "h": "ad0b0cc3",
+    "by": "mt"
+  },
+  "delete.ask.confirm": {
+    "t": "Sula akhawunti",
+    "h": "a2e20a33",
+    "by": "mt"
+  },
+  "delete.photosFailed": {
+    "t": "A swi kotekanga ku susa swifaniso swa wena swa nhluvuko. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "069ef82c",
+    "by": "mt"
+  },
+  "delete.owner": {
+    "t": "Tiakhawunti ta n’wini ti susiwa eka dathabeyisi ntsena.",
+    "h": "e147b9ff",
+    "by": "mt"
+  },
+  "wait.profile": {
+    "t": "A swi kotekanga ku layicha phurofayili ya wena.",
+    "h": "b711bca0",
+    "by": "mt"
+  },
+  "wait.calendar": {
+    "t": "A swi kotekanga ku layicha linki ya wena ya khalendara.",
+    "h": "51807e7f",
+    "by": "mt"
+  },
+  "wait.tryAgain": {
+    "t": "Ringeta nakambe",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "saved": {
+    "t": "Swi hlayisiwile",
+    "h": "b5c120b3",
+    "by": "mt"
+  },
+  "reminder.title": {
+    "t": "Loko sexini yi nga si sungula",
+    "h": "36bfdfd2",
+    "by": "mt"
+  },
+  "reminder.on": {
+    "t": "Xitiviso xi ta fika ku sele {lead} leswaku sexini yin’wana na yin’wana leyi bukhiweke yi sungula.",
+    "h": "60ecf6d9",
+    "by": "mt"
+  },
+  "reminder.onWeb": {
+    "t": "Xitiviso xi ta fika ku sele {lead} leswaku sexini yin’wana na yin’wana leyi bukhiweke yi sungula. Eka khompyuta, xi fika loko Voltrix yi pfuriwile ntsena.",
+    "h": "4dee64d9",
+    "by": "mt"
+  },
+  "reminder.off": {
+    "t": "Switsundzuxo swa tisexini swi timiwile.",
+    "h": "d0ab2c84",
+    "by": "mt"
+  },
+  "reminder.blockedWeb": {
+    "t": "Switiviso swi pfariwile eka burawuza leyi. Swi pfumelele eka sayiti leyi, kutani u hlawula nkarhi nakambe.",
+    "h": "b2123131",
+    "by": "mt"
+  },
+  "reminder.blocked": {
+    "t": "Switiviso swa Voltrix swi timiwile. Swi lumeke eka malulamiselo ya foni ya wena, kutani u hlawula nkarhi nakambe.",
+    "h": "1fd7a115",
+    "by": "mt"
+  },
+  "theme.title": {
+    "t": "Xikirini",
+    "h": "efb52e71",
+    "by": "mt"
+  },
+  "theme.dark": {
+    "t": "Xa munyama",
+    "h": "60acc53f",
+    "by": "mt"
+  },
+  "theme.light": {
+    "t": "Xo vonakala",
+    "h": "dbcd5e7b",
+    "by": "mt"
+  },
+  "theme.system": {
+    "t": "Otomatiki",
+    "h": "02862497",
+    "by": "mt"
+  },
+  "theme.note": {
+    "t": "“{@client.settings.theme.system}” yi landzela foni ya wena.",
+    "h": "428feede",
+    "by": "mt"
+  },
+  "accent.title": {
+    "t": "Muhlovo",
+    "h": "3a9dfa58",
+    "by": "mt"
+  },
+  "accent.orange": {
+    "t": "Xilamula xa Voltrix",
+    "h": "ca04a8bd",
+    "by": "mt"
+  },
+  "accent.blue": {
+    "t": "Wasi",
+    "h": "ec7d56a0",
+    "by": "mt"
+  },
+  "accent.green": {
+    "t": "Rihlaza",
+    "h": "d486dfbd",
+    "by": "mt"
+  },
+  "accent.teal": {
+    "t": "Rihlaza ra wasi",
+    "h": "fa15a5c1",
+    "by": "mt"
+  },
+  "accent.purple": {
+    "t": "Phepula",
+    "h": "7d465fb9",
+    "by": "mt"
+  },
+  "accent.pink": {
+    "t": "Pinki",
+    "h": "bd38ed77",
+    "by": "mt"
+  },
+  "accent.red": {
+    "t": "Tshwuka",
+    "h": "ba19e9c3",
+    "by": "mt"
+  },
+  "accent.yellow": {
+    "t": "Xitshopana",
+    "h": "19dd83f1",
+    "by": "mt"
+  },
+  "accent.note": {
+    "t": "{accent, select, orange {{@client.settings.accent.orange}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} blue {{@client.settings.accent.blue}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} green {{@client.settings.accent.green}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} teal {{@client.settings.accent.teal}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} purple {{@client.settings.accent.purple}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} pink {{@client.settings.accent.pink}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} red {{@client.settings.accent.red}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} other {{@client.settings.accent.yellow}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.}}",
+    "h": "c3f7d6ad",
+    "by": "mt"
+  },
+  "blocked.title": {
+    "t": "Vanhu lava siveriweke",
+    "h": "e11bdf73",
+    "by": "mt"
+  },
+  "blocked.member": {
+    "t": "Xirho xa Voltrix",
+    "h": "023250bf",
+    "by": "mt"
+  },
+  "blocked.unblock": {
+    "t": "Pfulela",
+    "h": "712da631",
+    "by": "mt"
+  },
+  "blocked.unblockSpoken": {
+    "t": "{who, select, named {Pfulela {name}} other {Pfulela xirho xa Voltrix}}",
+    "h": "391ee316",
+    "by": "mt"
+  },
+  "blocked.unblocked": {
+    "t": "{who, select, named {{name} u pfuleriwile} other {Xirho xa Voltrix xi pfuleriwile}}",
+    "h": "282ba1e9",
+    "by": "mt"
+  },
+  "blocked.unblockFailed": {
+    "t": "A swi kotekanga ku pfulela. Ringeta nakambe.",
+    "h": "07437417",
+    "by": "mt"
+  },
+  "blocked.loadFailed": {
+    "t": "A swi kotekanga ku layicha nxaxamelo wa lava u va siveleke.",
+    "h": "9eb326a7",
+    "by": "mt"
+  },
+  "blocked.tryAgain": {
+    "t": "Ringeta nakambe",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "blocked.empty.title": {
+    "t": "A ku na loyi a siveriweke",
+    "h": "a1ea084a",
+    "by": "mt"
+  },
+  "blocked.empty.message": {
+    "t": "Vanhu lava u va sivelaka va humelela laha.",
+    "h": "b4ab68ad",
+    "by": "mt"
+  },
+  "biometric.title": {
+    "t": "{kind, select, faceId {Pfula hi Face ID} touchId {Pfula hi Touch ID} face {Pfula hi xikandza} fingerprint {Pfula hi rintiho} other {Pfula hi xikandza kumbe rintiho}}",
+    "h": "2db5b0d0",
+    "by": "mt"
+  },
+  "biometric.subtitle": {
+    "t": "Swi komberiwa loko Voltrix yi pfuriwa",
+    "h": "a3adda34",
+    "by": "mt"
+  },
+  "biometric.reason": {
+    "t": "{kind, select, faceId {Lumeka Face ID eka Voltrix} touchId {Lumeka Touch ID eka Voltrix} face {Lumeka ku pfula Voltrix hi xikandza} fingerprint {Lumeka ku pfula Voltrix hi rintiho} other {Lumeka ku pfula Voltrix hi xikandza kumbe rintiho}}",
+    "h": "05d81296",
+    "by": "mt"
+  },
+  "biometric.failed": {
+    "t": "{kind, select, faceId {Face ID a yi tirhanga, kutani ya ha timiwile.} touchId {Touch ID a yi tirhanga, kutani ya ha timiwile.} face {Ku pfula hi xikandza a ku tirhanga, kutani ka ha timiwile.} fingerprint {Ku pfula hi rintiho a ku tirhanga, kutani ka ha timiwile.} other {Ku pfula hi xikandza kumbe rintiho a ku tirhanga, kutani ka ha timiwile.}}",
+    "h": "a4775563",
+    "by": "mt"
+  },
+  "account.signIn": {
+    "t": "Ku nghena",
+    "h": "5bbbe531",
+    "by": "mt"
+  },
+  "account.trainerNote": {
+    "t": "Malulamiselo lawa ma tshama eka foni leyi, kutani Voltrix Coach a yi cinci.",
+    "h": "1a1de024",
+    "by": "mt"
+  },
+  "account.note": {
+    "t": "Ku jima ka wena na malulamiselo swi hlayisiwile eka akhawunti ya wena, kutani u ta swi kuma hinkwaswo eka foni leyintshwa.",
+    "h": "72961a08",
+    "by": "mt"
+  },
+  "account.password": {
+    "t": "Phasiwedi",
+    "h": "e7cf3ef4",
+    "by": "mt"
+  },
+  "password.label": {
+    "t": "Phasiwedi leyintshwa",
+    "h": "3dd9df44",
+    "by": "mt"
+  },
+  "password.short": {
+    "t": "Tirhisa {min, plural, one {letere ra #} other {maletere ya #}} kumbe ku tlula.",
+    "h": "faf517af",
+    "by": "mt"
+  },
+  "password.change": {
+    "t": "Cinca phasiwedi",
+    "h": "3f9c991f",
+    "by": "mt"
+  },
+  "password.changed": {
+    "t": "Phasiwedi yi cinciwile",
+    "h": "3575725c",
+    "by": "mt"
+  },
+  "calendar.inCoach": {
+    "t": "Linki ya wena ya khalendara yi le ka Voltrix Coach, na tisexini ta makhasimende ya wena na ku jima ka wena. Yi engetele, endla leyintshwa kumbe u yi tima kona, eka {@shared.notify.label.settings} › {@coach.settings.rows.calendar.title}.",
+    "h": "aa3a7f69",
+    "by": "mt"
+  },
+  "help.terms": {
+    "t": "Leswi wena na Voltrix mi pfumelelanaka ha swona",
+    "h": "44e7a8ce",
+    "by": "mt"
+  },
+  "help.health": {
+    "t": "Loko u fanele ku yima u vona dokodela",
+    "h": "558240c3",
+    "by": "mt"
+  },
+  "help.community": {
+    "t": "Ndlela leyi hi hlayisanaka ha yona",
+    "h": "7931a544",
+    "by": "mt"
+  },
+  "help.privacy": {
+    "t": "Leswi hi swi hlayisaka na lava swi vonaka",
+    "h": "7c18c926",
+    "by": "mt"
+  },
+  "help.contact": {
+    "t": "Tihlanganise na Voltrix",
+    "h": "abee8917",
+    "by": "mt"
+  },
+  "help.contactSoon": {
+    "t": "Voltrix ya ha ringetiwa hi vanhu va nga ri vangani. Vuxokoxoko byo tihlanganisa na hina byi ta humelela laha loko yi nga si pfuleriwa hinkwavo.",
+    "h": "3d2f6791",
+    "by": "mt"
+  },
+  "version": {
+    "t": "Voltrix {version}",
+    "h": "8607e1a7",
+    "by": "mt"
+  },
+  "privacy.trainersSee.title": {
+    "t": "{trainers, select, none {Loko u joyina muleteri} other {Leswi valeteri va wena va swi vonaka}}",
+    "h": "3be587a9",
+    "by": "mt"
+  },
+  "privacy.trainersSee.text": {
+    "t": "{trainers, select, none {Va ta vona dayari ya wena ya swakudya, ku jima, nhluvuko (ku katsa na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya wena ya rihanyo loko u yi tatile, tisexini ta wena na vona na mabulo ya wena na vona.} other {Dayari ya wena ya swakudya, ku jima, nhluvuko (ku katsa na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya wena ya rihanyo loko u yi tatile, tisexini ta wena na vona na mabulo ya wena na vona.}}",
+    "h": "948b5da0",
+    "by": "mt"
+  },
+  "privacy.policy": {
+    "t": "Ndlela leyi Voltrix yi tirhisaka vuxokoxoko bya wena",
+    "h": "da562516",
+    "by": "mt"
+  },
+  "profile.photo.add": {
+    "t": "Engetela xifaniso",
+    "h": "c3342da7",
+    "by": "mt"
+  },
+  "profile.photo.change": {
+    "t": "Cinca xifaniso",
+    "h": "c5fbcb8b",
+    "by": "mt"
+  },
+  "profile.photo.remove": {
+    "t": "Susa",
+    "h": "c3812fc4",
+    "by": "mt"
+  },
+  "profile.photo.note": {
+    "t": "Xifaniso xa wena xi humelela eka ti-story na ti-reel ta wena.",
+    "h": "0c2d3f4d",
+    "by": "mt"
+  },
+  "profile.photo.saved": {
+    "t": "Xi hlayisiwile",
+    "h": "6cae5b55",
+    "by": "mt"
+  },
+  "profile.photo.removed": {
+    "t": "Xi susiwile",
+    "h": "93c823cf",
+    "by": "mt"
+  },
+  "profile.photo.failed": {
+    "t": "A swi kotekanga ku hlayisa xifaniso.",
+    "h": "f15247b5",
+    "by": "mt"
+  },
+  "profile.name.label": {
+    "t": "Vito ra wena",
+    "h": "2c6b2e25",
+    "by": "mt"
+  },
+  "profile.name.missing": {
+    "t": "Nghenisa vito ra wena.",
+    "h": "a480220a",
+    "by": "mt"
+  },
+  "profile.name.save": {
+    "t": "Hlayisa vito",
+    "h": "b7297226",
+    "by": "mt"
+  },
+  "profile.saved": {
+    "t": "Phurofayili yi hlayisiwile",
+    "h": "ea278dbc",
+    "by": "mt"
+  }
+}

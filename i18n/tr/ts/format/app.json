@@ -1,0 +1,287 @@
+{
+  "ago.justNow": {
+    "t": "sweswinyana",
+    "h": "7ddb44d8",
+    "by": "mt"
+  },
+  "ago.onDay": {
+    "t": "hi ti {date, date, dayMonthShort}",
+    "h": "9a175ad0",
+    "by": "mt"
+  },
+  "day.today": {
+    "t": "Namuntlha",
+    "h": "2b065c7c",
+    "by": "mt"
+  },
+  "day.yesterday": {
+    "t": "Tolo",
+    "h": "56618125",
+    "by": "mt"
+  },
+  "day.tomorrow": {
+    "t": "Mundzuku",
+    "h": "456a73bb",
+    "by": "mt"
+  },
+  "sleep.notLogged": {
+    "t": "A swi tsariwanga",
+    "h": "50585473",
+    "by": "mt"
+  },
+  "units.kg": {
+    "t": "Tikhilogiramu",
+    "h": "1bb53a5e",
+    "by": "mt"
+  },
+  "units.lb": {
+    "t": "Tiphawundi",
+    "h": "b48176ac",
+    "by": "mt"
+  },
+  "lengths.cm": {
+    "t": "Tisentimitara",
+    "h": "3c516971",
+    "by": "mt"
+  },
+  "lengths.in": {
+    "t": "Ti-inchi",
+    "h": "9eb5a398",
+    "by": "mt"
+  },
+  "money.spoken": {
+    "t": "{amount} {currency}",
+    "h": "01b90de7",
+    "by": "mt"
+  },
+  "money.tooMuch": {
+    "t": "Nghenisa ku fika eka {max}.",
+    "h": "07520b4f",
+    "by": "mt"
+  },
+  "money.unclear": {
+    "t": "Nghenisa nxavo wo fana na {whole} kumbe {cents}.",
+    "h": "c4e4669a",
+    "by": "mt"
+  },
+  "money.free": {
+    "t": "Mahala",
+    "h": "f411a1fb",
+    "by": "mt"
+  },
+  "hours.tooMany": {
+    "t": "{max, plural, one {U nga tluli ntlawa wa # wa tiawara.} other {U nga tluli mintlawa ya # ya tiawara.}}",
+    "h": "80eac5f0",
+    "by": "mt"
+  },
+  "hours.noDay": {
+    "t": "Hlawula siku ra tiawara leti.",
+    "h": "e2a334bb",
+    "by": "mt"
+  },
+  "hours.badTime": {
+    "t": "Hlawula minkarhi ya awara leyi heleleke, kumbe {step, plural, one {minete yin’wana na yin’wana} other {timinete ta # tin’wana na tin’wana}}.",
+    "h": "9096654b",
+    "by": "mt"
+  },
+  "hours.endFirst": {
+    "t": "Hetisa endzhaku ko sungula.",
+    "h": "71327559",
+    "by": "mt"
+  },
+  "hours.overlap": {
+    "t": "{from} ku fika {to} swi nghenelana na {otherFrom} ku fika {otherTo}.",
+    "h": "af767083",
+    "by": "mt"
+  },
+  "hours.closed": {
+    "t": "Ku pfariwile",
+    "h": "c21ead06",
+    "by": "mt"
+  },
+  "duration.weeks": {
+    "t": "{count, plural, one {vhiki ra #} other {mavhiki ya #}}",
+    "h": "943a16b1",
+    "by": "mt"
+  },
+  "duration.days": {
+    "t": "{count, plural, one {siku ra #} other {masiku ya #}}",
+    "h": "52e7b5cd",
+    "by": "mt"
+  },
+  "duration.hours": {
+    "t": "{count, plural, one {awara ya #} other {tiawara ta #}}",
+    "h": "cc01d0d0",
+    "by": "mt"
+  },
+  "duration.minutes": {
+    "t": "{count, plural, one {# min} other {# min}}",
+    "h": "678f561e",
+    "by": "mt"
+  },
+  "page.title": {
+    "t": "Tiyuniti na tifomati",
+    "h": "63c6a125",
+    "by": "mt"
+  },
+  "page.example": {
+    "t": "{date} · {time} · {number} · {weight}",
+    "h": "821848eb",
+    "by": "mt"
+  },
+  "page.kept": {
+    "t": "Swi hlayisiwile hilaha a swi ri hakona loko ku nga si va na mpfuxeto lowu. Hlawula “{@format.app.page.automatic}” ku landzela foni ya wena.",
+    "h": "801c30f7",
+    "by": "mt"
+  },
+  "page.region": {
+    "t": "Tiko",
+    "h": "d3a008ef",
+    "by": "mt"
+  },
+  "page.regionSearch": {
+    "t": "Lavisisa matiko",
+    "h": "1f85f2a9",
+    "by": "mt"
+  },
+  "page.regionNone": {
+    "t": "Ku hava tiko leri fambelanaka na “{query}”.",
+    "h": "f204201b",
+    "by": "mt"
+  },
+  "page.automatic": {
+    "t": "Otomatiki",
+    "h": "d461a493",
+    "by": "mt"
+  },
+  "page.automaticRegion": {
+    "t": "Otomatiki ({region})",
+    "h": "4c94682c",
+    "by": "mt"
+  },
+  "page.time": {
+    "t": "Nkarhi",
+    "h": "33b93476",
+    "by": "mt"
+  },
+  "page.h23": {
+    "t": "Tiawara ta 24",
+    "h": "0a56a0dd",
+    "by": "mt"
+  },
+  "page.h12": {
+    "t": "Tiawara ta 12",
+    "h": "c3a5f141",
+    "by": "mt"
+  },
+  "page.firstDay": {
+    "t": "Siku ro sungula ra vhiki",
+    "h": "59e1621c",
+    "by": "mt"
+  },
+  "page.digits": {
+    "t": "Tinomboro",
+    "h": "9cd500d3",
+    "by": "mt"
+  },
+  "page.weights": {
+    "t": "Mintiko",
+    "h": "147ec154",
+    "by": "mt"
+  },
+  "page.weightsNote": {
+    "t": "Mintiko leyi se u yi tsaleke yi hlayisa yuniti ya yona.",
+    "h": "d420f924",
+    "by": "mt"
+  },
+  "page.lengths": {
+    "t": "Mimpimo ya miri",
+    "h": "7826b2bd",
+    "by": "mt"
+  },
+  "page.lengthsNote": {
+    "t": "Nhluvuko wa makhasimende ya wena wu kombisiwa hi tiyuniti leti.",
+    "h": "bd08844c",
+    "by": "mt"
+  },
+  "zone.title": {
+    "t": "Zoni ya nkarhi",
+    "h": "b9fe1464",
+    "by": "mt"
+  },
+  "zone.usePhone": {
+    "t": "Tirhisa zoni ya nkarhi ya foni leyi ({city})",
+    "h": "70e650ad",
+    "by": "mt"
+  },
+  "zone.search": {
+    "t": "Lavisisa doroba",
+    "h": "86d1610a",
+    "by": "mt"
+  },
+  "zone.none": {
+    "t": "Ku hava zoni ya nkarhi leyi fambelanaka na “{query}”. Ringeta doroba lerikulu ra le kusuhi.",
+    "h": "d0d45958",
+    "by": "mt"
+  },
+  "zone.note": {
+    "t": "Tiawara ta wena na ku bukha loku vuyelelaka swi landzela zoni leyi ya nkarhi. Zoni ya nkarhi ya foni ya wena a yi yi cinci.",
+    "h": "5682ff17",
+    "by": "mt"
+  },
+  "zone.phoneClock": {
+    "t": "Minkarhi hi wachi ya foni leyi",
+    "h": "1c1fd5d4",
+    "by": "mt"
+  },
+  "check.title": {
+    "t": "Ku kambela tifomati",
+    "h": "7a828b59",
+    "by": "mt"
+  },
+  "check.summary": {
+    "t": "Ku pasile {passed, number} eka {total, number}",
+    "h": "04c6db6e",
+    "by": "mt"
+  },
+  "check.skipped": {
+    "t": "{count, plural, one {Nkambelo wa # wu lava ririmi leri nga riki kona eka vhexini leyi} other {Minkambelo ya # yi lava ririmi leri nga riki kona eka vhexini leyi}}",
+    "h": "1a77b110",
+    "by": "mt"
+  },
+  "check.zones": {
+    "t": "Tizoni ta nkarhi",
+    "h": "1b0013ea",
+    "by": "mt"
+  },
+  "check.vectors": {
+    "t": "Masiku, minkarhi na tinomboro",
+    "h": "862a9d28",
+    "by": "mt"
+  },
+  "check.pass": {
+    "t": "Wu pasile",
+    "h": "ebdf8cc0",
+    "by": "mt"
+  },
+  "check.fail": {
+    "t": "Wu feyirile",
+    "h": "09230b3d",
+    "by": "mt"
+  },
+  "check.notRun": {
+    "t": "A wu endliwanga",
+    "h": "25f0c23a",
+    "by": "mt"
+  },
+  "check.expected": {
+    "t": "A ku languteriwile {text}",
+    "h": "636b06dc",
+    "by": "mt"
+  },
+  "check.got": {
+    "t": "Ku kumekile {text}",
+    "h": "be534678",
+    "by": "mt"
+  }
+}

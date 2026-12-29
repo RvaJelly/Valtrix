@@ -1,0 +1,322 @@
+{
+  "chats.title": {
+    "t": "Mabulo",
+    "h": "ef5b4049",
+    "by": "mt"
+  },
+  "chats.empty.title": {
+    "t": "A ku si va na mabulo",
+    "h": "269208e4",
+    "by": "mt"
+  },
+  "chats.empty.invites": {
+    "t": "{count, plural, =1 {{who, select, named {{name} u ku rhambile leswaku a ku letela. Amukela eka “{@client.home.tab.home}” leswaku u n’wi rhumela mahungu ni ku n’wi fonela laha.} other {Muleteri u ku rhambile leswaku a ku letela. Amukela eka “{@client.home.tab.home}” leswaku u n’wi rhumela mahungu ni ku n’wi fonela laha.}}} one {Valeteri va ku rhambile leswaku va ku letela. Amukela eka “{@client.home.tab.home}” leswaku u va rhumela mahungu ni ku va fonela laha.} other {Valeteri va ku rhambile leswaku va ku letela. Amukela eka “{@client.home.tab.home}” leswaku u va rhumela mahungu ni ku va fonela laha.}}",
+    "h": "91a0e92e",
+    "by": "mt"
+  },
+  "chats.empty.seeInvites": {
+    "t": "{count, plural, one {Vona xirhambo} other {Vona swirhambo}}",
+    "h": "6ce2d6d0",
+    "by": "mt"
+  },
+  "chats.empty.withTrainer": {
+    "t": "{who, select, named {Mahungu na tiqingho ta wena na {name} swi humelela laha.} other {Mahungu na tiqingho ta wena na muleteri wa wena swi humelela laha.}}",
+    "h": "b563abe2",
+    "by": "mt"
+  },
+  "chats.empty.message": {
+    "t": "{who, select, named {Rhumela {name} hungu} other {Rhumela muleteri wa wena hungu}}",
+    "h": "1cbf3c3c",
+    "by": "mt"
+  },
+  "chats.empty.noTrainer": {
+    "t": "Loko u amukerile xirhambo xa muleteri wa wena, u nga n’wi rhumela mahungu ni ku n’wi fonela laha.",
+    "h": "c967eb5d",
+    "by": "mt"
+  },
+  "chats.empty.findTrainer": {
+    "t": "Kuma muleteri",
+    "h": "d35d5402",
+    "by": "mt"
+  },
+  "join.button": {
+    "t": "Nghena eka vhidiyo",
+    "h": "5ed04599",
+    "by": "mt"
+  },
+  "join.spoken": {
+    "t": "{who, select, named {Nghena eka riqingho ra vhidiyo na {name}} other {Nghena eka riqingho ra vhidiyo na muleteri wa wena}}",
+    "h": "f7b88500",
+    "by": "mt"
+  },
+  "reels.title": {
+    "t": "Reels",
+    "h": "d97f1615",
+    "by": "mt"
+  },
+  "reels.loadFailed": {
+    "t": "A swi kotekanga ku layicha ti-reel.",
+    "h": "402d9a47",
+    "by": "mt"
+  },
+  "reels.tryAgain": {
+    "t": "Ringeta nakambe",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "reels.empty.title": {
+    "t": "A ku si va na ti-reel",
+    "h": "c65bd89d",
+    "by": "mt"
+  },
+  "reels.empty.message": {
+    "t": "Avelana vhidiyo yo koma yo jima. Un’wana na un’wana eka Voltrix u ta yi vona.",
+    "h": "991fec66",
+    "by": "mt"
+  },
+  "reels.post": {
+    "t": "Veka reel",
+    "h": "9c2bdc43",
+    "by": "mt"
+  },
+  "reels.refresh": {
+    "t": "Pfuxeta ti-reel",
+    "h": "e4df7107",
+    "by": "mt"
+  },
+  "reels.soundOn": {
+    "t": "Lumeka mpfumawulo",
+    "h": "bad2768c",
+    "by": "mt"
+  },
+  "reels.soundOff": {
+    "t": "Tima mpfumawulo",
+    "h": "853b0ebe",
+    "by": "mt"
+  },
+  "reel.title": {
+    "t": "Reel",
+    "h": "9cb145e8",
+    "by": "mt"
+  },
+  "reel.close": {
+    "t": "Pfala",
+    "h": "7d9eb7ac",
+    "by": "mt"
+  },
+  "reel.loadFailed": {
+    "t": "A swi kotekanga ku layicha reel leyi",
+    "h": "bb179332",
+    "by": "mt"
+  },
+  "reel.checkInternet": {
+    "t": "Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "481859b6",
+    "by": "mt"
+  },
+  "reel.tryAgain": {
+    "t": "Ringeta nakambe",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "reel.gone": {
+    "t": "Reel leyi a ya ha kumeki",
+    "h": "5f835dce",
+    "by": "mt"
+  },
+  "post.title": {
+    "t": "{kind, select, reel {Reel leyintshwa} other {Story leyintshwa}}",
+    "h": "4e78885b",
+    "by": "mt"
+  },
+  "post.rules.title": {
+    "t": "{@legal.chrome.doc.community}",
+    "h": "d2288b2d",
+    "by": "mt"
+  },
+  "post.rules.intro": {
+    "t": "Un’wana na un’wana eka Voltrix a nga vona leswi u swi avelanaka. Loko u nga si veka swo sungula, pfumela leswaku swi ta landzela milawu leyi:",
+    "h": "1c144616",
+    "by": "mt"
+  },
+  "post.agree": {
+    "t": "Ndza pfumela",
+    "h": "99955b75",
+    "by": "mt"
+  },
+  "post.reelIntro": {
+    "t": "{device, select, android {Ti-reel i tivhidiyo to koma, ta kwalomu ka {seconds, plural, one {sekoni ya #} other {tisekoni ta #}}.} ios {Ti-reel i tivhidiyo to fika eka {max, plural, one {sekoni ya #} other {tisekoni ta #}}.} other {Ti-reel i tivhidiyo to fika eka {max, plural, one {sekoni ya #} other {tisekoni ta #}} na {mb, number} MB.}} Un’wana na un’wana eka Voltrix a nga ti hlalela.",
+    "h": "4f23f64c",
+    "by": "mt"
+  },
+  "post.storyIntro": {
+    "t": "Story ya wena yi humelela eka “{@client.home.tab.home}” ya vanhu hinkwavo ku ringana {hours, plural, one {awara ya #} other {tiawara ta #}}, kutani yi nyamalala.",
+    "h": "33c21366",
+    "by": "mt"
+  },
+  "post.camera": {
+    "t": "{kind, select, reel {Teka vhidiyo} other {Teka xifaniso kumbe vhidiyo}}",
+    "h": "6dc1ee83",
+    "by": "mt"
+  },
+  "post.library": {
+    "t": "{on, select, web {Hlawula fayili} other {Hlawula efonini ya wena}}",
+    "h": "fe21db27",
+    "by": "mt"
+  },
+  "post.openFailed": {
+    "t": "A swi kotekanga ku pfula sweswo. Ringeta swin’wana.",
+    "h": "9295c956",
+    "by": "mt"
+  },
+  "post.photoLabel": {
+    "t": "Xifaniso xa wena",
+    "h": "70f597b7",
+    "by": "mt"
+  },
+  "post.caption": {
+    "t": "Marito ya reel",
+    "h": "87d296ec",
+    "by": "mt"
+  },
+  "post.captionPlaceholder": {
+    "t": "Vula swo karhi hi vhidiyo ya wena",
+    "h": "c75e40b0",
+    "by": "mt"
+  },
+  "post.uploading": {
+    "t": "Vhidiyo ya wena ya rhumeriwa. Tshika Voltrix yi pfuriwile ku kondza yi hela.",
+    "h": "dd1cb48f",
+    "by": "mt"
+  },
+  "post.share": {
+    "t": "{kind, select, reel {Avelana reel} other {Avelana eka story ya wena}}",
+    "h": "2e767c93",
+    "by": "mt"
+  },
+  "post.shareFailed": {
+    "t": "A swi kotekanga ku yi avelana. Ringeta nakambe.",
+    "h": "0056e841",
+    "by": "mt"
+  },
+  "post.chooseAnother": {
+    "t": "Hlawula swin’wana",
+    "h": "8a2bca07",
+    "by": "mt"
+  },
+  "media.camera": {
+    "t": "Voltrix yi lava khamera ya wena eka leswi. Yi pfumelele eka malulamiselo ya foni ya wena, kutani u ringeta nakambe.",
+    "h": "18c5d4df",
+    "by": "mt"
+  },
+  "media.reelIsVideo": {
+    "t": "Ti-reel i tivhidiyo. Hlawula vhidiyo.",
+    "h": "e686350e",
+    "by": "mt"
+  },
+  "media.photoUnreadable": {
+    "t": "A swi kotekanga ku pfula xifaniso. Ringeta xin’wana.",
+    "h": "98633945",
+    "by": "mt"
+  },
+  "media.tooLong": {
+    "t": "Vhidiyo yi nga fika eka {max, plural, one {sekoni ya #} other {tisekoni ta #}}. Leyi i {seconds, plural, one {sekoni ya #} other {tisekoni ta #}}.",
+    "h": "dd947989",
+    "by": "mt"
+  },
+  "media.format": {
+    "t": "Tirhisa vhidiyo ya MP4 kumbe MOV, leswaku yi tlanga eka tifoni hinkwato.",
+    "h": "6f271b0d",
+    "by": "mt"
+  },
+  "media.tooBig": {
+    "t": "{device, select, android {Vhidiyo leyi yi kule ngopfu ku yi avelana (yi tlula {mb, number} MB). Ringeta yo koma, ya kwalomu ka {seconds, plural, one {sekoni ya #} other {tisekoni ta #}}.} other {Vhidiyo leyi yi kule ngopfu ku yi avelana (yi tlula {mb, number} MB). Ringeta yo koma.}}",
+    "h": "3d52e896",
+    "by": "mt"
+  },
+  "stories.ended": {
+    "t": "Story leyi yi herile.",
+    "h": "3181522a",
+    "by": "mt"
+  },
+  "stories.loadFailed": {
+    "t": "A swi kotekanga ku layicha ti-story.",
+    "h": "e700ad91",
+    "by": "mt"
+  },
+  "stories.spoken": {
+    "t": "{who, select, named {Story ya {name}} other {Story ya xirho xa Voltrix}}",
+    "h": "deda8efd",
+    "by": "mt"
+  },
+  "stories.next": {
+    "t": "Story leyi landzelaka",
+    "h": "e21e73d6",
+    "by": "mt"
+  },
+  "stories.profile": {
+    "t": "{who, select, named {Vona phurofayili ya {name}} other {Vona phurofayili ya xirho xa Voltrix}}",
+    "h": "3f8a2847",
+    "by": "mt"
+  },
+  "stories.header": {
+    "t": "{who, select, mine {Story ya wena} other {Xirho xa Voltrix}}",
+    "h": "317cdf54",
+    "by": "mt"
+  },
+  "stories.more": {
+    "t": "Swin’wana swo hlawula",
+    "h": "bc79cdff",
+    "by": "mt"
+  },
+  "stories.close": {
+    "t": "Pfala",
+    "h": "7d9eb7ac",
+    "by": "mt"
+  },
+  "stories.likes": {
+    "t": "{count, plural, one {like ya {count, number, compact}} other {ti-like ta {count, number, compact}}}",
+    "h": "7f8b314c",
+    "by": "mt"
+  },
+  "stories.noLikes": {
+    "t": "Ku hava ti-like",
+    "h": "27d00ca7",
+    "by": "mt"
+  },
+  "stories.seeLikes": {
+    "t": "Vona ti-like",
+    "h": "011b2a61",
+    "by": "mt"
+  },
+  "stories.likesSpoken": {
+    "t": "{count, plural, one {Vona lava rhandzeke story ya wena, like ya {count, number}} other {Vona lava rhandzeke story ya wena, ti-like ta {count, number}}}",
+    "h": "abc3f64a",
+    "by": "mt"
+  },
+  "stories.likesSpokenUnknown": {
+    "t": "Vona lava rhandzeke story ya wena",
+    "h": "ff1c79a8",
+    "by": "mt"
+  },
+  "stories.like": {
+    "t": "Rhandza story",
+    "h": "3ed77d0d",
+    "by": "mt"
+  },
+  "stories.unlike": {
+    "t": "Susa like ya story",
+    "h": "1ad5eed1",
+    "by": "mt"
+  },
+  "ago.now": {
+    "t": "sweswi",
+    "h": "ed5eb9a3",
+    "by": "mt"
+  },
+  "ago.days": {
+    "t": "{count, plural, one {#d} other {#d}}",
+    "h": "1e1bfa63",
+    "by": "mt"
+  }
+}

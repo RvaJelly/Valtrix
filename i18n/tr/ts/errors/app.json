@@ -1,0 +1,157 @@
+{
+  "tryAgain": {
+    "t": "Ku na leswi nga fambangiki kahle. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "067b61d2",
+    "by": "mt"
+  },
+  "offline": {
+    "t": "A swi kotekanga ku fikelela Voltrix. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "d2a392f1",
+    "by": "mt"
+  },
+  "timeout": {
+    "t": "Swi teke nkarhi wo leha ngopfu. Ringeta nakambe.",
+    "h": "36bb331f",
+    "by": "mt"
+  },
+  "signedOut": {
+    "t": "U humesiwile. Nghena nakambe.",
+    "h": "610a9655",
+    "by": "mt"
+  },
+  "suspended": {
+    "t": "Akhawunti leyi yi yimisiwile.",
+    "h": "904a64bb",
+    "by": "mt"
+  },
+  "cantMakeAccount": {
+    "t": "Voltrix a yi swi koti ku pfula akhawunti hi vuxokoxoko lebyi.",
+    "h": "3007981d",
+    "by": "mt"
+  },
+  "gate.maintenance": {
+    "t": "Voltrix ya pfuxetiwa. Ringeta nakambe ku nga ri khale.",
+    "h": "c24d54d2",
+    "by": "mt"
+  },
+  "gate.update": {
+    "t": "Pfuxeta Voltrix leswaku u ya emahlweni.",
+    "h": "482bc273",
+    "by": "mt"
+  },
+  "auth.wrongPassword": {
+    "t": "Imeyili yoleyo na phasiwedi a swi fambelani.",
+    "h": "7c852b7a",
+    "by": "mt"
+  },
+  "auth.notConfirmed": {
+    "t": "Rhanga u tiyisisa imeyili ya wena: pfula linki leyi hi ku rhumeleke yona.",
+    "h": "94239b79",
+    "by": "mt"
+  },
+  "auth.exists": {
+    "t": "Se ku na akhawunti hi imeyili yoleyo. Nghena hi yona.",
+    "h": "88e26553",
+    "by": "mt"
+  },
+  "auth.passwordShort": {
+    "t": "Tirhisa phasiwedi ya {min, plural, one {letere ra #} other {maletere ya #}} kumbe ku tlula.",
+    "h": "094f8d01",
+    "by": "mt"
+  },
+  "auth.samePassword": {
+    "t": "Hlawula phasiwedi leyintshwa, ku nga ri leyi u nga na yona sweswi.",
+    "h": "8d40db8d",
+    "by": "mt"
+  },
+  "auth.weakPassword": {
+    "t": "Hlawula phasiwedi yo tiya, leyi swi nga oloviki ku yi vhumbha.",
+    "h": "f965e727",
+    "by": "mt"
+  },
+  "auth.emailInvalid": {
+    "t": "Kambela adirese ya imeyili u tlhela u ringeta.",
+    "h": "5e69107a",
+    "by": "mt"
+  },
+  "auth.signupsOff": {
+    "t": "Tiakhawunti letintshwa a ti nge pfuriwi sweswi. Ringeta nakambe endzhaku ka nkarhi.",
+    "h": "6ee4d7ae",
+    "by": "mt"
+  },
+  "auth.tooMany": {
+    "t": "U ringetile ko tala ngopfu. Yima minete u tlhela u ringeta.",
+    "h": "027c4c3b",
+    "by": "mt"
+  },
+  "auth.linkExpired": {
+    "t": "Linki yoleyo yi hundzeriwile hi nkarhi. Kombela leyintshwa.",
+    "h": "f68f2ac3",
+    "by": "mt"
+  },
+  "code.duplicate": {
+    "t": "Sweswo se swi hlayisiwile.",
+    "h": "22bf928f",
+    "by": "mt"
+  },
+  "code.inUse": {
+    "t": "Sweswo swa ha tirhisiwa kun’wana, kutani a swi nge cinciwi sweswi.",
+    "h": "9607c2b6",
+    "by": "mt"
+  },
+  "code.notAllowed": {
+    "t": "Swin’wana i swo leha ngopfu kumbe a swi pfumeleriwi. Swi kambele u tlhela u ringeta.",
+    "h": "de116aff",
+    "by": "mt"
+  },
+  "code.tooLong": {
+    "t": "Swin’wana i swo leha ngopfu. Swi komise u tlhela u ringeta.",
+    "h": "e8479e98",
+    "by": "mt"
+  },
+  "code.badInput": {
+    "t": "Kambela leswi u swi tsaleke u tlhela u ringeta.",
+    "h": "ca8da04b",
+    "by": "mt"
+  },
+  "code.forbidden": {
+    "t": "Akhawunti ya wena a yi nge swi koti ku endla sweswo.",
+    "h": "05f003c0",
+    "by": "mt"
+  },
+  "code.slow": {
+    "t": "Swi teke nkarhi wo leha ngopfu. Ringeta nakambe.",
+    "h": "36bb331f",
+    "by": "mt"
+  },
+  "code.notFound": {
+    "t": "A swi kotekanga ku kuma sweswo. Swi nga endleka swi susiwile.",
+    "h": "3aff6cb6",
+    "by": "mt"
+  },
+  "store.noMoreFreeDays": {
+    "t": "Voltrix a yi nge sunguli masiku man’wana ya mahala eka akhawunti leyi.",
+    "h": "a16da5ea",
+    "by": "mt"
+  },
+  "store.coachNotActive": {
+    "t": "Voltrix Coach a yi tirhi eka akhawunti ya wena sweswi.",
+    "h": "47633fde",
+    "by": "mt"
+  },
+  "store.onlyCoach": {
+    "t": "I akhawunti ya Voltrix Coach ntsena leyi nga sungulaka masiku ya mahala.",
+    "h": "7a08e6b7",
+    "by": "mt"
+  },
+  "saveFailed": {
+    "t": "A swi hlayisiwanga. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "h": "38467a9d",
+    "by": "mt"
+  },
+  "checkNumbers": {
+    "t": "Kambela tinomboro u tlhela u ringeta.",
+    "h": "6981e25d",
+    "by": "mt"
+  }
+}

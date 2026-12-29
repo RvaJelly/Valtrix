@@ -27,7 +27,18 @@ export { cldrZone, ZONE_ALIASES } from './zone-ids.ts';
 
 export type Clock = () => Date;
 
-const DATE_KEYS: Record<Exclude<DateStyle, 'weekdayNarrow'>, [string, string]> = {
+// The styles that are one name alone, each a single stand-alone field. No pack holds a pattern for them.
+// - weekdayNarrow: the narrow name of the day ("M", "T"), for day strips and weekday pickers (PLAN F1d). CLDR's
+//   skeleton EEEEE gives "ccccc" in 97 of the 99 languages and "EEEEE" in fr and sr, and the packs carry only the
+//   stand-alone narrow names, which dates.ts reads for both.
+// - month, monthShort: the month's name ("November", "Nov"), for a message that writes the days beside it as numbers,
+//   so a language that puts the month first can too ("16–22 November", isiZulu "Novemba 16–22"; PLAN M5g). A pack
+//   without a stand-alone name gives the format one (pack.ts).
+type NameStyle = 'weekdayNarrow' | 'month' | 'monthShort';
+const NAME_PATTERNS: Record<NameStyle, string> = { weekdayNarrow: 'ccccc', month: 'LLLL', monthShort: 'LLL' };
+const isNameStyle = (style: DateStyle): style is NameStyle => Object.prototype.hasOwnProperty.call(NAME_PATTERNS, style);
+
+const DATE_KEYS: Record<Exclude<DateStyle, NameStyle>, [string, string]> = {
   // style: [pattern this year, pattern another year]
   short: ['short', 'short'],
   medium: ['medium', 'mediumYear'],
@@ -60,11 +71,6 @@ const DATE_FALLBACK: Record<string, string> = {
   weekday: 'cccc',
   weekdayShort: 'ccc',
 };
-
-// weekdayNarrow: the stand-alone narrow name of the day on its own ("M", "T"), for day strips and weekday pickers
-// (PLAN F1d). No pack holds a pattern for it: CLDR's skeleton EEEEE gives "ccccc" in 97 of the 99 languages and
-// "EEEEE" in fr and sr, and the packs carry only the stand-alone narrow names, which dates.ts reads for both.
-const NARROW_WEEKDAY = 'ccccc';
 
 const UNIT_LISTS = { long: 'unit', short: 'unitShort', narrow: 'unitNarrow' } as const;
 
@@ -189,7 +195,7 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
     date(d, style) {
       const w = toWall(d);
       if (!w) return '';
-      if (style === 'weekdayNarrow') return formatPattern(ctx, NARROW_WEEKDAY, w);
+      if (isNameStyle(style)) return formatPattern(ctx, NAME_PATTERNS[style], w);
       const [thisYear, otherYear] = DATE_KEYS[style] ?? DATE_KEYS.medium;
       const now = wallOf(clock().getTime(), prefs.timeZone);
       return formatPattern(ctx, datePattern(w.year === now.year ? thisYear : otherYear), w);

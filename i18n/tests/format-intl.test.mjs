@@ -132,6 +132,23 @@ const ICU_DATA = [
     tags: ['sr-Cyrl-ME'],
     areas: ['units', 'durations'],
   },
+  {
+    // The month alone is a skeleton of its own, and these languages map it to something else than the stand-alone name
+    // the packs carry (PLAN M5g): a number in Bulgarian and Lithuanian ("03"), the name in its format form in Greek
+    // ("Μαρτίου"), and in zh-Hans-SG "3月" where the wide name is "三月".
+    tags: ['bg-BG', 'lt-LT'],
+    areas: ['months'],
+    only: /^monthShort /,
+  },
+  {
+    tags: ['el-GR', 'el-CY'],
+    areas: ['months'],
+  },
+  {
+    tags: ['zh-Hans-SG'],
+    areas: ['months'],
+    only: /^month /,
+  },
 ];
 
 function compare(name, check, service = Intl.DateTimeFormat) {
@@ -182,6 +199,14 @@ compare('dates in every named style', (c, eq) => {
       const theirs = new Intl.DateTimeFormat(intlTag, { ...options, timeZone: ZONE }).format(d);
       eq(`${style} ${d.toISOString()}`, f.date(d, style), theirs);
     }
+  }
+});
+
+compare('months: the name alone, long and short', (c, eq) => {
+  const { f, intlTag } = formattersFor(c);
+  for (const [style, month] of [['month', 'long'], ['monthShort', 'short']]) {
+    const intl = new Intl.DateTimeFormat(intlTag, { month, timeZone: ZONE });
+    for (const d of DATES.slice(0, 12)) eq(`${style} ${d.toISOString()}`, f.date(d, style), intl.format(d));
   }
 });
 

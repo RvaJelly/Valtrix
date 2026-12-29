@@ -20,8 +20,8 @@
     "fit": "button"
   },
   "tab.week": {
-    "text": "{shape, select, month {{firstDay, number}–{last, date, dayMonth}} monthYear {{firstDay, number}–{last, date, dayMonth} {year}} months {{first, date, dayMonthShort} – {last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort} {year}}}",
-    "note": "The week shown on the Calendar tab, between its two arrows: “16–22 November” when the week is in one month, “30 Nov – 6 Dec” across two. {firstDay} is the number of the week’s first day ({first}), {last} its last day. {shape} is month (one month), monthYear (one month, in another year than now), months (two months) or monthsYear (two months, in another year): the year shows only then, as {year}, its digits (“28 Dec – 3 Jan 2027”).",
+    "text": "{shape, select, month {{firstDay, number}–{lastDay, number}\u00a0{last, date, month}} monthYear {{firstDay, number}–{lastDay, number}\u00a0{last, date, month} {year}} months {{first, date, dayMonthShort} – {last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort} {year}}}",
+    "note": "The week shown on the Calendar tab, between its two arrows: “16–22 November” when the week is in one month, “30 Nov – 6 Dec” across two. {firstDay} is the number of the week’s first day ({first}), {lastDay} the number of its last day ({last}), and {last, date, month} the month’s name alone. A no-break space joins the last number and the month. A language that writes the month first puts the name before both numbers (“Novemba 16–22”). Where the month changes its form after a day (Russian), write {last, date, dayMonth} for the last day and its month, name every code of {shape}, and keep the last day’s number for the other branch, which then never shows. {shape} is month (one month), monthYear (one month, in another year than now), months (two months) or monthsYear (two months, in another year): the year shows only then, as {year}, its digits (“28 Dec – 3 Jan 2027”).",
     "args": {"shape": {"code": ["month", "monthYear", "months", "monthsYear"]}, "year": "ltr"},
     "fit": "row"
   },

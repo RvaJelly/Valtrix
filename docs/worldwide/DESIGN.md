@@ -196,7 +196,7 @@ ICU MessageFormat, this subset only:
 |---|---|---|
 | Argument | `{name}` | `text` and `name` arguments are isolated (1.7); `ltr` ones are kept left to right |
 | Number | `{n, number}`, `{n, number, integer}`, `{n, number, percent}`, `{n, number, compact}` | formatted with the person's format locale |
-| Date | `{d, date, short}` and the named styles `medium`, `long`, `full`, `dayMonth`, `dayMonthShort`, `dayMonthYear` (a full date without its weekday, `yMMMMd`), `dayMonthShortOrYear` (`MMMd`, `yMMMd` when not this year), `weekdayDayMonth`, `monthYear`, `monthYearGenitive`, `weekday`, `weekdayShort` | each name maps to a CLDR skeleton (4.3); no free patterns; a translation may use another named style for the same argument (1.9) |
+| Date | `{d, date, short}` and the named styles `medium`, `long`, `full`, `dayMonth`, `dayMonthShort`, `dayMonthYear` (a full date without its weekday, `yMMMMd`), `dayMonthShortOrYear` (`MMMd`, `yMMMd` when not this year), `month` and `monthShort` (the month's name alone, stand-alone), `weekdayDayMonth`, `monthYear`, `monthYearGenitive`, `weekday`, `weekdayShort` | each name maps to a CLDR skeleton (4.3); no free patterns; a translation may use another named style for the same argument (1.9) |
 | Time | `{d, time, short}` | hour and minute in the person's hour cycle; on an English 12-hour clock 00:00 is `format.app.time.midnight`, "midnight" (4.3) |
 | Time range | `{from, timeRange, to}` | from one time to another, as CLDR writes the interval ("10:00 – 11:00 am"); both are dates, `to` is the argument it ends at; an end at midnight reads as in the row above; a translation keeps the two ends in this order, or shows them as two times (1.9) |
 | Relative time | `{when, relative}` | "3 days ago", "in 25 min", "yesterday"; placed by the translator and capitalised for its place in the sentence (4.3) |
@@ -864,6 +864,7 @@ Named date styles inside messages (1.3) use the same skeletons:
 | `dayMonth`, `dayMonthShort` | `MMMMd`, `MMMd` | 18 October, 18 Oct |
 | `dayMonthYear` | `yMMMMd`: a full date without its weekday (the version dates of the legal texts, M4c) | 9 October 2026 |
 | `dayMonthShortOrYear` | `MMMd`, `yMMMd` when the date is not in this year (the `server.push` series and session lines, M4c) | 9 Oct, 8 Jan 2027 |
+| `month`, `monthShort` | stand-alone `LLLL`, `LLL`: the month's name alone, for a message that writes the days beside it as numbers ("16–22 November", isiZulu "Novemba 16–22"; M5g); the format name where a pack has no stand-alone one | October, Oct |
 | `weekdayDayMonth` | `MMMEd`, as `weekdayDayMonth` (`lib/days.ts:14-17`) | Thu 9 Oct |
 | `monthYear` | `yMMMM`, stand-alone month | October 2026 |
 | `monthYearGenitive` | `yMMMM` with the format-context month (genitive in Russian, Polish, Ukrainian, Czech) | October 2026 |

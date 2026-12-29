@@ -1,0 +1,38 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.calendar.tab.week",
+    "before": "{shape, select, month {{firstDay, number}–{last, date, dayMonth}} monthYear {{firstDay, number}–{last, date, dayMonth} {year}} months {{first, date, dayMonthShort} – {last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort} {year}}}",
+    "after": "{shape, select, month {{firstDay, number}–{lastDay, number}\u00a0{last, date, month}} monthYear {{firstDay, number}–{lastDay, number}\u00a0{last, date, month} {year}} months {{first, date, dayMonthShort} – {last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort} {year}}}",
+    "why": "The same words as before in the region ZA (“16–22 November”), the week shown on the Calendar tab: the last day and its month were one date and are now {lastDay}, the day’s number, and the month’s name alone, with the no-break space the date had, so a language that writes the month first can write “Novemba 16–22” (M5g, Train 5). The week inside one month reads as before in South Africa and wherever English writes the day first without a leading zero (elsewhere at most a plain space became no-break). In other regions it changes: “16–22 November” instead of “16–November 22” in US, CA and JP, whose order the old message broke. `i18n/en-changes.json` lists the key as changed under the lock (DESIGN 14).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.week.range",
+    "before": "{shape, select, month {{firstDay, number}–{last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort}}}",
+    "after": "{shape, select, month {{firstDay, number}–{lastDay, number}\u00a0{last, date, monthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort}}}",
+    "why": "The same words as before in the region ZA (“12–18 Oct”), the week above a trainer’s days: the last day and its month were one date and are now {lastDay}, the day’s number, and the month’s name alone, with the no-break space the date had, so a language that writes the month first can write “Novemba 16–22” (M5g, Train 5). The week inside one month reads as before in South Africa and wherever English writes the day first without a leading zero (elsewhere at most a plain space became no-break). In other regions it changes: “12–18 Oct” instead of “12–Oct 18” in US, CA and JP, whose order the old message broke; “1–7 Oct” instead of “1–07 Oct” in BW, BZ, MT and ZW; and “Jun” and “Jul” instead of “June” and “July” in AU, CLDR’s short names on their own there. `i18n/en-changes.json` lists the key as changed under the lock (DESIGN 14).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.earnings.weekRange",
+    "before": "{month, select, same {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "after": "{month, select, same {{fromDay, number} – {toDay, number}\u00a0{to, date, monthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "why": "The same words as before in the region ZA (“5 – 11 Oct”), the week shown on Earnings: the last day and its month were one date and are now {toDay}, the day’s number, and the month’s name alone, with the no-break space the date had, so a language that writes the month first can write “Novemba 16–22” (M5g, Train 5). The week inside one month reads as before in South Africa and wherever English writes the day first without a leading zero (elsewhere at most a plain space became no-break). In other regions it changes: “5 – 11 Oct” instead of “5 – Oct 11” in US, CA and JP, whose order the old message broke; “1 – 7 Oct” instead of “1 – 07 Oct” in BW, BZ, MT and ZW; and “Jun” and “Jul” instead of “June” and “July” in AU, CLDR’s short names on their own there. `i18n/en-changes.json` lists the key as changed under the lock (DESIGN 14).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.earnings.emptyWeek",
+    "before": "{month, select, same {Nothing earned in {fromDay, number} – {to, date, dayMonthShort}} other {Nothing earned in {from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "after": "{month, select, same {Nothing earned in {fromDay, number} – {toDay, number}\u00a0{to, date, monthShort}} other {Nothing earned in {from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "why": "The same words as before in the region ZA (“Nothing earned in 5 – 11 Oct”), Earnings when an earlier or later week has nothing done: the last day and its month were one date and are now {toDay}, the day’s number, and the month’s name alone, with the no-break space the date had, so a language that writes the month first can write “Novemba 16–22” (M5g, Train 5). The week inside one month reads as before in South Africa and wherever English writes the day first without a leading zero (elsewhere at most a plain space became no-break). In other regions it changes: “5 – 11 Oct” instead of “5 – Oct 11” in US, CA and JP, whose order the old message broke; “1 – 7 Oct” instead of “1 – 07 Oct” in BW, BZ, MT and ZW; and “Jun” and “Jul” instead of “June” and “July” in AU, CLDR’s short names on their own there. `i18n/en-changes.json` lists the key as changed under the lock (DESIGN 14).",
+    "kind": "assembled"
+  }
+]

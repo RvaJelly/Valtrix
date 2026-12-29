@@ -365,7 +365,7 @@ export function rangeWords(first: string, last: string): string {
   const a = new Date(phoneDayStart(first));
   const b = new Date(phoneDayStart(last));
   const shape = a.getMonth() === b.getMonth() ? 'month' : 'months';
-  return t('client.trainers.week.range', { shape, firstDay: a.getDate(), first, last });
+  return t('client.trainers.week.range', { shape, firstDay: a.getDate(), lastDay: b.getDate(), first, last });
 }
 
 // 'Africa/Johannesburg' → 'Johannesburg', 'America/New_York' → 'New York', in the person's language where CLDR

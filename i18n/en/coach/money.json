@@ -871,8 +871,8 @@
     "fit": "button"
   },
   "earnings.weekRange": {
-    "text": "{month, select, same {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
-    "note": "The week shown on Earnings, Monday to Sunday: “5 – 11 Oct”, or “28 Sep – 4 Oct” across two months. {month} is same when both days are in one month: {fromDay} is then the first day’s number alone.",
+    "text": "{month, select, same {{fromDay, number} – {toDay, number}\u00a0{to, date, monthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "note": "The week shown on Earnings, Monday to Sunday: “5 – 11 Oct”, or “28 Sep – 4 Oct” across two months. {month} is same when both days are in one month: {fromDay} is then the first day’s number ({from}), {toDay} the last day’s ({to}), and {to, date, monthShort} the month’s short name alone. A no-break space joins the last number and the month. A language that writes the month first puts the name before both numbers (“Okt 5 – 11”; in full, “Novemba 16–22”). Where the month changes its form after a day (Russian), write {to, date, dayMonthShort} for the last day and its month, name every code of {month}, and keep the last day’s number for the other branch, which then never shows.",
     "args": {
       "month": {
         "code": [
@@ -1065,8 +1065,8 @@
     "fit": "row"
   },
   "earnings.emptyWeek": {
-    "text": "{month, select, same {Nothing earned in {fromDay, number} – {to, date, dayMonthShort}} other {Nothing earned in {from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
-    "note": "On Earnings when no session was done in an earlier or later week, Monday to Sunday (“Nothing earned in 5 – 11 Oct”). {month} is same when both days are in one month: {fromDay} is then the first day’s number alone.",
+    "text": "{month, select, same {Nothing earned in {fromDay, number} – {toDay, number}\u00a0{to, date, monthShort}} other {Nothing earned in {from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "note": "On Earnings when no session was done in an earlier or later week, Monday to Sunday (“Nothing earned in 5 – 11 Oct”). {month} is same when both days are in one month: {fromDay} is then the first day’s number ({from}), {toDay} the last day’s ({to}), and {to, date, monthShort} the month’s short name alone. A no-break space joins the last number and the month. A language that writes the month first puts the name before both numbers (“Okt 5 – 11”; in full, “Novemba 16–22”). Where the month changes its form after a day (Russian), write {to, date, dayMonthShort} for the last day and its month, name every code of {month}, and keep the last day’s number for the other branch, which then never shows.",
     "args": {
       "month": {
         "code": [

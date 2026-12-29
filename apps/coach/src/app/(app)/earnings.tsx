@@ -71,6 +71,7 @@ function weekArgs([from, to]: [Date, Date]) {
   return {
     month: from.getMonth() === last.getMonth() ? ('same' as const) : ('different' as const),
     fromDay: from.getDate(),
+    toDay: last.getDate(),
     from,
     to: last,
   };

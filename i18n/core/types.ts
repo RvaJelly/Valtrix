@@ -8,6 +8,7 @@ export type DateStyle =
   | 'short' | 'medium' | 'long' | 'full' | 'dayMonth' | 'dayMonthShort'
   | 'dayMonthYear' // a full date without its weekday, always with the year: "13 October 2026" (PLAN M4c)
   | 'dayMonthShortOrYear' // dayMonthShort, with the year when it is another year: "8 Jan", "8 Jan 2027" (PLAN M4c)
+  | 'month' | 'monthShort' // the month's name alone, stand-alone: "November", "Nov" (PLAN M5g)
   | 'weekdayDayMonth' | 'monthYear' | 'monthYearGenitive' | 'weekday' | 'weekdayShort' | 'weekdayNarrow';
 export type TextContext = 'start' | 'middle' | 'standalone'; // where a relative time sits (DESIGN 4.3)
 export type UnitId =

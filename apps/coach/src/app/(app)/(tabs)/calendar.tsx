@@ -195,6 +195,7 @@ export default function CalendarScreen() {
   const weekLabel = t('coach.calendar.tab.week', {
     shape: oneMonth ? (otherYear ? 'monthYear' : 'month') : otherYear ? 'monthsYear' : 'months',
     firstDay: first.getDate(),
+    lastDay: last.getDate(),
     first,
     last,
     year: fmt().digits(String(last.getFullYear())),

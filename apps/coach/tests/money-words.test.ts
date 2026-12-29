@@ -125,15 +125,20 @@ test('things owed and marking them paid', () => {
 });
 
 test('earnings', () => {
-  const week = (from: Date, to: Date) =>
-    t('coach.money.earnings.weekRange', {
+  const week = (from: Date, to: Date, key: 'weekRange' | 'emptyWeek' = 'weekRange') =>
+    t(`coach.money.earnings.${key}`, {
       month: from.getMonth() === to.getMonth() ? 'same' : 'different',
       fromDay: from.getDate(),
+      toDay: to.getDate(),
       from,
       to,
     });
   eq(week(new Date(2026, 9, 5), new Date(2026, 9, 11)), '5 – 11 Oct');
   eq(week(new Date(2026, 8, 28), new Date(2026, 9, 4)), '28 Sep – 4 Oct');
+  eq(week(new Date(2026, 9, 5), new Date(2026, 9, 11), 'emptyWeek'), 'Nothing earned in 5 – 11 Oct');
+  eq(week(new Date(2026, 8, 28), new Date(2026, 9, 4), 'emptyWeek'), 'Nothing earned in 28 Sep – 4 Oct');
+  // The last day stays on the month's line, as when {to} was one date.
+  assert.equal(bare(week(new Date(2026, 9, 5), new Date(2026, 9, 11))), '5 – 11\u00a0Oct');
   eq(t('coach.money.earnings.counts', { done: 6, noShows: 0 }), '6 done');
   eq(t('coach.money.earnings.counts', { done: 6, noShows: 1 }), '6 done · 1 no-show');
   eq(t('coach.money.earnings.counts', { done: 0, noShows: 2 }), '0 done · 2 no-shows');

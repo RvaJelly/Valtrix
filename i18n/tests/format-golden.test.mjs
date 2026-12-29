@@ -73,6 +73,8 @@ test('the named styles of DESIGN 4.3 for English in ZA', () => {
     dayMonthShort: '9\u00a0Oct',
     dayMonthYear: '9\u00a0October\u00a02026',
     dayMonthShortOrYear: '9\u00a0Oct',
+    month: 'October',
+    monthShort: 'Oct',
     monthYear: 'October 2026',
     monthYearGenitive: 'October 2026',
     weekday: 'Friday',

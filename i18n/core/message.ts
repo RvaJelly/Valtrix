@@ -47,7 +47,7 @@ export const CATEGORIES: readonly Category[] = ['zero', 'one', 'two', 'few', 'ma
 export const NUMBER_STYLES: readonly NumberStyle[] = ['decimal', 'integer', 'percent', 'compact'];
 export const DATE_STYLES: readonly DateStyle[] = [
   'short', 'medium', 'long', 'full', 'dayMonth', 'dayMonthShort', 'dayMonthYear', 'dayMonthShortOrYear',
-  'weekdayDayMonth', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort',
+  'month', 'monthShort', 'weekdayDayMonth', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort',
 ];
 const REFUSED_TYPES: Record<string, string> = {
   selectordinal: 'selectordinal is not supported: no screen shows an ordinal (DESIGN 1.8)',

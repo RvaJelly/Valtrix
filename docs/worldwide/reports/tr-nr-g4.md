@@ -49,7 +49,7 @@ The colours (hlaza kwesibhakabhaka, hlaza satjani, hlaza kwelwandle for teal, ph
     “sizokususwa”, “iyasulwa”, “ovinjiweko”, “usangenile”.
   - The words are filled in by a `{@key}` reference from a group not merged yet (`shared.notify.label.*`,
     `format.app.page.title`, `legal.chrome.doc.privacy`, `errors.*`): expected to go at the merge.
-  - The English word is not the term: “Health Connect” (16, “connected”), “In progress”, “pack” as packaging, “leave it
+  - The English word is not the term: “Health Connect” (14, “connected”), “In progress”, “pack” as packaging, “leave it
     empty”, “leave the Trainers list” (“phuma”), “your story” in a biography, “plan” as a verb.
 - **same-as-english, 12.** Only symbols, numbers, units and references (`{change} ml`, “P {n} g”).
 - **punctuation, 2.** The “›” of the Settings path in `client.health.card.refused` and `consent.stop`; the English has it.

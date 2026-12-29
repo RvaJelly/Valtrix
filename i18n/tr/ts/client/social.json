@@ -135,7 +135,7 @@
     "by": "mt"
   },
   "post.rules.intro": {
-    "t": "Un’wana na un’wana eka Voltrix a nga vona leswi u swi avelanaka. Loko u nga si veka swo sungula, pfumela leswaku swi ta landzela milawu leyi:",
+    "t": "Un’wana na un’wana eka Voltrix a nga vona leswi u swi avelanaka. U nga si veka swo sungula, pfumela ku landzela milawu leyi:",
     "h": "1c144616",
     "by": "mt"
   },
@@ -150,7 +150,7 @@
     "by": "mt"
   },
   "post.storyIntro": {
-    "t": "Story ya wena yi humelela eka “{@client.home.tab.home}” ya vanhu hinkwavo ku ringana {hours, plural, one {awara ya #} other {tiawara ta #}}, kutani yi nyamalala.",
+    "t": "Story ya wena yi humelela eka “{@client.home.tab.home}” ya hinkwavo {hours, plural, one {awara ya #} other {tiawara ta #}}, kutani yi nyamalala.",
     "h": "33c21366",
     "by": "mt"
   },
@@ -165,7 +165,7 @@
     "by": "mt"
   },
   "post.openFailed": {
-    "t": "A swi kotekanga ku pfula sweswo. Ringeta swin’wana.",
+    "t": "A swi kotekanga ku swi pfula. Ringeta swin’wana.",
     "h": "9295c956",
     "by": "mt"
   },
@@ -250,7 +250,7 @@
     "by": "mt"
   },
   "stories.next": {
-    "t": "Story leyi landzelaka",
+    "t": "Story leyi taka",
     "h": "e21e73d6",
     "by": "mt"
   },
@@ -265,7 +265,7 @@
     "by": "mt"
   },
   "stories.more": {
-    "t": "Swin’wana swo hlawula",
+    "t": "Swo hlawula",
     "h": "bc79cdff",
     "by": "mt"
   },

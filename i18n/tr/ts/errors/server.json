@@ -10,12 +10,12 @@
     "by": "mt"
   },
   "agreeSeeFirst": {
-    "t": "Rhanga u pfumela eka leswi {name} a nga ta swi vona.",
+    "t": "Rhanga u pfumela leswi {name} a nga ta swi vona.",
     "h": "909d3e6b",
     "by": "mt"
   },
   "agreeSeeFirstNoName": {
-    "t": "Rhanga u pfumela eka leswi muleteri loyi a nga ta swi vona.",
+    "t": "Rhanga u pfumela leswi muleteri loyi a nga ta swi vona.",
     "h": "7d8db284",
     "by": "mt"
   },
@@ -25,7 +25,7 @@
     "by": "mt"
   },
   "answerEveryQuestionYes": {
-    "t": "Hlamula xivutiso xin’wana na xin’wana hi ina kumbe e-e.",
+    "t": "Hlamula swivutiso hinkwaswo hi ina kumbe e-e.",
     "h": "7fa42507",
     "by": "mt"
   },
@@ -75,7 +75,7 @@
     "by": "mt"
   },
   "chooseOnOrOff": {
-    "t": "Hlawula ku lumeka kumbe ku tima.",
+    "t": "Hlawula: lumeka kumbe tima.",
     "h": "726f7103",
     "by": "mt"
   },
@@ -85,7 +85,7 @@
     "by": "mt"
   },
   "chooseReport": {
-    "t": "Hlawula leswi u lavaka ku swi vika.",
+    "t": "Hlawula leswi u swi vikaka.",
     "h": "c5b4c690",
     "by": "mt"
   },
@@ -130,7 +130,7 @@
     "by": "mt"
   },
   "confirmEmailFirstSend": {
-    "t": "Rhanga u tiyisisa imeyili ya wena, kutani u rhumela xikombelo xa wena.",
+    "t": "Rhanga u tiyisisa imeyili ya wena, kutani u rhumela xikombelo.",
     "h": "0f2733a4",
     "by": "mt"
   },
@@ -160,7 +160,7 @@
     "by": "mt"
   },
   "freeTrialEndedSubscribe": {
-    "t": "Nkarhi wa wena wo ringeta wa mahala wu herile. Tsarisela leswaku u ya emahlweni.",
+    "t": "Nkarhi wa wena wo ringeta wa mahala wu herile. Tsarisela ku ya emahlweni.",
     "h": "07738d34",
     "by": "mt"
   },
@@ -215,7 +215,7 @@
     "by": "mt"
   },
   "nothingSave": {
-    "t": "A ku na leswi nga hlayisiwaka.",
+    "t": "A ku na swo hlayisa.",
     "h": "af809a44",
     "by": "mt"
   },
@@ -225,7 +225,7 @@
     "by": "mt"
   },
   "onlyVoltrixCoachAccount": {
-    "t": "I akhawunti ya Voltrix Coach ntsena leyi nga na nkarhi wo ringeta wa mahala.",
+    "t": "Akhawunti ya Voltrix Coach ntsena yi na nkarhi wo ringeta wa mahala.",
     "h": "b29e07d8",
     "by": "mt"
   },
@@ -245,7 +245,7 @@
     "by": "mt"
   },
   "packHoldsSessions": {
-    "t": "Phakeji yi va na {min, number} ku fika eka {max, plural, one {sexini ya #} other {tisexini ta #}}.",
+    "t": "Phakeji yi va na {max, plural, one {sexini ya {min, number}–#} other {tisexini ta {min, number}–#}}.",
     "h": "fa6aaf86",
     "by": "mt"
   },
@@ -300,17 +300,17 @@
     "by": "mt"
   },
   "pickDayPaid": {
-    "t": "Hlawula siku leri swi hakeriweke ha rona.",
+    "t": "Hlawula siku leri ku hakeriweke.",
     "h": "fb0f2e72",
     "by": "mt"
   },
   "pickDaysFromMonday": {
-    "t": "Hlawula masiku ku sukela hi Musumbhunuku ku fika hi Sonta.",
+    "t": "Hlawula masiku, Musumbhunuku ku fika Sonta.",
     "h": "64611819",
     "by": "mt"
   },
   "pickEndDateFrom": {
-    "t": "Hlawula siku ro hetelela ku sukela namuntlha, ku nga si hundza {max, plural, one {lembe ra #} other {malembe ya #}}.",
+    "t": "Hlawula siku ro hetelela ku sukela namuntlha, ku fika {max, plural, one {lembe ra #} other {malembe ya #}}.",
     "h": "54e653dd",
     "by": "mt"
   },
@@ -320,7 +320,7 @@
     "by": "mt"
   },
   "pickHowPaid": {
-    "t": "Hlawula ndlela leyi swi hakeriweke ha yona.",
+    "t": "Hlawula ndlela yo hakela.",
     "h": "0ebe6de1",
     "by": "mt"
   },
@@ -370,7 +370,7 @@
     "by": "mt"
   },
   "planEndedSubscribeAgain": {
-    "t": "Pulani ya wena yi herile. Tsarisela nakambe leswaku u ya emahlweni.",
+    "t": "Pulani ya wena yi herile. Tsarisela nakambe ku ya emahlweni.",
     "h": "f64197e4",
     "by": "mt"
   },
@@ -420,7 +420,7 @@
     "by": "mt"
   },
   "requestExpiredTimePassed": {
-    "t": "Xikombelo lexi xi hundzeriwile hi nkarhi: nkarhi wa xona wu hundzile.",
+    "t": "Xikombelo lexi xi hundzeriwile: nkarhi wa xona wu hundzile.",
     "h": "b9780910",
     "by": "mt"
   },
@@ -435,7 +435,7 @@
     "by": "mt"
   },
   "seeUpWeeksAhead": {
-    "t": "U nga vona ku fika eka {max, plural, one {vhiki ra #} other {mavhiki ya #}} lama taka.",
+    "t": "U nga vona {max, plural, one {vhiki ra # leri taka} other {mavhiki ya # lama taka}} ntsena.",
     "h": "cb5e42d9",
     "by": "mt"
   },
@@ -460,12 +460,12 @@
     "by": "mt"
   },
   "sessionMarkedDoneOr": {
-    "t": "Sexini yi nga funghiwa leswaku yi endliwile kumbe khasimende a ri tanga loko yi sungurile ntsena.",
+    "t": "Sexini yi nga funghiwa “Endliwile” kumbe “Ku nga ti” loko yi sungurile ntsena.",
     "h": "c4b9d3ef",
     "by": "mt"
   },
   "sessionMarkedPaidMark": {
-    "t": "Sexini leyi yi funghiwile leswaku yi hakeriwile. Yi funghe leswaku a yi si hakeriwa u nga si yi veka eka phakeji.",
+    "t": "Sexini leyi yi funghiwile “Hakeriwile”. Yi funghe “A yi si hakeriwa” u nga si yi veka eka phakeji.",
     "h": "b259839a",
     "by": "mt"
   },
@@ -490,7 +490,7 @@
     "by": "mt"
   },
   "showDaysTime": {
-    "t": "Kombisa {min, number} ku fika eka {max, plural, one {siku ra #} other {masiku ya #}} hi nkarhi wun’we.",
+    "t": "Kombisa {max, plural, one {siku ra {min, number}–#} other {masiku ya {min, number}–#}} hi nkarhi wun’we.",
     "h": "4c745e83",
     "by": "mt"
   },
@@ -555,7 +555,7 @@
     "by": "mt"
   },
   "timeTooSoonBook": {
-    "t": "Nkarhi wolowo wu le kusuhi ngopfu ku wu bukha. Hlawula nkarhi wa le ndzhaku.",
+    "t": "Nkarhi wolowo wu le kusuhi ngopfu. Hlawula nkarhi wa le ndzhaku.",
     "h": "cf2e6148",
     "by": "mt"
   },
@@ -575,7 +575,7 @@
     "by": "mt"
   },
   "tooManyTriesWait": {
-    "t": "U ringetile ko tala ngopfu. Yima awara, kutani u ringeta nakambe.",
+    "t": "U ringetile ko tala ngopfu. Yima awara u tlhela u ringeta.",
     "h": "6cdfbe6d",
     "by": "mt"
   },

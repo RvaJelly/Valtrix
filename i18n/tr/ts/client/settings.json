@@ -60,7 +60,7 @@
     "by": "mt"
   },
   "profileRetry.message": {
-    "t": "A swi kotekanga ku layicha vuxokoxoko bya akhawunti ya wena. Kambela vuhlanganisi bya wena.",
+    "t": "A swi kotekanga ku layicha akhawunti ya wena. Kambela vuhlanganisi bya wena.",
     "h": "a42116de",
     "by": "mt"
   },
@@ -235,22 +235,22 @@
     "by": "mt"
   },
   "reminder.title": {
-    "t": "Loko sexini yi nga si sungula",
+    "t": "Sexini yi nga si sungula",
     "h": "36bfdfd2",
     "by": "mt"
   },
   "reminder.on": {
-    "t": "Xitiviso xi ta fika ku sele {lead} leswaku sexini yin’wana na yin’wana leyi bukhiweke yi sungula.",
+    "t": "Xitiviso loko ku sele {lead} leswaku sexini leyi bukhiweke yi sungula.",
     "h": "60ecf6d9",
     "by": "mt"
   },
   "reminder.onWeb": {
-    "t": "Xitiviso xi ta fika ku sele {lead} leswaku sexini yin’wana na yin’wana leyi bukhiweke yi sungula. Eka khompyuta, xi fika loko Voltrix yi pfuriwile ntsena.",
+    "t": "Xitiviso loko ku sele {lead} leswaku sexini leyi bukhiweke yi sungula. Eka khompyuta, xi fika loko Voltrix yi pfuriwile ntsena.",
     "h": "4dee64d9",
     "by": "mt"
   },
   "reminder.off": {
-    "t": "Switsundzuxo swa tisexini swi timiwile.",
+    "t": "Switsundzuxo swa sexini swi timiwile.",
     "h": "d0ab2c84",
     "by": "mt"
   },
@@ -285,7 +285,7 @@
     "by": "mt"
   },
   "theme.note": {
-    "t": "“{@client.settings.theme.system}” yi landzela foni ya wena.",
+    "t": "“{@client.settings.theme.system}” yi landzela foni.",
     "h": "428feede",
     "by": "mt"
   },
@@ -335,7 +335,7 @@
     "by": "mt"
   },
   "accent.note": {
-    "t": "{accent, select, orange {{@client.settings.accent.orange}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} blue {{@client.settings.accent.blue}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} green {{@client.settings.accent.green}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} teal {{@client.settings.accent.teal}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} purple {{@client.settings.accent.purple}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} pink {{@client.settings.accent.pink}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} red {{@client.settings.accent.red}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.} other {{@client.settings.accent.yellow}, eka butoni leyikulu ya xikirini xin’wana na xin’wana.}}",
+    "t": "{accent, select, orange {{@client.settings.accent.orange}, eka butoni leyikulu ya swikirini hinkwaswo.} blue {{@client.settings.accent.blue}, eka butoni leyikulu ya swikirini hinkwaswo.} green {{@client.settings.accent.green}, eka butoni leyikulu ya swikirini hinkwaswo.} teal {{@client.settings.accent.teal}, eka butoni leyikulu ya swikirini hinkwaswo.} purple {{@client.settings.accent.purple}, eka butoni leyikulu ya swikirini hinkwaswo.} pink {{@client.settings.accent.pink}, eka butoni leyikulu ya swikirini hinkwaswo.} red {{@client.settings.accent.red}, eka butoni leyikulu ya swikirini hinkwaswo.} other {{@client.settings.accent.yellow}, eka butoni leyikulu ya swikirini hinkwaswo.}}",
     "h": "c3f7d6ad",
     "by": "mt"
   },
@@ -370,7 +370,7 @@
     "by": "mt"
   },
   "blocked.loadFailed": {
-    "t": "A swi kotekanga ku layicha nxaxamelo wa lava u va siveleke.",
+    "t": "A swi kotekanga ku layicha lava siveriweke.",
     "h": "9eb326a7",
     "by": "mt"
   },
@@ -405,7 +405,7 @@
     "by": "mt"
   },
   "biometric.failed": {
-    "t": "{kind, select, faceId {Face ID a yi tirhanga, kutani ya ha timiwile.} touchId {Touch ID a yi tirhanga, kutani ya ha timiwile.} face {Ku pfula hi xikandza a ku tirhanga, kutani ka ha timiwile.} fingerprint {Ku pfula hi rintiho a ku tirhanga, kutani ka ha timiwile.} other {Ku pfula hi xikandza kumbe rintiho a ku tirhanga, kutani ka ha timiwile.}}",
+    "t": "{kind, select, faceId {Face ID a yi tirhanga, ya ha timiwile.} touchId {Touch ID a yi tirhanga, ya ha timiwile.} face {Ku pfula hi xikandza a ku tirhanga, ka ha timiwile.} fingerprint {Ku pfula hi rintiho a ku tirhanga, ka ha timiwile.} other {Xikandza kumbe rintiho a swi tirhanga, swa ha timiwile.}}",
     "h": "a4775563",
     "by": "mt"
   },
@@ -480,7 +480,7 @@
     "by": "mt"
   },
   "help.contactSoon": {
-    "t": "Voltrix ya ha ringetiwa hi vanhu va nga ri vangani. Vuxokoxoko byo tihlanganisa na hina byi ta humelela laha loko yi nga si pfuleriwa hinkwavo.",
+    "t": "Voltrix ya ha ringetiwa hi vanhu va nga ri vangani. Vuxokoxoko byo tihlanganisa na hina byi ta va laha yi nga si pfuleriwa hinkwavo.",
     "h": "3d2f6791",
     "by": "mt"
   },
@@ -490,7 +490,7 @@
     "by": "mt"
   },
   "privacy.trainersSee.title": {
-    "t": "{trainers, select, none {Loko u joyina muleteri} other {Leswi valeteri va wena va swi vonaka}}",
+    "t": "{trainers, select, none {Loko u joyina muleteri} other {Leswi voniwaka hi valeteri va wena}}",
     "h": "3be587a9",
     "by": "mt"
   },
@@ -520,7 +520,7 @@
     "by": "mt"
   },
   "profile.photo.note": {
-    "t": "Xifaniso xa wena xi humelela eka ti-story na ti-reel ta wena.",
+    "t": "Xifaniso xa wena xi vonaka eka ti-story na ti-reel ta wena.",
     "h": "0c2d3f4d",
     "by": "mt"
   },
@@ -555,7 +555,7 @@
     "by": "mt"
   },
   "profile.saved": {
-    "t": "Phurofayili yi hlayisiwile",
+    "t": "Yi hlayisiwile",
     "h": "ea278dbc",
     "by": "mt"
   }

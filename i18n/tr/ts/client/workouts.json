@@ -5,7 +5,7 @@
     "by": "mt"
   },
   "days.every": {
-    "t": "Masiku hinkwawo",
+    "t": "Siku na siku",
     "h": "c4e42b97",
     "by": "mt"
   },
@@ -210,7 +210,7 @@
     "by": "mt"
   },
   "plan.week.done": {
-    "t": "Ku endliwile {done, number} eka {planned, number}",
+    "t": "{done, number} eka {planned, number} endliwile",
     "h": "8b28a8fa",
     "by": "mt"
   },
@@ -315,7 +315,7 @@
     "by": "mt"
   },
   "plan.sessions.empty": {
-    "t": "A ku na leswi bukhiweke",
+    "t": "A ku bukhiwanga",
     "h": "35d1eb63",
     "by": "mt"
   },
@@ -515,7 +515,7 @@
     "by": "mt"
   },
   "video.savedDownloads": {
-    "t": "Yi hlayisiwile eka leswi u swi dawunilodeke",
+    "t": "Yi hlayisiwile eka khompyuta ya wena",
     "h": "897d5e13",
     "by": "mt"
   },
@@ -535,7 +535,7 @@
     "by": "mt"
   },
   "video.loadFailed": {
-    "t": "A swi kotekanga ku layicha vhidiyo leyi. Ringeta nakambe endzhaku ka nkarhinyana.",
+    "t": "A swi kotekanga ku layicha vhidiyo leyi. Ringeta nakambe ku nga ri khale.",
     "h": "a78c5998",
     "by": "mt"
   },
@@ -625,12 +625,12 @@
     "by": "mt"
   },
   "live.empty.title": {
-    "t": "Ku hava ku jima loku yaka emahlweni",
+    "t": "Ku hava ku jima loku sunguriweke",
     "h": "400a4c14",
     "by": "mt"
   },
   "live.empty.message": {
-    "t": "Sungula kun’wana eka pulani ya wena.",
+    "t": "Sungula eka pulani ya wena.",
     "h": "c953e984",
     "by": "mt"
   },
@@ -695,7 +695,7 @@
     "by": "mt"
   },
   "live.old.title": {
-    "t": "I khale ngopfu ku nga hlayisiwa",
+    "t": "I khale ngopfu ku hlayisiwa",
     "h": "352b9c47",
     "by": "mt"
   },
@@ -730,7 +730,7 @@
     "by": "mt"
   },
   "live.keepLogging": {
-    "t": "Yana emahlweni u tsala",
+    "t": "Tsala swin’wana",
     "h": "ac593db0",
     "by": "mt"
   },
@@ -960,7 +960,7 @@
     "by": "mt"
   },
   "history.loadMore": {
-    "t": "Layicha swin’wana",
+    "t": "Vona swin’wana",
     "h": "ac8991ef",
     "by": "mt"
   },
@@ -1000,7 +1000,7 @@
     "by": "mt"
   },
   "history.best.done": {
-    "t": "{times, plural, =1 {Ku endliwile kan’we} one {Ku endliwile ka #} other {Ku endliwile ka #}}{dated, select, yes { · ro hetelela hi ti {day, date, dayMonthShort}} other {}}",
+    "t": "{times, plural, =1 {Ku endliwile kan’we} one {Ku endliwile ka #} other {Ku endliwile ka #}}{dated, select, yes { · ro hetelela {day, date, dayMonthShort}} other {}}",
     "h": "ffe6d948",
     "by": "mt"
   },

@@ -30,12 +30,12 @@
     "by": "mt"
   },
   "week.summary": {
-    "t": "{shape, select, both {Ku pfulekile {free} · ku bukhiwile {booked}} free {Ku pfulekile {free}} full {Hinkwawo wu bukhiwile} other {Ku bukhiwile {booked}}}",
+    "t": "{shape, select, both {Pfulekile {free} · bukhiwile {booked}} free {Pfulekile {free}} full {Hinkwawo wu bukhiwile} other {Bukhiwile {booked}}}",
     "h": "db4b5196",
     "by": "mt"
   },
   "week.emptyToday": {
-    "t": "{hours, select, yes {A ka ha ri na nchumu namuntlha.} other {A ku na leswi bukhiweke eka nkarhi lowu saleke namuntlha.}}",
+    "t": "{hours, select, yes {A ka ha ri na nchumu namuntlha.} other {A ka ha ri na leswi bukhiweke namuntlha.}}",
     "h": "a56440ee",
     "by": "mt"
   },
@@ -50,7 +50,7 @@
     "by": "mt"
   },
   "week.zoneNote": {
-    "t": "{person, select, unknown {{shape, select, changes {Minkarhi yi ya hi zoni ya nkarhi ya wena. Muleteri wa wena u letela hi nkarhi wa {city}.} ahead {Minkarhi yi ya hi zoni ya nkarhi ya wena. Muleteri wa wena u letela hi nkarhi wa {city}, lowu nga emahlweni ka wa wena hi {amount}.} other {Minkarhi yi ya hi zoni ya nkarhi ya wena. Muleteri wa wena u letela hi nkarhi wa {city}, lowu nga endzhaku ka wa wena hi {amount}.}}} other {{shape, select, changes {Minkarhi yi ya hi zoni ya nkarhi ya wena. {name} u letela hi nkarhi wa {city}.} ahead {Minkarhi yi ya hi zoni ya nkarhi ya wena. {name} u letela hi nkarhi wa {city}, lowu nga emahlweni ka wa wena hi {amount}.} other {Minkarhi yi ya hi zoni ya nkarhi ya wena. {name} u letela hi nkarhi wa {city}, lowu nga endzhaku ka wa wena hi {amount}.}}}}",
+    "t": "{person, select, unknown {{shape, select, changes {Minkarhi yi ya hi zoni ya wena ya nkarhi. Muleteri wa wena u letela hi nkarhi wa {city}.} ahead {Minkarhi yi ya hi zoni ya wena ya nkarhi. Muleteri wa wena u letela hi nkarhi wa {city}, emahlweni ka wa wena hi {amount}.} other {Minkarhi yi ya hi zoni ya wena ya nkarhi. Muleteri wa wena u letela hi nkarhi wa {city}, endzhaku ka wa wena hi {amount}.}}} other {{shape, select, changes {Minkarhi yi ya hi zoni ya wena ya nkarhi. {name} u letela hi nkarhi wa {city}.} ahead {Minkarhi yi ya hi zoni ya wena ya nkarhi. {name} u letela hi nkarhi wa {city}, emahlweni ka wa wena hi {amount}.} other {Minkarhi yi ya hi zoni ya wena ya nkarhi. {name} u letela hi nkarhi wa {city}, endzhaku ka wa wena hi {amount}.}}}}",
     "h": "d6c9e352",
     "by": "mt"
   },
@@ -100,7 +100,7 @@
     "by": "mt"
   },
   "ask.failed": {
-    "t": "A swi kotekanga ku rhumela xikombelo xa wena. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
+    "t": "A swi kotekanga ku rhumela xikombelo. Kambela vuhlanganisi bya wena u tlhela u ringeta.",
     "h": "24c24b16",
     "by": "mt"
   },
@@ -135,7 +135,7 @@
     "by": "mt"
   },
   "invite.notNow": {
-    "t": "Ku nga ri sweswi",
+    "t": "Hayi sweswi",
     "h": "a0e63d7c",
     "by": "mt"
   },
@@ -175,7 +175,7 @@
     "by": "mt"
   },
   "invite.codeGoneBody": {
-    "t": "{person, select, unknown {Swi nga endleka yi tirhisiwile hi un’wana kumbe yi hundzeriwile hi nkarhi. Kombela muleteri khodi leyintshwa.} other {Swi nga endleka yi tirhisiwile hi un’wana kumbe yi hundzeriwile hi nkarhi. Kombela {name} khodi leyintshwa.}}",
+    "t": "{person, select, unknown {Swi nga endleka yi tirhisiwile kumbe yi hundzeriwile hi nkarhi. Kombela muleteri khodi leyintshwa.} other {Swi nga endleka yi tirhisiwile kumbe yi hundzeriwile hi nkarhi. Kombela {name} khodi leyintshwa.}}",
     "h": "462b8451",
     "by": "mt"
   },
@@ -195,7 +195,7 @@
     "by": "mt"
   },
   "code.fromInvite": {
-    "t": "Khodi leyi humaka eka xirhambo xa muleteri wa wena.",
+    "t": "Khodi ya xirhambo xa muleteri wa wena.",
     "h": "b2e296d3",
     "by": "mt"
   },
@@ -270,12 +270,12 @@
     "by": "mt"
   },
   "week.next": {
-    "t": "Vhiki leri landzelaka",
+    "t": "Vhiki leri taka",
     "h": "21fbde19",
     "by": "mt"
   },
   "week.daySpoken": {
-    "t": "{today, select, yes {Namuntlha, } other {}}{day, date, weekday} {day, date, dayMonth}, {state, select, loading {ya layicha} both {ku pfulekile {free} · ku bukhiwile {booked}} free {ku pfulekile {free}} full {hinkwawo wu bukhiwile} booked {ku bukhiwile {booked}} today {{hours, select, yes {A ka ha ri na nchumu namuntlha.} other {A ku na leswi bukhiweke eka nkarhi lowu saleke namuntlha.}}} other {{hours, select, yes {A ku na tiawara to tirha hi {weekday, select, mon {Musumbhunuku} tue {Ravumbirhi} wed {Ravunharhu} thu {Ravumune} fri {Ravuntlhanu} sat {Mugqivela} other {Sonta}}.} other {A ku na leswi bukhiweke hi {weekday, select, mon {Musumbhunuku} tue {Ravumbirhi} wed {Ravunharhu} thu {Ravumune} fri {Ravuntlhanu} sat {Mugqivela} other {Sonta}}.}}}}",
+    "t": "{today, select, yes {Namuntlha, } other {}}{day, date, weekday} {day, date, dayMonth}, {state, select, loading {ya layicha} both {ku pfulekile {free} · ku bukhiwile {booked}} free {ku pfulekile {free}} full {hinkwawo wu bukhiwile} booked {ku bukhiwile {booked}} today {{hours, select, yes {A ka ha ri na nchumu namuntlha.} other {A ka ha ri na leswi bukhiweke namuntlha.}}} other {{hours, select, yes {A ku na tiawara to tirha hi {weekday, select, mon {Musumbhunuku} tue {Ravumbirhi} wed {Ravunharhu} thu {Ravumune} fri {Ravuntlhanu} sat {Mugqivela} other {Sonta}}.} other {A ku na leswi bukhiweke hi {weekday, select, mon {Musumbhunuku} tue {Ravumbirhi} wed {Ravunharhu} thu {Ravumune} fri {Ravuntlhanu} sat {Mugqivela} other {Sonta}}.}}}}",
     "h": "a85c8401",
     "by": "mt"
   },
@@ -300,7 +300,7 @@
     "by": "mt"
   },
   "week.noHours": {
-    "t": "{person, select, unknown {Muleteri wa wena a nga si engetela tiawara to tirha, kutani ku vonaka minkarhi leyi bukhiweke ntsena.} other {{name} a nga si engetela tiawara to tirha, kutani ku vonaka minkarhi leyi bukhiweke ntsena.}}",
+    "t": "{person, select, unknown {Muleteri wa wena a nga si engetela tiawara to tirha, ku vonaka minkarhi leyi bukhiweke ntsena.} other {{name} a nga si engetela tiawara to tirha, ku vonaka minkarhi leyi bukhiweke ntsena.}}",
     "h": "8b165abc",
     "by": "mt"
   },
@@ -330,7 +330,7 @@
     "by": "mt"
   },
   "settings.seesTitle": {
-    "t": "{person, select, unknown {Leswi muleteri wa wena a swi vonaka} other {Leswi {name} a swi vonaka}}",
+    "t": "{person, select, unknown {Muleteri wa wena u vona} other {{name} u vona}}",
     "h": "ed0a3ba7",
     "by": "mt"
   },
@@ -390,7 +390,7 @@
     "by": "mt"
   },
   "settings.leaveBody": {
-    "t": "{person, select, unknown {Muleteri wa wena a nge he voni dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya rihanyo, mabulo kumbe tiqingho, naswona wena u nge he voni tipulani na tisexini leti a ku lulamiseleke tona. Muleteri u hlayisa tinotsi ta yena. U nga joyina nakambe loko a ku rhumela xirhambo lexintshwa.} other {{name} a nge he voni dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya rihanyo, mabulo kumbe tiqingho, naswona wena u nge he voni tipulani na tisexini leti a ku lulamiseleke tona. {name} u hlayisa tinotsi ta yena. U nga joyina nakambe loko a ku rhumela xirhambo lexintshwa.}}",
+    "t": "{person, select, unknown {Muleteri wa wena a nge he voni dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya rihanyo, mabulo kumbe tiqingho, naswona wena a wu nge he voni tipulani na tisexini leti a ku lulamiseleke tona. Muleteri u hlayisa tinotsi ta yena. U nga joyina nakambe loko a ku rhumela xirhambo lexintshwa.} other {{name} a nge he voni dayari ya wena ya swakudya, ku jima, nhluvuko (ntiko, mimpimo na swifaniso), swiviko swa vhiki, mitolovelo, fomo ya rihanyo, mabulo kumbe tiqingho, naswona wena a wu nge he voni tipulani na tisexini leti a ku lulamiseleke tona. {name} u hlayisa tinotsi ta yena. U nga joyina nakambe loko a ku rhumela xirhambo lexintshwa.}}",
     "h": "33d90b4a",
     "by": "mt"
   },
@@ -425,7 +425,7 @@
     "by": "mt"
   },
   "list.sort.nearestDetail": {
-    "t": "Swi tirhisa ndhawu leyi u nga eka yona",
+    "t": "Swi tirhisa ndhawu ya wena",
     "h": "9a92fd77",
     "by": "mt"
   },
@@ -435,7 +435,7 @@
     "by": "mt"
   },
   "list.sort.experienceDetail": {
-    "t": "Ku rhanga lava nga na malembe yo tala",
+    "t": "Ku rhanga valeteri va malembe yo tala",
     "h": "fb945886",
     "by": "mt"
   },
@@ -495,7 +495,7 @@
     "by": "mt"
   },
   "list.locating": {
-    "t": "Ku laviwa valeteri va le kusuhi na wena…",
+    "t": "Ku laviwa valeteri va le kusuhi…",
     "h": "063b1a6a",
     "by": "mt"
   },
@@ -525,7 +525,7 @@
     "by": "mt"
   },
   "list.emptyTitle": {
-    "t": "{list, select, noMatch {Ku hava muleteri loyi a kumekeke} other {A ku si va na valeteri}}",
+    "t": "{list, select, noMatch {A ku kumekanga muleteri} other {A ku si va na valeteri}}",
     "h": "a093cb40",
     "by": "mt"
   },

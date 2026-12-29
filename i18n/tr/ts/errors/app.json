@@ -10,7 +10,7 @@
     "by": "mt"
   },
   "timeout": {
-    "t": "Swi teke nkarhi wo leha ngopfu. Ringeta nakambe.",
+    "t": "Swi teke nkarhi ngopfu. Ringeta nakambe.",
     "h": "36bb331f",
     "by": "mt"
   },
@@ -35,7 +35,7 @@
     "by": "mt"
   },
   "gate.update": {
-    "t": "Pfuxeta Voltrix leswaku u ya emahlweni.",
+    "t": "Pfuxeta Voltrix ku ya emahlweni.",
     "h": "482bc273",
     "by": "mt"
   },
@@ -75,7 +75,7 @@
     "by": "mt"
   },
   "auth.signupsOff": {
-    "t": "Tiakhawunti letintshwa a ti nge pfuriwi sweswi. Ringeta nakambe endzhaku ka nkarhi.",
+    "t": "Tiakhawunti letintshwa a ti pfuriwi sweswi. Ringeta endzhaku ka nkarhi.",
     "h": "6ee4d7ae",
     "by": "mt"
   },
@@ -115,12 +115,12 @@
     "by": "mt"
   },
   "code.forbidden": {
-    "t": "Akhawunti ya wena a yi nge swi koti ku endla sweswo.",
+    "t": "Akhawunti ya wena a yi swi koti sweswo.",
     "h": "05f003c0",
     "by": "mt"
   },
   "code.slow": {
-    "t": "Swi teke nkarhi wo leha ngopfu. Ringeta nakambe.",
+    "t": "Swi teke nkarhi ngopfu. Ringeta nakambe.",
     "h": "36bb331f",
     "by": "mt"
   },
@@ -140,7 +140,7 @@
     "by": "mt"
   },
   "store.onlyCoach": {
-    "t": "I akhawunti ya Voltrix Coach ntsena leyi nga sungulaka masiku ya mahala.",
+    "t": "Akhawunti ya Voltrix Coach ntsena yi nga sungula masiku ya mahala.",
     "h": "7a08e6b7",
     "by": "mt"
   },

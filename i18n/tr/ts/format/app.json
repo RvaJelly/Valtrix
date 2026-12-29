@@ -55,7 +55,7 @@
     "by": "mt"
   },
   "money.tooMuch": {
-    "t": "Nghenisa ku fika eka {max}.",
+    "t": "Nghenisa ku fika {max}.",
     "h": "07520b4f",
     "by": "mt"
   },
@@ -80,7 +80,7 @@
     "by": "mt"
   },
   "hours.badTime": {
-    "t": "Hlawula minkarhi ya awara leyi heleleke, kumbe {step, plural, one {minete yin’wana na yin’wana} other {timinete ta # tin’wana na tin’wana}}.",
+    "t": "Hlawula awara leyi heleleke, kumbe {step, plural, one {minete yin’wana na yin’wana} other {timinete ta # tin’wana na tin’wana}}.",
     "h": "9096654b",
     "by": "mt"
   },
@@ -90,7 +90,7 @@
     "by": "mt"
   },
   "hours.overlap": {
-    "t": "{from} ku fika {to} swi nghenelana na {otherFrom} ku fika {otherTo}.",
+    "t": "{from}–{to} na {otherFrom}–{otherTo} swa nghenelana.",
     "h": "af767083",
     "by": "mt"
   },
@@ -130,7 +130,7 @@
     "by": "mt"
   },
   "page.kept": {
-    "t": "Swi hlayisiwile hilaha a swi ri hakona loko ku nga si va na mpfuxeto lowu. Hlawula “{@format.app.page.automatic}” ku landzela foni ya wena.",
+    "t": "Swi tshamile hilaha a swi ri hakona loko ku nga si pfuxetiwa. Hlawula “{@format.app.page.automatic}” ku landzela foni.",
     "h": "801c30f7",
     "by": "mt"
   },
@@ -145,7 +145,7 @@
     "by": "mt"
   },
   "page.regionNone": {
-    "t": "Ku hava tiko leri fambelanaka na “{query}”.",
+    "t": "Ku hava tiko ro fana na “{query}”.",
     "h": "f204201b",
     "by": "mt"
   },
@@ -200,7 +200,7 @@
     "by": "mt"
   },
   "page.lengthsNote": {
-    "t": "Nhluvuko wa makhasimende ya wena wu kombisiwa hi tiyuniti leti.",
+    "t": "Nhluvuko wa makhasimende ya wena wu vonaka hi tiyuniti leti.",
     "h": "bd08844c",
     "by": "mt"
   },
@@ -220,7 +220,7 @@
     "by": "mt"
   },
   "zone.none": {
-    "t": "Ku hava zoni ya nkarhi leyi fambelanaka na “{query}”. Ringeta doroba lerikulu ra le kusuhi.",
+    "t": "Ku hava zoni yo fana na “{query}”. Ringeta doroba lerikulu ra le kusuhi.",
     "h": "d0d45958",
     "by": "mt"
   },

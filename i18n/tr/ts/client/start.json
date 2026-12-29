@@ -310,7 +310,7 @@
     "by": "mt"
   },
   "forgot.enter": {
-    "t": "Nghenisa imeyili leyi u pfuleke akhawunti ha yona.",
+    "t": "Nghenisa imeyili ya akhawunti ya wena.",
     "h": "df14b61d",
     "by": "mt"
   },
@@ -355,12 +355,12 @@
     "by": "mt"
   },
   "lock.use": {
-    "t": "{kind, select, faceId {Tirhisa Face ID ku pfula Voltrix.} touchId {Tirhisa Touch ID ku pfula Voltrix.} face {Tirhisa xikandza xa wena ku pfula Voltrix.} fingerprint {Tirhisa rintiho ra wena ku pfula Voltrix.} other {Tirhisa xikandza kumbe rintiho ra wena ku pfula Voltrix.}}",
+    "t": "{kind, select, faceId {Tirhisa Face ID ku pfula Voltrix.} touchId {Tirhisa Touch ID ku pfula Voltrix.} face {Tirhisa xikandza ku pfula Voltrix.} fingerprint {Tirhisa rintiho ku pfula Voltrix.} other {Tirhisa xikandza kumbe rintiho ku pfula Voltrix.}}",
     "h": "9fddce19",
     "by": "mt"
   },
   "lock.useAny": {
-    "t": "Tirhisa Face ID kumbe rintiho ra wena ku pfula Voltrix.",
+    "t": "Tirhisa Face ID kumbe rintiho ku pfula Voltrix.",
     "h": "ebc8ceec",
     "by": "mt"
   },

@@ -270,7 +270,7 @@
     "by": "mt"
   },
   "account.profile.subtitle": {
-    "t": "Senepe le mefuta ya katiso tsa badirelwa ba gago",
+    "t": "Senepe le mefuta ya katiso, gore badirelwa ba bone",
     "h": "db31d744",
     "by": "mt"
   },
@@ -355,7 +355,7 @@
     "by": "mt"
   },
   "update.other": {
-    "t": "{who, select, named {{first}} other {Modirelwa}} o na le dikgang tsa gago",
+    "t": "{who, select, named {{first}} other {Modirelwa}} o na le dikgang tse dintšhwa",
     "h": "12006934",
     "by": "mt"
   },
@@ -660,7 +660,7 @@
     "by": "mt"
   },
   "need.missedCheckIn": {
-    "t": "Ga go na pego ya beke ya {day, date, dayMonthShort}",
+    "t": "Ga go na pego ya beke e e simolotseng ka {day, date, dayMonthShort}",
     "h": "9e00eb9a",
     "by": "mt"
   },
@@ -745,12 +745,12 @@
     "by": "mt"
   },
   "join.button": {
-    "t": "Tsena mo mogaleng wa bidio",
+    "t": "Tsena mogaleng wa bidio",
     "h": "5ed04599",
     "by": "mt"
   },
   "join.spoken": {
-    "t": "Tsena mo mogaleng wa bidio le {name}",
+    "t": "Tsena mogaleng wa bidio le {name}",
     "h": "9303301a",
     "by": "mt"
   }

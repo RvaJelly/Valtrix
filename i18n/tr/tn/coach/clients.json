@@ -15,7 +15,7 @@
     "by": "mt"
   },
   "tab.empty.message": {
-    "t": "Tsenya modirelwa gore o rulaganye dikatiso tsa gagwe le go di beeletsa. Tsenya imeile ya gagwe mme o tla amogela taletso ya app ya Voltrix.",
+    "t": "Tsenya modirelwa gore o rulaganye dikatiso tsa gagwe le go di beeletsa. Tsenya imeile ya gagwe gore a amogele taletso ya app ya Voltrix.",
     "h": "6c864194",
     "by": "mt"
   },
@@ -70,7 +70,7 @@
     "by": "mt"
   },
   "tab.archived.spoken": {
-    "t": "{name}, polokelong",
+    "t": "{name}, mo polokelong",
     "h": "ba45626c",
     "by": "mt"
   },
@@ -225,7 +225,7 @@
     "by": "mt"
   },
   "form.emailInvite": {
-    "t": "Ka imeile, o ka amogela taletso ya gago gape ka go ikwadisa ka yone.",
+    "t": "Fa a na le imeile, a ka amogela taletso ya gago le ka go ikwadisa ka yone.",
     "h": "cdf7ec5e",
     "by": "mt"
   },
@@ -480,7 +480,7 @@
     "by": "mt"
   },
   "person.block": {
-    "t": "{who, select, named {Thibela {first} gape} other {Mo thibele gape}}",
+    "t": "{who, select, named {Le go thibela {first}} other {Le go mo thibela}}",
     "h": "e3f0483c",
     "by": "mt"
   },

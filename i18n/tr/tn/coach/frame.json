@@ -135,7 +135,7 @@
     "by": "mt"
   },
   "title.subscription": {
-    "t": "{build, select, store {Phitlhelelo ya pele ga nako} other {Tuelo ya kgwedi}}",
+    "t": "{build, select, store {Phitlhelelo ya pele} other {Tuelo ya kgwedi}}",
     "h": "ec8c91c9",
     "by": "mt"
   },

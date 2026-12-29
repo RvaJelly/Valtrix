@@ -1,7 +1,7 @@
 {
   "tryAgain": { "t": "Kukhona okungahambanga kahle. Hlola uxhumano lwakho uphinde uzame.", "h": "067b61d2", "by": "mt" },
   "offline": { "t": "Akukwazekanga ukufinyelela ku-Voltrix. Hlola uxhumano lwakho uphinde uzame.", "h": "d2a392f1", "by": "mt" },
-  "timeout": { "t": "Kuthathe isikhathi eside kakhulu. Zama futhi.", "h": "36bb331f", "by": "mt" },
+  "timeout": { "t": "Kuthathe isikhathi eside. Zama futhi.", "h": "36bb331f", "by": "mt" },
   "signedOut": { "t": "Ukhishiwe ku-akhawunti yakho. Ngena futhi.", "h": "610a9655", "by": "mt" },
   "suspended": { "t": "Le akhawunti imisiwe.", "h": "904a64bb", "by": "mt" },
   "cantMakeAccount": { "t": "I-Voltrix ayikwazi ukuvula i-akhawunti ngale mininingwane.", "h": "3007981d", "by": "mt" },
@@ -23,7 +23,7 @@
   "code.tooLong": { "t": "Okunye kwalokho kude kakhulu. Kufinyeze uphinde uzame.", "h": "e8479e98", "by": "mt" },
   "code.badInput": { "t": "Hlola okubhalile uphinde uzame.", "h": "ca8da04b", "by": "mt" },
   "code.forbidden": { "t": "I-akhawunti yakho ayikwazi ukwenza lokho.", "h": "05f003c0", "by": "mt" },
-  "code.slow": { "t": "Kuthathe isikhathi eside kakhulu. Zama futhi.", "h": "36bb331f", "by": "mt" },
+  "code.slow": { "t": "Kuthathe isikhathi eside. Zama futhi.", "h": "36bb331f", "by": "mt" },
   "code.notFound": { "t": "Akutholakalanga lokho. Kungenzeka kususiwe.", "h": "3aff6cb6", "by": "mt" },
   "store.noMoreFreeDays": { "t": "I-Voltrix ayikwazi ukuqala ezinye izinsuku zamahhala kule akhawunti.", "h": "a16da5ea", "by": "mt" },
   "store.coachNotActive": { "t": "I-Voltrix Coach ayisebenzi ku-akhawunti yakho okwamanje.", "h": "47633fde", "by": "mt" },

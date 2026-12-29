@@ -1,8 +1,8 @@
 {
   "code.subject": { "t": "Khoutu ya gago ya Voltrix: {code}", "h": "632af6b7", "by": "mt" },
   "code.heading": { "t": "Khoutu ya gago ya Voltrix", "h": "22f1e15f", "by": "mt" },
-  "code.worksFor": { "t": "E dira sebaka sa {minutes, plural, one {motsotso o le #} other {metsotso e le #}}.", "h": "d7a82859", "by": "mt" },
-  "link.worksOnce": { "t": "Linki e dira gangwe fela, mme ke ya nako e khutshwane.", "h": "25d8150c", "by": "mt" },
+  "code.worksFor": { "t": "E dira {minutes, plural, one {motsotso o le #} other {metsotso e le #}}.", "h": "d7a82859", "by": "mt" },
+  "link.worksOnce": { "t": "Linki e dira gangwe fela, ka nako e khutshwane.", "h": "25d8150c", "by": "mt" },
   "link.line": { "t": "{label}: {url}", "h": "bce2ca2b", "by": "mt" },
   "signUp.codeIntro": { "t": "Tsenya khoutu e mo app ya Voltrix go fetsa go ikwadisa:", "h": "07439537", "by": "mt" },
   "signUp.older": { "t": "Fa o dirisa phetolelo ya kgale ya app, <link>tlhomamisa imeile ya gago fano</link>.", "h": "d653dcf3", "by": "mt" },

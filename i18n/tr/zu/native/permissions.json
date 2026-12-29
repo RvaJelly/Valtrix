@@ -1,0 +1,14 @@
+{
+  "client.photos": { "t": "Vumela i-Voltrix isebenzise izithombe zakho ukuze wabelane ngama-story, ama-reel nezithombe zezingxoxo, ufake isithombe sephrofayela nezithombe zentuthuko.", "h": "a4ca9dd2", "by": "mt" },
+  "client.camera": { "t": "Vumela i-Voltrix isebenzise ikhamera yakho ukuze uskene amabhakhodi okudla, nangamakholi evidiyo, izithombe zezingxoxo, ama-story, ama-reel nezithombe zentuthuko.", "h": "65b7e703", "by": "mt" },
+  "client.microphone": { "t": "Vumela i-Voltrix isebenzise imakrofoni yakho ukuze ushaye amakholi ezwi nawevidiyo, namavidiyo akho abe nomsindo.", "h": "e2fced6f", "by": "mt" },
+  "client.faceId": { "t": "Vumela i-Voltrix isebenzise i-Face ID ukuze uyivule.", "h": "31f03235", "by": "mt" },
+  "client.location": { "t": "Vumela i-Voltrix isebenzise indawo yakho ukuze uthole abaqeqeshi abaseduze nawe.", "h": "dae974b9", "by": "mt" },
+  "client.savePhotos": { "t": "Vumela i-Voltrix ilondoloze amavidiyo okujima efonini yakho.", "h": "5ee6052f", "by": "mt" },
+  "coach.photos": { "t": "Vumela i-Voltrix Coach isebenzise izithombe zakho ukuze wabelane ngama-story, ama-reel, amavidiyo okujima nezithombe zezingxoxo, ufake nesithombe sephrofayela.", "h": "134962ee", "by": "mt" },
+  "coach.camera": { "t": "Vumela i-Voltrix Coach isebenzise ikhamera yakho ukuze uskene amabhakhodi okudla, uqophe amavidiyo okujima, nangamakholi evidiyo, izithombe zezingxoxo, ama-story nama-reel.", "h": "106b7aa2", "by": "mt" },
+  "coach.microphone": { "t": "Vumela i-Voltrix Coach isebenzise imakrofoni yakho ukuze ushaye amakholi ezwi nawevidiyo, namavidiyo akho abe nomsindo.", "h": "32971745", "by": "mt" },
+  "coach.faceId": { "t": "Vumela i-Voltrix Coach isebenzise i-Face ID ukuze uyivule.", "h": "3a0b52ab", "by": "mt" },
+  "coach.location": { "t": "Vumela i-Voltrix Coach isebenzise indawo yakho ukuze amaklayenti aseduze akwazi ukukuthola.", "h": "9a3d2dae", "by": "mt" },
+  "coach.savePhotos": { "t": "Vumela i-Voltrix Coach ilondoloze amavidiyo okujima efonini yakho.", "h": "2d3332cb", "by": "mt" }
+}

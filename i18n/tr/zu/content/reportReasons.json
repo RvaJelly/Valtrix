@@ -1,0 +1,18 @@
+{
+  "childSafety": { "t": "Ingane esengozini", "h": "accdd9b0", "by": "mt" },
+  "intimateImage": { "t": "Isithombe socansi sangasese okwabelwane ngaso ngaphandle kwemvume", "h": "c503a8fe", "by": "mt" },
+  "threat": { "t": "Ukusatshiswa ngodlame", "h": "90bd86e8", "by": "mt" },
+  "selfHarm": { "t": "Ukuzilimaza noma ukuzibulala", "h": "6c414f6f", "by": "mt" },
+  "nudity": { "t": "Ubunqunu noma okuqukethwe kwezocansi", "h": "cedcc977", "by": "mt" },
+  "hate": { "t": "Inzondo", "h": "e562e8ea", "by": "mt" },
+  "harassment": { "t": "Ukuhlukumeza noma ukulandelela umuntu", "h": "6ef94809", "by": "mt" },
+  "falseClaims": { "t": "Amanga alimaza isithunzi somuntu", "h": "91de84c2", "by": "mt" },
+  "copyright": { "t": "Ilungelo lobunikazi noma umculo", "h": "f0c66fb5", "by": "mt" },
+  "dangerous": { "t": "Inselele eyingozi noma umuthi oyingozi", "h": "9031bf1c", "by": "mt" },
+  "impersonation": { "t": "Ukuzenza omunye umuntu", "h": "3db43948", "by": "mt" },
+  "scam": { "t": "Umkhonyovu", "h": "c24319fa", "by": "mt" },
+  "underage": { "t": "Ungaphansi kuka-{age, number}", "h": "d06ec7ec", "by": "mt" },
+  "spam": { "t": "Ugaxekile", "h": "94a9eac4", "by": "mt" },
+  "inappropriate": { "t": "Ukuziphatha okungafanele", "h": "c8b37e90", "by": "mt" },
+  "other": { "t": "Okunye", "h": "cc728431", "by": "mt" }
+}

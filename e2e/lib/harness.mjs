@@ -68,9 +68,9 @@ export async function pool(jobs, workers, fn) {
   return out;
 }
 
-// The app's build, served on a free port: { origin, dir, close }.
-export async function serveApp(app, { repo, log } = {}) {
-  const built = await exportApp(app, { repo, log });
+// The app's build, served on a free port: { origin, dir, close }. `prepare` and `say`: export.mjs exportApp.
+export async function serveApp(app, { repo, log, prepare, say } = {}) {
+  const built = await exportApp(app, { repo, log, prepare, say });
   const served = await serveDir(built.dir);
   return { ...served, dir: built.dir, hash: built.hash, cached: built.cached };
 }

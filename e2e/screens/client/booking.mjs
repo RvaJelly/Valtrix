@@ -15,6 +15,7 @@ import {
   hooks,
   ids as k3,
   instant,
+  inviterNameless,
   link,
   missing,
   nameless,
@@ -348,6 +349,7 @@ export default [
     hooks: change((db) => Object.assign(db.rows('sessions').find((x) => x.id === k3.repeat), { status: 'cancelled', cancelled_by: ids.thandi })),
   }),
   home('invite', { as: kagiso }),
+  home('invite-nameless', { as: kagiso, hooks: inviterNameless }),
   home('invite-decline', {
     as: kagiso,
     act: async (page, s) => {

@@ -11,12 +11,17 @@
 // An `npm run i18n` of the same app run by hand while Metro builds rewrites the bundles under it and breaks the build
 // (K3's first English run). So the export does not start while one is running (i18nBuildRunning), and a build whose
 // src/i18n/generated changed while Metro read it is dropped with a message saying so (generatedPrint).
+//
+// Two runs that need the same build at the same time (the shards of one `english --base`, started together with an empty
+// cache) used to remove each other's files (FX-c's report 4). A build is made under a lock for its app and cache
+// (`<cache>/export/<app>.pid`, lock.mjs): the second run says which process it waits for, then finds the build made.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { FAKE_KEY, FAKE_ORIGIN } from '../fake/server.mjs';
+import { withLock } from './lock.mjs';
 import { CACHE, REPO, appDir } from './paths.mjs';
 
 const SKIP = new Set(['node_modules', '.expo', 'dist', 'web-build', '.git', '.claude', '.vscode', 'android', 'ios', 'coverage']);
@@ -143,17 +148,40 @@ export function pruneBuilds(root, keep) {
 }
 
 // Builds the app (or finds the build for these inputs) and returns { dir, hash, cached }. A build found in the cache
-// counts as used now (pruneBuilds).
-export async function exportApp(app, { repo = REPO, cache = CACHE, force = false, log = null } = {}) {
+// counts as used now (pruneBuilds). `prepare` runs before a build is made, under the build's lock, and not when the
+// build is there already (english --base gives the base checkout its node_modules with it). `say` is told what the
+// person watching should know: that this run waits for another's build.
+export async function exportApp(app, { repo = REPO, cache = CACHE, force = false, log = null, prepare = null, say = (s) => console.log(s) } = {}) {
   const hash = inputHash(app, repo);
   const root = join(cache, 'export', app);
   const dir = join(root, hash);
   const done = join(dir, '.done');
-  if (!force && existsSync(done)) {
+  const made = () => {
+    if (force || !existsSync(done)) return null;
     const now = new Date();
     utimesSync(done, now, now);
     return { dir, hash, cached: true };
-  }
+  };
+  const found = made();
+  if (found) return found;
+  mkdirSync(root, { recursive: true });
+  return withLock(
+    root,
+    async () => {
+      // Another run may have made it while this one waited.
+      const theirs = made();
+      if (theirs) return theirs;
+      await prepare?.();
+      await build(app, { repo, cache, dir, log });
+      writeFileSync(done, `${new Date().toISOString()}\n`);
+      pruneBuilds(root, hash);
+      return { dir, hash, cached: false };
+    },
+    { waiting: (pid) => say(`${app}: another run (process ${pid}) is building the app; this one waits for it`), log: say },
+  );
+}
+
+async function build(app, { repo, cache, dir, log }) {
   const cwd = appDir(app, repo);
   if (!existsSync(join(cwd, 'node_modules'))) {
     throw new Error(`apps/${app}/node_modules is missing: run npm ci in apps/${app} first`);
@@ -176,7 +204,4 @@ export async function exportApp(app, { repo = REPO, cache = CACHE, force = false
       `apps/${app}/src/i18n/generated changed while Metro built the app (an npm run i18n ran meanwhile): the build is dropped; export again once it has finished`,
     );
   }
-  writeFileSync(done, `${new Date().toISOString()}\n`);
-  pruneBuilds(root, hash);
-  return { dir, hash, cached: false };
 }

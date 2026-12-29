@@ -1,6 +1,6 @@
 // The English diff against a base (lib/english.mjs --base) on small pages in place of two app builds: a screen blank
 // on both builds fails unless it is listed, a build that shows nothing at all stops the run, a recording that is not
-// ready is opened once more; an english-changes entry whose text is not a string stops the run; and the base worktree
+// ready is opened once more; a browser that closes mid-run stops the run, which names the screens still to run; an english-changes entry whose text is not a string stops the run; and the base worktree
 // a killed run left behind is removed, one a run still going holds is not.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 
-import { claim, compareEnglish, CRASHED_AFTER, crashWatch, english, freshWorktree, openTwice, readChanges } from '../lib/english.mjs';
+import { browserGone, claim, compareEnglish, CRASHED_AFTER, crashWatch, english, freshWorktree, openTwice, readChanges, stillToRun } from '../lib/english.mjs';
 import { serveDir } from '../lib/serve.mjs';
 
 const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'e2e-english-')));
@@ -31,16 +31,16 @@ function build(files) {
 }
 
 // english --base over these states, `mine` as this checkout's build and `theirs` as the base's.
-async function run(names, mine, theirs, { workers = 2 } = {}) {
+async function run(names, mine, theirs, { workers = 2, act = async () => {}, ...more } = {}) {
   const lines = [];
   const opened = [];
   const out = join(tmp, `out-${builds}`);
   const r = await english(
-    { apps: ['coach'], base: 'HEAD', id: 'no-such-package', widths: [360], workers, log: (s) => lines.push(s) },
+    { apps: ['coach'], base: 'HEAD', id: 'no-such-package', widths: [360], workers, log: (s) => lines.push(s), ...more },
     {
       out,
       statesOf: async () =>
-        names.map((name) => ({ app: 'coach', name, route: 'x.tsx', path: `/${name}.html`, fixtures: [], act: async () => void opened.push(name) })),
+        names.map((name) => ({ app: 'coach', name, route: 'x.tsx', path: `/${name}.html`, fixtures: [], act: (page) => (opened.push(name), act(page, name, opened)) })),
       checkout: () => ({ dir: theirs, modules() {}, remove() {} }),
       serve: async (app, { repo } = {}) => ({ ...(await serveDir(repo ?? mine)), hash: repo ? 'basehash' : 'headhash' }),
     },
@@ -88,6 +88,57 @@ test('a base that crashes alone stops the run too, and says it is the base', asy
   const stop = r.failures.find((f) => f.check === 'english-crashed');
   assert.match(stop.detail, /show nothing on the base \(build basehash\)/);
   assert.equal(new Set(r.opened).size, CRASHED_AFTER);
+});
+
+test('a browser that closes mid-run stops the run at that screen, and says which screens to run again', async () => {
+  const names = Array.from({ length: 12 }, (_, i) => `s${i}`);
+  // Chromium dies while the third screen is open on the base.
+  const act = async (page, name, opened) => {
+    if (name === 's2' && opened.filter((n) => n === 's2').length === 2) await page.context().browser().close();
+    await page.evaluate(() => 1);
+  };
+  const r = await run(names, build({}), build({}), { workers: 1, act, apps: ['coach', 'client'] });
+  assert.equal(r.ok, false);
+  // One failure, not one for each screen after it, and nothing more was opened.
+  assert.deepEqual(checks(r), [['s2', 'english-stopped']]);
+  assert.match(r.failures[0].detail, /has been closed.*so the run stopped with 22 screen\(s\) still to run/);
+  assert.deepEqual(r.opened, ['s0', 's0', 's1', 's1', 's2', 's2']);
+  const said = r.lines.join('\n');
+  assert.match(said, /english: stopped: the browser closed on coach s2 360 \(.*has been closed.*\); 2 screen\(s\) were compared, 22 are still to run:/);
+  assert.ok(r.lines.includes(`  still to run: coach: ${names.slice(2).map((n) => `${n} 360`).join('; ')}`), said);
+  assert.ok(r.lines.includes(`  still to run: client: ${names.map((n) => `${n} 360`).join('; ')}`), said);
+  assert.ok(r.lines.includes(`  run them with: node e2e/run.mjs english --base HEAD --id no-such-package --app coach --width 360 --workers 1 --screens '${names.slice(2).join(',')}'`), said);
+  assert.equal(r.lines.filter((l) => /DIFF|english-error/.test(l)).length, 0, said);
+});
+
+test('with two workers, a closed browser leaves every screen either compared or still to run', async () => {
+  const names = Array.from({ length: 12 }, (_, i) => `s${i}`);
+  const act = async (page, name) => {
+    if (name === 's5') await page.context().browser().close();
+    await page.evaluate(() => 1);
+  };
+  const r = await run(names, build({}), build({}), { act });
+  assert.deepEqual(r.failures.map((f) => f.check), ['english-stopped']);
+  const same = r.lines.map((l) => /^ {2}same coach (\S+) 360$/.exec(l)?.[1]).filter(Boolean);
+  const left = r.lines.find((l) => l.startsWith('  still to run: coach: ')).slice('  still to run: coach: '.length).split('; ').map((x) => x.split(' ')[0]);
+  assert.ok(left.includes('s5'));
+  assert.deepEqual([...same, ...left].sort(), [...names].sort());
+});
+
+test('a screen that throws for a reason of its own does not stop the run', async () => {
+  const names = ['s0', 's1', 's2'];
+  const r = await run(names, build({}), build({}), {
+    act: async (_page, name) => {
+      if (name === 's1') throw new Error('no such button');
+    },
+  });
+  assert.deepEqual(checks(r), [['s1', 'english-error'], ['s1', 'english-error']], 'on this checkout and on the base');
+  assert.equal(r.lines.filter((l) => l.startsWith('  same ')).length, 2);
+  const threw = { error: true, failures: [{ detail: 'no such button, while opening' }] };
+  assert.equal(browserGone(threw, { isConnected: () => true }), false);
+  assert.equal(browserGone(threw, { isConnected: () => false }), true);
+  assert.equal(browserGone({ text: 'Home', failures: [] }, { isConnected: () => false }), false, 'a recording that was made counts');
+  assert.equal(stillToRun([{ state: { name: 'home' }, width: 360 }, { state: { name: 'day' }, width: 390 }, { state: { name: 'home' }, width: 390 }]), 'home 360, 390; day 390');
 });
 
 test('the crash watch counts from the first recording, and one that shows something ends it', () => {
@@ -229,6 +280,9 @@ test('runs that start together over a dead run’s process id: one of them takes
   // Four processes go through the folders in step, each still going until all have finished.
   const source = `
     import { claim } from ${JSON.stringify(new URL('../lib/english.mjs', import.meta.url).href)};
+    // Going until it is stopped: one that ended with its last answer (nothing left to listen for) would be a dead
+    // run to a slower one, which then took its folders too (the failure seen once under load, Train 4's wave 4.1).
+    setInterval(() => {}, 1000);
     process.once('message', ({ dirs, at }) => {
       const won = dirs.filter((dir, i) => {
         while (Date.now() < at + i * 2);
@@ -245,9 +299,69 @@ test('runs that start together over a dead run’s process id: one of them takes
     for (const p of runs) p.send({ dirs, at: Date.now() + 100 });
     const won = (await answers).flat();
     assert.deepEqual(won.sort(), [...dirs].sort());
-    for (const dir of dirs) assert.ok(runs.some((p) => p.pid === Number(readFileSync(`${dir}.pid`, 'utf8'))));
+    for (const dir of dirs) assert.ok(runs.some((p) => p.pid === Number.parseInt(readFileSync(`${dir}.pid`, 'utf8'), 10)));
     assert.deepEqual(readdirSync(root).sort(), dirs.map((dir) => `${dir.slice(root.length + 1)}.pid`).sort());
   } finally {
     for (const p of runs) p.kill();
   }
+});
+
+// A process id that no process has.
+const deadPid = () => spawnSync(process.execPath, ['-e', '']).pid;
+
+test('a marker left by a run killed while it took a dead run’s folder is removed, and the folder is taken', () => {
+  const root = join(tmp, 'markers');
+  mkdirSync(root);
+  const dir = join(root, 'base');
+  const [dead, killed, killedToo] = [deadPid(), deadPid(), deadPid()];
+  const lines = [];
+  writeFileSync(`${dir}.pid`, `${dead}\n`);
+  writeFileSync(`${dir}.pid.${dead}.gone`, `${killed}\n`);
+  assert.equal(claim(dir, { log: (s) => lines.push(s) }), true);
+  assert.equal(Number.parseInt(readFileSync(`${dir}.pid`, 'utf8'), 10), process.pid);
+  assert.deepEqual(readdirSync(root), ['base.pid']);
+  assert.deepEqual(lines, [`removed ${dir}.pid.${dead}.gone (left by a run that was stopped)`]);
+  // One killed while it removed such a marker leaves a marker of that marker.
+  writeFileSync(`${dir}.pid`, `${dead}\n`);
+  writeFileSync(`${dir}.pid.${dead}.gone`, `${killed}\n`);
+  writeFileSync(`${dir}.pid.${dead}.gone.${killed}.gone`, `${killedToo}\n`);
+  assert.equal(claim(dir), true);
+  assert.deepEqual(readdirSync(root), ['base.pid']);
+});
+
+test('a marker whose process is still going is left to it', async () => {
+  const root = join(tmp, 'markers-live');
+  mkdirSync(root);
+  const dir = join(root, 'base');
+  const dead = deadPid();
+  const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 30000)'], { stdio: 'ignore' });
+  try {
+    writeFileSync(`${dir}.pid`, `${dead}\n`);
+    writeFileSync(`${dir}.pid.${dead}.gone`, `${child.pid}\n`);
+    assert.equal(claim(dir), false);
+    assert.deepEqual(readdirSync(root).sort(), ['base.pid', `base.pid.${dead}.gone`]);
+  } finally {
+    child.kill();
+  }
+});
+
+test('a new base worktree clears the markers killed runs left, with a line in the log', () => {
+  const { repo, sha, root } = repository();
+  mkdirSync(root);
+  const marker = join(root, `${sha.slice(0, 12)}.pid.${deadPid()}.gone`);
+  writeFileSync(marker, `${deadPid()}\n`);
+  const lines = [];
+  const mine = freshWorktree(sha, { repo, root, log: (s) => lines.push(s) });
+  assert.deepEqual(lines, [`english: removed ${marker} (left by a run that was stopped)`]);
+  mine.remove();
+  assert.deepEqual(readdirSync(root), []);
+});
+
+test('a process id used again by another process does not keep a dead run’s folder', { skip: !existsSync('/proc/self/stat') }, () => {
+  const dir = join(tmp, 'reused');
+  // The test runner's parent is going, and did not start when this file says.
+  writeFileSync(`${dir}.pid`, `${process.ppid}\n`);
+  assert.equal(claim(dir), false, 'the id alone: it is going');
+  writeFileSync(`${dir}.pid`, `${process.ppid} an-older-boot:1\n`);
+  assert.equal(claim(dir), true);
 });

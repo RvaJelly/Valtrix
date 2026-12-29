@@ -1,7 +1,8 @@
 # M5g. Month names alone and the week ranges: report
 
 Branch `worldwide-m5g`, from 0d80d54 (`worldwide-merge-5`). Handover commit:
-`19ccf14eb582d13a6944ada1e59927269e73104d`. The branch was started from scratch: nothing of the first attempt is in it.
+`19ccf14eb582d13a6944ada1e59927269e73104d`. The branch was started from scratch. I read the first
+attempt's unpushed commits (local, 8ca10b5) for its findings and took no commit from it.
 
 **Three checks do not pass as worded.** `english --train` shows 30 DIFF, and the gate's `site-tests` and
 `suite-language` fail. None comes from this package (section 4). The rendered English is identical in South Africa, but

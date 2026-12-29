@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "Naa dokotela o no vhuya a ni vhudza uri ni na vhulwadze ha mbilu kana mutsiko wa malofha wa nṱha?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "Naa ni pfa vhuṱungu, u kokodzana kana mutsiko kha khana yaṋu, musi no awela kana musi ni tshi khou shumisa muvhili?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "Kha {months, plural, one {ṅwedzi wa # wo fhiraho} other {miṅwedzi ya # yo fhiraho}}, naa no vhuya na dzidzivhala, kana na balelwa u ima zwavhuḓi nga nṱhani ha u farwa nga dzungu?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "Naa ni na vhuṅwe vhulwadze vhu fhedzaho tshifhinga tshilapfu, vhu ngaho sa vhulwadze ha swigiri, asima, epilepsy (vhulwadze ha u wa), kana vhulwadze ha mafhafhu kana ha tswio?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "Naa ni nwa mushonga we na ṅwalelwa nga dokotela wa vhulwadze vhu fhedzaho tshifhinga tshilapfu?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "Naa ni na thaidzo ya marambo, ya maṱanganelo a marambo kana ya misipha (tsumbo, musana, magona, khundu kana mahaḓa) ine nyonyoloso ya nga i engedza?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "Naa dokotela o ni vhudza uri ni fhungudze u shumisa muvhili, kana uri ni ite nyonyoloso fhedzi ni tshi khou lavheleswa nga vha zwa mutakalo?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "Naa ni muimana, kana no beba kha {months, plural, one {ṅwedzi wa # wo fhiraho} other {miṅwedzi ya # yo fhiraho}}?", "h": "3a1b2488", "by": "mt" }
+}

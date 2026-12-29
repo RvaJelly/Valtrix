@@ -1,0 +1,14 @@
+{
+  "client.photos": { "t": "Tendelani Voltrix uri i shumise zwinepe zwaṋu uri ni kone u kovhekana zwiṱori, reels na zwinepe zwa nyambedzano, na u dzhenisa tshinepe tsha phurofaiḽi na zwinepe zwa mvelaphanḓa.", "h": "a4ca9dd2", "by": "mt" },
+  "client.camera": { "t": "Tendelani Voltrix uri i shumise khamera yaṋu u sikena barcodes dza zwiḽiwa, na kha ṱhingo dza vidio, zwinepe zwa nyambedzano, zwiṱori, reels na zwinepe zwa mvelaphanḓa.", "h": "65b7e703", "by": "mt" },
+  "client.microphone": { "t": "Tendelani Voltrix uri i shumise maikhurofounu yaṋu kha ṱhingo dza vidio na dza ipfi, na uri dzividio dzaṋu dzi vhe na muungo.", "h": "e2fced6f", "by": "mt" },
+  "client.faceId": { "t": "Tendelani Voltrix uri i shumise Face ID u khonolola app.", "h": "31f03235", "by": "mt" },
+  "client.location": { "t": "Tendelani Voltrix uri i shumise hune na vha hone u wana vhapfumbudzi vha re tsini.", "h": "dae974b9", "by": "mt" },
+  "client.savePhotos": { "t": "Tendelani Voltrix uri i vhulunge dzividio dza nyonyoloso kha founu yaṋu.", "h": "5ee6052f", "by": "mt" },
+  "coach.photos": { "t": "Tendelani Voltrix Coach uri i shumise zwinepe zwaṋu uri ni kone u kovhekana zwiṱori, reels, dzividio dza nyonyoloso na zwinepe zwa nyambedzano, na u dzhenisa tshinepe tsha phurofaiḽi.", "h": "134962ee", "by": "mt" },
+  "coach.camera": { "t": "Tendelani Voltrix Coach uri i shumise khamera yaṋu u sikena barcodes dza zwiḽiwa, u dzhia dzividio dza nyonyoloso, na kha ṱhingo dza vidio, zwinepe zwa nyambedzano, zwiṱori na reels.", "h": "106b7aa2", "by": "mt" },
+  "coach.microphone": { "t": "Tendelani Voltrix Coach uri i shumise maikhurofounu yaṋu kha ṱhingo dza vidio na dza ipfi, na uri dzividio dzaṋu dzi vhe na muungo.", "h": "32971745", "by": "mt" },
+  "coach.faceId": { "t": "Tendelani Voltrix Coach uri i shumise Face ID u khonolola app.", "h": "3a0b52ab", "by": "mt" },
+  "coach.location": { "t": "Tendelani Voltrix Coach uri i shumise hune na vha hone uri vhakhasiṱama vha re tsini vha ni wane.", "h": "9a3d2dae", "by": "mt" },
+  "coach.savePhotos": { "t": "Tendelani Voltrix Coach uri i vhulunge dzividio dza nyonyoloso kha founu yaṋu.", "h": "2d3332cb", "by": "mt" }
+}

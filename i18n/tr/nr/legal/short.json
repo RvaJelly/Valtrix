@@ -20,7 +20,7 @@
   "accept.check.health": { "t": "Ngisifundile iSaziso Sezepilo Nokuphepha. Ngiyazwisisa bona ukuzithabulula nokutjhugulula ukudla kungabanga ukulimala, ukugula begodu, ngokungakavami, ukufa, begodu ngiyazamukela iingozi zalokho ezijayelekileko.", "h": "fd19324c", "by": "mt" },
   "accept.button": { "t": "Vuma uragele phambili", "h": "a52b321e", "by": "mt" },
   "accept.declineNote": { "t": "Kufuze uvume ukuze usebenzise i-{app}. Ukhululekile ukukhamba nanyana kunini.", "h": "b00fae1c", "by": "mt" },
-  "whatsChanged.title": { "t": "Sibuyekeze imibandela yethu", "h": "335ecd0f", "by": "mt" },
+  "whatsChanged.title": { "t": "Sivuselele imibandela yethu", "h": "335ecd0f", "by": "mt" },
   "whatsChanged.point1": { "t": "I-Voltrix nje iphethwe yikhamphani, leyo ekuMininingwana yebhizinisi ekuthomeni kweMibandela. Ithwala koke esikuthembise khona.", "h": "1663b791", "by": "mt" },
   "whatsChanged.point2": { "t": "Ukugcina i-Voltrix iphephile: nabantu ungababika, begodu singayelelisa, sijamise namkha sivale ama-akhawunti, sivimbe amafowuni, ama-adresi we-imeyili neenomboro ezisetjenzisiweko. Ngebanga lalokhu, sibulunga isazisi esinekhowudi sefowuni ngayinye osebenzisa i-Voltrix kiyo.", "h": "a8bdd029", "by": "mt" },
   "whatsChanged.point3": { "t": "Izaziso zefowuni, nangabe uyazivula, nalokho ezingakutjengisa.", "h": "497d923f", "by": "mt" },

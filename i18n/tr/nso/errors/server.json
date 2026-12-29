@@ -73,7 +73,7 @@
   "pickTimeOnQuarter": { "t": "Kgetha nako ya kotara ya iri.", "h": "635e735a", "by": "mt" },
   "pickTimeStillCome": { "t": "Kgetha nako ye e sa tlago.", "h": "8f386745", "by": "mt" },
   "pickUpYearSessions": { "t": "Kgetha dikatišo tša go se fete ngwaga.", "h": "59c9b734", "by": "mt" },
-  "planEndedSubscribeAgain": { "t": "Tefo ya gago ya kgwedi e fedile. Thoma go lefa gape gore o tšwele pele.", "h": "f64197e4", "by": "mt" },
+  "planEndedSubscribeAgain": { "t": "Tefo ya gago ya kgwedi e fedile. Lefa ka kgwedi gape gore o tšwele pele.", "h": "f64197e4", "by": "mt" },
   "programNoLongerAvailable": { "t": "Lenaneo leo ga le sa le gona.", "h": "ac37627d", "by": "mt" },
   "programNoLongerOn": { "t": "Lenaneo leo ga le sa le leanong la modirelwa yo.", "h": "4ec75519", "by": "mt" },
   "programTooBigCopy": { "t": "Lenaneo leo ke le legolo kudu go ka kopišwa.", "h": "c12d02db", "by": "mt" },

@@ -5,9 +5,12 @@
 // count as U+0020 on both sides (DESIGN 4.3). Not compared: English in region ZA (house rules, the golden test),
 // fields that are gaps (translated messages), the languages with formatsFrom or pluralFrom, whose expectations are
 // hand-written in format-thin.test.mjs because Node resolves them to en-US, plural-dependent text where ICU's plural
-// rules for the region differ from the app language's, and the places where ICU's data leaves CLDR (ICU_DATA).
+// rules for the region differ from the app language's, and the places where ICU's data leaves CLDR (ICU_DATA). ICU
+// has CLDR's plain faults too, so a corrected pack (data/cldr/corrections.json, DESIGN 4.2) is compared with CLDR's own
+// text put back; cldr-corrections.test.mjs checks what the corrections show.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { defaultDigits, localeList, pack, regions, requireCldr48, spaces, supports, tagOf, textOps } from './fixtures/cldr/helpers.mjs';
 
 requireCldr48();
@@ -63,12 +66,25 @@ const REGIONS_SHOWN = ['ZA', 'DE', 'US', 'JP', 'BR', 'EG', 'IN', 'GB', 'CN', 'NG
 const LISTS = [['a'], ['a', 'b'], ['a', 'b', 'c'], ['a', 'b', 'c', 'd']];
 const UNIT_INTL = { 'fluid-ounce': 'fluid-ounce' };
 
+// A pack as CLDR has it, without the corrections: `was` back at each corrected path.
+const CORRECTIONS = JSON.parse(fs.readFileSync(new URL('../data/cldr/corrections.json', import.meta.url), 'utf8'));
+function uncorrected(p) {
+  const out = structuredClone(p);
+  for (const [at, { was }] of Object.entries(CORRECTIONS[p.lang] ?? {})) {
+    const parts = at.split('.');
+    let node = out;
+    for (const part of parts.slice(0, -1)) node = node[part] ??= {};
+    node[parts.at(-1)] = was;
+  }
+  return out;
+}
+
 // Which languages and regions: each language Node supports in its own region and in every regional overlay.
 function cases() {
   const out = [];
   for (const l of localeList()) {
     if (l.pseudo || l.formatsFrom || l.pluralFrom) continue;
-    const p = pack(l.code);
+    const p = uncorrected(pack(l.code));
     if (!Intl.DateTimeFormat.supportedLocalesOf([l.code]).length) continue;
     const regionsOfPack = [p.region, ...Object.keys(p.overlays ?? {})];
     for (const region of regionsOfPack) {

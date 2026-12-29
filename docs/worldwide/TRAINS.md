@@ -3570,6 +3570,7 @@ this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that nam
 | tx-zu isiZulu: the booking form's two price placeholders over their `max` | b430f13 | 5063658 | merge on the first review, with no findings (`check.mjs --locale zu` from 2 errors to 0, the warning count unchanged; "eka-{first}" and "eyakho evamile" lean on the field's label) |
 | tx-st Sesotho: the booking form's usual-price placeholder over its `max` | 7b6f32d | b9671b4 | merge on the first review, with no findings (the longest branch from 25 to 19 graphemes of 24; "ya kamehla" matches `coach.money.priceSheet.usual`) |
 | M5f the glossary check: terms inside kept names, path signs the English holds | e18736f | 1a521c0 | merge on the first review, with one minor finding for the conductor (the goal's wording, "take out every `same` phrase", differs from the rule as built, which hides a term only inside a longer kept phrase: PLAN amended at 0d80d54) |
+| M5h the CLDR faults of wave A: a corrections file beside the packs | cc72929 | a3e2e68 | merge on the first review, with three minor findings for the conductor (its report's patch 1 to `format-intl.test.mjs`, outside its Owns, applied at the merge; patch 2 to `week-ranges.test.mjs` when M5g merges; `i18n/tr/st/format/cldr.json` still saying "Jan" for June, for the Sesotho fixer). The reviewer checked the corrections against the raw CLDR 48 files and ran the gate's 40 checks one by one with the patch: 38 pass, `site-tests` and `suite-language` fail on the base too (M5i). |
 
 ### Step 1 merge (Train 5)
 

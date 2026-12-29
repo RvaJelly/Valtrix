@@ -157,7 +157,7 @@
   "owed.empty.message": { "t": "Dikwetliso tse fedileng le diphuthelo tse sa tshwauwang di lefilwe di hlaha mona.", "h": "ea554659", "by": "mt" },
   "owed.total": { "t": "O kolotwa", "h": "ae4d4f8d", "by": "mt" },
   "owed.clients": { "t": "{count, plural, one {Tlelaente e #} other {Ditlelaente tse #}}", "h": "96873641", "by": "mt" },
-  "owed.markPaid": { "t": "Ke lefuwe", "h": "0010ebcb", "by": "mt" },
+  "owed.markPaid": { "t": "Ke lefilwe", "h": "0010ebcb", "by": "mt" },
   "owed.markSpoken": { "t": "Tshwaya hore {name} o lefile", "h": "01a6a0e3", "by": "mt" },
   "owed.rowSpoken": { "t": "{name} o kolota {amount}. Bula leqephe la hae la tjhelete", "h": "ebe10166", "by": "mt" },
   "prices.loadFailed": { "t": "Ditheko tsa hao ha di a buleha.", "h": "72259ff3", "by": "mt" },

@@ -81,7 +81,7 @@
   "money.failed": { "t": "Tjhelete ya {first} ha e a buleha.", "h": "6cbe8a3e", "by": "mt" },
   "money.missing": { "t": "Tjhelete ya {first} e tla hlaha mona ha Voltrix Coach e se e ntjhafaditswe.", "h": "137dc038", "by": "mt" },
   "owes": { "t": "{known, select, yes {E kolota {amount}} other {E kolota tjhelete}}", "h": "945ed801", "by": "mt" },
-  "markPaid": { "t": "Ke lefuwe", "h": "0010ebcb", "by": "mt" },
+  "markPaid": { "t": "Ke lefilwe", "h": "0010ebcb", "by": "mt" },
   "paidUp": { "t": "Ha e kolote letho", "h": "0037e34d", "by": "mt" },
   "pack.title": { "t": "Sephuthelo · {remaining, plural, one {ho setse # ho {total, number}} other {ho setse # ho {total, number}}}{hasBooked, select, yes { · {booked, plural, one {e # e beheleditswe} other {tse # di beheleditswe}}} other {}}", "h": "877120c2", "by": "mt" },
   "pack.ends": { "t": "Se fela ka {end, date, dayMonth} · {paid, select, yes {se lefilwe} other {ha se eso lefuwe}}", "h": "34df47f0", "by": "mt" },

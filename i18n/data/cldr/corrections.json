@@ -1,0 +1,33 @@
+{
+  "zu": {
+    "relative.day.past.other": {
+      "value": "ezinsukwini ezingu-{0} ezedlule",
+      "was": "ezinsukwini ezingu-{0} ezedlule.",
+      "why": "A slip: the pattern is a phrase, not a sentence, and isiZulu's eleven other relative-time patterns end without a stop. Inside a message it showed as \"..\" or as a stray stop."
+    }
+  },
+  "xh": {
+    "days.format.abbr.tue": {
+      "value": null,
+      "was": "Lwesb",
+      "why": "The other six short weekdays are the same inside a date and alone, without Lwesi- (Tha, Sin, Hla). Dropped, Tuesday reads as the stand-alone \"Bin\", from Lwesibini, like them."
+    },
+    "months.standalone.wide.m10": {
+      "value": null,
+      "was": "Okthoba",
+      "why": "One month spelled two ways. Dropped, it reads as the form inside a date, \"Okthobha\", the style guide's spelling (i18n/style/xh.md); the other eleven months have one spelling."
+    }
+  },
+  "st": {
+    "months.format.abbr.m6": {
+      "value": "Phj",
+      "was": "Jan",
+      "why": "June (Phupjane) showed as January. \"Phj\" is no other month's: \"Phu\" would fit July (Phupu) too, and January is \"Phe\", August \"Pha\". client.booking.row.month already writes June so."
+    },
+    "months.standalone.abbr.m6": {
+      "value": null,
+      "was": "Jan",
+      "why": "The same slip in the form that stands alone. Dropped, it reads as the form inside a date, \"Phj\"."
+    }
+  }
+}

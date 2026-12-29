@@ -1,6 +1,7 @@
 // The generated data (PLAN F1b "Data rules"): pack sizes and shape, gaps and their English, coverage, regions,
 // zones, plural tables, the language list against F1a's, and the pinned versions. `node i18n/tools/cldr.mjs --check`
-// proves the files are what CLDR 48 gives; this checks what they promise to their readers.
+// proves the files are what CLDR 48 and corrections.json give (cldr-corrections.test.mjs); this checks what they promise
+// to their readers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -18,7 +19,7 @@ const SEGMENT = /^[a-z][a-zA-Z0-9]*$/;
 const CURRENCIES = ['ZAR', 'NAD', 'BWP', 'USD', 'GBP', 'EUR', 'AUD', 'NZD', 'CAD', 'KES', 'NGN', 'AED'];
 
 test('one pack per language, each under 40 KB', () => {
-  const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).sort();
+  const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.json') && f !== 'corrections.json').sort();
   assert.deepEqual(files, languages.map((l) => `${l.code}.json`).sort());
   assert.equal(files.length, 99);
   for (const f of files) {
@@ -100,7 +101,7 @@ test('coverage.json: every language, its sources, and the fields filled from els
     assert.equal(c.pluralFrom, l.pluralFrom, l.code);
     const from = c.from ?? {};
     for (const [source, fields] of Object.entries(from)) {
-      assert.ok(['root', 'en', 'format.cldr', 'house rules (DESIGN 4.1)', l.formatsFrom].includes(source) || source.startsWith('house rules'), `${l.code} source ${source}`);
+      assert.ok(['root', 'en', 'format.cldr', 'corrections', 'house rules (DESIGN 4.1)', l.formatsFrom].includes(source) || source.startsWith('house rules'), `${l.code} source ${source}`);
       assert.deepEqual(fields, [...fields].sort(), `${l.code} ${source} sorted`);
     }
     // Each gap is listed under format.cldr.

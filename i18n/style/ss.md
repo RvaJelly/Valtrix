@@ -33,6 +33,7 @@ to build sentences with them. Examples in braces are message arguments.
 - Titles are nouns or infinitives (“Emaseshini”, “Kubhukha ku-inthanethi”), not orders.
 - Status chips agree with the noun they stand for: sicelo **si-** (“Semukelwe”, “Sigunyatiwe”), iseshini **i-**
   (“Ibhukhiwe”), likilayenti **li-** (“Liphumule”), a trainer **u-** (“Uhloliwe”); **ku-** where no noun is meant (“Kwentiwe”).
+- A question that asks the person to confirm starts “Ufuna ku-…?”: “Ufuna kukhansela leseshini?”
 
 ## A named person as the subject
 
@@ -41,6 +42,8 @@ to build sentences with them. Examples in braces are message arguments.
 - “Your trainer” is “umceceshi wakho”; the verb keeps u-: “Umceceshi wakho ukhansele iseshini.”
 - “They”, “their”, “them” for one person are singular: “yakhe”, “-m-”: “Nangabe {name} avuma, utawubona…”.
 - Speaking to the person: “Sawubona, {name}”.
+- In the past tense “you” and “he or she” are spelled the same (“utfumele”). Where a text gives no other sign, as in
+  what a screen reader says of a chat bubble, begin with “Wena” or “Yena”: “Wena utfumele sitfombe”.
 
 ## Names that need an affix, a case ending or a possessive
 
@@ -81,6 +84,10 @@ The name of a thing (a program, a workout, an exercise, a pack) takes the kind o
   Lesihlanu, uMgcibelo, Lisontfo.
 - Weekdays chosen by `select`: ngeMsombuluko, ngaLesibili, ngaLesitsatfu, ngaLesine, ngaLesihlanu, ngeMgcibelo, ngeLisontfo.
   “Every Friday”: “njalo ngaLesihlanu”.
+- The short names in the same file: Bhi, Van, Vul, Mab, Nkh, Nhl, Kho, Ngc, Nyo, Mph, Lwe, Ngo; from Monday Mso, Bil,
+  Tsa, Ne, Hla, Mgc, Lis; one letter M, B, T, N, H, M, L.
+- The relative times (“emalangeni langu-{0} laphelile”) are adverbs that stand in the sentence as they are: no colon
+  and no prefix before them.
 
 ## Capitals in titles and buttons
 
@@ -90,6 +97,8 @@ The name of a thing (a program, a workout, an exercise, a pack) takes the kind o
   Yemmango”, “Satiso Setemphilo Nekuphepha”. With a prefix the stem keeps its capital: “kuMibandzela Yensita”.
 - Inside a sentence: “ngaLesihlanu”, “iNyoni” (the stem has the capital); languages “siSwati”, “siNgisi”.
 - Never write a word in capitals; the app does that where its design asks for it.
+- The exception is a store listing (`store.listing.*`): its section headings keep their capitals, as the message’s
+  note asks.
 
 ## Quotation marks and punctuation
 
@@ -115,6 +124,7 @@ The name of a thing (a program, a workout, an exercise, a pack) takes the kind o
   Press”. Those that describe plainly are translated: Treadmill Run “Kugijima ku-treadmill”, Jump Rope “Kweca intsambo”.
 - Units stay kg, g, ml, cm, km, kcal.
 - “Kujima” is this app’s word for a workout, “umvivinyo” for one exercise in it: do not mix them.
+- “App” is one of the words of rule 3: “i-app”, “ema-app”, “ku-app”. “I-Voltrix” may stand for “the app”.
 
 ## Tone
 
@@ -127,3 +137,6 @@ The name of a thing (a program, a workout, an exercise, a pack) takes the kind o
   “iseshini le-#”, “lilanga leli-#”, “umlayeto lo-#”.
 - Always the same words: “Kukhona lokungakahambi kahle.” (Something went wrong.), “Hlola luchumano lwakho uphindze utame.”
   (Check your connection and try again.), “Loku akubuyiseleki emuva.” (This can’t be undone.)
+- “X of Y” takes ku- before the second number: “kusele 3 ku-10”, “Liviki 2 ku-8”.
+- “Kute” is both “there is none” and “so that”. Where it opens a sentence as “there is none”, do not use it for “so
+  that” in the same text.

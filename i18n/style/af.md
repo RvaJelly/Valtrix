@@ -11,6 +11,8 @@ Spelling follows the *Afrikaanse Woordelys en Spelreëls*.
   “joune”.
 - Voltrix speaks of itself as “ons”: “Ons het vir jou ’n kode gestuur.”
 - A person whose name isn’t known is described, not given a pronoun: “jou afrigter”, “hierdie kliënt”.
+- “julle” is right for a client and the trainer together, even where the text speaks to one of them: “voordat julle
+  hard oefen”.
 
 ## Buttons and sentences without a gendered you
 
@@ -21,6 +23,9 @@ Spelling follows the *Afrikaanse Woordelys en Spelreëls*.
 - “They” for one person of unknown gender: repeat the noun (“Jou kliënt sien dit nie”), or leave the person out
   (“Dit kom van die plan af”). “Hulle” only for several people.
 - Every negative sentence ends in the second “nie”: “Hierdie kode werk nie meer nie.” “Moenie” for a warning.
+- More verbs that split: “Vee … uit”, “Teken … aan”, “Trek … terug”, “Voeg … by”. What is saved, removed or signed
+  goes between the two parts: “Trek daardie versoek terug”
+- Work in progress takes “tans”: “Vee tans uit…”, “Stoor tans…”. “Couldn’t …” is “Kon nie … nie”.
 
 ## A named person as the subject
 
@@ -48,6 +53,9 @@ Spelling follows the *Afrikaanse Woordelys en Spelreëls*.
   monthYear}”: “Kliënt sedert {since, date, monthYear}”.
 - “in” before a month: “Niks verdien in {month, date, monthYear} nie”. “op” before a day: “op {day, date, dayMonth}”.
 - “This week” is “hierdie week”, “last week” is “verlede week”; “laaste week” is the final week of a program.
+- The short months and weekdays end in a point (“Okt.”, “Vr.”), so no sentence may end on `dayMonthShort`, `medium` or
+  `weekdayDayMonth`: two points would meet. Put another word last, or use `dayMonth`.
+- “in 5 days” is “oor 5 dae”. “5 days left” is not “oor”: write “nog 5 dae”.
 
 ## Capitals in titles and buttons
 
@@ -79,6 +87,8 @@ Spelling follows the *Afrikaanse Woordelys en Spelreëls*.
 - Exercise names: Afrikaans where the parts have words (“Bankdruk met gewigstang”, “Kabelroei”, “Boudbrug”), with the
   kept lift name as the core of the name (“Goblet squat”, “Roemeense deadlift”).
 - Don’t coin words and don’t put a translation in brackets after a loanword.
+- “app” and “apps” are the words for an app. “Voltrix” may stand for “the app” where that reads better.
+- Training as an activity is “oefenwerk”; weight lifted is “gelig”; kcal is written “kkal”.
 
 ## Tone
 
@@ -89,3 +99,4 @@ Spelling follows the *Afrikaanse Woordelys en Spelreëls*.
   that it can’t work now, not that they were refused.
 - Avoid Anglicisms of structure: “Dit werk nie”, not “Dit is nie werkend nie”; “ná die sessie”, not
   “na afloop van die sessie”.
+- A city filter speaks of both sizes of place: “All cities” is “Alle dorpe en stede”.

@@ -77,7 +77,8 @@ The name of a thing (a program, a workout, an exercise, a pack) reads better aft
   date, medium}, hi {when, time, short}.”
 - Times: “hi {when, time, short}”.
 - Weekdays chosen by `select`: hi Musumbhunuku, hi Ravumbirhi, hi Ravunharhu, hi Ravumune, hi Ravuntlhanu, hi Mugqivela, hi
-  Sonta. “Every Friday”: “Ravuntlhanu yin’wana na yin’wana”.
+  Sonta. “Every Friday”: “Vhiki na vhiki hi Ravuntlhanu” (every week on Friday). One sentence serves all
+  seven days this way; “yin’wana na yin’wana” would have to agree with each day’s name.
 
 ## Capitals in titles and buttons
 
@@ -86,6 +87,8 @@ The name of a thing (a program, a workout, an exercise, a pack) reads better aft
   “Pholisi ya Xihundla”, “Milawu ya Vaaki”, “Xitiviso xa Rihanyo na Vuhlayiseki”.
 - Months, weekdays and languages have a capital: “Nhlangula”, “Ravuntlhanu”, “Xitsonga”, “Xinghezi”.
 - Never write a word in capitals; the app does that where its design asks for it.
+- The exception is a store listing (`store.listing.*`): its section headings keep their capitals, as the message’s
+  note asks.
 
 ## Quotation marks and punctuation
 
@@ -95,6 +98,7 @@ The name of a thing (a program, a workout, an exercise, a pack) reads better aft
 - No space before : ; ? or !. One space after. Keep “·”, “…” and the no-break spaces of the English.
 - Concords and linking words are written apart: “ya ku jima”, “u bukhile”, “ku hlangana”. A hyphen only joins “ti-” to a word in
   English spelling: “ti-reel”. A dash (–) is for ranges only.
+- The “›” in a path of pages is an arrow, not a quotation mark: keep it as it is.
 
 ## Loanwords
 
@@ -109,6 +113,7 @@ The name of a thing (a program, a workout, an exercise, a pack) reads better aft
   describe plainly are translated: Treadmill Run “Ku tsutsuma eka treadmill”, Jump Rope “Ku tlula ngoti”.
 - Units stay kg, g, ml, cm, km, kcal.
 - “Ku jima” is this app’s word for a workout, “ntiololo” for one exercise in it: do not mix them.
+- “App” is one of the words of rule 3: “app”, “ti-app”, “eka app”. “Voltrix” may stand for “the app”.
 
 ## Tone
 
@@ -122,3 +127,5 @@ The name of a thing (a program, a workout, an exercise, a pack) reads better aft
   “siku ra #”, “xikombelo xa #”.
 - Always the same words: “Ku na leswi nga fambangiki kahle.” (Something went wrong.), “Kambela vuhlanganisi bya wena u tlhela u
   ringeta.” (Check your connection and try again.), “Leswi swi nge tlheriseriwi endzhaku.” (This can’t be undone.)
+- A count used as a label puts the word first, so nothing has to agree: “Endliwile: 6”.
+- Where “A swi kotekanga ku layicha …” is too long, let the thing be the subject: “Tisexini a ti layichekangi.”

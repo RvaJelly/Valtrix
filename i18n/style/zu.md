@@ -42,6 +42,8 @@ to build sentences with them. Examples in braces are message arguments.
 - “They”, “their”, “them” for one person are singular: “yakhe”, “-m-”: “Uma u-{name} eyamukela, uzobona…”.
 - A screen that has only the name, or a name before a colon, takes no prefix: “{name}”, “{name}: Liphumule”.
 - Speaking to the person, no prefix: “Sawubona, {name}”.
+- In the past tense “you” and “he or she” are spelled the same (“uthumele”). Where a text gives no other sign, as in
+  what a screen reader says of a chat bubble, begin with “Wena” or “Yena”: “Wena uthumele isithombe”.
 
 ## Names that need an affix, a case ending or a possessive
 
@@ -69,6 +71,11 @@ The name of a thing (a program, a workout, an exercise, a pack) is not a person:
 before it, or quote it: “uhlelo “{program}””, “Susa “{name}””. Brand names take class 9 with a hyphen: “i-Voltrix”,
 “ku-Voltrix”, “ye-WhatsApp”.
 
+- Where the thing owned is left out, the possessive stands alone with a vowel before it. For a class 9 noun such as
+  intengo it is **eka-{first}** (“{first}’s one”): “{amount} · eka-{first}”.
+- An email address takes no prefix, since “nge-{email}” could be copied as part of it. Put a noun before the address:
+  “kule imeyili: {email}”.
+
 ## Month and year in a sentence
 
 - Use `monthYear`, never `monthYearGenitive`: the month has no other form. It comes without a prefix (“Okthoba 2026”), and
@@ -89,6 +96,8 @@ before it, or quote it: “uhlelo “{program}””, “Susa “{name}””. B
   Yomphakathi”, “Isaziso Sezempilo Nokuphepha”. With a prefix the stem keeps its capital: “kuMigomo Yesevisi”.
 - Inside a sentence: weekdays after a prefix “ngoLwesihlanu”; languages “isiZulu”, “isiNgisi”.
 - Never write a word in capitals; the app does that where its design asks for it.
+- The exception is a store listing (`store.listing.*`): its section headings keep their capitals, as the message’s
+  note asks.
 
 ## Quotation marks and punctuation
 
@@ -98,6 +107,8 @@ before it, or quote it: “uhlelo “{program}””, “Susa “{name}””. B
 - A hyphen joins a prefix to a name, a number, an abbreviation or a word in English spelling: “u-{name}”, “ngo-18:00”, “i-1RM”,
   “ama-reel”. A dash (–) is for ranges only.
 - Two vowels do not meet: “na” + “i-” is “ne-”: “amayunithi namafomethi”, “nemilenze”.
+- A label quoted after a prefix keeps its own spelling inside the marks: ku-“Izilungiselelo”, ku-“{@key}”. The “›” in
+  a path of pages is an arrow, not a quotation mark: keep it as it is.
 
 ## Loanwords
 
@@ -111,6 +122,8 @@ before it, or quote it: “uhlelo “{program}””, “Susa “{name}””. B
   Press”. Those that describe plainly are translated: Treadmill Run “Ukugijima ku-treadmill”, Jump Rope “Ukweqa intambo”.
 - Units stay kg, g, ml, cm, km, kcal.
 - “Ukujima” is this app’s word for a workout, “umvivinyo” for one exercise in it: do not mix them.
+- “App” is one of the words of rule 3: “i-app”, “ama-app”, “ku-app”, not “uhlelo lokusebenza”. “I-Voltrix” may stand
+  for “the app”.
 
 ## Tone
 

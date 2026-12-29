@@ -42,6 +42,8 @@ to build sentences with them. Examples in braces are message arguments.
 - “They”, “their”, “them” for one person are singular: “yakhe”, “-m-”: “Ukuba u-{name} uyamkela, uza kubona…”.
 - A screen that has only the name, or a name before a colon, takes no prefix: “{name}”, “{name}: Inqumamile”.
 - Speaking to the person, no prefix: “Molo, {name}”.
+- In the past tense “you” and “he or she” are spelled the same (“uthumele”). Where a text gives no other sign, as in
+  what a screen reader says of a chat bubble, begin with “Wena” or “Yena”: “Wena uthumele ifoto”.
 
 ## Names that need an affix, a case ending or a possessive
 
@@ -69,6 +71,9 @@ The name of a thing (a program, a workout, an exercise, a pack) is not a person:
 before it, or quote it: “inkqubo “{program}””, “Susa “{name}””. Brand names take class 9 with a hyphen: “i-Voltrix”,
 “kwi-Voltrix”, “ye-WhatsApp”.
 
+- An email address takes no prefix, since “nge-{email}” could be copied as part of it. Put a noun before the address:
+  “kule imeyile: {email}”.
+
 ## Month and year in a sentence
 
 - Use `monthYear`, never `monthYearGenitive`: isiXhosa needs no other form of the month. It comes without a prefix
@@ -90,6 +95,8 @@ before it, or quote it: “inkqubo “{program}””, “Susa “{name}””. 
   Yoluntu”, “Isaziso Sezempilo Nokhuseleko”. With a prefix the stem keeps its capital: “kwiMiqathango Yenkonzo”.
 - Inside a sentence: weekdays after a prefix “ngoLwesihlanu”; languages “isiXhosa”, “isiNgesi”.
 - Never write a word in capitals; the app does that where its design asks for it.
+- The exception is a store listing (`store.listing.*`): its section headings keep their capitals, as the message’s
+  note asks.
 
 ## Quotation marks and punctuation
 
@@ -100,6 +107,7 @@ before it, or quote it: “inkqubo “{program}””, “Susa “{name}””. 
   “ii-reel”. A dash (–) is for ranges only.
 - Two vowels do not meet: “na” + “ii-” is “nee-”: “iiyunithi neefomathi”; “na” + “i-” is “ne-”: “nemilenze”.
 - Classes 8, 9 and 10 keep their double vowel: “iiseshoni”, “iifoto”, “iiyure”.
+- A label quoted after a prefix keeps its own spelling inside the marks: ku-“{@key}”.
 
 ## Loanwords
 
@@ -114,6 +122,10 @@ before it, or quote it: “inkqubo “{program}””, “Susa “{name}””. 
   Press”. Those that describe plainly are translated: Treadmill Run “Ukubaleka kwi-treadmill”, Jump Rope “Ukutsiba intambo”.
 - Units stay kg, g, ml, cm, km, kcal.
 - “Ukujima” is this app’s word for a workout, “umthambo” for one exercise in it: do not mix them.
+- “App” is one of the words of rule 3: “i-app”, “ii-app”, “kwi-app”. “I-Voltrix” may stand for “the app”.
+- “Update” in quotation marks stays English where it is the phone’s or the store’s own button: Cofa “Update”.
+- The names of currencies and countries come from the language data with their own prefix: never put another before
+  them. Use a colon, or a noun of your own.
 
 ## Tone
 
@@ -126,3 +138,4 @@ before it, or quote it: “inkqubo “{program}””, “Susa “{name}””. 
   “iseshoni e-#”, “usuku olu-#”, “umyalezo o-#”.
 - Always the same words: “Kukho into engahambanga kakuhle.” (Something went wrong.), “Khangela uqhagamshelwano lwakho uze
   uzame kwakhona.” (Check your connection and try again.), “Oku akunakubuyiselwa umva.” (This can’t be undone.)
+- “X of Y” takes kwi- before the second number: “3 kwi-8”. Not every noun takes “eziyi-”: “amanyathelo ayi-#”.

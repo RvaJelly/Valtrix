@@ -24,6 +24,7 @@ No circumflex on e and o.
   participle: “Khansetswe”.
 - Numbers take “le” after the concord, unlike Sepedi and Sesotho: “dikatiso di le 3”, “malatsi a le 14”, “maitshidilo a
   le 5”. In a plural: `one {katiso e le #} other {dikatiso di le #}`.
+- “Couldn’t …” is “Ga re a kgona go …”.
 
 ## A named person as the subject
 
@@ -34,6 +35,8 @@ No circumflex on e and o.
   person.
 - “Modirelwa” and “mokatisi” take the same concord “o”, so the named and the unnamed branch keep one shape: “{name} o go
   laleditse”, “Mokatisi o go laleditse”.
+- A bare “o” is both “you” and “he or she”. Where the sentence does not show which, write “wena o …” or “ene o …”: “Le
+  ene o tla bona diphetogo.”
 
 ## Names that need an affix, a case ending or a possessive
 
@@ -60,6 +63,7 @@ No circumflex on e and o.
 - AM and PM (`periods.am`, `periods.pm`) and the relative times (“in {0} min.”, “{0} days ago”, “in {0} hours”:
   `format.cldr.relative.*`) are `format.cldr` messages for this language too: keep “AM” and “PM” unless the native
   review gives words, and keep `{0}` exactly as it is in the relative times.
+- “Every Monday”, and every other weekday: “beke le beke ka {weekday}”. No weekday then has to agree with “every”.
 
 
 ## Capitals in titles and buttons
@@ -77,6 +81,7 @@ No circumflex on e and o.
 - Questions: “A o batla go phimola?” or “Phimola boitshidilo jo?” on a short title.
 - Don’t write spoken contractions (“g’a”, “nna’ke”).
 - Digits stay digits, with the concord and “le” before them: “malatsi a le 14”.
+- A label with very little room may leave out the concord and “le” before a number: “Dikgwedi 3”.
 
 ## Loanwords
 
@@ -89,6 +94,7 @@ No circumflex on e and o.
 - Don’t invent a word where an English one is what trainers say, and don’t explain a loan in brackets.
 - Shared with Sepedi and Sesotho where the three agree (“lenaneo”, “leano”, “kgatelopele”, “sephuthelo”); the `note` of a
   term says where they part (“tlhwatlhwa”, “kitsiso”, “dikgang”, “duela”).
+- “app” and “apps” are the words for an app.
 
 ## Tone
 

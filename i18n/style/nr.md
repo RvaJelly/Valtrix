@@ -44,6 +44,8 @@ arguments.
 - “They”, “their”, “them” for one person are singular: “yakhe”, “-m-”: “Nangabe u-{name} uyavuma, uzokubona…”.
 - A screen that has only the name, or a name before a colon, takes no prefix: “{name}”, “{name}: Liphumule”.
 - Speaking to the person, no prefix: “Lotjha, {name}” (“lotjhani” greets several).
+- In the past tense “you” and “he or she” are spelled the same (“uthumele”). Where a text gives no other sign, as in
+  what a screen reader says of a chat bubble, begin with “Wena” or “Yena”: “Wena uthumele isithombe”.
 
 ## Names that need an affix, a case ending or a possessive
 
@@ -92,6 +94,8 @@ before it, or quote it: “ihlelo “{program}””, “Susa “{name}””. B
   Yomphakathi”, “Isaziso Sezepilo Nokuphepha”. With a prefix the stem keeps its capital: “kuMibandela Yesevisi”.
 - Inside a sentence: weekdays after a prefix “ngoLesihlanu”; languages “isiNdebele”, “isiNgisi”.
 - Never write a word in capitals; the app does that where its design asks for it.
+- The exception is a store listing (`store.listing.*`): its section headings keep their capitals, as the message’s
+  note asks.
 
 ## Quotation marks and punctuation
 
@@ -101,6 +105,7 @@ before it, or quote it: “ihlelo “{program}””, “Susa “{name}””. B
 - A hyphen joins a prefix to a name, a number, an abbreviation or a word in English spelling: “u-{name}”, “ngo-18:00”, “i-1RM”,
   “ama-reel”. A dash (–) is for ranges only.
 - Two vowels do not meet: “na” + “i-” is “ne-”: “nemilenze”; “na” + “ama-” is “nama-”: “namafomethi”.
+- A label quoted after a prefix keeps its own spelling inside the marks: ku-“{@key}”.
 
 ## Loanwords
 
@@ -116,6 +121,7 @@ before it, or quote it: “ihlelo “{program}””, “Susa “{name}””. B
   Press”. Those that describe plainly are translated: Treadmill Run “Ukugijima ku-treadmill”, Jump Rope “Ukweqa intambo”.
 - Units stay kg, g, ml, cm, km, kcal.
 - “Ukujima” is this app’s word for a workout, “umthabululo” for one exercise in it: do not mix them.
+- “App” is one of the words of rule 3: “i-app”, “ama-app”, “ku-app”. “I-Voltrix” may stand for “the app”.
 
 ## Tone
 
@@ -128,3 +134,4 @@ before it, or quote it: “ihlelo “{program}””, “Susa “{name}””. B
   emi-#”; one: “iseshini e-#”, “ilanga eli-#”, “umlayezo o-#”.
 - Always the same words: “Kunento engakakhambi kuhle.” (Something went wrong.), “Hlola ithungelelwano lakho ulinge godu.”
   (Check your connection and try again.), “Lokhu angekhe kubuyiselwe emva.” (This can’t be undone.)
+- A number written in the text takes the same concord as a counted one: “iminyaka emi-18”, “amalanga ama-14”.

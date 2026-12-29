@@ -1,0 +1,18 @@
+{
+  "childSafety": { "t": "N’wana la nga ekhombyeni", "h": "accdd9b0", "by": "mt" },
+  "intimateImage": { "t": "Xifaniso xa swa masangu lexi avelaniweke handle ka mpfumelelo", "h": "c503a8fe", "by": "mt" },
+  "threat": { "t": "Nxungeto wa madzolonga", "h": "90bd86e8", "by": "mt" },
+  "selfHarm": { "t": "Ku tivavisa kumbe ku tidlaya", "h": "6c414f6f", "by": "mt" },
+  "nudity": { "t": "Ku nga ambali kumbe swa masangu", "h": "cedcc977", "by": "mt" },
+  "hate": { "t": "Rivengo", "h": "e562e8ea", "by": "mt" },
+  "harassment": { "t": "Ku karhata kumbe ku landzelerisa munhu", "h": "6ef94809", "by": "mt" },
+  "falseClaims": { "t": "Mavunwa lama onhaka vito ra munhu", "h": "91de84c2", "by": "mt" },
+  "copyright": { "t": "Mfanelo yo kopa kumbe tinsimu", "h": "f0c66fb5", "by": "mt" },
+  "dangerous": { "t": "Ntlhontlho kumbe murhi wa khombo", "h": "9031bf1c", "by": "mt" },
+  "impersonation": { "t": "Ku tiendla munhu un’wana", "h": "3db43948", "by": "mt" },
+  "scam": { "t": "Vukanganyisi", "h": "c24319fa", "by": "mt" },
+  "underage": { "t": "Ehansi ka malembe ya {age, number}", "h": "d06ec7ec", "by": "mt" },
+  "spam": { "t": "Mahungu ya thyaka", "h": "94a9eac4", "by": "mt" },
+  "inappropriate": { "t": "Mahanyelo lama nga fanelangiki", "h": "c8b37e90", "by": "mt" },
+  "other": { "t": "Swin’wana", "h": "cc728431", "by": "mt" }
+}

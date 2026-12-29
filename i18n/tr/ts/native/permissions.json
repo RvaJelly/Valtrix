@@ -1,0 +1,14 @@
+{
+  "client.photos": { "t": "Pfumelela Voltrix ku tirhisa swifaniso swa wena leswaku u kota ku avelana ti-story, ti-reel na swifaniso swa mabulo, na ku veka xifaniso xa phurofayili na swifaniso swa nhluvuko.", "h": "a4ca9dd2", "by": "mt" },
+  "client.camera": { "t": "Pfumelela Voltrix ku tirhisa khamera ya wena ku skena tibakhodi ta swakudya, na ku endla tiqingho ta vhidiyo, swifaniso swa mabulo, ti-story, ti-reel na swifaniso swa nhluvuko.", "h": "65b7e703", "by": "mt" },
+  "client.microphone": { "t": "Pfumelela Voltrix ku tirhisa mayikirofoni ya wena eka tiqingho ta rito na ta vhidiyo, na leswaku tivhidiyo ta wena ti va na mpfumawulo.", "h": "e2fced6f", "by": "mt" },
+  "client.faceId": { "t": "Pfumelela Voltrix ku tirhisa Face ID ku pfula app.", "h": "31f03235", "by": "mt" },
+  "client.location": { "t": "Pfumelela Voltrix ku tirhisa ndhawu leyi u nga eka yona ku kuma valeteri va le kusuhi na wena.", "h": "dae974b9", "by": "mt" },
+  "client.savePhotos": { "t": "Pfumelela Voltrix ku hlayisa tivhidiyo to jima eka foni ya wena.", "h": "5ee6052f", "by": "mt" },
+  "coach.photos": { "t": "Pfumelela Voltrix Coach ku tirhisa swifaniso swa wena leswaku u kota ku avelana ti-story, ti-reel, tivhidiyo to jima na swifaniso swa mabulo, na ku veka xifaniso xa phurofayili.", "h": "134962ee", "by": "mt" },
+  "coach.camera": { "t": "Pfumelela Voltrix Coach ku tirhisa khamera ya wena ku skena tibakhodi ta swakudya, ku teka tivhidiyo to jima, na ku endla tiqingho ta vhidiyo, swifaniso swa mabulo, ti-story na ti-reel.", "h": "106b7aa2", "by": "mt" },
+  "coach.microphone": { "t": "Pfumelela Voltrix Coach ku tirhisa mayikirofoni ya wena eka tiqingho ta rito na ta vhidiyo, na leswaku tivhidiyo ta wena ti va na mpfumawulo.", "h": "32971745", "by": "mt" },
+  "coach.faceId": { "t": "Pfumelela Voltrix Coach ku tirhisa Face ID ku pfula app.", "h": "3a0b52ab", "by": "mt" },
+  "coach.location": { "t": "Pfumelela Voltrix Coach ku tirhisa ndhawu leyi u nga eka yona leswaku makhasimende ya le kusuhi na wena ma kota ku ku kuma.", "h": "9a3d2dae", "by": "mt" },
+  "coach.savePhotos": { "t": "Pfumelela Voltrix Coach ku hlayisa tivhidiyo to jima eka foni ya wena.", "h": "2d3332cb", "by": "mt" }
+}

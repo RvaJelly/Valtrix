@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "Xana dokodela u tshame a ku byela leswaku u na vuvabyi bya mbilu kumbe ntshikelelo wa ngati wa le henhla?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "Xana u twa ku vava, ku khomana kumbe ku tshikeleleka exifuveni, loko u wisile kumbe loko u tirhisa miri?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "Eka {months, plural, one {n’hweti ya # leyi hundzeke} other {tin’hweti ta # leti hundzeke}}, xana u tshame u titivala, kumbe u lahlekeriwa hi ndzinganano hileswi a u twa nhloko yi rhendzeleka?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "Xana u na vuvabyi byin’wana bya nkarhi wo leha, byo tanihi vuvabyi bya chukela, asima, vuvabyi byo wa, kumbe vuvabyi bya mahahu kumbe bya tinso?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "Xana u tirhisa murhi wa vuvabyi bya nkarhi wo leha lowu tsariweke hi dokodela?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "Xana u na xiphiqo xa marhambu, xa mahlanganelo ya marhambu kumbe xa misiha (xikombiso, nhlana, matsolo, tinyonga kumbe makatla ya wena) lexi nga nyanyaka hikwalaho ka ku tiolola?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "Xana dokodela u ku byerile leswaku u hunguta mpimo lowu u tirhisaka miri ha wona, kumbe leswaku u tiolola ntsena loko u languteriwa hi mutirhi wa swa rihanyo?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "Xana u tikile, kumbe xana u velekile eka {months, plural, one {n’hweti ya # leyi hundzeke} other {tin’hweti ta # leti hundzeke}}?", "h": "3a1b2488", "by": "mt" }
+}

@@ -8,7 +8,7 @@
   "book.trainers": { "t": "Abaqeqeshi", "h": "49c9d4aa", "by": "mt" },
   "book.message": { "t": "{person, select, unknown {Thumela umqeqeshi wakho umlayezo} other {Thumela u-{name} umlayezo}}", "h": "dc7b438a", "by": "mt" },
   "book.with": { "t": "{person, select, unknown {nomqeqeshi wakho} other {no-{name}}}", "h": "2eafae5f", "by": "mt" },
-  "book.zone": { "t": "{person, select, unknown {Izikhathi zingesikhathi sase-{city}, lapho umqeqeshi wakho eqeqesha khona.} other {Izikhathi zingesikhathi sase-{city}, lapho u-{name} eqeqesha khona.}}", "h": "90fe8604", "by": "mt" },
+  "book.zone": { "t": "{person, select, unknown {Izikhathi zihambisana nesikhathi sendawo lapho umqeqeshi wakho eqeqesha khona ({city}).} other {Izikhathi zihambisana nesikhathi sendawo lapho u-{name} eqeqesha khona ({city}).}}", "h": "90fe8604", "by": "mt" },
   "book.timesFailed": { "t": "{person, select, unknown {Akukwazekanga ukulayisha izikhathi ezivulekile zomqeqeshi wakho.} other {Akukwazekanga ukulayisha izikhathi ezivulekile zika-{name}.}}", "h": "62e82ab5", "by": "mt" },
   "book.moreFailed": { "t": "Akukwazekanga ukulayisha ezinye izikhathi ezivulekile. Hlola uxhumano lwakho.", "h": "aea864ac", "by": "mt" },
   "book.noTimesTitle": { "t": "{weeks, plural, =1 {Azikho izikhathi ezivulekile evikini elizayo} one {Azikho izikhathi ezivulekile evikini eli-# elizayo} other {Azikho izikhathi ezivulekile emavikini angu-# azayo}}", "h": "70238596", "by": "mt" },

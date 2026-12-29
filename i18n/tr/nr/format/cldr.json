@@ -94,11 +94,11 @@
   "relative.day.this": { "t": "namhlanje", "h": "e0f4f767", "by": "mt" },
   "relative.hour.future.one": { "t": "ngemva kwe-iri e-{0}", "h": "e041e9ca", "by": "mt" },
   "relative.hour.future.other": { "t": "ngemva kwama-iri ama-{0}", "h": "f583918e", "by": "mt" },
-  "relative.hour.past.one": { "t": "nge-iri e-{0} edlulileko", "h": "27441a3a", "by": "mt" },
-  "relative.hour.past.other": { "t": "ngama-iri ama-{0} adlulileko", "h": "d8431d4e", "by": "mt" },
+  "relative.hour.past.one": { "t": "e-irini e-{0} edlulileko", "h": "27441a3a", "by": "mt" },
+  "relative.hour.past.other": { "t": "ema-irini ama-{0} adlulileko", "h": "d8431d4e", "by": "mt" },
   "relative.minute.future.one": { "t": "ngemva komzuzu o-{0}", "h": "e3717ad2", "by": "mt" },
   "relative.minute.future.other": { "t": "ngemva kwemizuzu emi-{0}", "h": "e3717ad2", "by": "mt" },
-  "relative.minute.past.one": { "t": "ngomzuzu o-{0} odlulileko", "h": "6f3c09fd", "by": "mt" },
-  "relative.minute.past.other": { "t": "ngemizuzu emi-{0} edlulileko", "h": "6f3c09fd", "by": "mt" },
+  "relative.minute.past.one": { "t": "emzuzwini o-{0} odlulileko", "h": "6f3c09fd", "by": "mt" },
+  "relative.minute.past.other": { "t": "emizuzwini emi-{0} edlulileko", "h": "6f3c09fd", "by": "mt" },
   "relative.now": { "t": "nje", "h": "ed5eb9a3", "by": "mt" }
 }

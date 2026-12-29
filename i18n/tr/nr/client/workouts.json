@@ -32,7 +32,7 @@
   "plan.messageTrainers": { "t": "Thumelela ababanduli umlayezo", "h": "f9579722", "by": "mt" },
   "plan.messageTrainer": { "t": "{person, select, unknown {Thumelela umbanduli wakho umlayezo} other {Thumelela u-{name} umlayezo}}", "h": "dc7b438a", "by": "mt" },
   "plan.ahead.restWeek": { "t": "Iveke yokuphumula", "h": "3896cbb4", "by": "mt" },
-  "plan.ahead.nothing": { "t": "Akunalitho elihlelwe veke le", "h": "37518303", "by": "mt" },
+  "plan.ahead.nothing": { "t": "Akunalitho elihlelelwe iveke le", "h": "37518303", "by": "mt" },
   "plan.ahead.carriesOn": { "t": "{named, select, yes {Ihlelo “{program}” liragela phambili: {day, date, long}.} other {Ihlelo lakho liragela phambili: {day, date, long}.}}", "h": "c9b1ef1c", "by": "mt" },
   "plan.ahead.starts": { "t": "“{name}” ithoma: {day, date, long}.", "h": "467eadd5", "by": "mt" },
   "plan.empty.title": { "t": "Akukabi nokujima", "h": "7757945c", "by": "mt" },

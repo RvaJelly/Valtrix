@@ -4,7 +4,7 @@
   "diary.dayAfter": { "t": "Letsatsi le latelang", "h": "e689fd04", "by": "mt" },
   "diary.goToToday": { "t": "{which, select, yesterday {{@format.app.day.yesterday}. Eya ho kajeno} tomorrow {{@format.app.day.tomorrow}. Eya ho kajeno} other {{day, date, long}. Eya ho kajeno}}", "h": "ab23594c", "by": "mt" },
   "diary.backToToday": { "t": "Kgutlela ho kajeno", "h": "84a9742f", "by": "mt" },
-  "diary.refreshFailed": { "t": "Ha re a kgona ho ntjhafatsa bukatsatsi ya hao ya dijo.", "h": "77d63f67", "by": "mt" },
+  "diary.refreshFailed": { "t": "Bukatsatsi ya hao ya dijo ha e a ntjhafatswa.", "h": "77d63f67", "by": "mt" },
   "diary.targetsFailed": { "t": "Dipheo tsa hao tsa letsatsi ha di a buleha.", "h": "75c7aaa5", "by": "mt" },
   "diary.loadFailed": { "t": "Bukatsatsi ya hao ya dijo ha e a buleha", "h": "b3fd06db", "by": "mt" },
   "diary.loadFailedHint": { "t": "Hlahloba kgokahano ya hao ya inthanete o be o leke hape.", "h": "481859b6", "by": "mt" },
@@ -71,11 +71,11 @@
   "custom.savedNote": { "t": "Di bolokilwe hara dijo tsa hao, hore o di fumane ho {@client.food.add.search} nakong e tlang.", "h": "5693ab3f", "by": "mt" },
   "custom.save": { "t": "Boloka o kenye", "h": "f268f2de", "by": "mt" },
   "custom.noName": { "t": "Efa dijo tsena lebitso.", "h": "96ce5bc8", "by": "mt" },
-  "custom.badBarcode": { "t": "{max, plural, one {Barcode e na le dinomoro tse {min, number} ho isa ho #. E hlahlobe, kapa o e tlohele e se na letho.} other {Barcode e na le dinomoro tse {min, number} ho isa ho #. E hlahlobe, kapa o e tlohele e se na letho.}}", "h": "08eca16d", "by": "mt" },
+  "custom.badBarcode": { "t": "{max, plural, one {Barcode e na le dinomoro tse {min, number} ho isa ho #. E hlahlobe, kapa o se e kenye.} other {Barcode e na le dinomoro tse {min, number} ho isa ho #. E hlahlobe, kapa o se e kenye.}}", "h": "08eca16d", "by": "mt" },
   "custom.noEnergy": { "t": "Kenya dikhalori ho tswa leibolong.", "h": "452be511", "by": "mt" },
   "custom.tooMuch": { "t": "{unit, select, ml {Tseo ke dikhalori tse fetang tsa dijo dife kapa dife ka {amount, number} ml. Hlahloba nomoro.} other {Tseo ke dikhalori tse fetang tsa dijo dife kapa dife ka {amount, number} g. Hlahloba nomoro.}}", "h": "d8c2d8ee", "by": "mt" },
   "custom.wayTooMuch": { "t": "Tseo ke dikhalori tse ngata haholo. Hlahloba nomoro.", "h": "14e0b15d", "by": "mt" },
-  "custom.badMacros": { "t": "Protheine, carbs le mafura e tshwanetse ho ba dinomoro, kapa di tlohelwe di se na letho.", "h": "33013565", "by": "mt" },
-  "custom.badServing": { "t": "{unit, select, ml {Kenya boholo ba kabelo ka ml, kapa o bo tlohele bo se na letho.} other {Kenya boholo ba kabelo ka g, kapa o bo tlohele bo se na letho.}}", "h": "475d9956", "by": "mt" },
-  "custom.saveFailed": { "t": "Dijo tsa hao ha di a bolokeha. Hlahloba kgokahano ya hao ya inthanete o be o leke hape.", "h": "05ebf972", "by": "mt" }
+  "custom.badMacros": { "t": "Protheine, carbs le mafura e be dinomoro, kapa o se di kenye.", "h": "33013565", "by": "mt" },
+  "custom.badServing": { "t": "{unit, select, ml {Kenya boholo ba kabelo ka ml, kapa o se bo kenye.} other {Kenya boholo ba kabelo ka g, kapa o se bo kenye.}}", "h": "475d9956", "by": "mt" },
+  "custom.saveFailed": { "t": "Dijo ha di a bolokeha. Hlahloba kgokahano ya hao ya inthanete o be o leke hape.", "h": "05ebf972", "by": "mt" }
 }

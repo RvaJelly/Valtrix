@@ -16,7 +16,7 @@
   "reel.gone": { "t": "Reel ena ha e sa le teng", "h": "5f835dce", "by": "mt" },
   "post.title": { "t": "{kind, select, reel {Reel e ntjha} other {Setori se setjha}}", "h": "4e78885b", "by": "mt" },
   "post.rules.title": { "t": "Melao ya ditho", "h": "0df2210a", "by": "mt" },
-  "post.rules.intro": { "t": "Bohle ho Voltrix, ditlelaente le bakwetlisi, ba ka bona seo o se arolelanang. Pele ho phatlalatso ya hao ya pele, dumela hore seo o se arolelanang se tla latela melao ena:", "h": "9e3b0e90", "by": "mt" },
+  "post.rules.intro": { "t": "Bohle ho Voltrix, ditlelaente le bakwetlisi, ba ka bona seo o se arolelanang. Pele ho phatlalatso ya hao ya pele, dumela hore se tla latela melao ena:", "h": "9e3b0e90", "by": "mt" },
   "post.agree": { "t": "Ke a dumela", "h": "99955b75", "by": "mt" },
   "post.reelIntro": { "t": "{device, select, android {Reels ke dividio tse kgutshwane, tsa {seconds, plural, one {motsotswana o ka bang #} other {metsotswana e ka bang #}}.} ios {Reels ke dividio tse fihlang ho {max, plural, one {motsotswana o #} other {metsotswana e #}}.} other {Reels ke dividio tse fihlang ho {max, plural, one {motsotswana o #} other {metsotswana e #}} le {mb, number} MB.}} Bohle ho Voltrix, ditlelaente le bakwetlisi, ba ka di shebella.", "h": "3266aa44", "by": "mt" },
   "post.storyIntro": { "t": "Setori sa hao se hlaha ho {@coach.frame.tab.home} ho bohle ba Voltrix ka {hours, plural, one {hora e #} other {dihora tse #}}, ebe se a nyamela.", "h": "ef0dbcfc", "by": "mt" },

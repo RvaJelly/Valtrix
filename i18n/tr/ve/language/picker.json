@@ -1,0 +1,11 @@
+{
+  "title": { "t": "Nangani luambo lwaṋu", "h": "8e2d0664", "by": "mt" },
+  "suggested": { "t": "Dzo themendelwaho", "h": "93b63bab", "by": "mt" },
+  "all": { "t": "Nyambo dzoṱhe", "h": "acce3d0e", "by": "mt" },
+  "search": { "t": "Ṱoḓa nyambo", "h": "98cdcf4f", "by": "mt" },
+  "none": { "t": "A hu na luambo lu elanaho na “{query}”.", "h": "f78ed724", "by": "mt" },
+  "machine": { "t": "Yo itwa nga mutshini", "h": "eb828b3c", "by": "mt" },
+  "rowLabel": { "t": "{own}, {name}", "h": "965e6274", "by": "mt" },
+  "continue": { "t": "Bvela phanḓa", "h": "31fbef16", "by": "mt" },
+  "later": { "t": "Ni nga shandukisa izwi nga murahu kha {@shared.notify.label.settings}.", "h": "1b9295d8", "by": "mt" }
+}

@@ -1,6 +1,7 @@
 # tr-st-g3: group g3 in Sesotho
 
-Branch `worldwide-tr-st-g3`, from e29db85. Handover commit: 8d71752240dc449d34da4e9bbf7d6cf431773fe4.
+Branch `worldwide-tr-st-g3`, from e29db85. Handover commit: 80203ea7b50dd5d97b074c6b6d8c47860e692b65
+(first handover 8d71752, reviewed at b52a8c3).
 
 ## What changed
 
@@ -9,11 +10,20 @@ Branch `worldwide-tr-st-g3`, from e29db85. Handover commit: 8d71752240dc449d34da
   probably the count of the group without repeats.
 - Nothing else is touched. No English change is needed.
 
+## Fixes after the first review
+
+All three findings were right and are fixed; nothing else changed.
+
+- `money.owed.markPaid` and `records.markPaid`: "Ke lefuwe" (let me be paid) is now "Ke lefilwe" (I have been paid).
+- `nutrition.json`, concords of "dikhalori": `plan.kcalRange` "di be pakeng tsa", `plan.notSet` "Ha di a behwa",
+  `plan.intro` "O di bona" and "O tla di bona".
+- `nutrition.json` `diary.dayBefore`: "Letsatsi le ka pele" (the day ahead) is now "Letsatsi le fetileng".
+
 ## Checks
 
 | Command | Result | When | Took |
 |---|---|---|---|
-| `node i18n/tools/check.mjs --locale st --group 3` | exit 0: 909 translated, 0 missing, 0 stale, 0 errors, 90 warnings (26 glossary, 64 length) | 2026-12-29 05:54 UTC | 4 s |
+| `node i18n/tools/check.mjs --locale st --group 3` | exit 0: 909 translated, 0 missing, 0 stale, 0 errors, 88 warnings (24 glossary, 64 length) | 2026-12-29 05:58 UTC, on the fixed files | 5 s |
 
 The texts have not been seen on a screen; that is the screenshot review's step.
 
@@ -21,7 +31,7 @@ The texts have not been seen on a screen; that is the screenshot review's step.
 
 - "Couldn't load" is "ha e a buleha" (did not open) and "couldn't refresh" "ha e a ntjhafala"; "load" has no everyday
   Sesotho word. "Undo" is "Etsolla".
-- The small "Mark paid" button (`money.owed.markPaid`, `records.markPaid`, the second with `max` 14) is "Ke lefuwe" (I have
+- The small "Mark paid" button (`money.owed.markPaid`, `records.markPaid`, the second with `max` 14) is "Ke lefilwe" (I have
   been paid). The glossary's short form, "E lefilwe", would read as a status beside a client who still owes. The sheet
   and its large button keep "Tshwaya e lefilwe".
 - A session done is "E fedile / Tse fedileng", a workout done "phethilwe", the button "Ke qetile". Counts of sessions are
@@ -41,7 +51,7 @@ The texts have not been seen on a screen; that is the screenshot review's step.
 - Glossary, not real: a reference supplies the word (Home, Earnings), another sense ("sets the code", a food pack, "at
   home", "their share"), an inflected or prefixed form the stem match misses ("beheletswe", "ipeheletsa"), or "paid up",
   which the glossary itself renders "ha e kolote".
-- Glossary, chosen: the two "Ke lefuwe" buttons; "Beke le beke" for "Book weekly", which shares a row with "Beheletsa";
+- Glossary, chosen: "Beke le beke" for "Book weekly", which shares a row with "Beheletsa";
   own prices written "theko ya {first}" or "ya tlelaente"; `owed.refreshFailed` and `sell.bookedKeep`, shortened.
 - Length: Sesotho runs longer. Most are a few letters over. Look first at `records.log.newBestsCount`,
   `records.plan.anyDay`, `records.progress.noPose`, `money.sell.sold`, `money.markPaid.button` and the tabs "Kgatelopele"
@@ -54,7 +64,6 @@ The texts have not been seen on a screen; that is the screenshot review's step.
 [glossary] coach.money.earnings.footMoney: the English uses the glossary term "share" and the translation lacks "arolelana"
 [glossary] coach.money.earnings.setPrice.body: the English uses the glossary term "Home" and the translation lacks "Lehae"
 [glossary] coach.money.owed.empty.title: the English uses the glossary term "paid" and the translation lacks "lefilwe"
-[glossary] coach.money.owed.markPaid: the English uses the glossary term "mark paid" and the translation lacks "tshwaya e lefilwe"
 [glossary] coach.money.owed.refreshFailed: the English uses the glossary term "owes" and the translation lacks "kolota"
 [glossary] coach.money.pack.removeBooked: the English uses the glossary term "own price" and the translation lacks "theko ya hae"
 [glossary] coach.money.prices.fill.body: the English uses the glossary term "own price" and the translation lacks "theko ya hae"
@@ -70,7 +79,6 @@ The texts have not been seen on a screen; that is the screenshot review's step.
 [glossary] coach.records.booking.loading: the English uses the glossary term "book" and the translation lacks "beheletsa"
 [glossary] coach.records.booking.title: the English uses the glossary term "book" and the translation lacks "beheletsa"
 [glossary] coach.records.invite.sentAccount: the English uses the glossary term "Home" and the translation lacks "Lehae"
-[glossary] coach.records.markPaid: the English uses the glossary term "mark paid" and the translation lacks "tshwaya e lefilwe"
 [glossary] coach.records.paidUp: the English uses the glossary term "paid" and the translation lacks "lefilwe"
 [glossary] coach.records.pausedNoBooking: the English uses the glossary term "booked" and the translation lacks "beheleditswe"
 [glossary] coach.records.price.line: the English uses the glossary term "own price" and the translation lacks "theko ya hae"
@@ -142,7 +150,7 @@ The texts have not been seen on a screen; that is the screenshot review's step.
 
 ## For the conductor
 
-- Glossary `markPaid`: add "Ke lefuwe" for the small button, or tell the fixer to use "E lefilwe" there.
+- Glossary `markPaid`: "Ke lefilwe" could be added as the form for the small button. The check passes without it.
 - Glossary or style guide could fix words other groups need too: load ("buleha"), refresh ("ntjhafala"), undo
   ("etsolla"), currency ("mofuta wa tjhelete"), notes ("dintlha"), details ("lesedi"), stress ("kgatello ya maikutlo").
 - `coach.money.prices.ownHint` names the More button without a reference; this group writes "Tse ding". The group that

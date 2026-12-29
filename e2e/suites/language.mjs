@@ -13,31 +13,37 @@
 //              sits on the language's starting side, and back;
 //   42703      a database without the language columns: signing in through the form still opens the app with
 //              today's profile and its Terms columns, and nothing is sent;
-//   invite     (Voltrix) a trainer's invite naming a language this build does not list (`/i/<code>?l=af`): the gate
-//              keeps the browser's language, and a row picked there switches at once and stays, after a reload too.
-// Then once, for Voltrix (the client app), a build in which Afrikaans is listed (a git worktree in e2e/.cache with
-// test-only Afrikaans translations of the language texts): a trainer's invite `/i/<code>?l=af` puts Afrikaans first in
-// Suggested and selects it; another row picked with the invite pending switches at once and stays, after a reload
-// too; a test build's ?locale= switch wins over the invite (en-XA and ar-XB, in their direction); a browser set to
-// Afrikaans gets it preselected; Home's offer card asks in Afrikaans and Switch changes the app at once.
+//   invite     (Voltrix) a trainer's invite naming a language this build does not list (`/i/<code>?l=<language>`): the
+//              gate keeps the browser's language, and a row picked there switches at once and stays, after a reload
+//              too. The language is the first of i18n/locales.json the build leaves out (unlistedLanguage), so the
+//              case follows the translations; once every language is listed it is skipped, and the log says so.
+// Then once, for Voltrix (the client app), on the same build, the cases of a listed language, Afrikaans (a harness build
+// lists every language with a translation): a trainer's invite `/i/<code>?l=af` puts Afrikaans first in Suggested and
+// selects it; another row picked with the invite pending switches at once and stays, after a reload too; a test build's
+// ?locale= switch wins over the invite (en-XA and ar-XB, in their direction); when Afrikaans fails to load the gate
+// stays in English and says so; a browser set to Afrikaans gets it preselected; Home's offer card asks in Afrikaans and
+// Switch changes the app at once. The Afrikaans they expect is read from i18n/tr/af, so a better translation of a text
+// needs no change here.
 //
 // Every step must be ready with a clean console and nothing loaded from anywhere else. The suite needs the apps'
 // languages (an `i18n` script in apps/<app>/package.json); without one it reports them as not there yet.
-import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
+import { matchLocale } from '../../i18n/core/locale.ts';
+import { renderText } from '../../i18n/core/render.ts';
+import { APP_NAMESPACES, keysOf, loadAll } from '../../i18n/tools/lib/catalog.mjs';
+import { Compiler } from '../../i18n/tools/lib/compile.mjs';
+import { envFlag, loaderLists } from '../../i18n/tools/lib/sources.mjs';
 import { layoutCheck } from '../checks/layout.mjs';
 import { loadFixtures } from '../fake/server.mjs';
 import { ids, people } from '../fixtures/base.mjs';
 import { languageSaved } from '../fixtures/shared-language.mjs';
 import { launch, openScreen, waitReady } from '../lib/browser.mjs';
-import { exportApp } from '../lib/export.mjs';
+import { BUILD_ENV } from '../lib/export.mjs';
 import { isKnown, serveApp } from '../lib/harness.mjs';
 import { missingColumns } from '../lib/hooks.mjs';
-import { CACHE, REPO, appDir } from '../lib/paths.mjs';
-import { serveDir } from '../lib/serve.mjs';
+import { REPO, appDir } from '../lib/paths.mjs';
 
 export const name = 'language';
 
@@ -54,7 +60,37 @@ const otherLanguage = (L) => (L === 'en' ? 'en-XA' : 'en');
 const mirrorOf = (L) => (dirOf(L) === 'rtl' ? 'en' : 'ar-XB');
 const INVITE = 'K7QM2XJ9';
 
-const hasLanguages = (app, repo = REPO) => Boolean(JSON.parse(readFileSync(join(appDir(app, repo), 'package.json'), 'utf8')).scripts?.i18n);
+const hasLanguages = (app) => Boolean(JSON.parse(readFileSync(join(appDir(app), 'package.json'), 'utf8')).scripts?.i18n);
+
+// The codes the harness's web build of an app lists, as `npm run i18n` works them out for it (i18n/tools/lib/app.mjs,
+// with the export's settings): English, then the languages with a translation of one of the app's texts and the
+// pseudo-locales.
+export function listedLanguages(app, { locales, en, tr }) {
+  const { web } = loaderLists({
+    locales,
+    tr,
+    i18nDir: join(REPO, 'i18n'),
+    all: envFlag('EXPO_PUBLIC_I18N_ALL', BUILD_ENV),
+    pseudo: envFlag('EXPO_PUBLIC_I18N_PSEUDO', BUILD_ENV),
+    keys: new Set(keysOf(en, APP_NAMESPACES[app])),
+  });
+  return ['en', ...web];
+}
+
+// A language for the invite this build does not list: `code`, the first of `locales` (i18n/locales.json) that is neither
+// English nor a pseudo-locale nor in `listed`, or null when every language is listed. A code the apps' matching reads as
+// a language that is listed (as `nn` means `nb`) would be suggested after all, so it is passed over and kept in `passed`.
+export function unlistedLanguage(locales, listed) {
+  const offered = locales.filter((l) => !l.pseudo && listed.includes(l.code)).map((l) => l.code);
+  const passed = [];
+  for (const l of locales) {
+    if (l.code === 'en' || l.pseudo || listed.includes(l.code)) continue;
+    const means = matchLocale(l.code, offered);
+    if (means === null) return { code: l.code, passed };
+    passed.push({ code: l.code, means });
+  }
+  return { code: null, passed };
+}
 
 // A database from before Release C: selecting locale, locale_chosen_at or formats answers 42703.
 const noLanguageColumns = missingColumns('profiles', ['locale', 'locale_chosen_at', 'formats']);
@@ -214,8 +250,8 @@ function pickerRows(page, dir) {
   }, dir);
 }
 
-// The cases of one app in one locale.
-async function appCases(browser, app, origin, { locale: L, failures, log }) {
+// The cases of one app in one locale. `unlisted`: a language the build does not list, or null when it lists them all.
+async function appCases(browser, app, origin, { locale: L, unlisted, failures, log }) {
   const who = WHO[app];
   const other = otherLanguage(L);
   const ctx = { app, locale: L, failures, log };
@@ -438,17 +474,20 @@ async function appCases(browser, app, origin, { locale: L, failures, log }) {
 
   // Voltrix: a trainer's invite naming a language this build does not list. The gate keeps the browser's language
   // (never another one in the invite's place), and a row picked with the invite pending stays.
-  if (app === 'client') {
+  if (app === 'client' && unlisted === null) {
+    log(`  ${app} ${L}: invite skipped (this build lists every language, so an invite cannot name one it does not)`);
+  } else if (app === 'client') {
     const s = await session(browser, origin, { ...ctx, label: 'invite', languages: browserLanguages(L) });
     try {
-      await s.step(`/i/${INVITE}?l=af`, async () => {
-        await s.page.goto(new URL(`/i/${INVITE}?l=af`, origin).href);
+      await s.step(`/i/${INVITE}?l=${unlisted}`, async () => {
+        await s.page.goto(new URL(`/i/${INVITE}?l=${unlisted}`, origin).href);
         await s.page.locator('[data-testid="language-continue"]').waitFor({ timeout: 10000 });
+        expect(!(await s.page.locator(`[data-testid="language-${unlisted}"]`).count()), `this build lists ${unlisted}`);
+        expect(!(await s.page.locator(`[data-testid="language-suggested-${unlisted}"]`).count()), `${unlisted} is suggested in a build without it`);
         await stays(s.page, s.fake, L);
         expect((await html(s.page)).dir === dirOf(L), `the direction is not ${dirOf(L)}`);
         expect(await checked(s.page, `language-${L}`), `${L} is not selected`);
-        expect(!(await s.page.locator('[data-testid="language-suggested-af"]').count()), 'Afrikaans is suggested in a build without it');
-        return `${L} selected`;
+        return `${L} selected, ${unlisted} not listed`;
       });
       await s.step('pick another', async () => {
         await s.page.locator(`[data-testid="language-${other}"]`).click();
@@ -472,83 +511,18 @@ async function appCases(browser, app, origin, { locale: L, failures, log }) {
 
 // ---------- Afrikaans listed (Voltrix) ----------
 
-// Test-only Afrikaans for the language texts, so a build lists the language (EXPO_PUBLIC_I18N_ALL lists every
-// language with a translation). Never committed: written into a git worktree in e2e/.cache.
-const AF = {
-  picker: {
-    title: 'Kies jou taal',
-    suggested: 'Voorgestel',
-    all: 'Alle tale',
-    search: 'Soek tale',
-    none: 'Geen taal pas by “{query}” nie.',
-    machine: 'Deur masjien gemaak',
-    rowLabel: '{own}, {name}',
-    continue: 'Gaan voort',
-    later: 'Jy kan dit later in Instellings verander.',
-  },
-  offer: {
-    question: 'Gebruik {app, select, coach {Voltrix Coach} other {Voltrix}} in Afrikaans?',
-    switch: 'Skakel oor',
-    keep: 'Hou Engels',
-  },
-  settings: {
-    row: 'Taal',
-    title: 'Taal',
-    machine: "Dele van hierdie vertaling is deur 'n masjien gemaak. As iets verkeerd lees, <link>laat weet ons</link>.",
-  },
-  start: {
-    restart: 'Maak {app, select, coach {Voltrix Coach} other {Voltrix}} toe en maak dit weer oop om klaar oor te skakel',
-    restartSaved: 'Jou taal is gestoor.',
-  },
-};
-
-function git(args, cwd = REPO) {
-  const r = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (r.status !== 0) throw new Error(`git ${args.join(' ')} failed: ${r.stderr || r.stdout}`);
-  return r.stdout;
-}
-
-// This checkout as it is (committed or not) in e2e/.cache/language-af, with the Afrikaans texts added.
-function afCheckout(app) {
-  const dir = join(CACHE, 'language-af');
-  const remove = () => {
-    spawnSync('git', ['worktree', 'remove', '--force', dir], { cwd: REPO });
-    rmSync(dir, { recursive: true, force: true });
-    spawnSync('git', ['worktree', 'prune'], { cwd: REPO });
+// The Afrikaans the screens show, from i18n/tr/af: afrikaans(key, values) is the message without isolates. A text with
+// no Afrikaans of its own (not translated, or its English has changed) is an error, since the app shows English there.
+function afrikaansTexts({ en, tr }) {
+  const compiler = new Compiler(en, tr);
+  return (key, values) => {
+    const r = compiler.compiled('af', key);
+    if (r.state !== 'ok') throw new Error(`${key} has no Afrikaans to expect (${r.state})`);
+    return renderText(r.compiled, values, { locale: 'af', rtl: false }, 'plain');
   };
-  remove();
-  mkdirSync(CACHE, { recursive: true });
-  git(['worktree', 'add', '--detach', dir, 'HEAD']);
-  try {
-    const scope = [`apps/${app}`, 'i18n'];
-    const changed = git(['ls-files', '-z', '--modified', '--others', '--exclude-standard', '--', ...scope]).split('\0').filter(Boolean);
-    for (const f of changed) {
-      if (!existsSync(join(REPO, f))) continue;
-      mkdirSync(dirname(join(dir, f)), { recursive: true });
-      copyFileSync(join(REPO, f), join(dir, f));
-    }
-    for (const f of git(['ls-files', '-z', '--deleted', '--', ...scope]).split('\0').filter(Boolean)) rmSync(join(dir, f), { force: true });
-    for (const [area, texts] of Object.entries(AF)) {
-      const english = JSON.parse(readFileSync(join(REPO, 'i18n', 'en', 'language', `${area}.json`), 'utf8'));
-      const out = {};
-      for (const [key, t] of Object.entries(texts)) {
-        const h = createHash('sha256').update(english[key].text, 'utf8').digest('hex').slice(0, 8);
-        out[key] = { t, h, by: 'review' };
-      }
-      mkdirSync(join(dir, 'i18n', 'tr', 'af', 'language'), { recursive: true });
-      writeFileSync(join(dir, 'i18n', 'tr', 'af', 'language', `${area}.json`), `${JSON.stringify(out, null, 2)}\n`);
-    }
-    // A real folder of hard links (Metro needs one): no second copy on disk.
-    const r = spawnSync('cp', ['-al', join(appDir(app), 'node_modules'), join(appDir(app, dir), 'node_modules')], { stdio: 'inherit' });
-    if (r.status !== 0) throw new Error(`could not link node_modules into ${dir}`);
-  } catch (e) {
-    remove();
-    throw e;
-  }
-  return { dir, remove };
 }
 
-async function afCases(browser, origin, { failures, log }) {
+async function afCases(browser, origin, { afrikaans, failures, log }) {
   const app = 'client';
   const ctx = { app, locale: 'af', failures, log };
   // A trainer's invite naming Afrikaans, on a browser in English.
@@ -565,7 +539,8 @@ async function afCases(browser, origin, { failures, log }) {
         await waitLang(s.page, 'af');
         expect(await checked(s.page, 'language-suggested-af'), 'af is not selected');
         const title = await heading(s.page);
-        expect(title === AF.picker.title, `the gate's title is "${title}"`);
+        const want = afrikaans('language.picker.title');
+        expect(title === want, `the gate's title is "${title}", not "${want}"`);
         return 'af first and selected';
       });
       await s.step('continue', async () => {
@@ -696,7 +671,8 @@ async function afCases(browser, origin, { failures, log }) {
         await card.waitFor({ timeout: 10000 });
         // Without the isolates around the language's name.
         const text = (await card.textContent()).replace(/[\u2066-\u2069]/g, '');
-        expect(text.includes('Gebruik Voltrix in Afrikaans?'), `the card says "${text}"`);
+        const want = afrikaans('language.offer.question', { app });
+        expect(text.includes(want), `the card says "${text}", not "${want}"`);
         expect(text.includes('Use Voltrix in Afrikaans?'), `the card has no English line: "${text}"`);
         return 'asked in Afrikaans';
       });
@@ -725,6 +701,7 @@ async function afCases(browser, origin, { failures, log }) {
 // h: { apps, locales, known, log, verbose }.
 export async function run(h) {
   const failures = [];
+  const catalog = loadAll(join(REPO, 'i18n'));
   const browser = await launch();
   try {
     for (const app of h.apps) {
@@ -732,32 +709,14 @@ export async function run(h) {
         h.log(`  ${app}: languages not there yet (no i18n script in apps/${app}/package.json)`);
         continue;
       }
+      const { code: unlisted, passed } = unlistedLanguage(catalog.locales, listedLanguages(app, catalog));
+      for (const p of passed) h.log(`  ${app}: ${p.code} is not listed, but the app reads it as ${p.means}, which is; the invite case takes the next`);
       const served = await serveApp(app, { log: h.verbose ? h.log : null });
       try {
-        for (const locale of h.locales) await appCases(browser, app, served.origin, { locale, failures, log: h.log });
+        for (const locale of h.locales) await appCases(browser, app, served.origin, { locale, unlisted, failures, log: h.log });
+        if (app === 'client') await afCases(browser, served.origin, { afrikaans: afrikaansTexts(catalog), failures, log: h.log });
       } finally {
         await served.close();
-      }
-      if (app === 'client') {
-        h.log('  client: a build with Afrikaans listed (e2e/.cache/language-af)');
-        const co = afCheckout(app);
-        try {
-          // Built into the worktree's own cache, which goes with it: the shared e2e/.cache/export keeps only two
-          // builds of each app (this checkout's and english --base's), and a third would push one of them out.
-          const built = await exportApp(app, {
-            repo: co.dir,
-            cache: join(co.dir, 'e2e', '.cache'),
-            log: h.verbose ? (s) => process.stdout.write(s) : null,
-          });
-          const af = await serveDir(built.dir);
-          try {
-            await afCases(browser, af.origin, { failures, log: h.log });
-          } finally {
-            await af.close();
-          }
-        } finally {
-          co.remove();
-        }
       }
     }
   } finally {

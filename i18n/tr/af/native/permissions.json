@@ -1,0 +1,14 @@
+{
+  "client.photos": { "t": "Laat Voltrix toe om jou foto’s te gebruik sodat jy stories, reels en foto’s in gesprekke kan deel, en ’n profielfoto en vorderingsfoto’s kan byvoeg.", "h": "a4ca9dd2", "by": "mt" },
+  "client.camera": { "t": "Laat Voltrix toe om jou kamera te gebruik om strepieskodes op kos te skandeer, en vir video-oproepe, foto’s in gesprekke, stories, reels en vorderingsfoto’s.", "h": "65b7e703", "by": "mt" },
+  "client.microphone": { "t": "Laat Voltrix toe om jou mikrofoon te gebruik vir stemoproepe en video-oproepe, en sodat jou video’s klank het.", "h": "e2fced6f", "by": "mt" },
+  "client.faceId": { "t": "Laat Voltrix toe om Face ID te gebruik om die app te ontsluit.", "h": "31f03235", "by": "mt" },
+  "client.location": { "t": "Laat Voltrix toe om jou ligging te gebruik om afrigters naby jou te vind.", "h": "dae974b9", "by": "mt" },
+  "client.savePhotos": { "t": "Laat Voltrix toe om roetinevideo’s op jou foon te stoor.", "h": "5ee6052f", "by": "mt" },
+  "coach.photos": { "t": "Laat Voltrix Coach toe om jou foto’s te gebruik sodat jy stories, reels, roetinevideo’s en foto’s in gesprekke kan deel, en ’n profielfoto kan byvoeg.", "h": "134962ee", "by": "mt" },
+  "coach.camera": { "t": "Laat Voltrix Coach toe om jou kamera te gebruik om strepieskodes op kos te skandeer en roetinevideo’s te verfilm, en vir video-oproepe, foto’s in gesprekke, stories en reels.", "h": "106b7aa2", "by": "mt" },
+  "coach.microphone": { "t": "Laat Voltrix Coach toe om jou mikrofoon te gebruik vir stemoproepe en video-oproepe, en sodat jou video’s klank het.", "h": "32971745", "by": "mt" },
+  "coach.faceId": { "t": "Laat Voltrix Coach toe om Face ID te gebruik om die app te ontsluit.", "h": "3a0b52ab", "by": "mt" },
+  "coach.location": { "t": "Laat Voltrix Coach toe om jou ligging te gebruik sodat kliënte naby jou jou kan vind.", "h": "9a3d2dae", "by": "mt" },
+  "coach.savePhotos": { "t": "Laat Voltrix Coach toe om roetinevideo’s op jou foon te stoor.", "h": "2d3332cb", "by": "mt" }
+}

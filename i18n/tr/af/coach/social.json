@@ -16,7 +16,7 @@
   "reel.gone": { "t": "Hierdie reel is nie meer beskikbaar nie", "h": "5f835dce", "by": "mt" },
   "post.title": { "t": "{kind, select, reel {Nuwe reel} other {Nuwe storie}}", "h": "4e78885b", "by": "mt" },
   "post.rules.title": { "t": "Gemeenskapsreëls", "h": "0df2210a", "by": "mt" },
-  "post.rules.intro": { "t": "Almal op Voltrix, kliënte en afrigters, kan sien wat jy deel. Stem asseblief voor jou eerste plasing in om dit so te hou:", "h": "9e3b0e90", "by": "mt" },
+  "post.rules.intro": { "t": "Almal op Voltrix, kliënte en afrigters, kan sien wat jy deel. Stem asseblief voor jou eerste plasing in om jou hierby te hou:", "h": "9e3b0e90", "by": "mt" },
   "post.agree": { "t": "Ek stem in", "h": "99955b75", "by": "mt" },
   "post.reelIntro": { "t": "{device, select, android {Reels is kort video’s van omtrent {seconds, plural, one {# sekonde} other {# sekondes}}.} ios {Reels is video’s van tot {max, plural, one {# sekonde} other {# sekondes}}.} other {Reels is video’s van tot {max, plural, one {# sekonde} other {# sekondes}} en {mb, number} MB.}} Almal op Voltrix, kliënte en afrigters, kan daarna kyk.", "h": "3266aa44", "by": "mt" },
   "post.storyIntro": { "t": "Jou storie wys {hours, plural, one {# uur} other {# uur}} lank op {@coach.frame.tab.home} vir almal op Voltrix en verdwyn dan.", "h": "ef0dbcfc", "by": "mt" },
@@ -33,7 +33,7 @@
   "media.camera": { "t": "Voltrix Coach het jou kamera hiervoor nodig. Laat dit in jou foon se instellings toe en probeer dan weer.", "h": "5e7f54bd", "by": "mt" },
   "media.reelIsVideo": { "t": "Reels is video’s. Kies eerder ’n video.", "h": "e686350e", "by": "mt" },
   "media.photoUnreadable": { "t": "Kon nie die foto lees nie. Probeer ’n ander een.", "h": "98633945", "by": "mt" },
-  "media.tooLong": { "t": "Video’s kan tot {max, plural, one {# sekonde} other {# sekondes}} lank wees. Hierdie een is {seconds, number}.", "h": "dd947989", "by": "mt" },
+  "media.tooLong": { "t": "Video’s kan tot {max, plural, one {# sekonde} other {# sekondes}} lank wees. Dié een is {seconds, plural, one {# sekonde} other {# sekondes}}.", "h": "dd947989", "by": "mt" },
   "media.format": { "t": "Gebruik asseblief ’n MP4- of MOV-video, sodat dit op elke foon speel.", "h": "6f271b0d", "by": "mt" },
   "media.tooBig": { "t": "{device, select, android {Hierdie video is te groot om te deel (meer as {mb, number} MB). Probeer ’n korter snit van omtrent {seconds, plural, one {# sekonde} other {# sekondes}}.} other {Hierdie video is te groot om te deel (meer as {mb, number} MB). Probeer ’n korter snit.}}", "h": "3d52e896", "by": "mt" },
   "stories.ended": { "t": "Hierdie storie is verby.", "h": "3181522a", "by": "mt" },
@@ -49,7 +49,7 @@
   "stories.likesSpoken": { "t": "{count, plural, one {Sien wie van jou storie hou, {count, number} like} other {Sien wie van jou storie hou, {count, number} likes}}", "h": "abc3f64a", "by": "mt" },
   "stories.likesSpokenUnknown": { "t": "Sien wie van jou storie hou", "h": "ff1c79a8", "by": "mt" },
   "stories.like": { "t": "Hou van storie", "h": "3ed77d0d", "by": "mt" },
-  "stories.unlike": { "t": "Hou nie meer van storie nie", "h": "1ad5eed1", "by": "mt" },
+  "stories.unlike": { "t": "Trek like terug", "h": "1ad5eed1", "by": "mt" },
   "ago.now": { "t": "nou", "h": "ed5eb9a3", "by": "mt" },
   "ago.days": { "t": "{count, plural, one {# d.} other {# d.}}", "h": "1e1bfa63", "by": "mt" }
 }

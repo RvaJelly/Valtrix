@@ -86,7 +86,7 @@
   "requestExpiredTimePassed": { "t": "Kgopelo ye e feletšwe ke nako: nako ya yona e fetile.", "h": "b9780910", "by": "mt" },
   "requestNoLongerAvailable": { "t": "Kgopelo ye ga e sa le gona.", "h": "5d115973", "by": "mt" },
   "requestWithdrawn": { "t": "Kgopelo ye e gogetšwe morago.", "h": "86362957", "by": "mt" },
-  "seeUpWeeksAhead": { "t": "O ka bona go fihla go {max, plural, one {beke ye #} other {dibeke tše #}} tša ka pele.", "h": "cb5e42d9", "by": "mt" },
+  "seeUpWeeksAhead": { "t": "O ka bona go fihla go {max, plural, one {beke ye # ya ka pele} other {dibeke tše # tša ka pele}}.", "h": "cb5e42d9", "by": "mt" },
   "sentLotReportsToday": { "t": "O begile gantši lehono. Leka gape gosasa.", "h": "38e81cec", "by": "mt" },
   "sentRequestsTodayTry": { "t": "O rometše {count, plural, one {kgopelo ye #} other {dikgopelo tše #}} lehono. Leka gape gosasa.", "h": "f5f327a9", "by": "mt" },
   "sessionDoesntRepeat": { "t": "Katišo ye ga e boeletšwe.", "h": "043b0eb5", "by": "mt" },

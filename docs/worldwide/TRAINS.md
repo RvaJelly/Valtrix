@@ -3507,6 +3507,69 @@ this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that nam
 | M5b the tools: the style-guide check, provenance by resolved English | e58c772 | 15019a5 | fix on the first review (report 9c01d24: the handover failed one i18n test in `check.test.mjs`, outside its Owns, whose loan request could not reach the conductor, so it left the tested two-line patch in its report; a minor in `styleSections()`: inline code in three backticks and `<!--` inside a code block, fixed with two tests in 2c525ef), fix again on the second (report 85234e5: the same file; a new minor: a code fence opened on a list item’s own line hid the headings after it, fixed with a test in a4b4713) and on the third (report 15019a5: the same file alone, the workflow’s two fix rounds spent). The conductor applied the patch at the merge; the reviewer’s trial merge with it passed every i18n test and `--glossary` for the ten wave A languages. |
 | M5a the harness: the browser-closed stop, the build lock, the clash check, six states | 68367de | 999b264 | merge on the first review, with one minor finding for the conductor (`sweep.mjs` still does not stop when its browser closes; the spec named `english.mjs` only): Follow-ups below. The reviewer ran `english --train` and the sweep on the changed screens only; the rest of the gate passed. |
 | M5c the peek’s format pack | fca8136 | b998494 | merge on the first review, with two minor findings for the conductor (README, DESIGN 1.5 and 1.12 and Train 2’s kept difference still described a peek reading the full bundle: applied at the merge; `loadersWithPacks()` in `app.mjs` wraps `loadersTs()` because `lib/codegen.mjs` is in no Owns list: Follow-ups below). The reviewer ran every spec check but the gate’s `english --train` and full sweep. |
+| tr-af-g1 Afrikaans g1 (shared) | 13f3847 | 217b7ec | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-af-g2 Afrikaans g2 (coach booking, calendar, clients, exercises, frame, home) | a65306b | f9f544e | merge on the first review, with one minor finding (step2-reviews.md) |
+| tr-af-g3 Afrikaans g3 (coach money, nutrition, programs, records) | d43c792 | daa18f4 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-af-g4 Afrikaans g4 (coach settings, social, start; client booking, food, health, home, progress) | f476d07 | 85ea1c0 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-af-g5 Afrikaans g5 (client settings, social, start, trainers, workouts; format, language, errors) | 8e072a4 | 62ca70e | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-af-g6 Afrikaans g6 (server, content, legal, native, site, store) | 6298764 | 6d16b07 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-zu-g1 isiZulu g1 (shared) | 7fb80a0 | 6ddc444 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-zu-g2 isiZulu g2 (coach booking, calendar, clients, exercises, frame, home) | 1f4ece4 | cd2ea34 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-zu-g3 isiZulu g3 (coach money, nutrition, programs, records) | 572f161 | 60bed48 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-zu-g4 isiZulu g4 (coach settings, social, start; client booking, food, health, home, progress) | d758d21 | 946e90d | fix on the first review (report 86fb2fb: one blocking finding in booking.json), then merge on the second, with one minor finding (step2-reviews.md) |
+| tr-zu-g5 isiZulu g5 (client settings, social, start, trainers, workouts; format, language, errors) | 0958004 | ff0de66 | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-zu-g6 isiZulu g6 (server, content, legal, native, site, store) | 91ecec0 | 9a8fb39 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-xh-g1 isiXhosa g1 (shared) | 2a39bff | 08506dc | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-xh-g2 isiXhosa g2 (coach booking, calendar, clients, exercises, frame, home) | 1c615bd | 48b2c08 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-xh-g3 isiXhosa g3 (coach money, nutrition, programs, records) | deb1e5e | 7c7c32d | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-xh-g4 isiXhosa g4 (coach settings, social, start; client booking, food, health, home, progress) | 7029028 | c70bcbc | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-xh-g5 isiXhosa g5 (client settings, social, start, trainers, workouts; format, language, errors) | 3cb65d3 | ebda8eb | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-xh-g6 isiXhosa g6 (server, content, legal, native, site, store) | f3c23be | 291c6c9 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-nso-g1 Sepedi g1 (shared) | e489dab | 09bd405 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-nso-g2 Sepedi g2 (coach booking, calendar, clients, exercises, frame, home) | c60f9b2 | c4d064f | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-nso-g3 Sepedi g3 (coach money, nutrition, programs, records) | e7dcbe7 | 005f001 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-nso-g4 Sepedi g4 (coach settings, social, start; client booking, food, health, home, progress) | d0beb50 | 210a252 | merge on the first review, with five minor findings (step2-reviews.md) |
+| tr-nso-g5 Sepedi g5 (client settings, social, start, trainers, workouts; format, language, errors) | 4a04213 | d920ce1 | merge on the first review, with five minor findings (step2-reviews.md) |
+| tr-nso-g6 Sepedi g6 (server, content, legal, native, site, store) | 9f4ca27 | a1f194e | merge on the first review, with one minor finding (step2-reviews.md) |
+| tr-tn-g1 Setswana g1 (shared) | 82eb744 | 2ebaa9f | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-tn-g2 Setswana g2 (coach booking, calendar, clients, exercises, frame, home) | df334e9 | 2040bea | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-tn-g3 Setswana g3 (coach money, nutrition, programs, records) | fc7eb62 | 22f463d | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-tn-g4 Setswana g4 (coach settings, social, start; client booking, food, health, home, progress) | 27fe941 | d85ef4b | merge on the first review, with six minor findings (step2-reviews.md) |
+| tr-tn-g5 Setswana g5 (client settings, social, start, trainers, workouts; format, language, errors) | 1e7ed52 | a5b9d5e | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-tn-g6 Setswana g6 (server, content, legal, native, site, store) | 247d701 | e24d847 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-st-g1 Sesotho g1 (shared) | 30e8278 | 85daa8c | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-st-g2 Sesotho g2 (coach booking, calendar, clients, exercises, frame, home) | bc67ea1 | 65f04e8 | merge on the first review, with six minor findings (step2-reviews.md) |
+| tr-st-g3 Sesotho g3 (coach money, nutrition, programs, records) | 80203ea | 1393591 | fix on the first review (report b52a8c3: one blocking finding in money.json), then merge on the second, with two minor findings (step2-reviews.md) |
+| tr-st-g4 Sesotho g4 (coach settings, social, start; client booking, food, health, home, progress) | 525c8b5 | a5c1f2c | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-st-g5 Sesotho g5 (client settings, social, start, trainers, workouts; format, language, errors) | c7d3227 | 3c0ba14 | merge on the first review, with five minor findings (step2-reviews.md) |
+| tr-st-g6 Sesotho g6 (server, content, legal, native, site, store) | f889200 | 1e6c043 | merge on the first review, with five minor findings (step2-reviews.md) |
+| tr-ts-g1 Xitsonga g1 (shared) | f3e05b8 | 3f4b120 | merge on the first review, with one minor finding (step2-reviews.md) |
+| tr-ts-g2 Xitsonga g2 (coach booking, calendar, clients, exercises, frame, home) | bace8fb | 189f862 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-ts-g3 Xitsonga g3 (coach money, nutrition, programs, records) | 705affe | e10e614 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-ts-g4 Xitsonga g4 (coach settings, social, start; client booking, food, health, home, progress) | 6d11d02 | 4b03ebb | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-ts-g5 Xitsonga g5 (client settings, social, start, trainers, workouts; format, language, errors) | c4db684 | 20463a7 | merge on the first review, with six minor findings (step2-reviews.md) |
+| tr-ts-g6 Xitsonga g6 (server, content, legal, native, site, store) | 390a211 | 4defdc1 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-ss-g1 siSwati g1 (shared) | fa304f1 | 82cb55b | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-ss-g2 siSwati g2 (coach booking, calendar, clients, exercises, frame, home) | 78ca223 | ec50530 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-ss-g3 siSwati g3 (coach money, nutrition, programs, records) | 9d50159 | 89b160c | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-ss-g4 siSwati g4 (coach settings, social, start; client booking, food, health, home, progress) | 901533b | c975ac3 | merge on the first review, with five minor findings (step2-reviews.md) |
+| tr-ss-g5 siSwati g5 (client settings, social, start, trainers, workouts; format, language, errors) | e93492c | 74234f3 | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-ss-g6 siSwati g6 (server, content, legal, native, site, store) | 4c867f5 | 52f87f1 | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-ve-g1 Tshivenḓa g1 (shared) | 8c8e1bb | 4a37b6f | merge on the first review, with one minor finding (step2-reviews.md) |
+| tr-ve-g2 Tshivenḓa g2 (coach booking, calendar, clients, exercises, frame, home) | 0e59006 | 3383c93 | merge on the first review, with six minor findings (step2-reviews.md) |
+| tr-ve-g3 Tshivenḓa g3 (coach money, nutrition, programs, records) | 15b1a34 | 616fa8f | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-ve-g4 Tshivenḓa g4 (coach settings, social, start; client booking, food, health, home, progress) | 83ce8b0 | 71fd33d | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-ve-g5 Tshivenḓa g5 (client settings, social, start, trainers, workouts; format, language, errors) | d73950a | a36c7a6 | merge on the first review, with five minor findings (step2-reviews.md) |
+| tr-ve-g6 Tshivenḓa g6 (server, content, legal, native, site, store) | d379148 | cebfa9a | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-nr-g1 isiNdebele g1 (shared) | 0655ba0 | bb7cf4d | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-nr-g2 isiNdebele g2 (coach booking, calendar, clients, exercises, frame, home) | 4007c42 | 0a4d924 | merge on the first review, with two minor findings (step2-reviews.md) |
+| tr-nr-g3 isiNdebele g3 (coach money, nutrition, programs, records) | 478bc48 | 272ba17 | merge on the first review, with three minor findings (step2-reviews.md) |
+| tr-nr-g4 isiNdebele g4 (coach settings, social, start; client booking, food, health, home, progress) | 496f815 | bdd6fd2 | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-nr-g5 isiNdebele g5 (client settings, social, start, trainers, workouts; format, language, errors) | 01bfec9 | 7c4cfd4 | merge on the first review, with four minor findings (step2-reviews.md) |
+| tr-nr-g6 isiNdebele g6 (server, content, legal, native, site, store) | b04c245 | 6de37e7 | merge on the first review, with four minor findings (step2-reviews.md) |
+| tx-zu isiZulu: the booking form's two price placeholders over their `max` | b430f13 | 5063658 | merge on the first review, with no findings (`check.mjs --locale zu` from 2 errors to 0, the warning count unchanged; "eka-{first}" and "eyakho evamile" lean on the field's label) |
+| tx-st Sesotho: the booking form's usual-price placeholder over its `max` | 7b6f32d | b9671b4 | merge on the first review, with no findings (the longest branch from 25 to 19 graphemes of 24; "ya kamehla" matches `coach.money.priceSheet.usual`) |
+| M5f the glossary check: terms inside kept names, path signs the English holds | e18736f | 1a521c0 | merge on the first review, with one minor finding for the conductor (the goal's wording, "take out every `same` phrase", differs from the rule as built, which hides a term only inside a longer kept phrase: PLAN amended at 0d80d54) |
 
 ### Step 1 merge (Train 5)
 

@@ -2,22 +2,22 @@
   "terms": {
     "trainer": {
       "term": "umbanduli",
-      "forms": ["ababanduli", "umbanduli wakho", "ababanduli bakho", "kumbanduli", "nombanduli", "ngumbanduli"],
+      "forms": ["ababanduli", "umbanduli wakho", "ababanduli bakho", "kumbanduli", "nombanduli", "ngumbanduli", "mbanduli", "babanduli"],
       "note": "Class 1/2, from “bandula”, the isiNdebele word for training people. The other Nguni languages have “qeqesha”."
     },
     "personalTrainer": {
       "term": "umbanduli womuntu ngamunye",
-      "forms": ["ababanduli bomuntu ngamunye", "umbanduli wakho"],
+      "forms": ["ababanduli bomuntu ngamunye", "umbanduli wakho", "mbanduli womuntu ngamunye"],
       "note": "No settled phrase: “a trainer for each person”. Inside the apps write only “umbanduli”."
     },
     "client": {
       "term": "iklayenti",
-      "forms": ["amaklayenti", "iklayenti lakho", "amaklayenti wakho", "kumaklayenti", "eklayentini"],
+      "forms": ["amaklayenti", "iklayenti lakho", "amaklayenti wakho", "kumaklayenti", "eklayentini", "klayenti"],
       "note": "Class 5/6: iklayenti lami, amaklayenti wami. “Ikhasimende” is a shop’s or a company’s customer."
     },
     "voltrixMember": {
       "term": "ilunga le-Voltrix",
-      "forms": ["amalunga we-Voltrix", "ilunga"],
+      "forms": ["amalunga we-Voltrix", "ilunga", "lunga", "elungeni"],
       "note": "The short label (max 10) is “Ilunga”. IsiNdebele writes “ilunga”, isiZulu “ilungu”."
     },
     "trainersList": {
@@ -32,7 +32,7 @@
     },
     "specialty": {
       "term": "umkhakha",
-      "forms": ["imikhakha", "emkhakheni"],
+      "forms": ["imikhakha", "emkhakheni", "mikhakha"],
       "note": "Class 3/4, a field somebody is good at. No single settled word."
     },
     "yearsOfExperience": {
@@ -47,16 +47,16 @@
     },
     "invite": {
       "term": "isimemo",
-      "forms": ["iimemo", "isimemo sakho", "umemile", "ukumeme", "mema"],
+      "forms": ["iimemo", "isimemo sakho", "umemile", "ukumeme", "mema", "simemo", "eememo", "simemweni", "umenywe", "ulimeme"],
       "note": "Class 7/8: isiNdebele makes the plural “iimemo”. The verb is “mema”."
     },
     "inviteCode": {
       "term": "ikhowudi yesimemo",
-      "forms": ["amakhowudi wesimemo", "ngekhowudi yesimemo", "ikhowudi yakho yesimemo"]
+      "forms": ["amakhowudi wesimemo", "ngekhowudi yesimemo", "ikhowudi yakho yesimemo", "khowudi yesimemo"]
     },
     "request": {
       "term": "isibawo",
-      "forms": ["iimbawo", "isibawo sakho", "ubawile", "bawa"],
+      "forms": ["iimbawo", "isibawo sakho", "ubawile", "bawa", "sibawo", "eembawo"],
       "note": "Class 7/8. The isiNdebele word; the others have “isicelo”. A status chip about a request agrees with it (si-)."
     },
     "trainWith": {
@@ -66,7 +66,7 @@
     },
     "connected": {
       "term": "nihlangene",
-      "forms": ["uhlangene", "kuhlanganisiwe", "uhlanganisiwe", "hlanganisa", "hlangana", "ukuhlanganisa"],
+      "forms": ["uhlangene", "kuhlanganisiwe", "uhlanganisiwe", "hlanganisa", "hlangana", "ukuhlanganisa", "hlangene"],
       "note": "Two people: “Uhlangene no-{name}”. A phone or Health Connect: “kuhlanganisiwe”."
     },
     "join": {
@@ -77,12 +77,12 @@
     "leaveTrainer": {
       "term": "tjhiya",
       "forms": ["ukutjhiya", "utjhiye", "uwatjhiye"],
-      "note": "Leaving a trainer. Leaving a page is “phuma”."
+      "note": "Leaving a trainer. Leaving a page is “phuma”. To leave a page or a list is “phuma”."
     },
     "accept": {
       "term": "yamukela",
-      "forms": ["ukwamukela", "wamukele", "samukelwe", "yamukelwe", "wamukela", "uyamukela"],
-      "note": "A request that was accepted: “Samukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”."
+      "forms": ["ukwamukela", "wamukele", "samukelwe", "yamukelwe", "wamukela", "uyamukela", "mukele", "mukela"],
+      "note": "A request that was accepted: “Samukelwe”. Agreeing to the Terms is “vuma”: “Ngiyavuma…”. Agreeing to the Terms is “vuma”; for an invite or a request keep this word."
     },
     "approve": {
       "term": "gunyaza",
@@ -140,7 +140,7 @@
     },
     "session": {
       "term": "iseshini",
-      "forms": ["amaseshini", "iseshini yakho", "amaseshini wakho", "kuseshini", "ngeseshini"],
+      "forms": ["amaseshini", "iseshini yakho", "amaseshini wakho", "kuseshini", "ngeseshini", "seshini"],
       "note": "Class 9/6: amaseshini wami. “Isikhathi” is only the time of day."
     },
     "book": {
@@ -150,7 +150,7 @@
     },
     "booking": {
       "term": "ukubhuka",
-      "forms": ["okubhukiweko", "ukubhuka okutjha", "wokubhuka"],
+      "forms": ["okubhukiweko", "ukubhuka okutjha", "wokubhuka", "kubhuka", "ibhuke"],
       "note": "The infinitive is the noun (class 15): “ukubhuka okutjha”. The appointment itself is “iseshini”."
     },
     "onlineBooking": {
@@ -174,7 +174,7 @@
     },
     "booked": {
       "term": "Ibhukiwe",
-      "forms": ["kubhukiwe", "zibhukiwe", "abhukiwe", "esibhukiweko", "ebhukiweko"],
+      "forms": ["kubhukiwe", "zibhukiwe", "abhukiwe", "esibhukiweko", "ebhukiweko", "bhukiwe", "bhukwa", "bhukwe", "bhukele", "bhukelwe", "bhukileko", "ubhuke", "libhuke"],
       "note": "Agrees with “iseshini” (i-). 8 letters, inside the chip’s 10."
     },
     "done": {
@@ -184,7 +184,7 @@
     },
     "noShow": {
       "term": "Akakafiki",
-      "forms": ["abangakafiki", "ongakafiki", "ukungafiki", "akhange afike"],
+      "forms": ["abangakafiki", "ongakafiki", "ukungafiki", "akhange afike", "kafiki"],
       "note": "“Has not come”, 9 letters. “Akhange afike” is fuller but too long for the 10-letter chip. The plural heading is “Abangakafiki”."
     },
     "missedSession": {
@@ -199,7 +199,7 @@
     },
     "waiting": {
       "term": "Silindile",
-      "forms": ["kulindile", "ilindile", "alindile", "kulindwe", "ulindele", "elindileko", "linda"],
+      "forms": ["kulindile", "ilindile", "alindile", "kulindwe", "ulindele", "elindileko", "linda", "ulindile", "ilindele"],
       "note": "Si- for a request or an invite (isibawo, isimemo). “Waiting for {name}”: “Kulindwe u-{name}”."
     },
     "upcoming": {
@@ -229,7 +229,7 @@
     },
     "calendar": {
       "term": "ikhalenda",
-      "forms": ["amakhalenda", "ekhalendeni", "kukhalenda", "ikhalenda yakho"],
+      "forms": ["amakhalenda", "ekhalendeni", "kukhalenda", "ikhalenda yakho", "khalenda"],
       "note": "Class 9/6."
     },
     "calendarLink": {
@@ -239,7 +239,7 @@
     },
     "pack": {
       "term": "iphakheji",
-      "forms": ["amaphakheji", "iphakheji yakho", "kuphakheji"],
+      "forms": ["amaphakheji", "iphakheji yakho", "kuphakheji", "phakheji", "phakhejini"],
       "note": "Class 9/6. A product’s packaging is another word: “iphakethe”."
     },
     "sessionPrice": {
@@ -279,12 +279,12 @@
     },
     "paid": {
       "term": "Ibhadelwe",
-      "forms": ["kubhadelwe", "abhadelwe", "ibhadeliwe", "ebhadelweko", "ubhadele"],
+      "forms": ["kubhadelwe", "abhadelwe", "ibhadeliwe", "ebhadelweko", "ubhadele", "bhadeleko"],
       "note": "“Bhadela” is the everyday word. Agrees with the thing: iseshini and iphakheji i-; with nothing named, ku-."
     },
     "notPaid": {
       "term": "Ayikabhadelwa",
-      "forms": ["akukabhadelwa", "engakabhadelwa", "awakabhadelwa"],
+      "forms": ["akukabhadelwa", "engakabhadelwa", "awakabhadelwa", "kabhadelwa"],
       "note": "“Not paid yet”: says nothing worse than that."
     },
     "markPaid": {
@@ -314,12 +314,12 @@
     },
     "freeTrial": {
       "term": "ukulinga simahla",
-      "forms": ["ukulinga kwakho simahla", "ukulinga"],
+      "forms": ["ukulinga kwakho simahla", "ukulinga", "kulinga simahla", "kulinga kwakho simahla"],
       "note": "The verb, not “isilingo”, which is a temptation."
     },
     "freeDays": {
       "term": "amalanga wasimahla",
-      "forms": ["ilanga lasimahla", "amalanga wakho wasimahla"],
+      "forms": ["ilanga lasimahla", "amalanga wakho wasimahla", "langa lasimahla", "malanga wasimahla"],
       "note": "Never “ukulinga” in these store versions."
     },
     "freeAccess": {
@@ -334,12 +334,12 @@
     },
     "plan": {
       "term": "iplani",
-      "forms": ["amaplani", "iplani yakho", "kuplani"],
+      "forms": ["amaplani", "iplani yakho", "kuplani", "plani", "eplanini"],
       "note": "Class 9/6. Kept apart from “ihlelo” (program): a plan holds programs. The tab is “Iplani”."
     },
     "program": {
       "term": "ihlelo",
-      "forms": ["amahlelo", "ehlelweni", "ihlelo lakho", "kuhlelo"],
+      "forms": ["amahlelo", "ehlelweni", "ihlelo lakho", "kuhlelo", "hlelo", "hlelweni"],
       "note": "Class 5/6 in isiNdebele (isiZulu “uhlelo, izinhlelo”). The tab is “Amahlelo”."
     },
     "workout": {
@@ -349,16 +349,16 @@
     },
     "voltrixTemplate": {
       "term": "isifanekiso",
-      "forms": ["iimfanekiso", "isifanekiso se-Voltrix", "iimfanekiso ze-Voltrix"]
+      "forms": ["iimfanekiso", "isifanekiso se-Voltrix", "iimfanekiso ze-Voltrix", "fanekiso", "mfanekisweni"]
     },
     "exercise": {
       "term": "umthabululo",
-      "forms": ["imithabululo", "emthabululweni", "ukuthabulula umzimba", "ukuzithabulula"],
+      "forms": ["imithabululo", "emthabululweni", "ukuthabulula umzimba", "ukuzithabulula", "thabululo", "zithabulul", "thabululweni"],
       "note": "One movement, class 3/4, from “thabulula umzimba”, to exercise the body. No settled noun for a single exercise: for native review."
     },
     "exerciseLibrary": {
       "term": "Ibulungelo lemithabululo",
-      "forms": ["ebulungelweni lemithabululo", "ibulungelo"],
+      "forms": ["ebulungelweni lemithabululo", "ibulungelo", "bulungelo lemithabululo"],
       "note": "On Home the shortcut is “Ibulungelo”."
     },
     "muscleGroup": {
@@ -427,7 +427,7 @@
     },
     "set": {
       "term": "isethi",
-      "forms": ["amasethi", "isethi yakho", "amasethi wakho"],
+      "forms": ["amasethi", "isethi yakho", "amasethi wakho", "sethi", "sethini"],
       "note": "Class 9/6. “A set of hours” is another word (“ama-iri”)."
     },
     "rep": {
@@ -451,7 +451,7 @@
     },
     "demoVideo": {
       "term": "ividiyo yokutjengisa",
-      "forms": ["amavidiyo wokutjengisa", "amademo", "idemo"],
+      "forms": ["amavidiyo wokutjengisa", "amademo", "idemo", "vidiyo yokutjengisa"],
       "note": "The narrow row is “Amademo”."
     },
     "workoutVideo": {
@@ -465,16 +465,16 @@
     },
     "log": {
       "term": "tlola",
-      "forms": ["ukutlola", "utlole", "kutloliwe", "etloliweko", "akukatlolwa", "utlolile"],
+      "forms": ["ukutlola", "utlole", "kutloliwe", "etloliweko", "akukatlolwa", "utlolile", "tloliwe", "tlolwa", "tlolwe", "atlole", "kakatloli"],
       "note": "Plain “write down”. IsiNdebele writes “tlola”, the others “bhala”."
     },
     "workoutHistory": {
       "term": "umlando wokujima",
-      "forms": ["umlando wakho wokujima", "emlandweni", "umlando"]
+      "forms": ["umlando wakho wokujima", "emlandweni", "umlando", "mlando"]
     },
     "personalBest": {
       "term": "irekhodi",
-      "forms": ["amarekhodi", "irekhodi elitjha", "amarekhodi amatjha", "irekhodi lakho"],
+      "forms": ["amarekhodi", "irekhodi elitjha", "amarekhodi amatjha", "irekhodi lakho", "rekhodi"],
       "note": "Without a possessive it serves the client’s own page and the trainer’s view. “New best”: “Irekhodi elitjha”."
     },
     "oneRepMax": {
@@ -503,17 +503,17 @@
     },
     "progress": {
       "term": "ituthuko",
-      "forms": ["ituthuko yakho", "yetuthuko", "etuthukweni"],
+      "forms": ["ituthuko yakho", "yetuthuko", "etuthukweni", "tuthuko"],
       "note": "Short enough for the tab. IsiNdebele writes “ituthuko”, isiZulu “intuthuko”."
     },
     "checkIn": {
       "term": "umbiko weveke",
-      "forms": ["imibiko yeveke", "umbiko wakho weveke", "embikweni weveke", "imibiko"],
+      "forms": ["imibiko yeveke", "umbiko wakho weveke", "embikweni weveke", "imibiko", "mbiko weveke", "mbiko wakhe weveke", "mbiko wakho weveke", "mibiko yeveke", "mibiko yeemveke"],
       "note": "No settled word: “the week’s report”, always with “weveke”. The button is “Thumela umbiko weveke”. The noun for reporting a person is “isinghonghoyilo”."
     },
     "reply": {
       "term": "ipendulo",
-      "forms": ["iimpendulo", "phendula", "uphendule", "ipendulo yakho"]
+      "forms": ["iimpendulo", "phendula", "uphendule", "ipendulo yakho", "pendulo"]
     },
     "wins": {
       "term": "Okukhambe kuhle",
@@ -527,7 +527,7 @@
     },
     "habit": {
       "term": "umukghwa",
-      "forms": ["imikghwa", "imikghwa yakho", "emikghweni"],
+      "forms": ["imikghwa", "imikghwa yakho", "emikghweni", "mikghwa"],
       "note": "“Umkhuba” is a bad trick in isiNdebele, so this differs from isiZulu and siSwati on purpose."
     },
     "steps": {
@@ -536,17 +536,17 @@
     },
     "sleep": {
       "term": "ukulala",
-      "forms": ["ulale", "ubuthongo", "wokulala"],
+      "forms": ["ulale", "ubuthongo", "wokulala", "kulala"],
       "note": "Hours: “ama-iri wokulala”."
     },
     "target": {
       "term": "ithagethi",
-      "forms": ["amathagethi", "kuthagethi", "ithagethi yakho"],
+      "forms": ["amathagethi", "kuthagethi", "ithagethi yakho", "thagethi"],
       "note": "A number for each day. Loan, to keep it apart from “umnqopho”."
     },
     "goal": {
       "term": "umnqopho",
-      "forms": ["iminqopho", "umnqopho wakho"],
+      "forms": ["iminqopho", "umnqopho wakho", "mnqopho"],
       "note": "What the person wants in the end."
     },
     "bodyWeight": {
@@ -555,15 +555,15 @@
     },
     "measurements": {
       "term": "iinlinganiso",
-      "forms": ["isilinganiso", "iinlinganiso zomzimba"]
+      "forms": ["isilinganiso", "iinlinganiso zomzimba", "nlinganiso"]
     },
     "progressPhoto": {
       "term": "iinthombe zetuthuko",
-      "forms": ["isithombe setuthuko", "iinthombe zakho zetuthuko"]
+      "forms": ["isithombe setuthuko", "iinthombe zakho zetuthuko", "nthombe zetuthuko", "sithombe setuthuko"]
     },
     "healthForm": {
       "term": "iforomo lezepilo",
-      "forms": ["amaforomo wezepilo", "iforomo lakho lezepilo", "kuforomo lezepilo"]
+      "forms": ["amaforomo wezepilo", "iforomo lakho lezepilo", "kuforomo lezepilo", "foromo lezepilo", "foromo lakhe lezepilo", "foromo lami lezepilo"]
     },
     "doctorsOk": {
       "term": "imvumo kadorhodere",
@@ -572,7 +572,7 @@
     },
     "food": {
       "term": "ukudla",
-      "forms": ["kokudla", "ekudleni", "udle"],
+      "forms": ["kokudla", "ekudleni", "udle", "kudla"],
       "note": "The tab is “Ukudla”."
     },
     "foodDiary": {
@@ -581,7 +581,7 @@
     },
     "nutritionPlan": {
       "term": "iplani yokudla",
-      "forms": ["iplani yakho yokudla", "amaplani wokudla"],
+      "forms": ["iplani yakho yokudla", "amaplani wokudla", "plani yokudla", "plani yakho yokudla"],
       "note": "Always in full."
     },
     "calories": {
@@ -605,31 +605,31 @@
     },
     "meal": {
       "term": "isidlo",
-      "forms": ["iindlo", "esidlweni"],
+      "forms": ["iindlo", "esidlweni", "eendlo"],
       "note": "Class 7/8."
     },
     "serving": {
       "term": "isabelo",
-      "forms": ["izabelo", "isabelo esi"],
+      "forms": ["izabelo", "isabelo esi", "sabelo"],
       "note": "A “share” of a pack is “ingcenye”."
     },
     "barcode": {
       "term": "ibhakhowudi",
-      "forms": ["amabhakhowudi", "kubhakhowudi"]
+      "forms": ["amabhakhowudi", "kubhakhowudi", "bhakhowudi"]
     },
     "chat": {
       "term": "iinkulumo",
-      "forms": ["ikulumo", "ekulumeni", "khuluma"],
+      "forms": ["ikulumo", "ekulumeni", "khuluma", "nkulumo"],
       "note": "The tab is “Iinkulumo”. The others have the root of “xoxa” or “ncokola”."
     },
     "message": {
       "term": "umlayezo",
-      "forms": ["imilayezo", "emlayezweni", "umlayezo wakho"],
+      "forms": ["imilayezo", "emlayezweni", "umlayezo wakho", "layezo"],
       "note": "As a button: “Thumela umlayezo”; in the 10-letter chip “Umlayezo”."
     },
     "videoCall": {
       "term": "ikholi yevidiyo",
-      "forms": ["amakholi wevidiyo", "ngekholi yevidiyo"]
+      "forms": ["amakholi wevidiyo", "ngekholi yevidiyo", "newevidiyo"]
     },
     "voiceCall": {
       "term": "ikholi yelizwi",
@@ -637,11 +637,11 @@
     },
     "notification": {
       "term": "isaziso",
-      "forms": ["izaziso", "isaziso esitjha"]
+      "forms": ["izaziso", "isaziso esitjha", "saziso", "zaziso"]
     },
     "reminder": {
       "term": "isikhumbuzo",
-      "forms": ["iinkhumbuzo", "isikhumbuzo seseshini"]
+      "forms": ["iinkhumbuzo", "isikhumbuzo seseshini", "sikhumbuzo"]
     },
     "quietHours": {
       "term": "ama-iri wokuthula",
@@ -664,27 +664,27 @@
     },
     "comment": {
       "term": "umbono",
-      "forms": ["imibono", "umbono wakho", "imibono yabanye"]
+      "forms": ["imibono", "umbono wakho", "imibono yabanye", "mbono", "mibono"]
     },
     "likes": {
       "term": "ama-like",
-      "forms": ["like", "ithandwe", "kuthandwe ngu", "uthande"],
+      "forms": ["like", "ithandwe", "kuthandwe ngu", "uthande", "abathande"],
       "note": "“Liked by”: “Ithandwe ngu-”."
     },
     "share": {
       "term": "yabelana",
-      "forms": ["ukwabelana", "yabelane", "kwabelenwe", "wabelane"],
+      "forms": ["ukwabelana", "yabelane", "kwabelenwe", "wabelane", "kwabelana", "kwabelwana"],
       "note": "“Share” as a part of a pack is “ingcenye”."
     },
     "report": {
       "term": "bika",
-      "forms": ["ubikile", "ubike", "obikileko", "isinghonghoyilo"],
+      "forms": ["ubikile", "ubike", "obikileko", "isinghonghoyilo", "bikwe", "bikwa", "uzibike", "singhonghoyilo", "nghonghoyilo"],
       "note": "The noun “your report” is “isinghonghoyilo sakho”, so that it is not read as “umbiko weveke”."
     },
     "blockPerson": {
       "term": "vimba",
-      "forms": ["ukuvimba", "uvinjiwe", "abavinjiweko", "umvimbe", "vulela", "uvulele"],
-      "note": "“Unblock” is “Vulela”. A time is “vala”."
+      "forms": ["ukuvimba", "uvinjiwe", "abavinjiweko", "umvimbe", "vulela", "uvulele", "vimbe", "vimbile", "vinjiwe"],
+      "note": "“Unblock” is “Vulela”. A time is “vala”. To block time in the calendar is “vala isikhathi”."
     },
     "suspended": {
       "term": "ijanyisiwe",
@@ -698,7 +698,7 @@
     },
     "verified": {
       "term": "Uhloliwe",
-      "forms": ["uhloliwe", "ihloliwe", "kuhloliwe", "ohloliweko"],
+      "forms": ["uhloliwe", "ihloliwe", "kuhloliwe", "ohloliweko", "uhlolwe"],
       "note": "“Has been checked”. An email address is “qinisekisa”, another word on purpose."
     },
     "communityRules": {
@@ -707,7 +707,7 @@
     },
     "termsOfService": {
       "term": "Imibandela Yesevisi",
-      "forms": ["Mibandela Yesevisi", "Imibandela", "kuMibandela"]
+      "forms": ["Mibandela Yesevisi", "Imibandela", "kuMibandela", "mibandela"]
     },
     "privacyPolicy": {
       "term": "Umthethokambiso Wobumfihlo",
@@ -725,7 +725,7 @@
     },
     "signIn": {
       "term": "ngena",
-      "forms": ["ukungena", "ungenile", "ungene", "sewungenile"],
+      "forms": ["ukungena", "ungenile", "ungene", "sewungenile", "ngenile", "ongene"],
       "note": "Never “bhalisa” or “sayina”."
     },
     "signUp": {
@@ -735,7 +735,7 @@
     },
     "signOut": {
       "term": "phuma",
-      "forms": ["ukuphuma", "uphumile", "uphume"]
+      "forms": ["ukuphuma", "uphumile", "uphume", "ukhutjhiwe", "phunywa"]
     },
     "confirmEmail": {
       "term": "qinisekisa i-imeyili yakho",
@@ -743,7 +743,7 @@
     },
     "profile": {
       "term": "iphrofayili",
-      "forms": ["amaphrofayili", "kuphrofayili", "iphrofayili yakho"]
+      "forms": ["amaphrofayili", "kuphrofayili", "iphrofayili yakho", "phrofayili"]
     },
     "home": {
       "term": "Ikhaya",
@@ -752,16 +752,16 @@
     },
     "settings": {
       "term": "Iinlungiselelo",
-      "forms": ["eenlungiselelweni", "iinlungiselelo zakho"]
+      "forms": ["eenlungiselelweni", "iinlungiselelo zakho", "nlungiselelo"]
     },
     "phoneSettings": {
       "term": "iinlungiselelo zefowuni",
-      "forms": ["eenlungiselelweni zefowuni", "iinlungiselelo zefowuni yakho"],
+      "forms": ["eenlungiselelweni zefowuni", "iinlungiselelo zefowuni yakho", "nlungiselelo zefowuni"],
       "note": "Small first letter in a sentence, unlike Voltrix’s own page."
     },
     "privacy": {
       "term": "Ubumfihlo",
-      "forms": ["bobumfihlo", "yobumfihlo"]
+      "forms": ["bobumfihlo", "yobumfihlo", "bumfihlo"]
     },
     "unitsAndFormats": {
       "term": "Amayunithi namafomethi",
@@ -769,7 +769,7 @@
     },
     "connection": {
       "term": "ithungelelwano",
-      "forms": ["ithungelelwano lakho", "ithungelelwano le-inthanethi", "kwe-inthanethi"],
+      "forms": ["ithungelelwano lakho", "ithungelelwano le-inthanethi", "kwe-inthanethi", "thungelelwano"],
       "note": "“Check your connection and try again.” is always “Hlola ithungelelwano lakho ulinge godu.”"
     },
     "character": {
@@ -779,13 +779,103 @@
     },
     "delete": {
       "term": "sula",
-      "forms": ["kusuliwe", "isuliwe", "usule"],
+      "forms": ["kusuliwe", "isuliwe", "usule", "sulwa", "sulwe", "suliwe", "kasuleki", "kasulwa", "yisulele"],
       "note": "For good. Taking off a list is “susa”: one letter apart, so check each one."
     },
     "remove": {
       "term": "susa",
-      "forms": ["kususiwe", "isusiwe", "ususe", "sisuse"],
+      "forms": ["kususiwe", "isusiwe", "ususe", "sisuse", "suswa", "suswe", "kasuseki", "uzisuse", "yisuse", "lisuse"],
       "note": "Off a list or a plan. For good is “sula”."
+    },
+    "password": {
+      "term": "iphasiwedi",
+      "forms": ["amaphasiwedi", "phasiwedi"],
+      "note": "Every group that met the word chose it."
+    },
+    "browser": {
+      "term": "ibhrawuza",
+      "forms": ["bhrawuza"],
+      "note": "Most groups chose it; g4 wrote “ibrawuza”."
+    },
+    "tap": {
+      "term": "thinta",
+      "forms": ["uthinte", "ukuthinta"],
+      "note": "Most groups chose it; g5 wrote “gandelela”."
+    },
+    "copy": {
+      "term": "khopha",
+      "forms": ["ikhophiwe", "ukhophe", "khophela", "ikhophi", "khophi"],
+      "note": "g2, g3 and g4 wrote it, in most messages; g1, g5 and g6 wrote “kopa”. The noun is “ikhophi”, so the letters agree."
+    },
+    "paste": {
+      "term": "namathisela",
+      "forms": ["uyinamathisele", "namathisele"],
+      "note": "Every group that met the word chose it."
+    },
+    "undo": {
+      "term": "buyisela",
+      "forms": ["ubuyisele", "ukubuyisela", "susa ithikhi"],
+      "note": "The same word as restore, as both groups had it. For a tick that is taken off, “Susa ithikhi” is right too."
+    },
+    "turnOn": {
+      "term": "vula",
+      "forms": ["zivule", "ivuliwe", "vulela", "ukuvula"],
+      "note": "The word for open serves here too. Every group that met the word chose it."
+    },
+    "turnOff": {
+      "term": "vala",
+      "forms": ["zivaliwe", "ivaliwe", "zivalwe", "ukuvala"],
+      "note": "The word for close serves here too. Most groups chose it; not “cima”."
+    },
+    "timeZone": {
+      "term": "indawo yesikhathi",
+      "forms": ["ndawo yesikhathi", "iindawo zesikhathi", "indawo yakho yesikhathi"],
+      "note": "g5 wrote it, in most messages; g2 wrote “izoni yesikhathi”."
+    },
+    "version": {
+      "term": "inguqulo",
+      "forms": ["nguqulo", "iinguqulo"],
+      "note": "g5 and g6 wrote it, in most messages; g1 wrote “ivetjhini” and g4 “uhlobo”, a kind."
+    },
+    "badge": {
+      "term": "itshwayo",
+      "forms": ["tshwayo", "amatshwayo"],
+      "note": "g1 wrote it, g6 “ibheji”; the isiNdebele word comes first."
+    },
+    "spam": {
+      "term": "i-spam",
+      "forms": ["spam"],
+      "note": "With a hyphen, as other English words. g1 wrote it; g6 wrote “ispamu”."
+    },
+    "note": {
+      "term": "inothi",
+      "forms": ["amanothi", "nothi"],
+      "note": "Most groups chose it; g1 wrote “umtlolo”, any piece of writing."
+    },
+    "search": {
+      "term": "funa",
+      "forms": ["ukufuna", "ufune"],
+      "note": "Most groups chose it; g1 wrote “phenya” and g5 “sesha”, which is isiZulu’s."
+    },
+    "average": {
+      "term": "i-avareji",
+      "forms": ["avareji"],
+      "note": "g4 wrote it; g3 put the chip another way."
+    },
+    "currency": {
+      "term": "umhlobo wemali",
+      "forms": ["mhlobo wemali", "imihlobo yemali"],
+      "note": "Literally the kind of money. Every group that met the word chose it."
+    },
+    "stress": {
+      "term": "isitresi",
+      "forms": ["sitresi"],
+      "note": "Every group that met the word chose it."
+    },
+    "download": {
+      "term": "dawuniloda",
+      "forms": ["ukudawuniloda", "dawunilodwa", "dawunilodiwe"],
+      "note": "Every group that met the word chose it."
     }
   },
   "same": [
@@ -849,7 +939,21 @@
     "Burpee",
     "Thruster",
     "Farmer's Carry",
-    "Mountain Climber"
+    "Mountain Climber",
+    "app",
+    "kg",
+    "lb",
+    "ml",
+    "oz",
+    "cm",
+    "in",
+    "h",
+    "min",
+    "s",
+    "m",
+    "kJ",
+    "kcal",
+    "spam"
   ],
   "quotes": "“”"
 }

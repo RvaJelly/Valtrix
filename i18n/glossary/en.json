@@ -1871,6 +1871,199 @@
         "coach.money.pack.remove",
         "shared.notices.report.removed"
       ]
+    },
+    "password": {
+      "word": "password",
+      "forms": [
+        "passwords"
+      ],
+      "definition": "The secret word a person types to sign in. Not a PIN and not the code sent by email.",
+      "shows": [
+        "client.settings.account.password",
+        "client.start.auth.password.label",
+        "shared.blocks.password.show",
+        "client.start.forgot.title"
+      ]
+    },
+    "browser": {
+      "word": "browser",
+      "definition": "The program that opens websites, such as Chrome or Safari. It shows in texts about permissions and downloads.",
+      "shows": [
+        "client.settings.reminder.blockedWeb",
+        "coach.settings.profile.location.deniedWeb",
+        "shared.food.scan.blocked.web",
+        "legal.chrome.update.downloadNote"
+      ]
+    },
+    "tap": {
+      "word": "tap",
+      "definition": "To touch something on the screen once with a finger. Use this one word everywhere, not “press” or “click”.",
+      "shows": [
+        "coach.programs.video.tapToPlay",
+        "shared.social.comments.retry",
+        "shared.chat.bubble.notSent",
+        "shared.hold.checkTip"
+      ]
+    },
+    "copy": {
+      "word": "copy",
+      "forms": [
+        "copied"
+      ],
+      "definition": "To put a text, a link or a code on the clipboard, so that it can be pasted. As a noun, a second program or file like the first.",
+      "shows": [
+        "client.home.email.copy",
+        "shared.calendarLink.copy",
+        "coach.clients.invite.copied",
+        "site.invite.copied",
+        "coach.programs.copied"
+      ]
+    },
+    "paste": {
+      "word": "paste",
+      "definition": "To put in what was copied before.",
+      "shows": [
+        "client.start.paste.button",
+        "client.trainers.code.paste",
+        "shared.account.code.paste",
+        "shared.social.share.copyHint"
+      ]
+    },
+    "undo": {
+      "word": "undo",
+      "definition": "A button that takes back what the person has just done, such as a tick. Not “restore”, which brings an archived client back, and not “cancel”.",
+      "shows": [
+        "client.workouts.workout.undo",
+        "coach.calendar.toMark.undo",
+        "coach.calendar.session.undo",
+        "coach.money.undo"
+      ]
+    },
+    "turnOn": {
+      "word": "turn on",
+      "definition": "To start something with a switch: the camera, notifications, a reminder, Face ID.",
+      "shows": [
+        "shared.food.scan.turnOn",
+        "shared.notify.turnOn",
+        "shared.notify.reminder.turnOn"
+      ]
+    },
+    "turnOff": {
+      "word": "turn off",
+      "forms": [
+        "turned off"
+      ],
+      "definition": "To stop something with a switch: notifications, a reminder, the calendar link.",
+      "shows": [
+        "shared.calendarLink.off",
+        "shared.calendarLink.confirmOff.title",
+        "shared.notify.status.blocked.body"
+      ]
+    },
+    "timeZone": {
+      "word": "time zone",
+      "forms": [
+        "time zones"
+      ],
+      "definition": "The area whose clock a trainer’s times follow, chosen by city, such as Africa/Johannesburg. Not the time itself.",
+      "shows": [
+        "coach.booking.zone.title",
+        "format.app.zone.title",
+        "format.app.zone.usePhone",
+        "errors.server.timeZoneIsntKnown"
+      ]
+    },
+    "version": {
+      "word": "version",
+      "forms": [
+        "versions"
+      ],
+      "definition": "One release of the app, or one dated text of the Terms.",
+      "shows": [
+        "client.settings.rows.help.subtitle",
+        "shared.hold.update.sameWay",
+        "legal.chrome.update.stillOld",
+        "legal.chrome.notes.accepted"
+      ]
+    },
+    "badge": {
+      "word": "badge",
+      "definition": "The small “Verified” mark on a trainer’s profile. Not the number on an app icon.",
+      "shows": [
+        "shared.notices.unverified.title",
+        "shared.notices.verified.body",
+        "legal.short.whatsChanged.point4"
+      ]
+    },
+    "spam": {
+      "word": "spam",
+      "definition": "Unwanted messages sent to many people. A reason in reports and in notices about an account.",
+      "shows": [
+        "content.reportReasons.spam",
+        "shared.hold.reason.spam",
+        "shared.notices.reason.spam",
+        "legal.short.community.rule7"
+      ]
+    },
+    "note": {
+      "word": "note",
+      "forms": [
+        "notes"
+      ],
+      "definition": "A short text someone writes beside a session, a client, a plan or a request. Not a message in a chat, and not a notification.",
+      "shows": [
+        "client.booking.book.noteLabel",
+        "coach.money.note.label",
+        "coach.calendar.session.notes",
+        "coach.clients.form.notes",
+        "client.food.plan.notes"
+      ]
+    },
+    "search": {
+      "word": "search",
+      "definition": "To look for something by typing a word. The title or the button of a search field.",
+      "shows": [
+        "client.food.add.search",
+        "coach.nutrition.check.search",
+        "shared.chat.list.search",
+        "coach.exercises.library.search"
+      ]
+    },
+    "average": {
+      "word": "average",
+      "forms": [
+        "avg"
+      ],
+      "definition": "The usual amount per day over some days, as in “Avg 2 l”. A chip, so short.",
+      "shows": [
+        "client.progress.habits.average",
+        "coach.records.habits.meta"
+      ]
+    },
+    "currency": {
+      "word": "currency",
+      "definition": "The kind of money a price is in, such as rand or dollar. A label in Prices.",
+      "shows": [
+        "coach.money.prices.currency",
+        "coach.money.prices.change.confirm"
+      ]
+    },
+    "stress": {
+      "word": "stress",
+      "definition": "How much strain a person has felt this week: a rating in the check-in. A feeling, not an illness.",
+      "shows": [
+        "client.progress.checkIn.stress.label",
+        "coach.records.checkIn.stress.label"
+      ]
+    },
+    "download": {
+      "word": "download",
+      "definition": "To fetch a file onto the phone: a video, or a new version of the app.",
+      "shows": [
+        "client.workouts.video.downloadButton",
+        "legal.chrome.update.download",
+        "site.invite.getApk"
+      ]
     }
   },
   "names": [

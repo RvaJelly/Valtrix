@@ -121,7 +121,7 @@
   "save": { "t": "Gcina", "h": "1509f561", "by": "mt" },
   "weight.title": { "t": "Ubunzima bomzimba", "h": "4dad70c7", "by": "mt" },
   "weight.latest": { "t": "{changed, select, yes {{change} {unit, select, kg {kg} other {lb}} {days, plural, one {kusuku olu-#} other {kwiintsuku eziyi-#}} · {day, date, dayMonthShort}} other {{day, date, dayMonthShort}}}", "h": "62b47cf4", "by": "mt" },
-  "weight.empty": { "t": "Bhala ubunzima bakho ukuze ubone indlela obutshintsha ngayo ekuhambeni kwexesha.", "h": "75003844", "by": "mt" },
+  "weight.empty": { "t": "Bhala ubunzima bakho ukuze ubone indlela obutshintsha ngayo.", "h": "75003844", "by": "mt" },
   "weight.chartRange": { "t": "{range, select, month {Inyanga} three {{months, plural, one {Inyanga e-#} other {Iinyanga #}}} other {Unyaka}}", "h": "b5b0eb05", "by": "mt" },
   "weight.chart": { "t": "Ubunzima bomzimba ukusuka kwi-{from, number} {unit, select, kg {kg} other {lb}} ukuya kwi-{to, number} {unit, select, kg {kg} other {lb}}", "h": "d9f154fe", "by": "mt" },
   "weight.chartNone": { "t": "Ubunzima bomzimba: akukabhalwa nto", "h": "481c7ac2", "by": "mt" },

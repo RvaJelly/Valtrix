@@ -33,7 +33,7 @@
   "client.loadFailed": { "t": "Akukakhoneki kulayisha likhasi lemali.", "h": "bfab611f", "by": "mt" },
   "client.refreshFailed": { "t": "Akukakhoneki kuvuselela likhasi lemali.", "h": "9f647374", "by": "mt" },
   "client.empty.title": { "t": "Kute lokungalandzelelwa kwanyalo", "h": "75b1ad63", "by": "mt" },
-  "client.empty.message": { "t": "Emaseshini lamakwe njengalentiwe nemaphakheji lowatsengisako avela lapha.", "h": "0c8e7446", "by": "mt" },
+  "client.empty.message": { "t": "Emaseshini lentiwe nemaphakheji lowatsengisako avela lapha.", "h": "0c8e7446", "by": "mt" },
   "client.sellPack": { "t": "Tsengisa liphakheji", "h": "63982077", "by": "mt" },
   "client.owes": { "t": "Ukweleta", "h": "45cc2202", "by": "mt" },
   "client.paidUp": { "t": "Akakweleti", "h": "0037e34d", "by": "mt" },

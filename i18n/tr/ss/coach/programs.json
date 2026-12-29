@@ -83,7 +83,7 @@
   "tab.addSheet.programSubtitle": { "t": "Emaviki ekujima ngemalanga lakhetsiwe", "h": "a9c656cd", "by": "mt" },
   "tab.addSheet.workout": { "t": "Kujima lokusha", "h": "9d7301a0", "by": "mt" },
   "tab.addSheet.workoutSubtitle": { "t": "Imivivinyo lesemtapweni", "h": "dbac34be", "by": "mt" },
-  "tab.addSheet.template": { "t": "Esifanekisweni se-Voltrix", "h": "27107ddd", "by": "mt" },
+  "tab.addSheet.template": { "t": "Kusuka esifanekisweni se-Voltrix", "h": "27107ddd", "by": "mt" },
   "tab.addSheet.templateSubtitle": { "t": "Tinhlelo nekujima lesekulungisiwe", "h": "83212c3e", "by": "mt" },
   "program.headerTitle": { "t": "Luhlelo", "h": "90920d93", "by": "mt" },
   "program.eyebrow": { "t": "Luhlelo · {weeks, plural, one {liviki leli-#} other {emaviki langu-#}}", "h": "f4a79be8", "by": "mt" },

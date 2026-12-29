@@ -385,7 +385,8 @@ Changed files are inside each Owns list, with these decisions:
   included: a style names a font through `...fontOf('<role>')`, never `fontFamily: Fonts.<role>`.
 - REL-1: the scripts check does not yet draw the native digits a person can choose on the Units and formats page
   (Devanagari in Hindi, Gurmukhi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, Thai, Khmer, Chinese `hanidec`)
-  in the `timer` style; the full sweep adds a sample for each before release.
+  in the `timer` style; the full sweep adds a sample for each before release. Done in Train 5 by M5c, the first way
+  (the format-pack asset); the offer card reads the peek bundle and the pack, about 20 KB, and never the full bundle.
 
 ## Train 1. Shared screens, server texts, web
 
@@ -1189,10 +1190,12 @@ for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c
 - M2c: `peek(code)` reads the peeked language's whole bundle once, for its format pack (`src/i18n/runtime.ts`
   `peekPack()`, identical in both apps), so a peek's own formatters write that language's numbers, dates and units;
   DESIGN 1.12 says a peek shows a language "without reading that language's whole bundle" and that only the chosen
-  language's full bundle is read (M2c's review, minor 1). Kept at the merge step: the read is one asset of about
-  130 KB, cached, and only when a peek is asked for (the invite sheet's message language, Home's language offer card,
+  language's full bundle is read (M2c's review, minor 1). Kept at the merge step: the read is one asset of about 130
+  KB, cached, and only when a peek is asked for (the invite sheet's message language, Home's language offer card,
   which now waits for it). The lasting fix is in Follow-ups: a per-language format-pack asset beside the peek bundle,
-  or a `formats` opt-in to `peek()` used only by the invite sheet, so the offer card reads the peek bundle alone again.
+  or a `formats` opt-in to `peek()` used only by the invite sheet, so the offer card reads the peek bundle alone
+  again. Closed in Train 5 by M5c: the build writes a format-pack asset per language, `bundles/format/<code>.i18n`,
+  and `peekPack()` reads that.
 - The regeneration is 7c2ad47 (the english-changes records below) and the commit that adds this bullet ("Merge step:
   regenerate (Train 2)"):
   - `english --train --workers 2` on e1cbeb9 (coach 2,376 screens, client 807; 1 h 06 min): 1,509 same, 1,631 new
@@ -3463,3 +3466,4 @@ section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it
 | M5e relative times and the Sotho-Tswana date order | 5e64821 | 175eca7 | fix on the first review: the handover failed 9 i18n tests in three test files outside its Owns (`format-thin.test.mjs`, `format-intl.test.mjs`, `fixtures/cldr/locales.json`; its loan request could not reach the conductor, so it left the tested patch in its report); the reviewer applied that patch and passed every i18n test and the full strict gate with it, so the conductor stopped the fix round and committed the patch at the merge, with the two minors (the test file’s header; the nso, tn and st guides’ date sentences, AM/PM and relative times). |
 | M5b the tools: the style-guide check, provenance by resolved English | e58c772 | 15019a5 | fix on the first review (report 9c01d24: the handover failed one i18n test in `check.test.mjs`, outside its Owns, whose loan request could not reach the conductor, so it left the tested two-line patch in its report; a minor in `styleSections()`: inline code in three backticks and `<!--` inside a code block, fixed with two tests in 2c525ef), fix again on the second (report 85234e5: the same file; a new minor: a code fence opened on a list item’s own line hid the headings after it, fixed with a test in a4b4713) and on the third (report 15019a5: the same file alone, the workflow’s two fix rounds spent). The conductor applied the patch at the merge; the reviewer’s trial merge with it passed every i18n test and `--glossary` for the ten wave A languages. |
 | M5a the harness: the browser-closed stop, the build lock, the clash check, six states | 68367de | 999b264 | merge on the first review, with one minor finding for the conductor (`sweep.mjs` still does not stop when its browser closes; the spec named `english.mjs` only): Follow-ups below. The reviewer ran `english --train` and the sweep on the changed screens only; the rest of the gate passed. |
+| M5c the peek’s format pack | fca8136 | b998494 | merge on the first review, with two minor findings for the conductor (README, DESIGN 1.5 and 1.12 and Train 2’s kept difference still described a peek reading the full bundle: applied at the merge; `loadersWithPacks()` in `app.mjs` wraps `loadersTs()` because `lib/codegen.mjs` is in no Owns list: Follow-ups below). The reviewer ran every spec check but the gate’s `english --train` and full sweep. |

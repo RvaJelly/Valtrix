@@ -249,9 +249,10 @@ No `owner` namespace: the owner centre stays English (decision 19, `DECISIONS.md
   `timeRange`: `Date | string`;
   `code`: the union of its values; tags: `Record<tag, (chunk: ReactNode) => ReactNode>`; anything else `string`.
 - `en.ts`: the compiled English bundle, imported statically.
-- `bundles/<locale>.i18n`: every other language's compiled bundle, and `bundles/peek/<locale>.i18n`: its peek
-  messages (1.12).
-- `loaders.web.ts` and `loaders.native.ts`: `{ [locale]: require('./bundles/<locale>.i18n') }` (asset module ids).
+- `bundles/<locale>.i18n`: every other language's compiled bundle, `bundles/peek/<locale>.i18n`: its peek
+  messages, and `bundles/format/<locale>.i18n`: its format pack (1.12).
+- `loaders.web.ts` and `loaders.native.ts`: three maps, `bundles`, `peeks` and `formatPacks`, each
+  `{ [locale]: require('./bundles/…/<locale>.i18n') }` (asset module ids).
   Metro picks the file by platform extension, so the web build carries the languages `visible` on the web and the
   phone builds those `visibleOnPhones` (13.6). One file for both could not: Metro includes every required asset in
   every build.
@@ -433,10 +434,9 @@ renders its content only. Links are tags (`<link>`) mapped to a pressable `Text`
   (section 13.6); test builds (the e2e web exports and tester APKs, generated with `EXPO_PUBLIC_I18N_ALL=1`) every
   language with any translation.
 - Budget: the check fails a bundle over 400 KB and a peek bundle over 8 KB.
-- Kept difference (Train 2, M2c): `peek(code)` also reads the peeked language's full bundle once, for its format pack,
-  so a peek's own formatters write that language's numbers, dates and units; the peek bundles themselves carry no
-  formats. Recorded in TRAINS.md (Train 2, "Differences from DESIGN.md, kept") with the lasting fix in its Follow-ups
-  (a per-language format-pack asset beside the peek bundle, or a `formats` opt-in to `peek()`).
+- `peek(locale)` also reads the language's format pack, `bundles/format/<locale>.i18n` (about 20 KB), so a peek's own
+  formatters write that language's numbers, dates and units; the peek bundles themselves carry no formats. Train 2's
+  kept difference (M2c: a peek read the language's whole bundle for its pack) is closed by M5c (Train 5).
 
 ## 2. Choosing a language (WP0b)
 

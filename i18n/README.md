@@ -80,7 +80,8 @@ another root (tests); `--root <dir>` reads another repository (tests). Generated
 | `en.ts` | English as a `BundleData`, with its key list and format pack |
 | `bundles/<code>.i18n` | each language listed by a loader: `{ v, locale, dir, hash, messages, format, missing, stale }` (JSON) |
 | `bundles/peek/<code>.i18n` | the `peek: true` messages: `{ v, locale, dir, hash, keys, messages }` |
-| `loaders.web.ts`, `loaders.native.ts` | `bundles` and `peeks` (code to asset module) and `locales`: the web lists `visible` languages, phones `visibleOnPhones` ones |
+| `bundles/format/<code>.i18n` | the language's format pack alone, for `peek()`: `{ v, locale, format }`, `format` as in the full bundle (`null` without a pack) |
+| `loaders.web.ts`, `loaders.native.ts` | `bundles`, `peeks` and `formatPacks` (code to asset module) and `locales`: the web lists `visible` languages, phones `visibleOnPhones` ones |
 | `loaders.ts` | the fallback with the same exports, listing no language: Metro always takes the platform file first, while TypeScript (the apps' tsconfig sets no `moduleSuffixes`) and Node tests resolve `./generated/loaders` to this one |
 | `languages.ts` | `LANGUAGES`: English and every listed language with its names, direction, script, `machine`, `legalShort`, `healthNative`, `web`, `phones`, `pseudo` |
 | `core/` | a copy of `i18n/core` with relative imports written without `.ts` |

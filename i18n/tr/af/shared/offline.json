@@ -1,0 +1,5 @@
+{
+  "title": { "t": "Geen verbinding nie", "h": "c9e1a200", "by": "mt" },
+  "body": { "t": "{app, select, coach {Voltrix Coach} other {Voltrix}} kon nie die internet bereik nie. Gaan jou wifi of mobiele data na en probeer dan weer.", "h": "186cdb5a", "by": "mt" },
+  "button": { "t": "Probeer weer", "h": "d8b8392e", "by": "mt" }
+}

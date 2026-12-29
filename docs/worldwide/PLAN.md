@@ -2613,9 +2613,9 @@ checks in its row rather than the whole gate, which the conductor runs after eac
 Starts from the commit that adds the TRAINS.md "## Train 5" entry, right after Train 4's publication (dc495bc: the
 English locked, 4,463 messages in `i18n/en.lock.json`, six review groups in `i18n/groups.json`). The steps, roles,
 owners and checks are those of "Trains 5 to 8" above. This section adds what wave A needs that the table does not say:
-five tooling packages beside step 1 (M5d and M5e added while it ran), the two glossary packages of step 1, three
-packages after step 2 (M5f, M5g and gl-a-3, from the translators' reports) and how the packages of steps 2 to 7 are
-named and briefed.
+five tooling packages beside step 1 (M5d and M5e added while it ran), the two glossary packages of step 1, four
+packages after step 2 (M5f, M5g, M5h and gl-a-3, from the translators' reports) and how the packages of steps 2 to 7
+are named and briefed.
 
 Before its step 1, beside it: five M packages, M5a (the harness), M5b (the tools), M5c (the peek's format pack), M5d
 (the format packs of wave A, added from gl-a-2's report while step 1 ran) and M5e (relative times and the Sotho-Tswana
@@ -2980,6 +2980,48 @@ settled glossaries.
   locked; `--locale <l>` for the ten: no new error, fewer warnings; each JSON parses with no key twice; `node --test
   'i18n/tests/*.test.mjs'`.
 
+#### M5h. After step 2: the CLDR faults of wave A
+
+Added on 29 December 2026 from the step-2 reports (tr-zu-g1, tr-zu-g2, tr-zu-g5, tr-st-g4, tr-st-g5, tr-xh-g2,
+tr-xh-g5). Starts from the `worldwide-merge-5` commit that adds this heading, with the sixty packages merged, and is
+merged with step 2 before step 3, beside M5g and gl-a-3.
+
+- **Goal.** CLDR 48 holds a few plain faults in wave A's data that no translation can mend, because the fields are not
+  gaps: (a) isiZulu `relative.day.past.other` ends in a full stop ("ezinsukwini ezingu-{0} ezedlule."), the only
+  pattern of the 99 packs that does, so a sentence that holds it shows ".." or a stray stop; (b) Sesotho
+  `months.format.abbr.m6` is "Jan" (June shows as January) and `.m9` is "Leo" for Loetse; (c) isiXhosa spells October
+  "Okthobha" in `months.format.wide.m10` and "Okthoba" in `months.standalone.wide.m10` (the style guide writes
+  "Okthobha"), and `days.format.abbr.tue` is "Lwesb" where the stand-alone form is "Bin". (1) A corrections file,
+  `i18n/data/cldr/corrections.json`: `{ "<locale>": { "<pack path>": { "value", "was", "why" } } }`, that
+  `tools/cldr.mjs` applies after reading CLDR and before writing a pack, and that `data/coverage.json` lists per
+  field, so a regeneration keeps the corrections and `cldr.mjs --check` passes only when the packs equal CLDR 48 plus
+  the corrections; a correction whose `was` no longer equals CLDR's value fails `--check` with a message naming it (a
+  CLDR upgrade that mends the fault retires the correction). A `value` of `null` drops the field so that the usual
+  fallback applies (a format form falling to the stand-alone one, `core/format/pack.ts`). (2) The corrections above,
+  each with its `why`, decided on the merits: the isiZulu full stop goes; June in Sesotho takes an abbreviation of
+  Phupjane that no other month uses (the package chooses and says why; m7 Phupu is "Upu"); "Leo" stays or changes with
+  a reason; isiXhosa October takes the style guide's spelling in both forms; the Tuesday form drops or takes "Bin".
+  Regenerate the packs (`node i18n/tools/cldr.mjs`): only the corrected fields and the coverage file change. The
+  isiZulu short durations ("1 hora", "2 hr", "30 iminithi") and the bare past hour and minute labels are wording, not
+  faults: they go to KIT-A, not to this file. (3) A DESIGN 4.2 bullet (what a correction is, when one is allowed: a
+  plain fault in CLDR's data, never a preference; how it retires) and an `i18n/README.md` row for the file. (4) Tests:
+  a planted correction applied with `--out`, a stale `was` failing `--check`, a `null` value dropping the field; the
+  existing cldr tests still pass. (5) Report: the corrections and their reasons, the texts that showed the fault
+  before and after (tr-zu-g1 names `shared.calendarLink.lastUsed`, `shared.notices.sentRecent` and
+  `coach.records.invite.sentShared`), the checks.
+- **Read.** DESIGN 1.8, 3 ("Where CLDR is thin"), 4.1, 4.2; `i18n/tools/cldr.mjs` (its header, the gap rules,
+  `coverage.json`, `--check`); `i18n/core/format/pack.ts` (the fallbacks); `i18n/tests/cldr-*.test.mjs`; the reports
+  tr-zu-g1, tr-zu-g2, tr-st-g4, tr-st-g5 and tr-xh-g5 ("For the conductor"); `i18n/style/xh.md` ("Okthobha") and
+  `i18n/style/st.md`.
+- **Owns.** `i18n/tools/cldr.mjs`, `i18n/data/cldr/corrections.json` (new), `i18n/data/cldr/*.json` and
+  `i18n/data/coverage.json` as regenerated, the i18n tests of cldr, one DESIGN 4.2 bullet, one `i18n/README.md` row.
+  Not `i18n/core/**` (M5g), not `i18n/tr/**`, not the glossaries or style guides (gl-a-3), not the English messages.
+- **Checks.** `node i18n/tools/cldr.mjs --check`; `node --test --test-concurrency=2 'i18n/tests/*.test.mjs'` (both
+  apps' `node_modules` linked); `node i18n/tools/build.mjs --site --store --native --check`; `node
+  i18n/tools/check.mjs` locked: 0 errors; `--locale zu`, `--locale st`, `--locale xh`: 0 errors, no new warning; `npm
+  run i18n` and `npm test` in both apps; `git diff --stat <base> -- i18n/data` shows only `cldr/zu.json`,
+  `cldr/st.json`, `cldr/xh.json`, `coverage.json` and the new file.
+
 ### Steps 2 to 7 of wave A: how the packages are named and briefed
 
 - Ids: `tr-<l>-g<n>`, `rv-<l>-g<n>` and `tf-<l>-g<n>` for the six groups of `i18n/groups.json` (g1 to g6; the estimate
@@ -2991,8 +3033,8 @@ settled glossaries.
   package in this file. A translation package clears every check error (step 2); a fix package's report lists the
   warnings it cleared and the ones it recorded with a reason (step 4, DESIGN 13.4).
 - Conductor steps: after step 2's merge, `node i18n/tools/build.mjs --memory --locale <l>` for each language (DESIGN
-  13.4), `node i18n/tools/check.mjs --locale <l>` for each (the `tx-<l>` rule below), then, once M5f, M5g, gl-a-3 and
-  every `tx-<l>` have merged, the strict gate; after every other step's merge, the strict gate and `node
+  13.4), `node i18n/tools/check.mjs --locale <l>` for each (the `tx-<l>` rule below), then, once M5f, M5g, M5h, gl-a-3
+  and every `tx-<l>` have merged, the strict gate; after every other step's merge, the strict gate and `node
   i18n/tools/check.mjs --locale <l>` for each language.
 - `tx-<l>`: the group check of step 2 resolves a `{@key}` reference to a group not yet translated as English, so a
   `max` error can appear only when every group is in (`zu`: `format.app.money.free` as "Mahhala" put two

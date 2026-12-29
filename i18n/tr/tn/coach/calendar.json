@@ -1,0 +1,1167 @@
+{
+  "tab.title": {
+    "t": "Khalentara",
+    "h": "d5d0a30b",
+    "by": "mt"
+  },
+  "tab.book": {
+    "t": "Beeletsa katiso",
+    "h": "5ccb1462",
+    "by": "mt"
+  },
+  "tab.previousWeek": {
+    "t": "Beke e e fetileng",
+    "h": "c0f8bbcd",
+    "by": "mt"
+  },
+  "tab.nextWeek": {
+    "t": "Beke e e tlang",
+    "h": "21fbde19",
+    "by": "mt"
+  },
+  "tab.week": {
+    "t": "{shape, select, month {{firstDay, number}–{last, date, dayMonth}} monthYear {{firstDay, number}–{last, date, dayMonth} {year}} months {{first, date, dayMonthShort} – {last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort} {year}}}",
+    "h": "22d5c018",
+    "by": "mt"
+  },
+  "tab.weekSpoken": {
+    "t": "Beke ya {first, date, long}",
+    "h": "9f6197d9",
+    "by": "mt"
+  },
+  "tab.summary": {
+    "t": "{sessions, plural, one {katiso e le #} other {dikatiso di le #}} · {done, plural, one {e le # e fedile} other {di le # di fedile}}{noShows, plural, =0 {} one { · yo o sa tlang a le #} other { · ba ba sa tlang ba le #}}",
+    "h": "7c96f05d",
+    "by": "mt"
+  },
+  "tab.daySpoken": {
+    "t": "{today, select, yes {Gompieno, {day, date, long}} other {{day, date, long}}}{sessions, plural, =0 {} one {, katiso e le #} other {, dikatiso di le #}}",
+    "h": "452115c5",
+    "by": "mt"
+  },
+  "tab.toMark": {
+    "t": "{count, plural, one {Tshwaya katiso e le #} other {Tshwaya dikatiso di le #}}",
+    "h": "a996d96c",
+    "by": "mt"
+  },
+  "tab.today": {
+    "t": "Gompieno",
+    "h": "2b065c7c",
+    "by": "mt"
+  },
+  "tab.empty.title": {
+    "t": "Ga go a beelediwa sepe",
+    "h": "35d1eb63",
+    "by": "mt"
+  },
+  "tab.empty.message": {
+    "t": "Letsatsi le bulegile.",
+    "h": "e1364bc8",
+    "by": "mt"
+  },
+  "tab.empty.book": {
+    "t": "Beeletsa",
+    "h": "909cb811",
+    "by": "mt"
+  },
+  "tab.asked.line": {
+    "t": "E kopilwe mo Voltrix",
+    "h": "0c0ee90a",
+    "by": "mt"
+  },
+  "tab.asked.lineClash": {
+    "t": "E kopilwe mo Voltrix · e a thulana",
+    "h": "e4e9e7b3",
+    "by": "mt"
+  },
+  "tab.asked.pill": {
+    "t": "E kopilwe",
+    "h": "821c038b",
+    "by": "mt"
+  },
+  "tab.asked.spoken": {
+    "t": "{name} o kopa {range}{clashes, select, yes {, e thulana le se sengwe} other {}}. Araba",
+    "h": "33e2e2d5",
+    "by": "mt"
+  },
+  "row.where": {
+    "t": "{where, select, online {Mogala wa bidio} place {{place}} other {{length}}}",
+    "h": "3df57e7e",
+    "by": "mt"
+  },
+  "row.whereCost": {
+    "t": "{where, select, online {Mogala wa bidio} place {{place}} other {{length}}} · {cost, select, pack {Ka sephuthelo} free {{@format.app.money.free}} other {{price}}}",
+    "h": "0d93e7c0",
+    "by": "mt"
+  },
+  "row.fromPack": {
+    "t": "Ka sephuthelo",
+    "h": "8a3458e2",
+    "by": "mt"
+  },
+  "row.spoken": {
+    "t": "{day, select, today {Gompieno, } tomorrow {Kamoso, } date {{on, date, long}, } other {}}{start, time, short} go fitlha {end, time, short}, {person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}{repeats, select, yes {, e boelediwa beke le beke} other {}}, {where, select, online {Mogala wa bidio} place {{place}} other {{length}}}{status, select, completed {, {@coach.calendar.status.completed}} noShow {, {@coach.calendar.status.noShow}} cancelled {, {@coach.calendar.status.cancelled}} other {}}{cost, select, pack {, Ka sephuthelo} free {, {@format.app.money.free}} price {, {price}} other {}}",
+    "h": "4595875b",
+    "by": "mt"
+  },
+  "toMark.title": {
+    "t": "Tshwaya dikatiso",
+    "h": "c81a0576",
+    "by": "mt"
+  },
+  "toMark.explain": {
+    "t": "Tshwaya se se diragetseng. Dikatiso tse di fedileng di balelwa mo lotsenong lwa gago.",
+    "h": "8895d4f0",
+    "by": "mt"
+  },
+  "toMark.when": {
+    "t": "{start, date, medium} · {start, time, short}",
+    "h": "f02146ba",
+    "by": "mt"
+  },
+  "toMark.whenRange": {
+    "t": "{start, date, medium} · {range}",
+    "h": "43bd2e45",
+    "by": "mt"
+  },
+  "toMark.done": {
+    "t": "E fedile",
+    "h": "11a6767d",
+    "by": "mt"
+  },
+  "toMark.noShow": {
+    "t": "Ga a a tla",
+    "h": "5f7894d4",
+    "by": "mt"
+  },
+  "toMark.doneSpoken": {
+    "t": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}: e fedile",
+    "h": "f47519ec",
+    "by": "mt"
+  },
+  "toMark.noShowSpoken": {
+    "t": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}: ga a a tla",
+    "h": "08a83225",
+    "by": "mt"
+  },
+  "toMark.openSpoken": {
+    "t": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}. Bula katiso",
+    "h": "3b3b8417",
+    "by": "mt"
+  },
+  "toMark.markedDone": {
+    "t": "E tshwailwe e fedile",
+    "h": "423306d7",
+    "by": "mt"
+  },
+  "toMark.markedNoShow": {
+    "t": "Go tshwailwe gore ga a a tla",
+    "h": "31d734bb",
+    "by": "mt"
+  },
+  "toMark.undo": {
+    "t": "Dirolola",
+    "h": "a8283ade",
+    "by": "mt"
+  },
+  "toMark.saveFailed": {
+    "t": "Ga re a kgona go boloka. Leka gape.",
+    "h": "01b8acde",
+    "by": "mt"
+  },
+  "toMark.undoFailed": {
+    "t": "Ga re a kgona go dirolola. Leka gape.",
+    "h": "429d46ad",
+    "by": "mt"
+  },
+  "status.scheduled": {
+    "t": "Peeletso",
+    "h": "fd1331d7",
+    "by": "mt"
+  },
+  "status.completed": {
+    "t": "E fedile",
+    "h": "11a6767d",
+    "by": "mt"
+  },
+  "status.cancelled": {
+    "t": "Khansetswe",
+    "h": "d353a99e",
+    "by": "mt"
+  },
+  "status.noShow": {
+    "t": "Ga a a tla",
+    "h": "5f7894d4",
+    "by": "mt"
+  },
+  "session.untitled": {
+    "t": "Katiso",
+    "h": "6959b415",
+    "by": "mt"
+  },
+  "names.andMore": {
+    "t": "{first}, {second} le {more, plural, one {e nngwe e le #} other {tse dingwe di le #}}",
+    "h": "9a38ecb2",
+    "by": "mt"
+  },
+  "names.oneAndMore": {
+    "t": "{first} le {more, plural, one {e nngwe e le #} other {tse dingwe di le #}}",
+    "h": "55eff54f",
+    "by": "mt"
+  },
+  "names.untitled": {
+    "t": "{count, plural, =1 {{@coach.calendar.session.untitled}} one {Katiso e le #} other {Dikatiso di le #}}",
+    "h": "c20dfe5f",
+    "by": "mt"
+  },
+  "reminder.off": {
+    "t": "Di timilwe",
+    "h": "ca7981b4",
+    "by": "mt"
+  },
+  "reminder.title": {
+    "t": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}} morago ga {lead}",
+    "h": "66f1207c",
+    "by": "mt"
+  },
+  "reminder.body": {
+    "t": "Katiso ka {start, time, short}{where, select, online { · Mogala wa bidio mo inthaneteng} place { · {place}} other {}}",
+    "h": "f1db2343",
+    "by": "mt"
+  },
+  "tryAgain": {
+    "t": "Leka gape",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "client.title": {
+    "t": "Dikatiso",
+    "h": "6fa3cbf4",
+    "by": "mt"
+  },
+  "client.show.upcoming": {
+    "t": "Tse di tlang",
+    "h": "5f1a2542",
+    "by": "mt"
+  },
+  "client.show.completed": {
+    "t": "Di fedile",
+    "h": "11a6767d",
+    "by": "mt"
+  },
+  "client.show.noShow": {
+    "t": "Ga a a tla",
+    "h": "d9a54d4c",
+    "by": "mt"
+  },
+  "client.show.cancelled": {
+    "t": "Di khansetswe",
+    "h": "d353a99e",
+    "by": "mt"
+  },
+  "client.show.all": {
+    "t": "Tsotlhe",
+    "h": "a52ace42",
+    "by": "mt"
+  },
+  "client.part.upcoming": {
+    "t": "Tse di tlang",
+    "h": "5f1a2542",
+    "by": "mt"
+  },
+  "client.part.past": {
+    "t": "Tse di fetileng",
+    "h": "ca1530e8",
+    "by": "mt"
+  },
+  "client.summary": {
+    "t": "{done, plural, one {E le # e fedile} other {Di le # di fedile}}{noShows, plural, =0 {} one { · ga a a tla lekgetlo le le #} other { · ga a a tla makgetlo a le #}}{cancelled, plural, =0 {} one { · e le # e khansetswe} other { · di le # di khansetswe}}",
+    "h": "832995d4",
+    "by": "mt"
+  },
+  "client.refreshFailed": {
+    "t": "Ga re a kgona go ntšhwafatsa dikatiso.",
+    "h": "88b376fa",
+    "by": "mt"
+  },
+  "client.loadFailed": {
+    "t": "Ga re a kgona go laisa dikatiso.",
+    "h": "4973466a",
+    "by": "mt"
+  },
+  "client.moreFailed": {
+    "t": "Ga re a kgona go laisa tse dingwe. Leka gape.",
+    "h": "49789fd0",
+    "by": "mt"
+  },
+  "client.showMore": {
+    "t": "Tse dingwe",
+    "h": "f5c9bd13",
+    "by": "mt"
+  },
+  "client.empty.title": {
+    "t": "{show, select, upcoming {Ga go na dikatiso tse di tlang} completed {Ga go na dikatiso tse di fedileng} noShow {Ga go na dikatiso tse a sa tlang kwa go tsone} cancelled {Ga go na dikatiso tse di khansetsweng} other {Ga go ise go nne dikatiso}}",
+    "h": "ae03281e",
+    "by": "mt"
+  },
+  "client.empty.message": {
+    "t": "{person, select, named {Beeletsa {first} katiso.} other {Dikatiso di bonala fa.}}",
+    "h": "cd1fc0c7",
+    "by": "mt"
+  },
+  "client.empty.book": {
+    "t": "Beeletsa",
+    "h": "909cb811",
+    "by": "mt"
+  },
+  "repeat.every": {
+    "t": "Beke le beke ka {weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}} ka {start, time, short}",
+    "h": "a4fa1f3c",
+    "by": "mt"
+  },
+  "repeat.stopUnfinished": {
+    "t": "Poeletso e emisitswe. {remaining, plural, one {Go santse go na le katiso e le # e e beeleditsweng.} other {Go santse go na le dikatiso di le # tse di beeleditsweng.}}",
+    "h": "d72be40a",
+    "by": "mt"
+  },
+  "book.submit": {
+    "t": "Beeletsa katiso",
+    "h": "378997d8",
+    "by": "mt"
+  },
+  "book.repeatFromGone": {
+    "t": "Ga re a kgona go bona katiso eo. E ka tswa e tlositswe.",
+    "h": "ca0fed61",
+    "by": "mt"
+  },
+  "book.repeatBooked": {
+    "t": "{person, select, named {O beeleditse {first} {count, plural, one {katiso e le #} other {dikatiso di le #}}, beke le beke ka {weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}} ka {start, time, short}.} other {O beeleditse modirelwa wa gago {count, plural, one {katiso e le #} other {dikatiso di le #}}, beke le beke ka {weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}} ka {start, time, short}.}}",
+    "h": "639cc08a",
+    "by": "mt"
+  },
+  "book.repeatBookedOwn": {
+    "t": "{person, select, named {O beeleditse {title} beke le beke ka {weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}} ka {start, time, short}.} other {O ipeeleditse nako beke le beke ka {weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}} ka {start, time, short}.}}",
+    "h": "4f32684d",
+    "by": "mt"
+  },
+  "scope.only": {
+    "t": "Yone e fela",
+    "h": "cc72f27c",
+    "by": "mt"
+  },
+  "scope.later": {
+    "t": "E le tse di latelang",
+    "h": "6cf5a280",
+    "by": "mt"
+  },
+  "scope.clashCheckFailed": {
+    "t": "Ga re a kgona go tlhola dithulano tsa dikatiso tse di latelang.",
+    "h": "c856eb82",
+    "by": "mt"
+  },
+  "dayPick.previousMonth": {
+    "t": "Kgwedi e e fetileng",
+    "h": "6a276950",
+    "by": "mt"
+  },
+  "dayPick.nextMonth": {
+    "t": "Kgwedi e e tlang",
+    "h": "74e53211",
+    "by": "mt"
+  },
+  "repeat.span": {
+    "t": "Go tloga ka {from, date, dayMonth} · {end, select, until {go fitlha ka {last, date, dayMonth}} other {ga e na bofelo}}",
+    "h": "934dca66",
+    "by": "mt"
+  },
+  "repeat.startEnd": {
+    "t": "{start, time, short} · {end, select, until {go fitlha ka {last, date, dayMonth}} other {ga e na bofelo}}",
+    "h": "4c6f8c06",
+    "by": "mt"
+  },
+  "repeat.changeLater": {
+    "t": "Fetola e le tse di latelang…",
+    "h": "77b0a906",
+    "by": "mt"
+  },
+  "repeat.until.title": {
+    "t": "Go fitlha ka",
+    "h": "7caf856e",
+    "by": "mt"
+  },
+  "repeat.until.none": {
+    "t": "Ga e na bofelo",
+    "h": "6c43e839",
+    "by": "mt"
+  },
+  "repeat.until.weeks": {
+    "t": "{count, plural, one {Beke e le #} other {Dibeke di le #}}",
+    "h": "943a16b1",
+    "by": "mt"
+  },
+  "repeat.until.pick": {
+    "t": "Tlhopha letsatsi",
+    "h": "ad99c924",
+    "by": "mt"
+  },
+  "repeat.until.explain": {
+    "t": "Dibeke di balwa go tloga ka katiso ya ntlha. Fa go se na bofelo, Voltrix e nna e beeletsa {weeks, plural, one {beke e le #} other {dibeke di le #}} kwa pele.",
+    "h": "38c3f31e",
+    "by": "mt"
+  },
+  "repeat.stopFromHere": {
+    "t": "Emisa poeletso go tloga fa",
+    "h": "11a54123",
+    "by": "mt"
+  },
+  "repeat.back": {
+    "t": "Boela morago",
+    "h": "76900f1b",
+    "by": "mt"
+  },
+  "repeat.lastDay": {
+    "t": "Letsatsi la bofelo",
+    "h": "a4e24bc4",
+    "by": "mt"
+  },
+  "repeat.removeAsk.title": {
+    "t": "{count, plural, one {Tlosa katiso e le # e e beeleditsweng?} other {Tlosa dikatiso di le # tse di beeleditsweng?}}",
+    "h": "0fd96aed",
+    "by": "mt"
+  },
+  "repeat.removeAsk.body": {
+    "t": "{person, select, named {Dikatiso tse di beeleditsweng morago ga {last, date, dayMonth} di a tlosiwa, mme {first} o bona phetogo mo Voltrix.} unknown {Dikatiso tse di beeleditsweng morago ga {last, date, dayMonth} di a tlosiwa, mme modirelwa wa gago o bona phetogo mo Voltrix.} other {Dikatiso tse di beeleditsweng morago ga {last, date, dayMonth} di a tlosiwa.}}",
+    "h": "cb20683d",
+    "by": "mt"
+  },
+  "repeat.removeAsk.confirm": {
+    "t": "Tlosa",
+    "h": "c3812fc4",
+    "by": "mt"
+  },
+  "repeat.endFailed": {
+    "t": "Ga re a kgona go e fetola. Leka gape.",
+    "h": "ec04acdb",
+    "by": "mt"
+  },
+  "repeat.ended": {
+    "t": "{end, select, until {Poeletso e fela ka {last, date, dayMonth}.} other {Jaanong poeletso ga e na bofelo.}}{removed, plural, =0 {} one { Go tlositswe katiso e le #.} other { Go tlositswe dikatiso di le #.}}",
+    "h": "8405c2fb",
+    "by": "mt"
+  },
+  "repeat.endedLeft": {
+    "t": "{end, select, until {Poeletso e fela ka {last, date, dayMonth}.} other {Jaanong poeletso ga e na bofelo.}} {remaining, plural, one {Go santse go na le katiso e le # e e beeleditsweng.} other {Go santse go na le dikatiso di le # tse di beeleditsweng.}}",
+    "h": "7919ea64",
+    "by": "mt"
+  },
+  "session.noShowSpoken": {
+    "t": "Ga a a tla: modirelwa ga a a tla katisong",
+    "h": "1d90e05e",
+    "by": "mt"
+  },
+  "session.markedToast": {
+    "t": "{status, select, scheduled {E boetse e beeleditswe} completed {E tshwailwe e fedile} noShow {Go tshwailwe gore ga a a tla} other {E khansetswe}}",
+    "h": "a9ad51a1",
+    "by": "mt"
+  },
+  "session.markedNote": {
+    "t": "{status, select, completed {E tshwailwe e fedile ka {at, date, medium}, {at, time, short}} noShow {Go tshwailwe ka {at, date, medium}, {at, time, short} gore ga a a tla} other {E khansetswe ka {at, date, medium}, {at, time, short}}}",
+    "h": "ee38a90a",
+    "by": "mt"
+  },
+  "session.noShowAgain": {
+    "t": "{person, select, named {Go tshwailwe gore ga a a tla. {count, plural, one {{first} ga a a tla lekgetlo le le # mo {days, plural, one {letsatsing le le # le le fetileng} other {malatsing a le # a a fetileng}}.} other {{first} ga a a tla makgetlo a le # mo {days, plural, one {letsatsing le le # le le fetileng} other {malatsing a le # a a fetileng}}.}}} other {Go tshwailwe gore ga a a tla. {count, plural, one {Modirelwa ga a a tla lekgetlo le le # mo {days, plural, one {letsatsing le le # le le fetileng} other {malatsing a le # a a fetileng}}.} other {Modirelwa ga a a tla makgetlo a le # mo {days, plural, one {letsatsing le le # le le fetileng} other {malatsing a le # a a fetileng}}.}}}}",
+    "h": "6f57185e",
+    "by": "mt"
+  },
+  "session.notFound": {
+    "t": "Ga re a kgona go bona katiso e.",
+    "h": "56569582",
+    "by": "mt"
+  },
+  "session.missing.title": {
+    "t": "Katiso ga e a bonwa",
+    "h": "0969eab8",
+    "by": "mt"
+  },
+  "session.missing.back": {
+    "t": "Boela kwa khalentareng",
+    "h": "d38c4e6e",
+    "by": "mt"
+  },
+  "session.undo": {
+    "t": "Dirolola",
+    "h": "a8283ade",
+    "by": "mt"
+  },
+  "session.deleteAsk.title": {
+    "t": "Phimola katiso?",
+    "h": "1251aefc",
+    "by": "mt"
+  },
+  "session.deleteAsk.body": {
+    "t": "E tla tlosiwa mo khalentareng ya gago.",
+    "h": "b213d9d8",
+    "by": "mt"
+  },
+  "session.deleteAsk.confirm": {
+    "t": "Phimola",
+    "h": "e2d0a549",
+    "by": "mt"
+  },
+  "session.later": {
+    "t": "{booked, select, counted {{count, plural, one {Katiso e le # e e beeleditsweng} other {Dikatiso di le # tse di beeleditsweng}} go tloga ka {from, date, dayMonth}} other {Dikatiso tse di beeleditsweng go tloga ka {from, date, dayMonth}}}{clashes, plural, =0 {} one { · e le # e thulana le se sengwe} other { · di le # di thulana le se sengwe}}",
+    "h": "b6317e14",
+    "by": "mt"
+  },
+  "session.updated": {
+    "t": "Katiso e fetotswe",
+    "h": "b2a2a6b4",
+    "by": "mt"
+  },
+  "session.moved": {
+    "t": "{count, plural, one {O sutisitse katiso e le #.} other {O sutisitse dikatiso di le #.}}",
+    "h": "b8a04a08",
+    "by": "mt"
+  },
+  "session.moveFailed": {
+    "t": "Ga re a kgona go di sutisa. Leka gape.",
+    "h": "d267e7d8",
+    "by": "mt"
+  },
+  "session.stopAsk.title": {
+    "t": "{person, select, named {Emisa peeletso ya ga {first} e e boelediwang?} other {Emisa peeletso e e boelediwang?}}",
+    "h": "c5d59a63",
+    "by": "mt"
+  },
+  "session.stopAsk.body": {
+    "t": "{person, select, named {Dikatiso tse di beeleditsweng go tloga ka {from, date, long} di a tlosiwa, mme {first} o bona phetogo mo Voltrix. Tse di fetileng di a sala.} other {Dinako tse di beeleditsweng go tloga ka {from, date, long} di a tlosiwa. Tse di fetileng di a sala.}}",
+    "h": "580df287",
+    "by": "mt"
+  },
+  "session.stopAsk.confirm": {
+    "t": "Emisa poeletso",
+    "h": "a146ef3b",
+    "by": "mt"
+  },
+  "session.stopped": {
+    "t": "Poeletso e emisitswe. {count, plural, one {Go tlositswe katiso e le #.} other {Go tlositswe dikatiso di le #.}}",
+    "h": "67f598d2",
+    "by": "mt"
+  },
+  "session.stopFailed": {
+    "t": "Ga re a kgona go e emisa. Leka gape.",
+    "h": "fa49a83e",
+    "by": "mt"
+  },
+  "session.timeLength": {
+    "t": "{range}  <length>{length}</length>",
+    "h": "9cecba15",
+    "by": "mt"
+  },
+  "session.videoCall": {
+    "t": "Mogala wa bidio",
+    "h": "7b79b4f6",
+    "by": "mt"
+  },
+  "session.noPlace": {
+    "t": "Ga go na lefelo",
+    "h": "3271b8e0",
+    "by": "mt"
+  },
+  "session.markLater.client": {
+    "t": "O ka e tshwaya e fedile kgotsa wa tshwaya gore ga a a tla fa e sena go simolola.",
+    "h": "d599a3a6",
+    "by": "mt"
+  },
+  "session.markLater.own": {
+    "t": "O ka e tshwaya e fedile fa e sena go simolola.",
+    "h": "765f788c",
+    "by": "mt"
+  },
+  "session.cancelledBy": {
+    "t": "{person, select, named {E khansetswe ke {first} mo Voltrix ka {at, date, medium} ka {at, time, short}} other {E khansetswe ke modirelwa mo Voltrix ka {at, date, medium} ka {at, time, short}}}",
+    "h": "f1690522",
+    "by": "mt"
+  },
+  "session.edit": {
+    "t": "Baakanya",
+    "h": "464c4ffd",
+    "by": "mt"
+  },
+  "session.editSpoken": {
+    "t": "Baakanya katiso",
+    "h": "71a0b848",
+    "by": "mt"
+  },
+  "session.message": {
+    "t": "Molaetsa",
+    "h": "2f77668a",
+    "by": "mt"
+  },
+  "session.messageSpoken": {
+    "t": "Romela {name} molaetsa",
+    "h": "315ea83d",
+    "by": "mt"
+  },
+  "session.bookAgain": {
+    "t": "Beeletsa gape",
+    "h": "29f3df61",
+    "by": "mt"
+  },
+  "session.bookAgainSpoken": {
+    "t": "Beeletsa {name} gape ka {weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}} mo bekeng e e tlang",
+    "h": "cc0b8175",
+    "by": "mt"
+  },
+  "session.repeatWeekly": {
+    "t": "Boeletsa beke le beke",
+    "h": "9ab8c646",
+    "by": "mt"
+  },
+  "session.status": {
+    "t": "Maemo",
+    "h": "920e413c",
+    "by": "mt"
+  },
+  "session.paidCancelled": {
+    "t": "Dikatiso tse di duetsweng di nna di duetswe le fa di khansetswe. Tshwaya gore ga e a duelwa fa o busitse madi.",
+    "h": "069efa8f",
+    "by": "mt"
+  },
+  "session.client": {
+    "t": "Modirelwa",
+    "h": "0c77fe09",
+    "by": "mt"
+  },
+  "session.clientSpoken": {
+    "t": "{name}. Bula tsebe ya gagwe",
+    "h": "a5cef6fb",
+    "by": "mt"
+  },
+  "session.price.title": {
+    "t": "Tlhwatlhwa",
+    "h": "93c91c85",
+    "by": "mt"
+  },
+  "session.price.backOnPack": {
+    "t": "{person, select, named {E buseditswe mo sephuthelong sa ga {first}} other {E buseditswe mo sephuthelong sa modirelwa}}",
+    "h": "8cb55f3d",
+    "by": "mt"
+  },
+  "session.price.notCharged": {
+    "t": "Ga e duedisiwe",
+    "h": "4af1fbd4",
+    "by": "mt"
+  },
+  "session.price.fromPack": {
+    "t": "{person, select, named {Ka sephuthelo sa ga {first}} other {Ka sephuthelo sa modirelwa}}",
+    "h": "e3e2a16a",
+    "by": "mt"
+  },
+  "session.price.none": {
+    "t": "Ga go tlhwatlhwa",
+    "h": "438bd865",
+    "by": "mt"
+  },
+  "session.price.spoken": {
+    "t": "{pack, select, named {{cost, select, price {{@coach.calendar.session.price.title}: {price}, ka sephuthelo sa ga {first}. Fetola} free {{@coach.calendar.session.price.title}: {@format.app.money.free}, ka sephuthelo sa ga {first}. Fetola} other {{@coach.calendar.session.price.title}: ga go na tlhwatlhwa, ka sephuthelo sa ga {first}. Fetola}}} unknown {{cost, select, price {{@coach.calendar.session.price.title}: {price}, ka sephuthelo sa modirelwa. Fetola} free {{@coach.calendar.session.price.title}: {@format.app.money.free}, ka sephuthelo sa modirelwa. Fetola} other {{@coach.calendar.session.price.title}: ga go na tlhwatlhwa, ka sephuthelo sa modirelwa. Fetola}}} other {{cost, select, price {{@coach.calendar.session.price.title}: {price}. Fetola} free {{@coach.calendar.session.price.title}: {@format.app.money.free}. Fetola} other {{@coach.calendar.session.price.title}: ga go na tlhwatlhwa. Fetola}}}}",
+    "h": "ff9142f8",
+    "by": "mt"
+  },
+  "session.payment.title": {
+    "t": "Tuelo",
+    "h": "7048f38b",
+    "by": "mt"
+  },
+  "session.payment.paidOn": {
+    "t": "{method, select, cash {Kheše · {paid, date, dayMonth}} eft {Phetisetso ya banka · {paid, date, dayMonth}} card {Karata · {paid, date, dayMonth}} otherWay {Ka tsela e nngwe · {paid, date, dayMonth}} other {{paid, date, dayMonth}}}",
+    "h": "56267da4",
+    "by": "mt"
+  },
+  "session.payment.paid": {
+    "t": "E duetswe",
+    "h": "fb81b961",
+    "by": "mt"
+  },
+  "session.payment.notPaid": {
+    "t": "Ga e a duelwa",
+    "h": "1e6a7875",
+    "by": "mt"
+  },
+  "session.payment.markPaid": {
+    "t": "Tshwaya e duetswe",
+    "h": "0010ebcb",
+    "by": "mt"
+  },
+  "session.payment.pack": {
+    "t": "{state, select, paid {Ka sephuthelo · se duetswe ka {paid, date, dayMonth}} unpaid {Ka sephuthelo · ga se a duelwa} other {Ka sephuthelo}}",
+    "h": "f172fe89",
+    "by": "mt"
+  },
+  "session.repeats": {
+    "t": "Beke le beke",
+    "h": "92ee0233",
+    "by": "mt"
+  },
+  "session.repeatsEvery": {
+    "t": "Ka {weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}}",
+    "h": "3e095f9b",
+    "by": "mt"
+  },
+  "session.bookedBy.title": {
+    "t": "E beeleditswe ke",
+    "h": "f865ee7c",
+    "by": "mt"
+  },
+  "session.bookedBy.line": {
+    "t": "{person, select, named {{age, select, now {{first}, mo Voltrix · {@format.app.ago.justNow}} recent {{first}, mo Voltrix · {when, relative}} old {{first}, mo Voltrix · ka {when, date, dayMonthShort}} other {{first}, mo Voltrix}}} other {{age, select, now {Modirelwa, mo Voltrix · {@format.app.ago.justNow}} recent {Modirelwa, mo Voltrix · {when, relative}} old {Modirelwa, mo Voltrix · ka {when, date, dayMonthShort}} other {Modirelwa, mo Voltrix}}}}",
+    "h": "94ee1464",
+    "by": "mt"
+  },
+  "session.clientNote.title": {
+    "t": "{person, select, named {Molaetsana wa ga {first}} other {Molaetsana wa modirelwa}}",
+    "h": "d6bf2239",
+    "by": "mt"
+  },
+  "session.clientNote.quote": {
+    "t": "“{note}”",
+    "h": "a16386fc",
+    "by": "mt"
+  },
+  "session.notes": {
+    "t": "Dintlha",
+    "h": "8a7525b1",
+    "by": "mt"
+  },
+  "session.delete": {
+    "t": "Phimola katiso",
+    "h": "ba2b6cbf",
+    "by": "mt"
+  },
+  "session.deleting": {
+    "t": "E a phimolwa…",
+    "h": "43b5894c",
+    "by": "mt"
+  },
+  "session.priceSheet": {
+    "t": "Tlhwatlhwa ya katiso",
+    "h": "1745cfa7",
+    "by": "mt"
+  },
+  "session.saved": {
+    "t": "E bolokilwe",
+    "h": "b5c120b3",
+    "by": "mt"
+  },
+  "session.packOn": {
+    "t": "{person, select, named {E mo sephuthelong sa ga {first}.} other {E mo sephuthelong sa modirelwa.}}",
+    "h": "2c0f0ae3",
+    "by": "mt"
+  },
+  "session.packOff": {
+    "t": "{cost, select, price {E ntshitswe mo sephuthelong. Tlhwatlhwa ke {price}.} free {E ntshitswe mo sephuthelong. Tlhwatlhwa: {@format.app.money.free}.} other {E ntshitswe mo sephuthelong. Ga e na tlhwatlhwa.}}",
+    "h": "444f65d9",
+    "by": "mt"
+  },
+  "session.scope.remove": {
+    "t": "O tlosa dikatiso dife?",
+    "h": "23d845d9",
+    "by": "mt"
+  },
+  "session.scope.change": {
+    "t": "O fetola dikatiso dife?",
+    "h": "3fa62ddb",
+    "by": "mt"
+  },
+  "session.editSheet.later": {
+    "t": "Fetola e le tse di latelang",
+    "h": "f085f3f7",
+    "by": "mt"
+  },
+  "session.editSheet.title": {
+    "t": "Baakanya katiso",
+    "h": "71a0b848",
+    "by": "mt"
+  },
+  "session.editSheet.submitLater": {
+    "t": "Sutisa e le tse di latelang",
+    "h": "cd1a4d1e",
+    "by": "mt"
+  },
+  "session.editSheet.submit": {
+    "t": "Boloka diphetogo",
+    "h": "dd0ae7a5",
+    "by": "mt"
+  },
+  "session.price.saveFailed": {
+    "t": "Ga re a kgona go boloka. Leka gape.",
+    "h": "01b8acde",
+    "by": "mt"
+  },
+  "session.price.changeFailed": {
+    "t": "Ga re a kgona go e fetola. Leka gape.",
+    "h": "ec04acdb",
+    "by": "mt"
+  },
+  "session.price.field": {
+    "t": "Tlhwatlhwa",
+    "h": "93c91c85",
+    "by": "mt"
+  },
+  "session.price.placeholder": {
+    "t": "Ga go na tlhwatlhwa",
+    "h": "438bd865",
+    "by": "mt"
+  },
+  "session.price.use": {
+    "t": "{whose, select, named {Dirisa tlhwatlhwa ya ga {first} ({price})} unknown {Dirisa tlhwatlhwa ya modirelwa ({price})} other {Dirisa tlhwatlhwa ya ka metlha ({price})}}",
+    "h": "399b9829",
+    "by": "mt"
+  },
+  "session.price.packShare": {
+    "t": "Se ke karolo ya katiso e mo sephuthelong. Fa o kwala tlhwatlhwa, katiso e e tswa mo sephuthelong.",
+    "h": "cea42632",
+    "by": "mt"
+  },
+  "session.price.earnings": {
+    "t": "Lotseno lo bala tlhwatlhwa e fa katiso e tshwailwe e fedile.",
+    "h": "d6b715a9",
+    "by": "mt"
+  },
+  "session.price.save": {
+    "t": "Boloka",
+    "h": "1509f561",
+    "by": "mt"
+  },
+  "session.price.offPack": {
+    "t": "Ntsha mo sephuthelong",
+    "h": "1021d3cc",
+    "by": "mt"
+  },
+  "session.price.usePack": {
+    "t": "{person, select, named {Dirisa sephuthelo sa ga {first}} other {Dirisa sephuthelo sa modirelwa}}",
+    "h": "b15e3895",
+    "by": "mt"
+  },
+  "form.currentClient": {
+    "t": "Modirelwa wa katiso e",
+    "h": "5b518599",
+    "by": "mt"
+  },
+  "form.price.fromPack": {
+    "t": "{person, select, named {Sephuthelo: {first}} other {Ka sephuthelo}}",
+    "h": "bf714196",
+    "by": "mt"
+  },
+  "form.price.none": {
+    "t": "Ga go na tlhwatlhwa",
+    "h": "438bd865",
+    "by": "mt"
+  },
+  "form.price.theirs": {
+    "t": "{cost, select, free {{@format.app.money.free} · ya ga {first}} other {{amount} · ya ga {first}}}",
+    "h": "509067f0",
+    "by": "mt"
+  },
+  "form.price.usual": {
+    "t": "{cost, select, free {{@format.app.money.free} · ya ka metlha} other {{amount} · ya ka metlha}}",
+    "h": "1afae1bb",
+    "by": "mt"
+  },
+  "form.price.noneSet": {
+    "t": "Ga go a tlhomiwa epe",
+    "h": "c21d106c",
+    "by": "mt"
+  },
+  "form.price.label": {
+    "t": "Tlhwatlhwa",
+    "h": "93c91c85",
+    "by": "mt"
+  },
+  "form.price.setUsual": {
+    "t": "Tlhoma tlhwatlhwa ya ka metlha",
+    "h": "b802bd1c",
+    "by": "mt"
+  },
+  "form.error.client": {
+    "t": "Tlhopha modirelwa, kgotsa o ipeeletse nako fela.",
+    "h": "f0c60ccb",
+    "by": "mt"
+  },
+  "form.error.title": {
+    "t": "Naya nako e leina, jaaka “Katiso ya setlhopha”.",
+    "h": "ec7a0e57",
+    "by": "mt"
+  },
+  "form.error.time": {
+    "t": "Tlhopha nako ya go simolola.",
+    "h": "3678bb3f",
+    "by": "mt"
+  },
+  "form.error.lastDay": {
+    "t": "Tlhopha letsatsi la bofelo la poeletso.",
+    "h": "7ca310c6",
+    "by": "mt"
+  },
+  "form.error.checking": {
+    "t": "Re santse re tlhola dithulano. Leka gape morago ga nakwana.",
+    "h": "f791d927",
+    "by": "mt"
+  },
+  "form.error.allClash": {
+    "t": "Beke nngwe le nngwe e thulana le se sengwe. Tlhopha nako e nngwe, kgotsa o di beeletse le fa go le jalo.",
+    "h": "be1f3dd9",
+    "by": "mt"
+  },
+  "form.book.sessions": {
+    "t": "Beeletsa dikatiso",
+    "h": "0b20f567",
+    "by": "mt"
+  },
+  "form.book.count": {
+    "t": "{count, plural, one {Beeletsa katiso e le #} other {Beeletsa dikatiso di le #}}",
+    "h": "39132863",
+    "by": "mt"
+  },
+  "form.pack.split": {
+    "t": "{person, select, named {{remaining, plural, one {{cost, select, price {Katiso ya ntlha e le # e dirisa sephuthelo sa ga {first}, morago e nna {price} nngwe le nngwe.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}} free {Katiso ya ntlha e le # e dirisa sephuthelo sa ga {first}, morago ke mahala.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}} other {Katiso ya ntlha e le # e dirisa sephuthelo sa ga {first}, morago ga go na tlhwatlhwa.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}}}} other {{cost, select, price {Dikatiso tsa ntlha di le # di dirisa sephuthelo sa ga {first}, morago e nna {price} nngwe le nngwe.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}} free {Dikatiso tsa ntlha di le # di dirisa sephuthelo sa ga {first}, morago ke mahala.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}} other {Dikatiso tsa ntlha di le # di dirisa sephuthelo sa ga {first}, morago ga go na tlhwatlhwa.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}}}}}} other {{remaining, plural, one {{cost, select, price {Katiso ya ntlha e le # e dirisa sephuthelo sa gagwe, morago e nna {price} nngwe le nngwe.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}} free {Katiso ya ntlha e le # e dirisa sephuthelo sa gagwe, morago ke mahala.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}} other {Katiso ya ntlha e le # e dirisa sephuthelo sa gagwe, morago ga go na tlhwatlhwa.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}}}} other {{cost, select, price {Dikatiso tsa ntlha di le # di dirisa sephuthelo sa gagwe, morago e nna {price} nngwe le nngwe.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}} free {Dikatiso tsa ntlha di le # di dirisa sephuthelo sa gagwe, morago ke mahala.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}} other {Dikatiso tsa ntlha di le # di dirisa sephuthelo sa gagwe, morago ga go na tlhwatlhwa.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}}}}}}}",
+    "h": "bad02fb9",
+    "by": "mt"
+  },
+  "form.pack.uses": {
+    "t": "{person, select, named {{remaining, plural, one {{repeat, select, yes {Go dirisiwa sephuthelo sa ga {first}: go setse e le # mo go tse {total, number}. Kwala tlhwatlhwa go duedisa dikatiso tse ka botsone.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}} other {Go dirisiwa sephuthelo sa ga {first}: go setse e le # mo go tse {total, number}. Kwala tlhwatlhwa go duedisa katiso e ka boyone.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}}}} other {{repeat, select, yes {Go dirisiwa sephuthelo sa ga {first}: go setse di le # mo go tse {total, number}. Kwala tlhwatlhwa go duedisa dikatiso tse ka botsone.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}} other {Go dirisiwa sephuthelo sa ga {first}: go setse di le # mo go tse {total, number}. Kwala tlhwatlhwa go duedisa katiso e ka boyone.{ends, select, yes { Sephuthelo sa ga {first} se fela ka {endsOn, date, dayMonth}.} other {}}}}}}} other {{remaining, plural, one {{repeat, select, yes {Go dirisiwa sephuthelo sa gagwe: go setse e le # mo go tse {total, number}. Kwala tlhwatlhwa go duedisa dikatiso tse ka botsone.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}} other {Go dirisiwa sephuthelo sa gagwe: go setse e le # mo go tse {total, number}. Kwala tlhwatlhwa go duedisa katiso e ka boyone.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}}}} other {{repeat, select, yes {Go dirisiwa sephuthelo sa gagwe: go setse di le # mo go tse {total, number}. Kwala tlhwatlhwa go duedisa dikatiso tse ka botsone.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}} other {Go dirisiwa sephuthelo sa gagwe: go setse di le # mo go tse {total, number}. Kwala tlhwatlhwa go duedisa katiso e ka boyone.{ends, select, yes { Sephuthelo sa gagwe se fela ka {endsOn, date, dayMonth}.} other {}}}}}}}}",
+    "h": "089156b0",
+    "by": "mt"
+  },
+  "form.pack.failed": {
+    "t": "{person, select, named {Ga re a kgona go tlhola diphuthelo tsa ga {first}. Fa se sengwe se santse se na le dikatiso, se a dirisiwa, ntle le fa o kwala tlhwatlhwa.} other {Ga re a kgona go tlhola diphuthelo tsa gagwe. Fa se sengwe se santse se na le dikatiso, se a dirisiwa, ntle le fa o kwala tlhwatlhwa.}}",
+    "h": "c3c099e0",
+    "by": "mt"
+  },
+  "form.until.day": {
+    "t": "Go fitlha ka {until, date, dayMonth}",
+    "h": "a8f6004f",
+    "by": "mt"
+  },
+  "form.until.dayCount": {
+    "t": "Go fitlha ka {until, date, dayMonth} · {count, plural, one {katiso e le #} other {dikatiso di le #}}",
+    "h": "3183dd93",
+    "by": "mt"
+  },
+  "form.until.explain": {
+    "t": "Fa go se na bofelo, Voltrix e nna e beeletsa {weeks, plural, one {beke e le #} other {dibeke di le #}} kwa pele go fitlha o e emisa.",
+    "h": "92a2b623",
+    "by": "mt"
+  },
+  "form.repeat.title": {
+    "t": "Boeletsa beke le beke",
+    "h": "9ab8c646",
+    "by": "mt"
+  },
+  "form.repeat.pickTime": {
+    "t": "Tlhopha nako ya go simolola",
+    "h": "0aef18e3",
+    "by": "mt"
+  },
+  "form.repeat.from": {
+    "t": "Beke le beke ka {weekday, select, mon {Mosupologo} tue {Labobedi} wed {Laboraro} thu {Labone} fri {Labotlhano} sat {Matlhatso} other {Tshipi}} ka {start, time, short} go tloga ka {from, date, dayMonthShort}.{end, select, none { Voltrix e beeletsa {weeks, plural, one {beke e le #} other {dibeke di le #}} kwa pele mme e nna e oketsa dibeke.} other {}}",
+    "h": "4b9f10d6",
+    "by": "mt"
+  },
+  "form.repeat.pickTimeWeeks": {
+    "t": "Tlhopha nako ya go simolola gore o bone dibeke.",
+    "h": "1c068f06",
+    "by": "mt"
+  },
+  "form.repeat.zone": {
+    "t": "Dipoeletso di nna ka {start, time, short}, nako ya {city}.",
+    "h": "596f874e",
+    "by": "mt"
+  },
+  "form.clash.show": {
+    "t": "Bontsha",
+    "h": "0df6f1ca",
+    "by": "mt"
+  },
+  "form.clash.hide": {
+    "t": "Fitlha",
+    "h": "ac20a57b",
+    "by": "mt"
+  },
+  "form.clash.skipped": {
+    "t": "{count, plural, one {Beke e le # e thulana le se sengwe. E tla tlolwa.} other {Dibeke di le # di thulana le se sengwe. Di tla tlolwa.}}",
+    "h": "76697e8c",
+    "by": "mt"
+  },
+  "form.clash.doubleBooked": {
+    "t": "{count, plural, one {Beke e le # e tla beelediwa gabedi.} other {Dibeke di le # di tla beelediwa gabedi.}}",
+    "h": "9cf45b20",
+    "by": "mt"
+  },
+  "form.clash.row": {
+    "t": "{at, date, medium} · {at, time, short} · {person, select, named {{name}} other {{@coach.calendar.session.untitled}}}",
+    "h": "84a2757f",
+    "by": "mt"
+  },
+  "form.clash.skip": {
+    "t": "Di tlole mo boemong jwa seo",
+    "h": "12807d6a",
+    "by": "mt"
+  },
+  "form.clash.anyway": {
+    "t": "Di beeletse le fa go le jalo",
+    "h": "9ecf544e",
+    "by": "mt"
+  },
+  "form.clash.failed": {
+    "t": "Ga re a kgona go tlhola dithulano, ka jalo tse di ka se beelediwe gone jaanong.",
+    "h": "19b2eb53",
+    "by": "mt"
+  },
+  "form.clash.none": {
+    "t": "Ga go na dithulano mo {weeks, plural, one {bekeng e le # e e tlang} other {dibekeng di le # tse di tlang}}.",
+    "h": "2feaed1f",
+    "by": "mt"
+  },
+  "form.clash.checking": {
+    "t": "Re tlhola {weeks, plural, one {beke e le # e e tlang} other {dibeke di le # tse di tlang}}…",
+    "h": "7265c814",
+    "by": "mt"
+  },
+  "form.client.label": {
+    "t": "Modirelwa",
+    "h": "0c77fe09",
+    "by": "mt"
+  },
+  "form.client.spoken": {
+    "t": "{state, select, none {{@coach.calendar.form.client.label}: ga go na modirelwa, nako e o e ipeeleditseng. Fetola} named {{@coach.calendar.form.client.label}: {name}. Fetola} current {{@coach.calendar.form.client.label}: {@coach.calendar.form.currentClient}. Fetola} loading {{@coach.calendar.form.client.label}: re a laisa. Fetola} other {Tlhopha modirelwa}}",
+    "h": "5b7160dc",
+    "by": "mt"
+  },
+  "form.client.none": {
+    "t": "Ga go na modirelwa (ipeeletse nako)",
+    "h": "6700314a",
+    "by": "mt"
+  },
+  "form.client.choose": {
+    "t": "Tlhopha modirelwa",
+    "h": "dcd79d7b",
+    "by": "mt"
+  },
+  "form.client.loadFailed": {
+    "t": "Ga re a kgona go laisa badirelwa ba gago.",
+    "h": "f947093d",
+    "by": "mt"
+  },
+  "form.client.noneActive": {
+    "t": "Ga o ise o nne le badirelwa ba jaanong. Tsenya mongwe pele, kgotsa o ipeeletse nako kwa ntle ga modirelwa.",
+    "h": "221c9ec0",
+    "by": "mt"
+  },
+  "form.title.label": {
+    "t": "Ke eng?",
+    "h": "bbff7b98",
+    "by": "mt"
+  },
+  "form.title.placeholder": {
+    "t": "Sekao: Katiso ya setlhopha",
+    "h": "f81583eb",
+    "by": "mt"
+  },
+  "form.day.label": {
+    "t": "Letsatsi",
+    "h": "8f2364e1",
+    "by": "mt"
+  },
+  "form.day.previous": {
+    "t": "Letsatsi le le fetileng",
+    "h": "e4a1e89e",
+    "by": "mt"
+  },
+  "form.day.next": {
+    "t": "Letsatsi le le latelang",
+    "h": "2b6a38b8",
+    "by": "mt"
+  },
+  "form.time.label": {
+    "t": "Nako ya go simolola",
+    "h": "babe9dda",
+    "by": "mt"
+  },
+  "form.time.taken": {
+    "t": "{at, time, short}, e thulana le peeletso e nngwe",
+    "h": "b326c3b4",
+    "by": "mt"
+  },
+  "form.overlap": {
+    "t": "{person, select, named {E thulana le {name} ka {at, time, short}.} other {E thulana le katiso ka {at, time, short}.}}",
+    "h": "cf928305",
+    "by": "mt"
+  },
+  "form.dayFailed": {
+    "t": "Ga re a kgona go tlhola dipeeletso tsa letsatsi le, ka jalo thulano ga e kitla e bonala.",
+    "h": "aec185d8",
+    "by": "mt"
+  },
+  "form.length.label": {
+    "t": "Boleele",
+    "h": "adc95605",
+    "by": "mt"
+  },
+  "form.online": {
+    "t": "Mo inthaneteng (mogala wa bidio)",
+    "h": "8bbf4fa1",
+    "by": "mt"
+  },
+  "form.where.label": {
+    "t": "Kae",
+    "h": "1daaa38f",
+    "by": "mt"
+  },
+  "form.where.placeholder": {
+    "t": "Sekao: Gym e kgolo",
+    "h": "b56dc8a9",
+    "by": "mt"
+  },
+  "form.where.placeholderOnline": {
+    "t": "Sekao: gym ya kwa gae",
+    "h": "cd4a4049",
+    "by": "mt"
+  },
+  "form.notes.label": {
+    "t": "Dintlha",
+    "h": "8a7525b1",
+    "by": "mt"
+  },
+  "form.notes.placeholder": {
+    "t": "Se o batlang go se gakologelwa ka katiso e",
+    "h": "f0c823c4",
+    "by": "mt"
+  },
+  "form.inRepeat": {
+    "t": "Modirelwa, tlhwatlhwa le dintlha di fetola katiso e fela.",
+    "h": "7a61b98f",
+    "by": "mt"
+  },
+  "form.picker.title": {
+    "t": "Tlhopha modirelwa",
+    "h": "dcd79d7b",
+    "by": "mt"
+  },
+  "form.picker.search": {
+    "t": "Batla badirelwa",
+    "h": "8872b3c9",
+    "by": "mt"
+  },
+  "form.picker.noneSub": {
+    "t": "Setlhopha, boikhutso kgotsa tiro ya ofisi",
+    "h": "278dae95",
+    "by": "mt"
+  },
+  "form.picker.noMatch": {
+    "t": "Ga go na modirelwa yo o bidiwang “{query}”.",
+    "h": "6fac431d",
+    "by": "mt"
+  }
+}

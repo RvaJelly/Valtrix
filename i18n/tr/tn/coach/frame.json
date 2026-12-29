@@ -1,0 +1,227 @@
+{
+  "back": {
+    "t": "Morago",
+    "h": "76900f1b",
+    "by": "mt"
+  },
+  "backSpoken": {
+    "t": "Boela morago",
+    "h": "6aadac2f",
+    "by": "mt"
+  },
+  "title.newClient": {
+    "t": "Modirelwa yo mošwa",
+    "h": "7a23d01b",
+    "by": "mt"
+  },
+  "title.client": {
+    "t": "Modirelwa",
+    "h": "0c77fe09",
+    "by": "mt"
+  },
+  "title.sessions": {
+    "t": "Dikatiso",
+    "h": "6fa3cbf4",
+    "by": "mt"
+  },
+  "title.money": {
+    "t": "Madi",
+    "h": "5ccc2e87",
+    "by": "mt"
+  },
+  "title.healthForm": {
+    "t": "Foromo ya boitekanelo",
+    "h": "e6e51d1b",
+    "by": "mt"
+  },
+  "title.bookSession": {
+    "t": "Beeletsa katiso",
+    "h": "5ccb1462",
+    "by": "mt"
+  },
+  "title.session": {
+    "t": "Katiso",
+    "h": "6959b415",
+    "by": "mt"
+  },
+  "title.settings": {
+    "t": "{@shared.notify.label.settings}",
+    "h": "cb4373e2",
+    "by": "mt"
+  },
+  "title.profile": {
+    "t": "Porofaele",
+    "h": "d696a35b",
+    "by": "mt"
+  },
+  "title.notifications": {
+    "t": "{@shared.notify.label.notifications}",
+    "h": "e373f080",
+    "by": "mt"
+  },
+  "title.units": {
+    "t": "{@format.app.page.title}",
+    "h": "c68070fa",
+    "by": "mt"
+  },
+  "title.prices": {
+    "t": "Dikatiso le ditlhwatlhwa",
+    "h": "63c13388",
+    "by": "mt"
+  },
+  "title.appearance": {
+    "t": "Tebego",
+    "h": "3907fa7f",
+    "by": "mt"
+  },
+  "title.privacy": {
+    "t": "{@coach.settings.rows.privacy.title}",
+    "h": "9dbf87e6",
+    "by": "mt"
+  },
+  "title.account": {
+    "t": "Akhaonto le khunololamoraba",
+    "h": "03f2d786",
+    "by": "mt"
+  },
+  "title.messages": {
+    "t": "Melaetsa ya Voltrix",
+    "h": "47277ee8",
+    "by": "mt"
+  },
+  "title.help": {
+    "t": "Thuso",
+    "h": "b79cac92",
+    "by": "mt"
+  },
+  "title.booking": {
+    "t": "Peeletso ya mo inthaneteng",
+    "h": "db0fe008",
+    "by": "mt"
+  },
+  "title.calendarLink": {
+    "t": "Linki ya khalentara",
+    "h": "38b57188",
+    "by": "mt"
+  },
+  "title.allTrainers": {
+    "t": "Bakatisi botlhe",
+    "h": "e71d2d57",
+    "by": "mt"
+  },
+  "title.needsYou": {
+    "t": "Ba a go tlhoka",
+    "h": "74b6abdf",
+    "by": "mt"
+  },
+  "title.earnings": {
+    "t": "Lotseno",
+    "h": "81920761",
+    "by": "mt"
+  },
+  "title.owed": {
+    "t": "Ba ba go kolotang",
+    "h": "7627c559",
+    "by": "mt"
+  },
+  "title.requests": {
+    "t": "Dikopo",
+    "h": "ada27592",
+    "by": "mt"
+  },
+  "title.updates": {
+    "t": "Dikgang",
+    "h": "22e2bada",
+    "by": "mt"
+  },
+  "title.subscription": {
+    "t": "{build, select, store {Phitlhelelo ya pele} other {Tuelo ya kgwedi}}",
+    "h": "ec8c91c9",
+    "by": "mt"
+  },
+  "title.newWorkout": {
+    "t": "Boitshidilo jo bošwa",
+    "h": "9d7301a0",
+    "by": "mt"
+  },
+  "title.workout": {
+    "t": "Boitshidilo",
+    "h": "7b3abf24",
+    "by": "mt"
+  },
+  "title.newProgram": {
+    "t": "Lenaneo le lešwa",
+    "h": "fde34ae3",
+    "by": "mt"
+  },
+  "title.program": {
+    "t": "Lenaneo",
+    "h": "90920d93",
+    "by": "mt"
+  },
+  "title.template": {
+    "t": "Sekao sa Voltrix",
+    "h": "e277e51d",
+    "by": "mt"
+  },
+  "title.exercises": {
+    "t": "Kgobokanyo ya ditlwaetso",
+    "h": "31e95a0d",
+    "by": "mt"
+  },
+  "title.newExercise": {
+    "t": "Tlwaetso e ntšhwa",
+    "h": "7073618a",
+    "by": "mt"
+  },
+  "title.newPost": {
+    "t": "Phasalatso e ntšhwa",
+    "h": "7e50e266",
+    "by": "mt"
+  },
+  "tab.home": {
+    "t": "Gae",
+    "h": "3a786953",
+    "by": "mt"
+  },
+  "tab.clients": {
+    "t": "Badirelwa",
+    "h": "65a72565",
+    "by": "mt"
+  },
+  "tab.programs": {
+    "t": "Mananeo",
+    "h": "b6747064",
+    "by": "mt"
+  },
+  "tab.calendar": {
+    "t": "Khalentara",
+    "h": "d5d0a30b",
+    "by": "mt"
+  },
+  "tab.chat": {
+    "t": "Dipuisano",
+    "h": "ef5b4049",
+    "by": "mt"
+  },
+  "tab.reels": {
+    "t": "Reels",
+    "h": "d97f1615",
+    "by": "mt"
+  },
+  "tab.homeWaiting": {
+    "t": "{@coach.frame.tab.home}, {count, plural, one {kopo e le # e letile} other {dikopo di le # di letile}}",
+    "h": "abe04665",
+    "by": "mt"
+  },
+  "tab.badge": {
+    "t": "{shown, select, more {{count, number}+} other {{count, number}}}",
+    "h": "387e4347",
+    "by": "mt"
+  },
+  "notYet": {
+    "t": "Seo ga se ise se siame. Leka gape moragonyana.",
+    "h": "6ec525b7",
+    "by": "mt"
+  }
+}

@@ -73,7 +73,7 @@
   "blocked.unblockSpoken": { "t": "{who, select, named {Deblokkeer {name}} other {Deblokkeer Voltrix-lid}}", "h": "391ee316", "by": "mt" },
   "blocked.unblocked": { "t": "{who, select, named {{name} is gedeblokkeer} other {Voltrix-lid is gedeblokkeer}}", "h": "282ba1e9", "by": "mt" },
   "blocked.unblockFailed": { "t": "Kon nie deblokkeer nie. Probeer weer.", "h": "07437417", "by": "mt" },
-  "blocked.loadFailed": { "t": "Jou bloklys kon nie gelaai word nie.", "h": "9eb326a7", "by": "mt" },
+  "blocked.loadFailed": { "t": "Geblokkeerde mense kon nie gelaai word nie.", "h": "9eb326a7", "by": "mt" },
   "blocked.tryAgain": { "t": "Probeer weer", "h": "d8b8392e", "by": "mt" },
   "blocked.empty.title": { "t": "Niemand geblokkeer nie", "h": "a1ea084a", "by": "mt" },
   "blocked.empty.message": { "t": "Mense wat jy blokkeer, wys hier.", "h": "b4ab68ad", "by": "mt" },

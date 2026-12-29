@@ -14,7 +14,7 @@
   "welcome.createAccount": { "t": "Skep jou rekening", "h": "9e709348", "by": "mt" },
   "welcome.haveAccount": { "t": "Ek het reeds ’n rekening", "h": "86975132", "by": "mt" },
   "welcome.trainer.lead": { "t": "Persoonlike afrigter?", "h": "e4ac1a62", "by": "mt" },
-  "welcome.trainer.link": { "t": "Meld met jou Voltrix Coach-rekening aan", "h": "dd9308c2", "by": "mt" },
+  "welcome.trainer.link": { "t": "Meld aan met jou Voltrix Coach-rekening", "h": "dd9308c2", "by": "mt" },
   "invite.broken": { "t": "Hierdie uitnodigingskakel is nie volledig nie. Vra jou afrigter om dit weer te stuur.", "h": "1d0b5231", "by": "mt" },
   "invite.ok": { "t": "OK", "h": "565339bc", "by": "mt" },
   "paste.lead": { "t": "Het jy ’n uitnodiging?", "h": "849427f8", "by": "mt" },
@@ -34,7 +34,7 @@
   "auth.differentEmail": { "t": "Gebruik ’n ander e-posadres", "h": "b7337027", "by": "mt" },
   "auth.forgot": { "t": "Wagwoord vergeet?", "h": "30c1d8d3", "by": "mt" },
   "signIn.title": { "t": "Welkom terug", "h": "66212495", "by": "mt" },
-  "signIn.intro": { "t": "Meld by jou Voltrix-rekening aan.", "h": "6fa4ba5d", "by": "mt" },
+  "signIn.intro": { "t": "Meld aan by jou Voltrix-rekening.", "h": "6fa4ba5d", "by": "mt" },
   "signIn.enterPassword": { "t": "Tik jou wagwoord in.", "h": "f0d4a579", "by": "mt" },
   "signIn.confirmByCode": { "t": "Bevestig eers jou e-posadres. Ons stuur vir jou ’n kode daarvoor.", "h": "9b9057a4", "by": "mt" },
   "signIn.sendCode": { "t": "Stuur ’n kode", "h": "8e54425b", "by": "mt" },
@@ -76,5 +76,5 @@
   "lock.unlockSpoken": { "t": "{kind, select, faceId {Ontsluit met Face ID} touchId {Ontsluit met Touch ID} face {Ontsluit met gesigontsluiting} fingerprint {Ontsluit met vingerafdruk} other {Ontsluit met biometrie}}", "h": "2db5b0d0", "by": "mt" },
   "lock.unlockSpokenAny": { "t": "Ontsluit met Face ID of vingerafdruk", "h": "5feb7eb6", "by": "mt" },
   "lock.reason": { "t": "Ontsluit Voltrix", "h": "bc3d5251", "by": "mt" },
-  "lock.password": { "t": "Meld eerder met wagwoord aan", "h": "ba717002", "by": "mt" }
+  "lock.password": { "t": "Meld aan met wagwoord", "h": "ba717002", "by": "mt" }
 }

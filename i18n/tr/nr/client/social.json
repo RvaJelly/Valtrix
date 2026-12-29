@@ -60,7 +60,7 @@
   "stories.likesSpoken": { "t": "{count, plural, one {Bona abathande i-story yakho, i-like e-{count, number}} other {Bona abathande i-story yakho, ama-like ama-{count, number}}}", "h": "abc3f64a", "by": "mt" },
   "stories.likesSpokenUnknown": { "t": "Bona abathande i-story yakho", "h": "ff1c79a8", "by": "mt" },
   "stories.like": { "t": "Thanda i-story", "h": "3ed77d0d", "by": "mt" },
-  "stories.unlike": { "t": "Susa i-like yakho ku-story", "h": "1ad5eed1", "by": "mt" },
+  "stories.unlike": { "t": "Susa i-like ku-story", "h": "1ad5eed1", "by": "mt" },
   "ago.now": { "t": "nje", "h": "ed5eb9a3", "by": "mt" },
   "ago.days": { "t": "{count, plural, one {#d} other {#d}}", "h": "1e1bfa63", "by": "mt" }
 }

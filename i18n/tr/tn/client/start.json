@@ -1,7 +1,7 @@
 {
   "welcome.kicker": { "t": "Le mokatisi wa gago wa sebele", "h": "30a9d6c4", "by": "mt" },
   "welcome.headline": { "t": "Tlhatloga le\nmokatisi wa gago.", "h": "ae61f114", "by": "mt" },
-  "welcome.tagline": { "t": "Dikatiso tsa gago, maitshidilo le dijo go tswa kwa mokatising wa gago, mo lefelong le le lengwe le le iketlileng.", "h": "70051504", "by": "mt" },
+  "welcome.tagline": { "t": "Dikatiso, maitshidilo le dijo go tswa kwa mokatising wa gago, mo lefelong le le lengwe le le iketlileng.", "h": "70051504", "by": "mt" },
   "welcome.sessions.title": { "t": "Dikatiso tsa gago", "h": "ae54860b", "by": "mt" },
   "welcome.sessions.text": { "t": "Peeletso nngwe le nngwe e na le kgopotso.", "h": "cf5da5b6", "by": "mt" },
   "welcome.training.title": { "t": "Boitshidilo jwa gago", "h": "7dc9f1f1", "by": "mt" },
@@ -58,7 +58,7 @@
   "signUp.checkEmail": { "t": "Re rometse linki kwa go {email}. E bule go tlhomamisa akhaonto ya gago, mme o tsene.", "h": "c27ab912", "by": "mt" },
   "signUp.confirmed.lead": { "t": "A o e tlhomamisitse?", "h": "260df1aa", "by": "mt" },
   "signUp.confirmed.link": { "t": "Tsena", "h": "487fea86", "by": "mt" },
-  "forgot.title": { "t": "Tlhoma phasewete ya gago sešwa", "h": "59fa4379", "by": "mt" },
+  "forgot.title": { "t": "Tlhoma phasewete sešwa", "h": "59fa4379", "by": "mt" },
   "forgot.intro": { "t": "{by, select, link {Tsenya imeile ya gago mme re tla go romelela linki ya go tlhopha phasewete e ntšhwa.} other {Tsenya imeile ya gago mme re tla go romelela khoutu ya go tlhopha phasewete e ntšhwa.}}", "h": "b9a47387", "by": "mt" },
   "forgot.send": { "t": "{by, select, link {Romela linki} other {Romela khoutu}}", "h": "3601bfe9", "by": "mt" },
   "forgot.enter": { "t": "Tsenya imeile e o ikwadisitseng ka yone.", "h": "df14b61d", "by": "mt" },

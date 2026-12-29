@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "Na ho na le ngaka e kileng ya o bolella hore o na le bothata ba pelo kapa kgatello e phahameng ya madi?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "Na o utlwa bohloko, ho tlamahana kapa kgatello sefubeng, ha o phomotse kapa ha o sebedisa mmele?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "{months, plural, one {Kgweding e # e fetileng} other {Dikgweding tse # tse fetileng}}, na o kile wa idibala, kapa wa lahlehelwa ke botsitso hobane o ne o tsekela?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "Na o na le lefu le leng la nako e telele, jwalo ka lefu la tswekere, asma, sethwathwa, kapa lefu la matshwafo kapa la diphio?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "Na o sebedisa moriana o ngotsweng ke ngaka bakeng sa lefu la nako e telele?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "Na o na le bothata ba masapo, manonyeletso kapa mesifa (mohlala, mokokotlo, mangole, letheka kapa mahetla) boo ho ikwetlisa ho ka bo mpefatsang?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "Na ngaka e o boleletse hore o behe moedi hodima kamoo o sebedisang mmele kateng, kapa hore o ikwetlise feela tlasa tlhokomelo ya bongaka?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "Na o moimana, kapa na o belehile {months, plural, one {kgweding e # e fetileng} other {dikgweding tse # tse fetileng}}?", "h": "3a1b2488", "by": "mt" }
+}

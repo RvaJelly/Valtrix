@@ -1,0 +1,11 @@
+{
+  "title": { "t": "Kgetha puo ya hao", "h": "8e2d0664", "by": "mt" },
+  "suggested": { "t": "Tse kgothaletswang", "h": "93b63bab", "by": "mt" },
+  "all": { "t": "Dipuo tsohle", "h": "acce3d0e", "by": "mt" },
+  "search": { "t": "Batla puo", "h": "98cdcf4f", "by": "mt" },
+  "none": { "t": "Ha ho puo e bitswang “{query}”.", "h": "f78ed724", "by": "mt" },
+  "machine": { "t": "Ka motjhini", "h": "eb828b3c", "by": "mt" },
+  "rowLabel": { "t": "{own}, {name}", "h": "965e6274", "by": "mt" },
+  "continue": { "t": "Tswela pele", "h": "31fbef16", "by": "mt" },
+  "later": { "t": "O ka fetola sena hamorao ho {@shared.notify.label.settings}.", "h": "1b9295d8", "by": "mt" }
+}

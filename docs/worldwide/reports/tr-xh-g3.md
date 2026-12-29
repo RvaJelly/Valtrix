@@ -13,7 +13,7 @@ that no isiXhosa speaker has read.
 
 | Command | Result | Time |
 |---|---|---|
-| `node i18n/tools/check.mjs --locale xh --group 3` | exit 0: 909 translated, 0 missing, 0 stale, 0 broken; 0 errors, 215 warnings (82 length, 133 glossary) | about 1 s |
+| `node i18n/tools/check.mjs --locale xh --group 3` | exit 0: 909 translated, 0 missing, 0 stale, 0 broken; 0 errors, 215 warnings (82 length, 133 glossary) | 4 s |
 
 Also rendered 16 of the nested messages through `core/render.ts` with stub formatters (sample dates, not the real CLDR pack)
 and read them. No screen was looked at: that is step 5.

@@ -35,12 +35,12 @@
     "by": "mt"
   },
   "saveFailed": {
-    "t": "Ga se ra kgona go boloka. Leka gape.",
+    "t": "Ga se ya bolokwa. Leka gape.",
     "h": "01b8acde",
     "by": "mt"
   },
   "undoFailed": {
-    "t": "Ga se ra kgona go dirolla. Leka gape.",
+    "t": "Ga se ya dirollwa. Leka gape.",
     "h": "429d46ad",
     "by": "mt"
   },
@@ -50,7 +50,7 @@
     "by": "mt"
   },
   "pickMethod": {
-    "t": "Kgetha ka moo e lefilwego ka gona.",
+    "t": "Kgetha gore e lefilwe bjang.",
     "h": "0ebe6de1",
     "by": "mt"
   },
@@ -105,12 +105,12 @@
     "by": "mt"
   },
   "ends.title": {
-    "t": "Sephuthelo se fela",
+    "t": "Se fela ka",
     "h": "0ea490a1",
     "by": "mt"
   },
   "ends.missing": {
-    "t": "Kgetha letšatši leo sephuthelo se felago ka lona.",
+    "t": "Kgetha gore sephuthelo se fela neng.",
     "h": "353202c3",
     "by": "mt"
   },
@@ -155,12 +155,12 @@
     "by": "mt"
   },
   "client.loadFailed": {
-    "t": "Ga se ra kgona go laiša letlakala la tšhelete.",
+    "t": "Letlakala la tšhelete ga se la laišwa.",
     "h": "bfab611f",
     "by": "mt"
   },
   "client.refreshFailed": {
-    "t": "Ga se ra kgona go mpshafatša letlakala la tšhelete.",
+    "t": "Letlakala la tšhelete ga se la mpshafatšwa.",
     "h": "9f647374",
     "by": "mt"
   },
@@ -170,7 +170,7 @@
     "by": "mt"
   },
   "client.empty.message": {
-    "t": "Dikatišo tše o di swayago gore di fedile le diphuthelo tše o di rekišago di bonagala mo.",
+    "t": "Dikatišo tše di fedilego le diphuthelo tše o di rekišago di bonala mo.",
     "h": "0c8e7446",
     "by": "mt"
   },
@@ -220,7 +220,7 @@
     "by": "mt"
   },
   "client.paidRecently": {
-    "t": "{days, plural, one {Tše di lefilwego letšatšing le # la go feta} other {Tše di lefilwego matšatšing a # a go feta}}",
+    "t": "{days, plural, one {Ditefo tša letšatši le # la go feta} other {Ditefo tša matšatši a # a go feta}}",
     "h": "d9f25b8d",
     "by": "mt"
   },
@@ -240,7 +240,7 @@
     "by": "mt"
   },
   "client.noPacks": {
-    "t": "{person, select, named {Ga go diphuthelo gabjale. Sephuthelo se lefelwa pele, gomme dikatišo tša ga {first} di a se šomiša, go sa kgathale gore ke mang a di beeletšago.} other {Ga go diphuthelo gabjale. Sephuthelo se lefelwa pele, gomme dikatišo tša modirelwa di a se šomiša, go sa kgathale gore ke mang a di beeletšago.}}",
+    "t": "{person, select, named {Ga go diphuthelo gabjale. Sephuthelo se lefelwa pele gomme se šoma dikatišong tša ga {first}, go sa kgathale mmeeletši.} other {Ga go diphuthelo gabjale. Sephuthelo se lefelwa pele gomme se šoma dikatišong tša modirelwa, go sa kgathale mmeeletši.}}",
     "h": "b40b4355",
     "by": "mt"
   },
@@ -255,7 +255,7 @@
     "by": "mt"
   },
   "client.putOnFailed": {
-    "t": "Ga se ra kgona go e tsenya sephuthelong. Leka gape.",
+    "t": "Ga se ya tsena sephuthelong. Leka gape.",
     "h": "b99deac2",
     "by": "mt"
   },
@@ -285,7 +285,7 @@
     "by": "mt"
   },
   "pay.unpaid": {
-    "t": "Swaya gore ga se ya lefelwa",
+    "t": "Swaya gore ga e a lefelwa",
     "h": "39c8fccd",
     "by": "mt"
   },
@@ -300,7 +300,7 @@
     "by": "mt"
   },
   "pay.toastUnpaid": {
-    "t": "E swailwe: ga se ya lefelwa",
+    "t": "E swailwe: ga e a lefelwa",
     "h": "dd45e1a7",
     "by": "mt"
   },
@@ -335,7 +335,7 @@
     "by": "mt"
   },
   "markPaid.loadFailed": {
-    "t": "{person, select, named {Ga se ra kgona go laiša seo {first} a se kolotago.} other {Ga se ra kgona go laiša seo modirelwa a se kolotago.}}",
+    "t": "{person, select, named {Seo {first} a se kolotago ga se sa laišwa.} other {Seo modirelwa a se kolotago ga se sa laišwa.}}",
     "h": "7dd92c06",
     "by": "mt"
   },
@@ -380,12 +380,12 @@
     "by": "mt"
   },
   "sell.useBooked": {
-    "t": "Šomišetša tše di beeleditšwego",
+    "t": "Šomišetša dikatišo tše di beeleditšwego",
     "h": "c3672254",
     "by": "mt"
   },
   "sell.bookedMove": {
-    "t": "{person, select, named {{count, plural, one {Katišo ye # ya ga {first} ye e beeleditšwego e ya sephuthelong se.} other {Dikatišo tše # tša ga {first} tše di beeleditšwego di ya sephuthelong se.}}} other {{count, plural, one {Katišo ye # ya modirelwa ye e beeleditšwego e ya sephuthelong se.} other {Dikatišo tše # tša modirelwa tše di beeleditšwego di ya sephuthelong se.}}}}",
+    "t": "{person, select, named {{count, plural, one {Katišo ye # ya ga {first} ye e beeleditšwego e ya go sona.} other {Dikatišo tše # tša ga {first} tše di beeleditšwego di ya go sona.}}} other {{count, plural, one {Katišo ye # ya modirelwa ye e beeleditšwego e ya go sona.} other {Dikatišo tše # tša modirelwa tše di beeleditšwego di ya go sona.}}}}",
     "h": "f405a87a",
     "by": "mt"
   },
@@ -400,7 +400,7 @@
     "by": "mt"
   },
   "sell.unpaidMove": {
-    "t": "{count, plural, one {Katišo ye # ye e fedilego ye e sego ya lefelwa e ya go sona, ka fao ga e sa kolotwa.} other {Dikatišo tše # tše di fedilego tše di sego tša lefelwa di ya go sona, ka fao ga di sa kolotwa.}}",
+    "t": "{count, plural, one {Katišo ye # ye e fedilego ye e sego ya lefelwa e ya go sona. Ga e sa kolotwa.} other {Dikatišo tše # tše di fedilego tše di sego tša lefelwa di ya go sona. Ga di sa kolotwa.}}",
     "h": "2bb29798",
     "by": "mt"
   },
@@ -460,7 +460,7 @@
     "by": "mt"
   },
   "pack.atLeast": {
-    "t": "{count, plural, one {Sephuthelo se se na le katišo ye # ye e beeleditšwego goba ye e fedilego.} other {Sephuthelo se se na le dikatišo tše # tše di beeleditšwego goba tše di fedilego.}}",
+    "t": "{count, plural, one {Katišo ye # ya sona e beeleditšwe goba e fedile.} other {Dikatišo tše # tša sona di beeleditšwe goba di fedile.}}",
     "h": "194dbc27",
     "by": "mt"
   },
@@ -500,7 +500,7 @@
     "by": "mt"
   },
   "pack.removeFailed": {
-    "t": "Ga se ra kgona go se tloša. Leka gape.",
+    "t": "Ga se sa tlošwa. Leka gape.",
     "h": "e33e7d6e",
     "by": "mt"
   },
@@ -510,7 +510,7 @@
     "by": "mt"
   },
   "priceSheet.none": {
-    "t": "Ga go theko ya ka mehla",
+    "t": "Ga go ya ka mehla",
     "h": "11d54ebb",
     "by": "mt"
   },
@@ -530,7 +530,7 @@
     "by": "mt"
   },
   "priceSheet.note": {
-    "t": "E šoma go dipeeletšo tše mpsha. Dikatišo tše di šetšego di beeleditšwe di dula ka theko ya tšona.",
+    "t": "Ke ya dipeeletšo tše mpsha. Dikatišo tše di beeleditšwego di dula ka theko ya tšona.",
     "h": "fa2024b8",
     "by": "mt"
   },
@@ -565,12 +565,12 @@
     "by": "mt"
   },
   "earnings.refreshFailed": {
-    "t": "Ga se ra kgona go mpshafatša letseno la gago.",
+    "t": "Letseno la gago ga se la mpshafatšwa.",
     "h": "958735e9",
     "by": "mt"
   },
   "earnings.loadFailed": {
-    "t": "Ga se ra kgona go laiša letseno la gago.",
+    "t": "Letseno la gago ga se la laišwa.",
     "h": "209d70e8",
     "by": "mt"
   },
@@ -585,7 +585,7 @@
     "by": "mt"
   },
   "earnings.setPrice.body": {
-    "t": "Ka morago ga fao, “{@coach.frame.tab.home}” le letlakala le di tla bontšha letseno la gago.",
+    "t": "Ke moka “{@coach.frame.tab.home}” le letlakala le di bontšha letseno la gago.",
     "h": "16bb38b5",
     "by": "mt"
   },
@@ -605,7 +605,7 @@
     "by": "mt"
   },
   "earnings.counts": {
-    "t": "{noShows, plural, =0 {{done, plural, one {Ye # e fedile} other {Tše # di fedile}}} one {{done, plural, one {Ye # e fedile} other {Tše # di fedile}} · o # ga se a tla} other {{done, plural, one {Ye # e fedile} other {Tše # di fedile}} · ba # ga se ba tla}}",
+    "t": "{noShows, plural, =0 {{done, plural, one {Ye # e fedile} other {Tše # di fedile}}} one {{done, plural, one {Ye # e fedile} other {Tše # di fedile}} · go se tle: #} other {{done, plural, one {Ye # e fedile} other {Tše # di fedile}} · go se tle: #}}",
     "h": "0901a9f7",
     "by": "mt"
   },
@@ -640,7 +640,7 @@
     "by": "mt"
   },
   "earnings.packsSold": {
-    "t": "Diphuthelo tše di rekišitšwego",
+    "t": "Thekišo ya diphuthelo",
     "h": "5a776820",
     "by": "mt"
   },
@@ -655,7 +655,7 @@
     "by": "mt"
   },
   "earnings.unpriced": {
-    "t": "{count, plural, one {Katišo ye # ye e fedilego ga e na theko.} other {Dikatišo tše # tše di fedilego ga di na theko.}}",
+    "t": "{count, plural, one {Katišo ye # ga e na theko.} other {Dikatišo tše # ga di na theko.}}",
     "h": "a5b3d0d0",
     "by": "mt"
   },
@@ -695,7 +695,7 @@
     "by": "mt"
   },
   "earnings.moreFailed": {
-    "t": "Ga se ra kgona go laiša tše dingwe. Leka gape.",
+    "t": "Tše dingwe ga se tša laišwa. Leka gape.",
     "h": "49789fd0",
     "by": "mt"
   },
@@ -705,7 +705,7 @@
     "by": "mt"
   },
   "earnings.more": {
-    "t": "Bontšha tše dingwe",
+    "t": "Tše dingwe",
     "h": "f5c9bd13",
     "by": "mt"
   },
@@ -725,17 +725,17 @@
     "by": "mt"
   },
   "earnings.emptyMessage": {
-    "t": "Dikatišo tše o di swayago gore di fedile di bonagala mo le theko ya tšona.",
+    "t": "Dikatišo tše di fedilego di bonala mo le theko ya tšona.",
     "h": "162718ff",
     "by": "mt"
   },
   "earnings.footMoney": {
-    "t": "“{@coach.money.earnings.earned}” e bala dikatišo tše di fedilego ka theko ya tšona, le dikatišo tša sephuthelo ka karolo ya tšona ya sephuthelo, le ge di se tša lefelwa. “{@coach.money.earnings.received}” e bala seo o se swailego gore se lefilwe matšatšing ao.",
+    "t": "“{@coach.money.earnings.earned}” e bala dikatišo tše di fedilego ka theko ya tšona, le dikatišo tša sephuthelo ka karolo ya tšona ya sephuthelo, di lefilwe goba aowa. “{@coach.money.earnings.received}” e bala seo o se swailego gore se lefilwe matšatšing ao.",
     "h": "dc7f6f6c",
     "by": "mt"
   },
   "earnings.footOld": {
-    "t": "“{@coach.money.earnings.earned}” e bala dikatišo tše di swailwego gore di fedile, ka theko yeo di beeleditšwego ka yona. Ge modirelwa a se a tla, katišo ga e balwe.",
+    "t": "“{@coach.money.earnings.earned}” e bala dikatišo tše di swailwego gore di fedile, ka theko ya ge di beeleditšwe. Bao ba sego ba tla ga ba balwe.",
     "h": "35fac592",
     "by": "mt"
   },
@@ -760,12 +760,12 @@
     "by": "mt"
   },
   "owed.refreshFailed": {
-    "t": "Ga se ra kgona go mpshafatša bao ba go kolotago.",
+    "t": "Lelokelelo ga se la mpshafatšwa.",
     "h": "8a950624",
     "by": "mt"
   },
   "owed.loadFailed": {
-    "t": "Ga se ra kgona go laiša “{@coach.money.owed.title}”.",
+    "t": "“{@coach.money.owed.title}” ga se ya laišwa.",
     "h": "99a0ae66",
     "by": "mt"
   },
@@ -775,7 +775,7 @@
     "by": "mt"
   },
   "owed.empty.message": {
-    "t": "Dikatišo tše di fedilego le diphuthelo tše di sego tša swaiwa gore di lefilwe di bonagala mo.",
+    "t": "Dikatišo tše di fedilego le diphuthelo tše di sego tša lefelwa di bonala mo.",
     "h": "ea554659",
     "by": "mt"
   },
@@ -805,7 +805,7 @@
     "by": "mt"
   },
   "prices.loadFailed": {
-    "t": "Ga se ra kgona go laiša ditheko tša gago.",
+    "t": "Ditheko tša gago ga se tša laišwa.",
     "h": "72259ff3",
     "by": "mt"
   },
@@ -815,7 +815,7 @@
     "by": "mt"
   },
   "prices.change.body": {
-    "t": "Dikatišo tše di šetšego di beeleditšwe di dula ka theko ya tšona ka {saved}. Dipeeletšo tše mpsha di šomiša {next}.",
+    "t": "Dikatišo tše di beeleditšwego di dula ka theko ya tšona ka {saved}. Dipeeletšo tše mpsha di šomiša {next}.",
     "h": "8d6b297e",
     "by": "mt"
   },
@@ -895,7 +895,7 @@
     "by": "mt"
   },
   "prices.noShows": {
-    "t": "Bao ba sego ba tla",
+    "t": "Go se tle",
     "h": "d9a54d4c",
     "by": "mt"
   },
@@ -905,12 +905,12 @@
     "by": "mt"
   },
   "prices.chargeNote": {
-    "t": "Ge e buletšwe: ge modirelwa a se a tla, katišo e tšewa sephuthelong, goba e a kolotwa bjalo ka ye e fedilego. Ge e timilwe: go se tle ga go lefišwe.",
+    "t": "E buletšwe: ge modirelwa a se a tla, katišo e tšewa sephuthelong goba e a kolotwa bjalo ka ye e fedilego. E timilwe: go se tle ga go lefišwe.",
     "h": "1653687e",
     "by": "mt"
   },
   "prices.ownFailed": {
-    "t": "Ga se ra kgona go laiša badirelwa bao ba nago le theko ya bona.",
+    "t": "Badirelwa bao ba nago le theko ya bona ga se ba laišwa.",
     "h": "461eccb4",
     "by": "mt"
   },

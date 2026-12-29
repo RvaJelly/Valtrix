@@ -215,7 +215,7 @@
     "by": "mt"
   },
   "doneEditing": {
-    "t": "Ke feditše go fetola",
+    "t": "Fetša go fetola",
     "h": "058f24ef",
     "by": "mt"
   },
@@ -285,12 +285,12 @@
     "by": "mt"
   },
   "tab.refreshFailed": {
-    "t": "Ga se ra kgona go mpshafatša mananeo a gago.",
+    "t": "Mananeo a gago ga se a mpshafatšwa.",
     "h": "ce55b520",
     "by": "mt"
   },
   "tab.loadFailed": {
-    "t": "Ga se ra kgona go laiša mananeo a gago.",
+    "t": "Mananeo a gago ga se a laišwa.",
     "h": "1b7a5fd2",
     "by": "mt"
   },
@@ -300,12 +300,12 @@
     "by": "mt"
   },
   "tab.programExtra": {
-    "t": "{template, select, yes {{clients, plural, =0 {Go tšwa mohlaleng wa Voltrix} one {E go modirelwa o # · Go tšwa mohlaleng wa Voltrix} other {E go badirelwa ba # · Go tšwa mohlaleng wa Voltrix}}} other {{clients, plural, =0 {} one {E go modirelwa o #} other {E go badirelwa ba #}}}}",
+    "t": "{template, select, yes {{clients, plural, =0 {Go tšwa mohlaleng wa Voltrix} one {Le šomišwa ke modirelwa o # · Go tšwa mohlaleng wa Voltrix} other {Le šomišwa ke badirelwa ba # · Go tšwa mohlaleng wa Voltrix}}} other {{clients, plural, =0 {} one {Le šomišwa ke modirelwa o #} other {Le šomišwa ke badirelwa ba #}}}}",
     "h": "34d823c9",
     "by": "mt"
   },
   "tab.programSpoken": {
-    "t": "{name}, {weeks, plural, one {beke ye #} other {dibeke tše #}}, {days, plural, one {letšatši le # ka beke} other {matšatši a # ka beke}}{template, select, yes {{clients, plural, =0 {, Go tšwa mohlaleng wa Voltrix} one {, E go modirelwa o # · Go tšwa mohlaleng wa Voltrix} other {, E go badirelwa ba # · Go tšwa mohlaleng wa Voltrix}}} other {{clients, plural, =0 {} one {, E go modirelwa o #} other {, E go badirelwa ba #}}}}",
+    "t": "{name}, {weeks, plural, one {beke ye #} other {dibeke tše #}}, {days, plural, one {letšatši le # ka beke} other {matšatši a # ka beke}}{template, select, yes {{clients, plural, =0 {, Go tšwa mohlaleng wa Voltrix} one {, le šomišwa ke modirelwa o # · Go tšwa mohlaleng wa Voltrix} other {, le šomišwa ke badirelwa ba # · Go tšwa mohlaleng wa Voltrix}}} other {{clients, plural, =0 {} one {, le šomišwa ke modirelwa o #} other {, le šomišwa ke badirelwa ba #}}}}",
     "h": "07c9571f",
     "by": "mt"
   },
@@ -360,7 +360,7 @@
     "by": "mt"
   },
   "tab.deleteWorkout.message": {
-    "t": "Badirelwa ba ba nago bjona ba dula ba na le dikhopi tša bona. O ka se kgone go dirolla se.",
+    "t": "Badirelwa ba ba nago le bjona ba šala ka khopi ya bona. Se ka se dirollwe.",
     "h": "9794f577",
     "by": "mt"
   },
@@ -390,7 +390,7 @@
     "by": "mt"
   },
   "tab.noTemplates.message": {
-    "t": "Mehlala ya Voltrix e tla bonagala mo ge e lokile.",
+    "t": "Mehlala ya Voltrix e tla bonala mo ge e lokile.",
     "h": "1d6a3538",
     "by": "mt"
   },
@@ -440,17 +440,17 @@
     "by": "mt"
   },
   "program.facts": {
-    "t": "{days, plural, =0 {{clients, plural, =0 {} one {E go modirelwa o #} other {E go badirelwa ba #}}} one {Letšatši le # ka beke{clients, plural, =0 {} one { · e go modirelwa o #} other { · e go badirelwa ba #}}} other {Matšatši a # ka beke{clients, plural, =0 {} one { · e go modirelwa o #} other { · e go badirelwa ba #}}}}",
+    "t": "{days, plural, =0 {{clients, plural, =0 {} one {Le šomišwa ke modirelwa o #} other {Le šomišwa ke badirelwa ba #}}} one {Letšatši le # ka beke{clients, plural, =0 {} one { · le šomišwa ke modirelwa o #} other { · le šomišwa ke badirelwa ba #}}} other {Matšatši a # ka beke{clients, plural, =0 {} one { · le šomišwa ke modirelwa o #} other { · le šomišwa ke badirelwa ba #}}}}",
     "h": "bb0e7539",
     "by": "mt"
   },
   "program.loadFailed": {
-    "t": "Ga se ra kgona go laiša lenaneo.",
+    "t": "Lenaneo ga se la laišwa.",
     "h": "5fc0f9e0",
     "by": "mt"
   },
   "program.refreshFailed": {
-    "t": "Ga se ra kgona go mpshafatša lenaneo.",
+    "t": "Lenaneo ga se la mpshafatšwa.",
     "h": "aa540243",
     "by": "mt"
   },
@@ -485,7 +485,7 @@
     "by": "mt"
   },
   "program.empty.message": {
-    "t": "Tsenya boitšhidullo gomme o kgethe matšatši le dibeke tša bjona.",
+    "t": "Tsenya boitšhidullo gomme o kgethe matšatši le dibeke.",
     "h": "9ac66f6e",
     "by": "mt"
   },
@@ -510,7 +510,7 @@
     "by": "mt"
   },
   "program.giveNeedsWorkout": {
-    "t": "Tsenya boitšhidullo pele o ka fa motho lenaneo le.",
+    "t": "Tsenya boitšhidullo gore o fe motho lenaneo le.",
     "h": "51c198e2",
     "by": "mt"
   },
@@ -530,7 +530,7 @@
     "by": "mt"
   },
   "program.delete.message": {
-    "t": "Badirelwa ba ba nago lona ba dula ba na le dikhopi tša bona.",
+    "t": "Badirelwa ba ba nago le lona ba šala ka khopi ya bona.",
     "h": "087a46aa",
     "by": "mt"
   },
@@ -540,12 +540,12 @@
     "by": "mt"
   },
   "program.removeSlot.shared": {
-    "t": "Bo tlošwa dibekeng tše. Badirelwa ba ba nago le lenaneo ba dula ba na le dikhopi tša bona.",
+    "t": "Bo tlošwa dibekeng tše. Badirelwa ba ba nago le lenaneo ba šala ka khopi ya bona.",
     "h": "e32c63c0",
     "by": "mt"
   },
   "program.removeSlot.only": {
-    "t": "Bo tlošwa lenaneong le. Badirelwa ba ba nago le lona ba dula ba na le dikhopi tša bona.",
+    "t": "Bo tlošwa lenaneong le. Badirelwa ba ba nago le lona ba šala ka khopi ya bona.",
     "h": "790ec0c7",
     "by": "mt"
   },
@@ -560,7 +560,7 @@
     "by": "mt"
   },
   "program.slot.line": {
-    "t": "{days, select, any {Letšatši lefe goba lefe} every {Letšatši le lengwe le le lengwe} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · Ga go ditlwaetšo gabjale} one { · tlwaetšo ye # · {minutes, plural, one {# min} other {# min}}} other { · ditlwaetšo tše # · {minutes, plural, one {# min} other {# min}}}}} other {}}",
+    "t": "{days, select, any {Letšatši lefe goba lefe} every {Matšatši ka moka} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · Ga go ditlwaetšo gabjale} one { · tlwaetšo ye # · {minutes, plural, one {# min} other {# min}}} other { · ditlwaetšo tše # · {minutes, plural, one {# min} other {# min}}}}} other {}}",
     "h": "bccb88af",
     "by": "mt"
   },
@@ -570,7 +570,7 @@
     "by": "mt"
   },
   "program.slot.spoken": {
-    "t": "{named, select, yes {{name}} other {{@coach.programs.program.slot.untitled}}}, {days, select, any {Letšatši lefe goba lefe} every {Letšatši le lengwe le le lengwe} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · Ga go ditlwaetšo gabjale} one { · tlwaetšo ye # · {minutes, plural, one {# min} other {# min}}} other { · ditlwaetšo tše # · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Fetola matšatši le dibeke} other {Bula boitšhidullo}}",
+    "t": "{named, select, yes {{name}} other {{@coach.programs.program.slot.untitled}}}, {days, select, any {Letšatši lefe goba lefe} every {Matšatši ka moka} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · Ga go ditlwaetšo gabjale} one { · tlwaetšo ye # · {minutes, plural, one {# min} other {# min}}} other { · ditlwaetšo tše # · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Fetola matšatši le dibeke} other {Bula boitšhidullo}}",
     "h": "e4aaa1a9",
     "by": "mt"
   },
@@ -610,7 +610,7 @@
     "by": "mt"
   },
   "program.slot.to.label": {
-    "t": "Go fihla bekeng",
+    "t": "Go ya bekeng",
     "h": "6cd57c13",
     "by": "mt"
   },
@@ -640,7 +640,7 @@
     "by": "mt"
   },
   "program.slot.afterEnd": {
-    "t": "Beke ya bo {from, number} e tla ka morago ga ge lenaneo le fedile (beke ya bo {weeks, number}).",
+    "t": "Beke ya bo {from, number} e feta mafelelo a lenaneo (beke ya bo {weeks, number}).",
     "h": "24aa3522",
     "by": "mt"
   },
@@ -660,7 +660,7 @@
     "by": "mt"
   },
   "newProgram.intro": {
-    "t": "Le fe leina o be o bee botelele bja lona. Ka morago o tsenye maitšhidullo gomme o kgethe matšatši le dibeke tša ona.",
+    "t": "Le fe leina le botelele. Ka morago o tsenye maitšhidullo gomme o kgethe matšatši le dibeke tša ona.",
     "h": "10d9ce68",
     "by": "mt"
   },
@@ -710,7 +710,7 @@
     "by": "mt"
   },
   "template.loadFailed": {
-    "t": "Ga se ra kgona go laiša mohlala.",
+    "t": "Mohlala ga se wa laišwa.",
     "h": "e4fc915a",
     "by": "mt"
   },
@@ -720,7 +720,7 @@
     "by": "mt"
   },
   "template.missing.message": {
-    "t": "Mohlomongwe ga o sa abja.",
+    "t": "Mohlomongwe ga o sa le gona.",
     "h": "9df5e962",
     "by": "mt"
   },
@@ -775,7 +775,7 @@
     "by": "mt"
   },
   "template.workoutLine": {
-    "t": "{days, select, any {Letšatši lefe goba lefe} every {Letšatši le lengwe le le lengwe} other {{dayList}}} · {count, plural, one {tlwaetšo ye #} other {ditlwaetšo tše #}}",
+    "t": "{days, select, any {Letšatši lefe goba lefe} every {Matšatši ka moka} other {{dayList}}} · {count, plural, one {tlwaetšo ye #} other {ditlwaetšo tše #}}",
     "h": "05613cd7",
     "by": "mt"
   },
@@ -860,7 +860,7 @@
     "by": "mt"
   },
   "workout.directNote": {
-    "t": "{count, plural, one {Bo leanong la modirelwa o #. Diphetogo di bonagala le go yena.} other {Bo maanong a badirelwa ba #. Diphetogo di bonagala le go bona.}}",
+    "t": "{count, plural, one {Bo leanong la modirelwa o #. Diphetogo di bonala le go yena.} other {Bo maanong a badirelwa ba #. Diphetogo di bonala le go bona.}}",
     "h": "af71ad0e",
     "by": "mt"
   },
@@ -870,7 +870,7 @@
     "by": "mt"
   },
   "workout.empty.message": {
-    "t": "Tsenya ditlwaetšo tša kgoboketšong, ka morago o bee disete, makga le boikhutšo bja ye nngwe le ye nngwe.",
+    "t": "Tsenya ditlwaetšo tša kgoboketšong gomme o bee disete, makga le boikhutšo bja ye nngwe le ye nngwe.",
     "h": "b529d748",
     "by": "mt"
   },
@@ -950,17 +950,17 @@
     "by": "mt"
   },
   "workout.delete.client": {
-    "t": "{named, select, yes {Bo tlošwa leanong la ga {name}. O ka se kgone go dirolla se.} other {Bo tlošwa leanong la modirelwa yo. O ka se kgone go dirolla se.}}",
+    "t": "{named, select, yes {Bo tlošwa leanong la ga {name}. Se ka se dirollwe.} other {Bo tlošwa leanong la modirelwa yo. Se ka se dirollwe.}}",
     "h": "d354aa3f",
     "by": "mt"
   },
   "workout.delete.program": {
-    "t": "{named, select, yes {Bo tlošwa go {name}. O ka se kgone go dirolla se.} other {Bo tlošwa lenaneong. O ka se kgone go dirolla se.}}",
+    "t": "{named, select, yes {Bo tlošwa go {name}. Se ka se dirollwe.} other {Bo tlošwa lenaneong. Se ka se dirollwe.}}",
     "h": "abc385c6",
     "by": "mt"
   },
   "workout.delete.library": {
-    "t": "{direct, select, yes {Badirelwa ba ba nago bjona ba dula ba na le dikhopi tša bona. Bo tlošwa gape maanong a a bo šomišago thwii. O ka se kgone go dirolla se.} other {Badirelwa ba ba nago bjona ba dula ba na le dikhopi tša bona. O ka se kgone go dirolla se.}}",
+    "t": "{direct, select, yes {Badirelwa ba ba nago le bjona ba šala ka khopi ya bona. Bo tlošwa gape maanong a a bo šomišago thwii. Se ka se dirollwe.} other {Badirelwa ba ba nago le bjona ba šala ka khopi ya bona. Se ka se dirollwe.}}",
     "h": "f8927e22",
     "by": "mt"
   },
@@ -1060,7 +1060,7 @@
     "by": "mt"
   },
   "video.tip": {
-    "t": "{platform, select, android {Dibidio tše dikopana di šoma bokaone, e ka ba {seconds, plural, one {motsotswana o #} other {metsotswana ye #}}.} ios {Go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}}.} other {Go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}} le {mb, number} MB.}}",
+    "t": "{platform, select, android {Tše dikopana di šoma gabotse, e ka ba {seconds, plural, one {motsotswana o #} other {metsotswana ye #}}.} ios {Go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}}.} other {Go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}} le {mb, number} MB.}}",
     "h": "0e992955",
     "by": "mt"
   },
@@ -1090,7 +1090,7 @@
     "by": "mt"
   },
   "video.addFailed": {
-    "t": "Ga se ra kgona go tsenya bidio yeo. Leka ye nngwe.",
+    "t": "Bidio yeo ga se ya tsenywa. Leka ye nngwe.",
     "h": "698d1cf1",
     "by": "mt"
   },
@@ -1185,7 +1185,7 @@
     "by": "mt"
   },
   "video.error.tooLong": {
-    "t": "Botelele bja bidio ye ke {length}. Dibidio di ka ba le botelele bja go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}}, ka fao leka ye kopana.",
+    "t": "Bidio ye e tšea {length}. Dibidio di ka tšea go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}}, ka fao leka ye kopana.",
     "h": "12bbd56f",
     "by": "mt"
   },
@@ -1195,12 +1195,12 @@
     "by": "mt"
   },
   "video.error.upload": {
-    "t": "Ga se ra kgona go romela bidio. Lekola kgokagano ya gago ya inthanete gomme o leke gape.",
+    "t": "Bidio ga se ya romelwa. Lekola kgokagano ya gago ya inthanete gomme o leke gape.",
     "h": "9f2c30be",
     "by": "mt"
   },
   "video.error.load": {
-    "t": "Ga se ra kgona go laiša bidio ye. Leka gape ka morago ga nakwana.",
+    "t": "Bidio ye ga se ya laišwa. Leka gape ka morago ga nakwana.",
     "h": "a78c5998",
     "by": "mt"
   },
@@ -1270,7 +1270,7 @@
     "by": "mt"
   },
   "addToPlan.whoGets": {
-    "t": "Ke mang yo a hwetšago {workout}? O hwetša khopi ya gagwe yeo o ka e fetolago.",
+    "t": "Ke mang yo a hwetšago {workout}? O hwetša khopi ya gagwe ya go fetolwa.",
     "h": "45757e88",
     "by": "mt"
   },
@@ -1315,12 +1315,12 @@
     "by": "mt"
   },
   "pick.templatesFailed": {
-    "t": "Ga se ra kgona go laiša mehlala ya Voltrix.",
+    "t": "Mehlala ya Voltrix ga se ya laišwa.",
     "h": "1dfb3d16",
     "by": "mt"
   },
   "pick.workoutsFailed": {
-    "t": "Ga se ra kgona go laiša maitšhidullo a gago.",
+    "t": "Maitšhidullo a gago ga se a laišwa.",
     "h": "da37b4ce",
     "by": "mt"
   },
@@ -1360,7 +1360,7 @@
     "by": "mt"
   },
   "pick.noMatch": {
-    "t": "Ga go maitšhidullo a a swanago le seo.",
+    "t": "Ga go maitšhidullo a bjalo.",
     "h": "2031c380",
     "by": "mt"
   },
@@ -1370,7 +1370,7 @@
     "by": "mt"
   },
   "give.programsFailed": {
-    "t": "Ga se ra kgona go laiša mananeo a gago.",
+    "t": "Mananeo a gago ga se a laišwa.",
     "h": "1b7a5fd2",
     "by": "mt"
   },
@@ -1390,7 +1390,7 @@
     "by": "mt"
   },
   "give.clientsFailed": {
-    "t": "Ga se ra kgona go laiša badirelwa ba gago.",
+    "t": "Badirelwa ba gago ga se ba laišwa.",
     "h": "f947093d",
     "by": "mt"
   },
@@ -1400,7 +1400,7 @@
     "by": "mt"
   },
   "give.noClients.message": {
-    "t": "Badirelwa bao o ba tsenyago ba bonagala mo.",
+    "t": "Badirelwa ba gago ba bonala mo.",
     "h": "578948a3",
     "by": "mt"
   },
@@ -1445,7 +1445,7 @@
     "by": "mt"
   },
   "give.weekLater": {
-    "t": "Beke e tee ka morago",
+    "t": "Beke e tee morago",
     "h": "b8d212ab",
     "by": "mt"
   },
@@ -1455,7 +1455,7 @@
     "by": "mt"
   },
   "give.planFailed": {
-    "t": "Ga se ra kgona go laiša leano la ga {name}.",
+    "t": "Leano la ga {name} ga se la laišwa.",
     "h": "edee233a",
     "by": "mt"
   },
@@ -1480,12 +1480,12 @@
     "by": "mt"
   },
   "give.summary": {
-    "t": "{weeks, plural, one {Beke ye #} other {Dibeke tše #}} · {start, date, medium} go fihla {end, date, medium} · {days, plural, one {letšatši le # ka beke} other {matšatši a # ka beke}}",
+    "t": "{weeks, plural, one {Beke ye #} other {Dibeke tše #}} · {start, date, medium} – {end, date, medium} · {days, plural, one {letšatši le # ka beke} other {matšatši a # ka beke}}",
     "h": "07bbbc12",
     "by": "mt"
   },
   "give.alongside": {
-    "t": "{program} ya go thoma ka {start, date, medium} e dula leanong la ga {name} gomme e sepela mmogo le le leswa. Ge le leswa le tšea legato la yona, e tloše go “{@coach.records.tab.plan}” letlakaleng la gagwe.",
+    "t": "{program} la go thoma ka {start, date, medium} le dula leanong la ga {name} gomme le sepela mmogo le le leswa. Ge le leswa le tšea legato la lona, le tloše go “{@coach.records.tab.plan}”.",
     "h": "d39985ae",
     "by": "mt"
   },

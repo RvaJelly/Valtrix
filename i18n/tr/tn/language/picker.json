@@ -1,0 +1,11 @@
+{
+  "title": { "t": "Tlhopha puo ya gago", "h": "8e2d0664", "by": "mt" },
+  "suggested": { "t": "Tse di tshitshintsweng", "h": "93b63bab", "by": "mt" },
+  "all": { "t": "Dipuo tsotlhe", "h": "acce3d0e", "by": "mt" },
+  "search": { "t": "Batla puo", "h": "98cdcf4f", "by": "mt" },
+  "none": { "t": "Ga go na puo e e tshwanang le “{query}”.", "h": "f78ed724", "by": "mt" },
+  "machine": { "t": "E dirilwe ka motšhine", "h": "eb828b3c", "by": "mt" },
+  "rowLabel": { "t": "{own}, {name}", "h": "965e6274", "by": "mt" },
+  "continue": { "t": "Tswelela", "h": "31fbef16", "by": "mt" },
+  "later": { "t": "O ka fetola se moragonyana mo tsebeng ya {@shared.notify.label.settings}.", "h": "1b9295d8", "by": "mt" }
+}

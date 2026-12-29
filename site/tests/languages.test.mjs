@@ -38,7 +38,7 @@ test('today’s Afrikaans and Arabic files are what their seeded translations gi
   }
 });
 
-test('the quotes of the app’s labels are the app’s English for now, in both seeds', () => {
+test('the quotes of the app’s labels are the app’s English in the Arabic seed, for now', () => {
   const en = JSON.parse(readFileSync(join(SITE, 'src/i/l/en.json'), 'utf8'));
   assert.ok(en.openNote.includes('“I have an invite code”'));
   assert.ok(en.iosNote.includes('“I have an invite code” on Home'));

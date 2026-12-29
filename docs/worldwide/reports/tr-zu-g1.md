@@ -97,5 +97,5 @@ Glossary (97), by term. Most are the chosen term with another noun-class prefix,
    badge "ibheji", photo "isithombe", minutes "amaminithi", loading "iyalayisha". The other isiZulu groups may have chosen differently: worth a look at the merge.
 4. **Style guide.** It could say how to tell "you" from "he or she" in the past tense (Wena, Yena), and that › in a page path is not a quotation mark.
 5. **Report file.** PLAN.md rule 12 says translation packages write no report; the launcher's brief asks for this one, so it is written.
-6. **Counts.** `groups.json` gives 561 messages for g1; the check counts 608 that need a translation (613 with the five English-only ones).
+6. **Counts.** `groups.json`'s 561 for g1 counts distinct English texts; they stand under 608 keys, all translated.
 7. **Commit trailers.** The two translation commits carry only the task's trailer; the agent's own model trailer is beside it on the report commit.

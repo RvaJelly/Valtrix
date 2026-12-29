@@ -9,7 +9,7 @@
   "channel.reminders": { "t": "Switsundzuxo swa tisexini", "h": "08d3bd3e", "by": "mt" },
   "channel.rest": { "t": "Nkarhi wo wisa", "h": "b27e36ff", "by": "mt" },
   "rest.title": { "t": "Ku wisa ku herile", "h": "73be1188", "by": "mt" },
-  "rest.body": { "t": "I nkarhi wa sete ya wena leyi landzelaka.", "h": "5982d564", "by": "mt" },
+  "rest.body": { "t": "Nkarhi wa sete leyi landzelaka.", "h": "5982d564", "by": "mt" },
   "choice.messages.title": { "t": "Mahungu", "h": "04d7b483", "by": "mt" },
   "choice.messages.coach": { "t": "Loko khasimende ri ku tsalela", "h": "f3c371e5", "by": "mt" },
   "choice.messages.client": { "t": "Loko muleteri wa wena a ku tsalela", "h": "080cf6d1", "by": "mt" },
@@ -85,8 +85,8 @@
   "quiet.ring": { "t": "Tiqingho ta ha rila", "h": "d799bfe2", "by": "mt" },
   "quiet.noteOn": { "t": "Switiviso swa ha fika, handle ka mpfumawulo. Minkarhi yi landza wachi ya foni leyi.", "h": "82cff26f", "by": "mt" },
   "quiet.noteOff": { "t": "Miyeta switiviso nivusiku. Swa ha fika, handle ka mpfumawulo.", "h": "d7b478b6", "by": "mt" },
-  "quiet.sheetFrom": { "t": "Ku miyela ku sukela", "h": "d870bfaa", "by": "mt" },
-  "quiet.sheetUntil": { "t": "Ku miyela ku fikela", "h": "6432bc15", "by": "mt" },
+  "quiet.sheetFrom": { "t": "Miyela ku sukela", "h": "d870bfaa", "by": "mt" },
+  "quiet.sheetUntil": { "t": "Miyela ku fikela", "h": "6432bc15", "by": "mt" },
   "reminder.title": { "t": "Kuma xitsundzuxo sexini yi nga si sungula", "h": "cbca7b07", "by": "mt" },
   "reminder.web": { "t": "Xitiviso, {lead} emahlweni ka sexini yin’wana na yin’wana leyi bukhiweke, loko pheji leri ri pfuriwile.", "h": "ed8def90", "by": "mt" },
   "reminder.phone": { "t": "Xitiviso eka foni leyi, {lead} emahlweni ka sexini yin’wana na yin’wana leyi bukhiweke.", "h": "88a72a1f", "by": "mt" },
@@ -98,5 +98,5 @@
   "row.onLead": { "t": "Swi lumekiwile · Switsundzuxo {lead} emahlweni", "h": "8b28d99f", "by": "mt" },
   "row.on": { "t": "Swi lumekiwile", "h": "13001175", "by": "mt" },
   "row.lead": { "t": "Switsundzuxo {lead} emahlweni ka tisexini", "h": "ec34fd76", "by": "mt" },
-  "row.remindersOff": { "t": "Switsundzuxo swa tisexini swi timiwile", "h": "c9ee9e23", "by": "mt" }
+  "row.remindersOff": { "t": "Switsundzuxo swa sexini swi timiwile", "h": "c9ee9e23", "by": "mt" }
 }

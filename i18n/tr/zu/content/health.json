@@ -1,7 +1,7 @@
 {
   "heart": { "t": "Ingabe udokotela wake wakutshela ukuthi unesifo senhliziyo noma umfutho wegazi ophakeme?", "h": "1dec7ff2", "by": "mt" },
   "chestPain": { "t": "Ingabe uzwa ubuhlungu, ukuqina noma ingcindezi esifubeni, uma uphumule noma uma unyakaza?", "h": "1c77886d", "by": "mt" },
-  "dizzy": { "t": "Ingabe uke waquleka, noma walahlekelwa yibhalansi ngoba uphethwe yisiyezi, {months, plural, one {enyangeni e-# edlule} other {ezinyangeni ezingu-# ezedlule}}?", "h": "197617ef", "by": "mt" },
+  "dizzy": { "t": "{months, plural, one {Enyangeni e-# edlule} other {Ezinyangeni ezingu-# ezedlule}}, ingabe uke waquleka, noma walahlekelwa yibhalansi ngoba uphethwe yisiyezi?", "h": "197617ef", "by": "mt" },
   "condition": { "t": "Ingabe unesinye isifo esingamahlalakhona, njengesifo sikashukela, isifuba somoya, isithuthwane, noma isifo samaphaphu noma sezinso?", "h": "6527a7ed", "by": "mt" },
   "medicine": { "t": "Ingabe usebenzisa umuthi wesifo esingamahlalakhona owubhalelwe ngudokotela?", "h": "70eb5918", "by": "mt" },
   "joints": { "t": "Ingabe unenkinga yamathambo, yamajoyinti noma yemisipha (isibonelo, emhlane, emadolweni, ezinqulwini noma emahlombe) engaba yimbi kakhulu uma uzivocavoca?", "h": "328bdec0", "by": "mt" },

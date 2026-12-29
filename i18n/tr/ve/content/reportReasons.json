@@ -1,0 +1,18 @@
+{
+  "childSafety": { "t": "Ṅwana a re khomboni", "h": "accdd9b0", "by": "mt" },
+  "intimateImage": { "t": "Tshinepe tsha tshiphiri tsha muvhili tsho kovhekanwaho hu si na thendelo", "h": "c503a8fe", "by": "mt" },
+  "threat": { "t": "U shushedza nga khakhathi", "h": "90bd86e8", "by": "mt" },
+  "selfHarm": { "t": "U ḓihuvhadza kana u ḓivhulaha", "h": "6c414f6f", "by": "mt" },
+  "nudity": { "t": "U sa ambara kana zwithu zwa vhudzekani", "h": "cedcc977", "by": "mt" },
+  "hate": { "t": "Vengo", "h": "e562e8ea", "by": "mt" },
+  "harassment": { "t": "U tambudza kana u tevhelela muthu", "h": "6ef94809", "by": "mt" },
+  "falseClaims": { "t": "Mazwifhi a tshinyadzaho dzina ḽa muthu", "h": "91de84c2", "by": "mt" },
+  "copyright": { "t": "Khophiraithi kana muzika", "h": "f0c66fb5", "by": "mt" },
+  "dangerous": { "t": "Khaedu kana mushonga wa khombo", "h": "9031bf1c", "by": "mt" },
+  "impersonation": { "t": "U ḓiita muṅwe muthu", "h": "3db43948", "by": "mt" },
+  "scam": { "t": "Vhufhura", "h": "c24319fa", "by": "mt" },
+  "underage": { "t": "U fhasi ha {age, number}", "h": "d06ec7ec", "by": "mt" },
+  "spam": { "t": "Spam", "h": "94a9eac4", "by": "mt" },
+  "inappropriate": { "t": "Vhuḓifari vhu songo teaho", "h": "c8b37e90", "by": "mt" },
+  "other": { "t": "Zwiṅwe", "h": "cc728431", "by": "mt" }
+}

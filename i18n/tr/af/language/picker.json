@@ -1,0 +1,11 @@
+{
+  "title": { "t": "Kies jou taal", "h": "8e2d0664", "by": "mt" },
+  "suggested": { "t": "Voorgestel", "h": "93b63bab", "by": "mt" },
+  "all": { "t": "Alle tale", "h": "acce3d0e", "by": "mt" },
+  "search": { "t": "Soek tale", "h": "98cdcf4f", "by": "mt" },
+  "none": { "t": "Geen taal pas by “{query}” nie.", "h": "f78ed724", "by": "mt" },
+  "machine": { "t": "Deur masjien vertaal", "h": "eb828b3c", "by": "mt" },
+  "rowLabel": { "t": "{own}, {name}", "h": "965e6274", "by": "mt" },
+  "continue": { "t": "Gaan voort", "h": "31fbef16", "by": "mt" },
+  "later": { "t": "Jy kan dit later in {@shared.notify.label.settings} verander.", "h": "1b9295d8", "by": "mt" }
+}

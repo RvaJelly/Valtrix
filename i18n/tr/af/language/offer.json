@@ -1,0 +1,5 @@
+{
+  "question": { "t": "Gebruik {app, select, coach {Voltrix Coach} other {Voltrix}} in Afrikaans?", "h": "3394ca08", "by": "mt" },
+  "switch": { "t": "Skakel oor", "h": "39921a74", "by": "mt" },
+  "keep": { "t": "Hou Afrikaans", "h": "ca351f6f", "by": "mt" }
+}

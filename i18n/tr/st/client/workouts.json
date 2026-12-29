@@ -137,7 +137,7 @@
   "live.conflict.kicker": { "t": "Boikwetliso bo ntse bo tswela pele", "h": "91200a83", "by": "mt" },
   "live.conflict.message": { "t": "Bo qete kapa o bo lahle pele o qala bo bong.", "h": "cfd8a2c7", "by": "mt" },
   "live.conflict.continue": { "t": "Tswela pele", "h": "fb1b8ad6", "by": "mt" },
-  "live.conflict.discard": { "t": "{named, select, yes {Bo lahle, o qale {name}} other {Bo lahle, o qale bona}}", "h": "9d1e7b9a", "by": "mt" },
+  "live.conflict.discard": { "t": "{named, select, yes {Bo lahle, o qale {name}} other {Bo lahle, o qale boikwetliso bona}}", "h": "9d1e7b9a", "by": "mt" },
   "live.old.title": { "t": "Ke ba kgale haholo", "h": "352b9c47", "by": "mt" },
   "live.old.message": { "t": "Boikwetliso bona ba {day, date, weekdayDayMonth} bo na le nako e fetang beke, kahoo bo ke ke ba bolokwa.", "h": "5dfed708", "by": "mt" },
   "live.fromPhone": { "t": "Re sebedisa khopi ya boikwetliso bona e bolokilweng fonong ena.", "h": "de3a64cd", "by": "mt" },

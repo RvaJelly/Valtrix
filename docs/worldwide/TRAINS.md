@@ -3432,9 +3432,9 @@ this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that nam
   `docs/worldwide/english-changes/m5g.json`, coach `calendar.tsx` and `earnings.tsx`, client `lib/trainer-week.ts` and
   their tests, DESIGN 1.3 and 4.3 rows; M5h `i18n/tools/cldr.mjs`, the new `i18n/data/cldr/corrections.json`,
   `i18n/data/cldr/*.json` and `data/coverage.json` as regenerated, the cldr tests, one DESIGN 4.2 bullet and one
-  README row; `tx-zu` `i18n/tr/zu/coach/calendar.json` for its two erring keys and `tx-st`
-  `i18n/tr/st/coach/calendar.json` for its one; gl-a-3 `i18n/glossary/*.json` and `i18n/style/*.md`. No file is in two
-  lists, and none is a step-2 package's.
+  README row; M5i `site/src/i/l/af.json`, `e2e/suites/language.mjs` and one new test file in `e2e/tests/`; `tx-zu`
+  `i18n/tr/zu/coach/calendar.json` for its two erring keys and `tx-st` `i18n/tr/st/coach/calendar.json` for its one;
+  gl-a-3 `i18n/glossary/*.json` and `i18n/style/*.md`. No file is in two lists, and none is a step-2 package's.
 - Steps 2 to 7: `tr-<l>-g<n>` and `tf-<l>-g<n>` own `i18n/tr/<l>/<the group's files>` (the same paths as the group's
   `en/` files), `rv-<l>-g<n>` and `tf-<l>-g<n>` `i18n/review/<l>/g<n>.json`, `sr-<l>-<app>`
   `i18n/review/<l>/screens-<app>.json` and `layout-<app>.json`, `sf-<l>` `i18n/tr/<l>/**`, `cf-a` the code files the
@@ -3469,7 +3469,7 @@ this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that nam
   tests are skipped, yet `node --test` exits 0 (M5f's report, 29 December). Packages whose checks include the i18n
   tests link both apps' `node_modules` as well; the conductor's briefs say so from gl-a-3 on.
 
-### Sent to M5a, M5b, M5c, M5d, M5e, M5f, M5g, M5h, tx-zu, tx-st and gl-a-3
+### Sent to M5a, M5b, M5c, M5d, M5e, M5f, M5g, M5h, M5i, tx-zu, tx-st and gl-a-3
 
 - M5a: Train 4 "Follow-ups" of wave 4.0 (`english.mjs` browser-closed stop, `removeDead()` marker), wave 4.1 (the
   coach booking form's clash text under load), wave 4.2 step 1 (the browser-closed item again, the Arabic-named
@@ -3489,10 +3489,12 @@ this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that nam
   tr-xh-g3 (`earnings.weekRange`, `emptyWeek`), tr-zu-g5 and tr-xh-g5 (`client.trainers.week.range`), tr-xh-g2. M5h:
   tr-zu-g1's, tr-zu-g2's and tr-zu-g5's CLDR notes (the full stop ending `relative.day.past.other`), tr-st-g4's and
   tr-st-g5's (`months.format.abbr.m6` "Jan" for June, `.m9` "Leo"), tr-xh-g5's and tr-xh-g2's ("Okthobha" and
-  "Okthoba", `days.format.abbr.tue` "Lwesb"). `tx-zu`: the two `max` errors of `check.mjs --locale zu` on the step-2
-  merge (`coach.calendar.form.price.theirs` 21 of 18, `.usual` 25 of 24, with `format.app.money.free` as "Mahhala");
-  `tx-st`: the one of `--locale st` on the round-2 merge (`coach.calendar.form.price.usual` 25 of 24, with "Mahala").
-  gl-a-3: every `tr-<l>-g<n>` report's closing section (glossary and style-guide suggestions, forms, `same` words).
+  "Okthoba", `days.format.abbr.tue` "Lwesb"). M5i: gl-a-3's fix-round report and M5h's report ("For the conductor":
+  the `site-tests` and `suite-language` gate checks failing on the step-2 merge). `tx-zu`: the two `max` errors of
+  `check.mjs --locale zu` on the step-2 merge (`coach.calendar.form.price.theirs` 21 of 18, `.usual` 25 of 24, with
+  `format.app.money.free` as "Mahhala"); `tx-st`: the one of `--locale st` on the round-2 merge
+  (`coach.calendar.form.price.usual` 25 of 24, with "Mahala"). gl-a-3: every `tr-<l>-g<n>` report's closing section
+  (glossary and style-guide suggestions, forms, `same` words).
 
 ### Train 5 packages and reviews
 

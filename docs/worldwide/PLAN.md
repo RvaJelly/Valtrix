@@ -2613,9 +2613,9 @@ checks in its row rather than the whole gate, which the conductor runs after eac
 Starts from the commit that adds the TRAINS.md "## Train 5" entry, right after Train 4's publication (dc495bc: the
 English locked, 4,463 messages in `i18n/en.lock.json`, six review groups in `i18n/groups.json`). The steps, roles,
 owners and checks are those of "Trains 5 to 8" above. This section adds what wave A needs that the table does not say:
-five tooling packages beside step 1 (M5d and M5e added while it ran), the two glossary packages of step 1, four
-packages after step 2 (M5f, M5g, M5h and gl-a-3, from the translators' reports) and how the packages of steps 2 to 7
-are named and briefed.
+five tooling packages beside step 1 (M5d and M5e added while it ran), the two glossary packages of step 1, five
+packages after step 2 (M5f, M5g, M5h and gl-a-3 from the translators' reports, M5i from two gate checks) and how the
+packages of steps 2 to 7 are named and briefed.
 
 Before its step 1, beside it: five M packages, M5a (the harness), M5b (the tools), M5c (the peek's format pack), M5d
 (the format packs of wave A, added from gl-a-2's report while step 1 ran) and M5e (relative times and the Sotho-Tswana
@@ -3022,6 +3022,48 @@ merged with step 2 before step 3, beside M5g and gl-a-3.
   run i18n` and `npm test` in both apps; `git diff --stat <base> -- i18n/data` shows only `cldr/zu.json`,
   `cldr/st.json`, `cldr/xh.json`, `coverage.json` and the new file.
 
+#### M5i. After step 2: the invite page's Afrikaans and the language suite, with wave A listed
+
+Added on 29 December 2026 from gl-a-3's fix round and M5h's "For the conductor": two gate checks fail on the step-2
+merge (6de458d), `site-tests` and `suite-language`, because both were written for a tree in which no wave-A language
+had translations. Starts from the `worldwide-merge-5` commit that adds this heading and is merged with step 2 before
+step 3, beside M5g, M5h and gl-a-3.
+
+- **Goal.** (1) The website. `site/src/i/l/af.json` is kept by hand until Afrikaans is visible on the web (DESIGN 9.2)
+  and must equal what its seeded translations give, byte for byte (`site/tests/languages.test.mjs`, "today's Afrikaans
+  and Arabic files"). Its `openNote` and `iosNote` quote the client app's labels through `{@key}` references, which
+  step 2 translated ("Ek het ’n uitnodigingskode", "Tuis"), so the hand file takes the generated text: write it from
+  `strings()` of `i18n/tools/lib/targets/site.mjs` for `af`; those two lines change and nothing else, the English and
+  Arabic files do not change, and `npm test` in `site/` passes. (2) The language suite, `e2e/suites/language.mjs`. A
+  harness build lists every language with a translation (`EXPO_PUBLIC_I18N_ALL` in `e2e/lib/export.mjs`), so Afrikaans
+  is listed now and the client's "invite" case (a trainer's invite naming a language this build does not list,
+  `/i/<code>?l=af`) fails with "Afrikaans is suggested in a build without it". The case takes a language the build
+  does not list, found from the build's own list (`loaderLists()` in `i18n/tools/lib/sources.mjs` with `all`, as the
+  export sets it: the first language of `i18n/locales.json` that is neither English, a pseudo-locale nor listed),
+  never a fixed code; when every language is listed, the case is skipped with a line saying so. (3) The "Afrikaans
+  listed" part of the same suite builds a worktree in `e2e/.cache/language-af` with test-only Afrikaans texts for
+  `i18n/tr/af/language/*.json`. Those files are real now, so its cases (`afCases()`) run against the build the suite
+  already serves, and the worktree, the test-only texts (`AF`) and `afCheckout()` go. The cases' expectations hold
+  with the real translations ("Gebruik Voltrix in Afrikaans?" is `language.offer.question` in Afrikaans); where one
+  does not, the case reads the expected text from the translation (`i18n/tr/af/**`), which this package does not
+  change. The header comment says what the suite does now. (4) A test in `e2e/tests/` of the function that picks the
+  unlisted language, with a planted list and with every language listed. (5) Report: the two failures as they read on
+  the base, the changes, the checks, and whether DESIGN 9.2 or the e2e README still describe the test-only build (then
+  the one sentence that changes).
+- **Read.** DESIGN 9.2, 11, 12.1 and Appendix C; `i18n/tools/lib/targets/site.mjs`; `i18n/tools/lib/sources.mjs`;
+  `e2e/lib/export.mjs`; `e2e/suites/language.mjs` and the gate's step 5 in `scripts/worldwide-gate.mjs`;
+  `site/tests/languages.test.mjs`; `apps/client/src/i18n/storage.ts` (`inviteLanguage()`, `suggestions()`);
+  `docs/worldwide/reports/m5h.md` and `gl-a-3.md` ("For the conductor").
+- **Owns.** `site/src/i/l/af.json`, `e2e/suites/language.mjs`, one new test file in `e2e/tests/`, one sentence of
+  DESIGN 9.2 and of `e2e/README.md` if either describes the test-only build. Not `i18n/**` (the translations, the
+  tools, the data), not the apps, not the site's other files, not `e2e/known.json`, not the English messages.
+- **Checks.** Before the change, both failures reproduced on the base (`npm test` in `site/`; `node e2e/run.mjs suite
+  language --app client --locale en`). After it: `npm test` in `site/` (every test passes); `node e2e/run.mjs suite
+  language --locale en --locale en-XA --locale ar-XB` for both apps (the gate's line, about three minutes); `node
+  --test --test-concurrency=2 'e2e/tests/**/*.test.mjs'`; `node i18n/tools/build.mjs --site --store --native --check`;
+  `node i18n/tools/check.mjs` locked: 0 errors; `node scripts/worldwide-gate.mjs --strict --workers 2` passes (it did
+  not on the base); `git diff --stat <base>` shows only the owned files and the report.
+
 ### Steps 2 to 7 of wave A: how the packages are named and briefed
 
 - Ids: `tr-<l>-g<n>`, `rv-<l>-g<n>` and `tf-<l>-g<n>` for the six groups of `i18n/groups.json` (g1 to g6; the estimate
@@ -3033,8 +3075,8 @@ merged with step 2 before step 3, beside M5g and gl-a-3.
   package in this file. A translation package clears every check error (step 2); a fix package's report lists the
   warnings it cleared and the ones it recorded with a reason (step 4, DESIGN 13.4).
 - Conductor steps: after step 2's merge, `node i18n/tools/build.mjs --memory --locale <l>` for each language (DESIGN
-  13.4), `node i18n/tools/check.mjs --locale <l>` for each (the `tx-<l>` rule below), then, once M5f, M5g, M5h, gl-a-3
-  and every `tx-<l>` have merged, the strict gate; after every other step's merge, the strict gate and `node
+  13.4), `node i18n/tools/check.mjs --locale <l>` for each (the `tx-<l>` rule below), then, once M5f, M5g, M5h, M5i,
+  gl-a-3 and every `tx-<l>` have merged, the strict gate; after every other step's merge, the strict gate and `node
   i18n/tools/check.mjs --locale <l>` for each language.
 - `tx-<l>`: the group check of step 2 resolves a `{@key}` reference to a group not yet translated as English, so a
   `max` error can appear only when every group is in (`zu`: `format.app.money.free` as "Mahhala" put two

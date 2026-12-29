@@ -86,7 +86,7 @@
   "blocked.loadFailed": { "t": "Akukwazekanga ukulayisha uhlu lwabantu obavimbile.", "h": "9eb326a7", "by": "mt" },
   "blocked.tryAgain": { "t": "Zama futhi", "h": "d8b8392e", "by": "mt" },
   "blocked.empty.title": { "t": "Akekho ovinjiwe", "h": "a1ea084a", "by": "mt" },
-  "blocked.empty.message": { "t": "Abantu obavimbayo abawaboni ama-story noma ama-reel akho.", "h": "44e7492f", "by": "mt" },
+  "blocked.empty.message": { "t": "Abavinjiwe ababoni ama-story noma ama-reel akho.", "h": "44e7492f", "by": "mt" },
   "biometric.title": { "t": "{kind, select, faceId {Vula nge-Face ID} touchId {Vula nge-Touch ID} face {Vula ngobuso} fingerprint {Vula ngesigxivizo somunwe} other {Vula ngebhayomethrikhi}}", "h": "2db5b0d0", "by": "mt" },
   "biometric.subtitle": { "t": "Kuyabuzwa njalo uma i-app ivulwa", "h": "a3adda34", "by": "mt" },
   "biometric.reason": { "t": "{kind, select, faceId {Sebenzisa i-Face ID ku-Voltrix Coach} touchId {Sebenzisa i-Touch ID ku-Voltrix Coach} face {Sebenzisa ukuvula ngobuso ku-Voltrix Coach} fingerprint {Sebenzisa isigxivizo somunwe ku-Voltrix Coach} other {Sebenzisa ibhayomethrikhi ku-Voltrix Coach}}", "h": "cdb44734", "by": "mt" },

@@ -187,7 +187,7 @@
   "photos.firstFailed": { "t": "Akukwazekanga ukulayisha izithombe zakho zokuqala.", "h": "37293848", "by": "mt" },
   "photos.compareLabel": { "t": "{which, select, first {Esokuqala · {day, date, dayMonthShort}} other {Esakamuva · {day, date, dayMonthShort}}}", "h": "3a1b8463", "by": "mt" },
   "photos.addAnother": { "t": "{pose, select, front {Engeza esinye isithombe sangaphambili ngolunye usuku ukuze ubone umehluko.} side {Engeza esinye isithombe saseceleni ngolunye usuku ukuze ubone umehluko.} other {Engeza esinye isithombe sangemuva ngolunye usuku ukuze ubone umehluko.}}", "h": "17df8ae8", "by": "mt" },
-  "photos.none": { "t": "{pose, select, front {Azikho izithombe zangaphambili okwamanje.} side {Azikho izithombe zaseceleni okwamanje.} other {Azikho izithombe zangemuva okwamanje.}}", "h": "cc0f063d", "by": "mt" },
+  "photos.none": { "t": "{pose, select, front {Azikho izithombe zangaphambili.} side {Azikho izithombe zaseceleni.} other {Azikho izithombe zangemuva.}}", "h": "cc0f063d", "by": "mt" },
   "photos.earlier": { "t": "Ezedlule", "h": "e10ae990", "by": "mt" },
   "photos.older": { "t": "Bonisa ezindala", "h": "ade7cb14", "by": "mt" },
   "photos.sheetTitle": { "t": "{pose, select, front {Isithombe: {@client.progress.pose.front}} side {Isithombe: {@client.progress.pose.side}} other {Isithombe: {@client.progress.pose.back}}}", "h": "ccf8d6c9", "by": "mt" },

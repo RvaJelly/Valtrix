@@ -111,7 +111,7 @@
   "plan.subscriptionTerms": { "t": "Imigomo yokubhalisela", "h": "e7a8a3b9", "by": "mt" },
   "plan.button": { "t": "{mode, select, startStore {Qala mahhala} start {Qala isivivinyo sami samahhala} other {Qhubeka mahhala}}", "h": "d7d34db4", "by": "mt" },
   "plan.footnote": { "t": "{mode, select, startStore {Mahhala kuze kube ngo-{date, date, dayMonth}.} againStore {{days, plural, one {Olunye usuku olu-#, mahhala.} other {Ezinye izinsuku ezingu-#, mahhala.}}} start {Alidingeki ikhadi. Mahhala kuze kube ngo-{date, date, dayMonth}.} other {{days, plural, one {Olunye usuku olu-#, mahhala. Alidingeki ikhadi.} other {Ezinye izinsuku ezingu-#, mahhala. Alidingeki ikhadi.}}}}", "h": "a03c841f", "by": "mt" },
-  "save.tooLong": { "t": "Okunye kwakho kude kakhulu. Kufinyeze uphinde uzame.", "h": "e8479e98", "by": "mt" },
+  "save.tooLong": { "t": "Okunye okubhalile kude kakhulu. Kufinyeze uphinde uzame.", "h": "e8479e98", "by": "mt" },
   "save.inUse": { "t": "Wususe kuqala kukho konke ukujima kwakho namapulani amaklayenti.", "h": "dd4fa2d4", "by": "mt" },
   "save.notActive": { "t": "{build, select, store {{@errors.app.store.coachNotActive}} other {{@errors.server.voltrixCoachPlanIsnt}}} Qhubeka mahhala ukuze ungeze amaklayenti, ukujima namaseshini futhi.", "h": "976d1934", "by": "mt" },
   "save.refused": { "t": "Akukwazekanga ukukulondoloza lokho. Buyela emuva uphinde uzame.", "h": "544afb18", "by": "mt" }

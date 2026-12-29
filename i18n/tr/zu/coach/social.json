@@ -2,7 +2,7 @@
   "reels.title": { "t": "Reels", "h": "d97f1615", "by": "mt" },
   "reels.loadFailed": { "t": "Akukwazekanga ukulayisha ama-reel.", "h": "402d9a47", "by": "mt" },
   "reels.tryAgain": { "t": "Zama futhi", "h": "d8b8392e", "by": "mt" },
-  "reels.empty.title": { "t": "Awekho ama-reel okwamanje", "h": "c65bd89d", "by": "mt" },
+  "reels.empty.title": { "t": "Awakabi khona ama-reel", "h": "c65bd89d", "by": "mt" },
   "reels.empty.message": { "t": "Yabelana ngevidiyo emfushane yokuqeqesha. Bonke abaku-Voltrix, amaklayenti nabaqeqeshi, bangayibuka.", "h": "78e5b814", "by": "mt" },
   "reels.post": { "t": "Faka i-reel", "h": "9c2bdc43", "by": "mt" },
   "reels.refresh": { "t": "Vuselela ama-reel", "h": "e4df7107", "by": "mt" },
@@ -35,7 +35,7 @@
   "media.photoUnreadable": { "t": "Akukwazekanga ukufunda isithombe. Zama esinye.", "h": "98633945", "by": "mt" },
   "media.tooLong": { "t": "Amavidiyo angafinyelela {max, plural, one {kusekhondi eli-#} other {kumasekhondi angu-#}}. Le inamasekhondi angu-{seconds, number}.", "h": "dd947989", "by": "mt" },
   "media.format": { "t": "Sicela usebenzise ividiyo ye-MP4 noma ye-MOV, ukuze idlale kuwo wonke amafoni.", "h": "6f271b0d", "by": "mt" },
-  "media.tooBig": { "t": "{device, select, android {Le vidiyo inkulu kakhulu ukuthi kwabelwane ngayo (ingaphezu kuka-{mb, number} MB). Zama isiqeshana esifushane, cishe {seconds, plural, one {isekhondi eli-#} other {amasekhondi angu-#}}.} other {Le vidiyo inkulu kakhulu ukuthi kwabelwane ngayo (ingaphezu kuka-{mb, number} MB). Zama isiqeshana esifushane.}}", "h": "3d52e896", "by": "mt" },
+  "media.tooBig": { "t": "{device, select, android {Le vidiyo inkulu kakhulu ukwabelana ngayo (ingaphezu kuka-{mb, number} MB). Zama isiqeshana esifushane, cishe {seconds, plural, one {isekhondi eli-#} other {amasekhondi angu-#}}.} other {Le vidiyo inkulu kakhulu ukwabelana ngayo (ingaphezu kuka-{mb, number} MB). Zama isiqeshana esifushane.}}", "h": "3d52e896", "by": "mt" },
   "stories.ended": { "t": "Le story isiphelile.", "h": "3181522a", "by": "mt" },
   "stories.loadFailed": { "t": "Akukwazekanga ukulayisha ama-story.", "h": "e700ad91", "by": "mt" },
   "stories.spoken": { "t": "{who, select, named {I-story evela ku-{name}} other {I-story: {@coach.settings.blocked.member}}}", "h": "115450e1", "by": "mt" },
@@ -49,7 +49,7 @@
   "stories.likesSpoken": { "t": "{count, plural, one {Bona abathande i-story yakho, i-like e-{count, number}} other {Bona abathande i-story yakho, ama-like angu-{count, number}}}", "h": "abc3f64a", "by": "mt" },
   "stories.likesSpokenUnknown": { "t": "Bona abathande i-story yakho", "h": "ff1c79a8", "by": "mt" },
   "stories.like": { "t": "Thanda i-story", "h": "3ed77d0d", "by": "mt" },
-  "stories.unlike": { "t": "Susa i-like ku-story", "h": "1ad5eed1", "by": "mt" },
+  "stories.unlike": { "t": "Susa i-like", "h": "1ad5eed1", "by": "mt" },
   "ago.now": { "t": "manje", "h": "ed5eb9a3", "by": "mt" },
   "ago.days": { "t": "{count, plural, one {# usuku} other {# suku}}", "h": "1e1bfa63", "by": "mt" }
 }

@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "Udokotela wake wakutjela yini kutsi unenkinga yenhlitiyo nobe umfutfo wengati lophakeme?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "Uyabuva yini buhlungu, kucinana nobe kucindzeteleka esifubeni sakho, nawuphumule nobe nawunyakatisa umtimba?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "{months, plural, one {Enyangeni le-# leyendlulile} other {Etinyangeni letingu-# letendlulile}}, uke waculeka yini, nobe wehluleka kuma ucinile ngenca yekuphatfwa siyeti?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "Unaso yini lesinye sifo sesikhatsi lesidze, njengesifo sashukela, i-asma, sifo sekuwa, nobe sifo semaphaphu nobe setinso?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "Uyayisebentisa yini imitsi loyibhalelwe ngudokotela yesifo sesikhatsi lesidze?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "Unayo yini inkinga yematsambo, yemalunga emtimba nobe yemisipha (sibonelo, umhlane, emadvolo, tinyonga nobe emahlombe) lengaba yimbi kakhulu ngenca yekutivocavoca?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "Udokotela ukutjele yini kutsi unciphise kunyakatisa umtimba, nobe utivocavoce kuphela nangabe ugadvwa basebenti betemphilo?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "Ukhulelwe yini, nobe ubelekile {months, plural, one {enyangeni le-# leyendlulile} other {etinyangeni letingu-# letendlulile}}?", "h": "3a1b2488", "by": "mt" }
+}

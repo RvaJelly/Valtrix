@@ -1,6 +1,7 @@
 # tr-zu-g4: isiZulu, translate group g4
 
-Base e29db85. Handover commit: 03c92a2423a88447ff6e1a44642bad4ebe0ad570. Branch `worldwide-tr-zu-g4`.
+Base e29db85. Handover commit: d758d21f0e67ebecb46764b35a3493e52df2dc40
+(after the fix round; 03c92a2423a88447ff6e1a44642bad4ebe0ad570 was the reviewed one). Branch `worldwide-tr-zu-g4`.
 
 ## What changed
 
@@ -15,9 +16,17 @@ No English, code, glossary or style guide was changed.
 | Command | Result | Time |
 |---|---|---|
 | `node i18n/tools/check.mjs --locale zu --group 4` | pass: 846 translated, 0 missing, 0 stale, 0 broken, 0 errors, 175 warnings | 2026-12-29 05:16 UTC, a few seconds |
+| the same, after the fix round | pass: 846 translated, 0 missing, 0 stale, 0 broken, 0 errors, 175 warnings | 2026-12-29 05:21 UTC, 3.9 s |
 
 A machine translation: nobody who speaks isiZulu has read it. The reviewer (step 3) and native review should look first at
 the choices below.
+
+## Fix round
+
+- `client.booking.book.zone` (blocking, confirmed): “sase-{city}” doubled the prefix, because the CLDR isiZulu city names
+  already carry one (“i-Johannesburg”, “iMaputo”). Both branches now read “Izikhathi zihambisana nesikhathi sendawo lapho …
+  eqeqesha khona ({city}).”: the city stands in brackets at the end, next to the place it names, with no prefix. No other
+  message of the group takes a city from CLDR. The new text is longer (60.3 of 47.9); it is a notice that wraps.
 
 ## Hard choices
 
@@ -141,7 +150,7 @@ Connect” read as “connect”, a product’s “pack”, “plan” and “st
 - `client.booking.book.noTimes`: 49.8 of 41.7
 - `client.booking.book.pageFailed`: 47.6 of 41.7
 - `client.booking.book.timesFailed`: 47.6 of 41.7
-- `client.booking.book.zone`: 50.6 of 47.9
+- `client.booking.book.zone`: 60.3 of 47.9
 - `client.booking.sheet.toChange`: 48.4 of 43.7
 - `client.food.custom.badMacros`: 64.0 of 56.2
 - `client.food.custom.basis`: 11.2 of 10.0

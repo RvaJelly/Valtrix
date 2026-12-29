@@ -2,7 +2,8 @@
 // The WhatsApp invite written from another language's peek (lib/whatsapp.ts, src/i18n/runtime.ts; PLAN M2c,
 // design-worldwide 1.7, 1.12, 9.2): the peek formats its numbers in its own language, not the app's, and its plain()
 // is t.plain's text that leaves the app (no isolation marks; LRM around left-to-right values right to left), which
-// inviteMessage() writes with. Test languages made from the English messages, with a real CLDR pack each.
+// inviteMessage() writes with. Test languages made from the English messages, with a real CLDR pack each. A peek reads
+// its peek bundle and its format pack, never the language's full bundle (PLAN M5c).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -18,24 +19,27 @@ const keys = en.keys as readonly string[];
 function packOf(lang: string): unknown {
   return JSON.parse(readFileSync(new URL(`../../../i18n/data/cldr/${lang}.json`, import.meta.url), 'utf8'));
 }
-// A language with English's messages, its own direction and its own CLDR pack: the full bundle and the peek bundle.
+// A language with English's messages, its own direction and its own CLDR pack: the full bundle, the peek bundle and the
+// format pack beside it.
 function language(code: string, dir: 'ltr' | 'rtl', pack: string) {
   const full = { v: 1, locale: code, dir, hash: en.hash, messages: en.messages, format: packOf(pack) };
   const peekBundle = { v: 1, locale: code, dir, hash: PEEK_HASH, keys: PEEK_KEYS, messages: PEEK_KEYS.map((k) => en.messages[keys.indexOf(k)]) };
-  return { full, peek: peekBundle };
+  return { full, peek: peekBundle, format: { v: 1, locale: code, format: full.format } };
 }
 const fa = language('fa', 'rtl', 'fa');
 const de = language('de', 'ltr', 'de');
 const files: Record<string, string> = {
-  'bundle:fa': JSON.stringify(fa.full),
   'peek:fa': JSON.stringify(fa.peek),
-  'bundle:de': JSON.stringify(de.full),
+  'format:fa': JSON.stringify(fa.format),
   'peek:de': JSON.stringify(de.peek),
-  // A peek bundle whose full bundle can't be read.
+  'format:de': JSON.stringify(de.format),
+  // A peek bundle whose format pack can't be read.
   'peek:zu': JSON.stringify({ ...fa.peek, locale: 'zu', dir: 'ltr' }),
 };
+const reads: string[] = [];
 configure({
   read: async (asset) => {
+    reads.push(String(asset));
     const text = files[String(asset)];
     if (text === undefined) throw new Error('no such asset');
     return text;
@@ -43,6 +47,7 @@ configure({
   assets: {
     bundles: { fa: 'bundle:fa', de: 'bundle:de', zu: 'bundle:zu' },
     peeks: { fa: 'peek:fa', de: 'peek:de', zu: 'peek:zu' },
+    formatPacks: { fa: 'format:fa', de: 'format:de', zu: 'format:zu' },
   },
 });
 activate('en', en, { formats: null, device: NO_DEVICE });
@@ -58,6 +63,7 @@ test('a peek formats its values in its own language, not the app language', asyn
   assert.ok(message.includes('about ۸۰ MB'), message);
   assert.ok(message.includes('It works for ۳۰ days.'), message);
   assert.equal(fmt().number(80), '80');
+  assert.deepEqual(reads, ['peek:fa', 'format:fa'], 'each read once, and not the full bundle');
   const english = inviteMessage((await peek('en')) as Peek, NEW);
   assert.ok(english.includes('about 80 MB') && english.includes('It works for 30 days.'), english);
 });
@@ -93,7 +99,7 @@ test('a peek follows a change of the app’s formats', async () => {
   }
 });
 
-test('a peek whose language bundle can’t be read keeps the app’s formatters', async () => {
+test('a peek whose format pack can’t be read keeps the app’s formatters', async () => {
   const zu = (await peek('zu')) as Peek;
   assert.ok(zu, 'the peek messages are still there');
   assert.ok(inviteMessage(zu, NEW).includes('about 80 MB'));

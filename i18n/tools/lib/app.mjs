@@ -18,6 +18,18 @@ export function appOutDir(root, app) {
   return join(root, 'apps', app, 'src', 'i18n', 'generated');
 }
 
+// loaders*.ts: the maps codegen.mjs writes, and `formatPacks`: each listed language's format pack as an asset of its own
+// (bundles/format/<code>.i18n), which peek() reads instead of the language's full bundle (DESIGN 1.12).
+export function loadersWithPacks(platform, codes) {
+  return [
+    loadersTs(platform, codes) + '// The format pack of each language, for its peek: its formatters without its full bundle (DESIGN 1.12).',
+    'export const formatPacks: Record<string, number> = {',
+    ...codes.map((c) => `  '${c}': require('./bundles/format/${c}.i18n'),`),
+    '};',
+    '',
+  ].join('\n');
+}
+
 // ctx: { app, root, i18nDir, out, writer, env, log, catalog: { locales, en, tr }, compiler, tables }
 export function buildApp(ctx) {
   const { app, i18nDir, writer, log } = ctx;
@@ -66,7 +78,8 @@ export function buildApp(ctx) {
       counts = { missing: r.missing.length, stale: r.stale.length, broken: r.broken.length };
     }
     const dirn = l.dir || dirOf(code);
-    const bundle = { v: 1, locale: code, dir: dirn, hash, messages, format: packFor(code), missing: counts.missing + counts.broken, stale: counts.stale };
+    const format = packFor(code);
+    const bundle = { v: 1, locale: code, dir: dirn, hash, messages, format, missing: counts.missing + counts.broken, stale: counts.stale };
     const json = JSON.stringify(bundle);
     if (Buffer.byteLength(json) > BUNDLE_MAX) {
       throw new BuildError(`${app} bundle ${code} is ${Math.round(Buffer.byteLength(json) / 1024)} KB, over the 400 KB budget (DESIGN 1.12)`);
@@ -78,11 +91,14 @@ export function buildApp(ctx) {
       throw new BuildError(`${app} peek bundle ${code} is ${Buffer.byteLength(peekJson)} bytes, over the 8 KB budget (DESIGN 1.12)`);
     }
     files.set(`bundles/peek/${code}.i18n`, peekJson);
+    // The pack again, on its own: a peek's formatters need it, and the full bundle is many times its size. null when
+    // the language has no pack yet, as in the bundle.
+    files.set(`bundles/format/${code}.i18n`, JSON.stringify({ v: 1, locale: code, format }));
     summary.push(l.pseudo ? code : `${code} (missing ${counts.missing}, stale ${counts.stale}${counts.broken ? `, broken ${counts.broken}` : ''})`);
   }
-  files.set('loaders.web.ts', loadersTs('web', lists.web));
-  files.set('loaders.native.ts', loadersTs('native', lists.phones));
-  files.set('loaders.ts', loadersTs('fallback', []));
+  files.set('loaders.web.ts', loadersWithPacks('web', lists.web));
+  files.set('loaders.native.ts', loadersWithPacks('native', lists.phones));
+  files.set('loaders.ts', loadersWithPacks('fallback', []));
 
   // languages.ts: English and every language in either loader.
   const rows = [];

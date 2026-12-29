@@ -39,7 +39,7 @@
   "page.problem.permission": { "t": "Umzamo wokugcina awukakghoni ukufunda amagadango wakho: i-Voltrix ayisavunyelwa ukuwafunda ku-Health Connect.", "h": "b9bea038", "by": "mt" },
   "page.problem.missing": { "t": "Umzamo wokugcina awukakghoni ukufunda amagadango wakho: i-Health Connect ayisekho efowunini le.", "h": "5e763d35", "by": "mt" },
   "page.problem.save": { "t": "Umzamo wokugcina awukakghoni ukubulunga amagadango wakho. Hlola ithungelelwano lakho.", "h": "fc585fc3", "by": "mt" },
-  "page.syncNow": { "t": "Vumelanisa nje", "h": "885e8f48", "by": "mt" },
+  "page.syncNow": { "t": "Vumelanisa", "h": "885e8f48", "by": "mt" },
   "page.open": { "t": "Vula i-Health Connect", "h": "f74cc6dd", "by": "mt" },
   "page.stop": { "t": "Jamisa ukubala ngokuzenzela", "h": "88441be7", "by": "mt" },
   "page.trainers": { "t": "Ababanduli bakho babona inani lamagadango wakho welanga neminye imikghwa yakho, nokuthi ligcine nini ukufundwa efowunini yakho. Akukho okhunye abakubonako ku-Health Connect.", "h": "c5a0d0ba", "by": "mt" },
@@ -48,5 +48,5 @@
   "stop.title": { "t": "Ujamisa ukubala amagadango?", "h": "f64b5f06", "by": "mt" },
   "stop.message": { "t": "I-Voltrix izokujamisa ukufunda amagadango wakho ku-Health Connect. Amagadango asele abulungiwe azokuhlala, begodu ungazitlolela amatjha ngokwakho.", "h": "dfdd77c5", "by": "mt" },
   "stop.confirm": { "t": "Jamisa ukubala", "h": "c20a0786", "by": "mt" },
-  "stop.cancel": { "t": "Ragela phambili ubale", "h": "70957614", "by": "mt" }
+  "stop.cancel": { "t": "Ragela nokubala", "h": "70957614", "by": "mt" }
 }

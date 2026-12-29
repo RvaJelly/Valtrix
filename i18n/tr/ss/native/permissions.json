@@ -1,0 +1,14 @@
+{
+  "client.photos": { "t": "Vumela i-Voltrix kutsi isebentise titfombe takho kute wabelane ngema-story, ema-reel netitfombe tetingcoco, wengete sitfombe sephrofayili netitfombe tentfutfuko.", "h": "a4ca9dd2", "by": "mt" },
+  "client.camera": { "t": "Vumela i-Voltrix kutsi isebentise ikhamera yakho kuskena emabhakhodi ekudla, nakumakholi evidiyo, titfombe tetingcoco, ema-story, ema-reel netitfombe tentfutfuko.", "h": "65b7e703", "by": "mt" },
+  "client.microphone": { "t": "Vumela i-Voltrix kutsi isebentise imayikhrofoni yakho kumakholi elivi nakumakholi evidiyo, nekutsi emavidiyo akho abe nemsindvo.", "h": "e2fced6f", "by": "mt" },
+  "client.faceId": { "t": "Vumela i-Voltrix kutsi isebentise i-Face ID kute kuvulwe i-app.", "h": "31f03235", "by": "mt" },
+  "client.location": { "t": "Vumela i-Voltrix kutsi isebentise indzawo lokuyo kute utfole baceceshi labasedvute.", "h": "dae974b9", "by": "mt" },
+  "client.savePhotos": { "t": "Vumela i-Voltrix kutsi ilondvolote emavidiyo ekujima efonini yakho.", "h": "5ee6052f", "by": "mt" },
+  "coach.photos": { "t": "Vumela i-Voltrix Coach kutsi isebentise titfombe takho kute wabelane ngema-story, ema-reel, emavidiyo ekujima netitfombe tetingcoco, futsi wengete sitfombe sephrofayili.", "h": "134962ee", "by": "mt" },
+  "coach.camera": { "t": "Vumela i-Voltrix Coach kutsi isebentise ikhamera yakho kuskena emabhakhodi ekudla, kutfwebula emavidiyo ekujima, nakumakholi evidiyo, titfombe tetingcoco, ema-story nema-reel.", "h": "106b7aa2", "by": "mt" },
+  "coach.microphone": { "t": "Vumela i-Voltrix Coach kutsi isebentise imayikhrofoni yakho kumakholi elivi nakumakholi evidiyo, nekutsi emavidiyo akho abe nemsindvo.", "h": "32971745", "by": "mt" },
+  "coach.faceId": { "t": "Vumela i-Voltrix Coach kutsi isebentise i-Face ID kute kuvulwe i-app.", "h": "3a0b52ab", "by": "mt" },
+  "coach.location": { "t": "Vumela i-Voltrix Coach kutsi isebentise indzawo lokuyo kute emakilayenti lasedvute nawe akutfole.", "h": "9a3d2dae", "by": "mt" },
+  "coach.savePhotos": { "t": "Vumela i-Voltrix Coach kutsi ilondvolote emavidiyo ekujima efonini yakho.", "h": "2d3332cb", "by": "mt" }
+}

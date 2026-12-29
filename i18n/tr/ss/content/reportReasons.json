@@ -1,0 +1,18 @@
+{
+  "childSafety": { "t": "Umntfwana losengotini", "h": "accdd9b0", "by": "mt" },
+  "intimateImage": { "t": "Sitfombe sangasese lekwabelwene ngaso ngaphandle kwemvume", "h": "c503a8fe", "by": "mt" },
+  "threat": { "t": "Kusongela ngebudlova", "h": "90bd86e8", "by": "mt" },
+  "selfHarm": { "t": "Kutilimata nobe kutibulala", "h": "6c414f6f", "by": "mt" },
+  "nudity": { "t": "Bungcunu nobe lokwemacansi", "h": "cedcc977", "by": "mt" },
+  "hate": { "t": "Inzondvo", "h": "e562e8ea", "by": "mt" },
+  "harassment": { "t": "Kuhlukumeta nobe kulandzelela umuntfu", "h": "6ef94809", "by": "mt" },
+  "falseClaims": { "t": "Emanga lalimata lomunye umuntfu", "h": "91de84c2", "by": "mt" },
+  "copyright": { "t": "Lilungelo lemnikati nobe umculo", "h": "f0c66fb5", "by": "mt" },
+  "dangerous": { "t": "Inselelo leyingoti nobe umutsi loyingoti", "h": "9031bf1c", "by": "mt" },
+  "impersonation": { "t": "Kutenta lomunye umuntfu", "h": "3db43948", "by": "mt" },
+  "scam": { "t": "Kukhohlisa", "h": "c24319fa", "by": "mt" },
+  "underage": { "t": "Ungaphansi kwa-{age, number}", "h": "d06ec7ec", "by": "mt" },
+  "spam": { "t": "I-spam", "h": "94a9eac4", "by": "mt" },
+  "inappropriate": { "t": "Kutiphatsa lokungakafaneli", "h": "c8b37e90", "by": "mt" },
+  "other": { "t": "Lokunye", "h": "cc728431", "by": "mt" }
+}

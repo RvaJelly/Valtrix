@@ -2883,7 +2883,12 @@ merged with step 2 before step 3, beside M5g and `tx-zu`.
   "Settings › Notifications" warns in every language whose `quotes` are other marks. A `›` or `‹` that the English
   text also holds is a path sign, not a quotation mark; one the English lacks still counts. (3) Tests for both rules
   (a planted glossary with `same`, planted texts), beside the existing ones. (4) Report the warning counts of `node
-  i18n/tools/check.mjs --locale <l>` for `af`, `zu` and `xh`, by code, before and after.
+  i18n/tools/check.mjs --locale <l>` for `af`, `zu` and `xh`, by code, before and after. (Amended 29 December 2026 at
+  the merge, from the package's report: as built, the check reads the kept names of `glossary/en.json` (`names` and
+  the brand names) together with the language's `same` list, and only a kept phrase longer than the term, with the
+  term inside it, hides that term. Taking out every `same` phrase, as first written, cleared no "Health Connect"
+  warning, since that name is in `names` and in no `same` list, and added glossary warnings, because words such as
+  story, reel and like are both `same` words and terms. DESIGN 13.3 and `i18n/README.md` describe the rule as built.)
 - **Read.** DESIGN 13.3 (the stem match, punctuation); `i18n/tools/lib/glossary.mjs` (`hasWord()`, `stems()`,
   `missingTerms()`, the glossary shapes in its header); `i18n/tools/lib/checks.mjs` near `QUOTE_RE` and
   `punctuationProblems()`; the i18n tests that cover them; `docs/worldwide/reports/tr-af-g4.md` and `tr-xh-g4.md`

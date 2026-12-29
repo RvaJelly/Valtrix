@@ -3462,7 +3462,9 @@ this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that nam
   translated. The packages' commits carry the Opus trailer beside or instead of the task's line, as the Train 4 rule
   allows.
 - The ids and spec pointers of steps 2 to 7 are in PLAN.md Train 5, "Steps 2 to 7 of wave A".
-
+- A package that links only `i18n/node_modules` runs the i18n tests short: one suite (7 tests) does not load and 3
+  tests are skipped, yet `node --test` exits 0 (M5f's report, 29 December). Packages whose checks include the i18n
+  tests link both apps' `node_modules` as well; the conductor's briefs say so from gl-a-3 on.
 ### Sent to M5a, M5b, M5c, M5d, M5e, M5f, M5g, tx-zu and gl-a-3
 
 - M5a: Train 4 "Follow-ups" of wave 4.0 (`english.mjs` browser-closed stop, `removeDead()` marker), wave 4.1 (the

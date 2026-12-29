@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "Na ngaka e kile ya go botša gore o na le bothata bja pelo goba kgatelelo ya madi ye e phagamego?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "Na o kwa bohloko, go tiišega goba kgatelelo kgareng ya gago, ge o khuditše goba ge o šomiša mmele wa gago?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "Mo {months, plural, one {kgweding ye # ye e fetilego} other {dikgweding tše # tše di fetilego}}, na o kile wa idibala, goba wa lahlegelwa ke tekatekano ka gobane hlogo ya gago e be e dikologa?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "Na o na le bolwetši bjo bongwe bja sebaka se setelele, bjo bo swanago le swikiri, asma, bolwetši bja go wa, goba bothata bja maswafo goba bja dipshio?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "Na o šomiša dihlare tše o di ngwaletšwego tša bolwetši bja sebaka se setelele?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "Na o na le bothata bja marapo, bja makopano a marapo goba bja mešifa (mohlala, mokokotlong, matoleng, dinokeng goba magetleng) bjo go itšhidulla go ka bo mpefatšago?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "Na ngaka e go boditše gore o lekanyetše go šomiša mmele, goba gore o itšhidulle fela ka fase ga tlhokomelo ya kalafo?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "Na o moimana, goba na o belege ngwana mo {months, plural, one {kgweding ye # ye e fetilego} other {dikgweding tše # tše di fetilego}}?", "h": "3a1b2488", "by": "mt" }
+}

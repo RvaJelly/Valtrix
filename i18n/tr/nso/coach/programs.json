@@ -1,0 +1,1502 @@
+{
+  "week": {
+    "t": "Beke ya bo {week, number}",
+    "h": "2a522de1",
+    "by": "mt"
+  },
+  "weekRange": {
+    "t": "Dibeke {from, number}–{to, number}",
+    "h": "4100c344",
+    "by": "mt"
+  },
+  "length": {
+    "t": "{weeks, plural, one {Beke ye #} other {Dibeke tše #}} · {days, plural, one {letšatši le # ka beke} other {matšatši a # ka beke}}",
+    "h": "c7280ce9",
+    "by": "mt"
+  },
+  "level.beginner": {
+    "t": "Mathomo",
+    "h": "c865ebb3",
+    "by": "mt"
+  },
+  "level.intermediate": {
+    "t": "Magareng",
+    "h": "3b1cfa63",
+    "by": "mt"
+  },
+  "level.advanced": {
+    "t": "Godimo",
+    "h": "9f088dbe",
+    "by": "mt"
+  },
+  "templateLine.workout": {
+    "t": "Boitšhidullo · {minutes, plural, one {# min} other {# min}}{level, select, beginner { · {@coach.programs.level.beginner}} intermediate { · {@coach.programs.level.intermediate}} advanced { · {@coach.programs.level.advanced}} other {}}",
+    "h": "cfd1e9f3",
+    "by": "mt"
+  },
+  "templateLine.program": {
+    "t": "{weeks, plural, one {Beke ye #} other {Dibeke tše #}} · {days, plural, one {letšatši le # ka beke} other {matšatši a # ka beke}}{level, select, beginner { · {@coach.programs.level.beginner}} intermediate { · {@coach.programs.level.intermediate}} advanced { · {@coach.programs.level.advanced}} other {}}",
+    "h": "ffcac182",
+    "by": "mt"
+  },
+  "templateLine.exercise": {
+    "t": "{sets, number} × {reps, select, number {{repsUnit, select, word {{repsCount, plural, one {lekga le #} other {makga a #}}} other {{repsCount, number}}}} range {{repsUnit, select, word {makga a {repsFrom, number}–{repsTo, plural, one {#} other {#}}} other {{repsFrom, number}–{repsTo, number}}}} hyphen {{repsUnit, select, word {makga a {repsFrom, number}-{repsTo, plural, one {#} other {#}}} other {{repsFrom, number}-{repsTo, number}}}} other {{repsText}}}{rest, select, zero { · Ga go boikhutšo} seconds { · {restSeconds, plural, one {boikhutšo # s} other {boikhutšo # s}}} minutes { · {restMinutes, plural, one {boikhutšo # min} other {boikhutšo # min}}} both { · {restMinutes, plural, one {boikhutšo # min} other {boikhutšo # min}} {restSeconds, plural, one {# s} other {# s}}} other {}}",
+    "h": "670cd52a",
+    "by": "mt"
+  },
+  "muscle.chest": {
+    "t": "Sefuba",
+    "h": "378d8380",
+    "by": "mt"
+  },
+  "muscle.back": {
+    "t": "Mokokotlo",
+    "h": "76900f1b",
+    "by": "mt"
+  },
+  "muscle.shoulders": {
+    "t": "Magetla",
+    "h": "ce3ffddf",
+    "by": "mt"
+  },
+  "muscle.arms": {
+    "t": "Matsogo",
+    "h": "f831a06b",
+    "by": "mt"
+  },
+  "muscle.legs": {
+    "t": "Maoto",
+    "h": "38557594",
+    "by": "mt"
+  },
+  "muscle.glutes": {
+    "t": "Marago",
+    "h": "dffedb34",
+    "by": "mt"
+  },
+  "muscle.core": {
+    "t": "Mešifa ya mpa",
+    "h": "70ea1983",
+    "by": "mt"
+  },
+  "muscle.fullBody": {
+    "t": "Mmele ka moka",
+    "h": "9fb3e81c",
+    "by": "mt"
+  },
+  "muscle.cardio": {
+    "t": "Cardio",
+    "h": "d67148a9",
+    "by": "mt"
+  },
+  "equipment.none": {
+    "t": "Mmele wa gago",
+    "h": "581d1b4d",
+    "by": "mt"
+  },
+  "equipment.barbell": {
+    "t": "Barbell",
+    "h": "086b185a",
+    "by": "mt"
+  },
+  "equipment.dumbbell": {
+    "t": "Dumbbell",
+    "h": "76d02948",
+    "by": "mt"
+  },
+  "equipment.kettlebell": {
+    "t": "Kettlebell",
+    "h": "80d76453",
+    "by": "mt"
+  },
+  "equipment.machine": {
+    "t": "Motšhene",
+    "h": "8f1cc42d",
+    "by": "mt"
+  },
+  "equipment.cable": {
+    "t": "Cable",
+    "h": "eaf9795d",
+    "by": "mt"
+  },
+  "equipment.band": {
+    "t": "Rekere",
+    "h": "0bd9cec5",
+    "by": "mt"
+  },
+  "equipment.other": {
+    "t": "Se sengwe",
+    "h": "f97e9da0",
+    "by": "mt"
+  },
+  "workoutLine": {
+    "t": "{count, plural, =0 {Ga go ditlwaetšo gabjale} one {Tlwaetšo ye # · {minutes, plural, one {# min} other {# min}}} other {Ditlwaetšo tše # · {minutes, plural, one {# min} other {# min}}}}",
+    "h": "6cfb53dc",
+    "by": "mt"
+  },
+  "copied": {
+    "t": "Khopi e dirilwe",
+    "h": "e137a946",
+    "by": "mt"
+  },
+  "copyName": {
+    "t": "{name} (khopi)",
+    "h": "83ad538b",
+    "by": "mt"
+  },
+  "view": {
+    "t": "Lebelela",
+    "h": "dcc839a4",
+    "by": "mt"
+  },
+  "delete": {
+    "t": "Phumola",
+    "h": "e2d0a549",
+    "by": "mt"
+  },
+  "deleted": {
+    "t": "O phumotše {name}",
+    "h": "5c4c48b5",
+    "by": "mt"
+  },
+  "deleteFailed": {
+    "t": "Ga se ra kgona go phumola. Leka gape.",
+    "h": "ec149ecd",
+    "by": "mt"
+  },
+  "tryAgain": {
+    "t": "Leka gape",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "moreFor": {
+    "t": "Tše dingwe ka {name}",
+    "h": "f608d334",
+    "by": "mt"
+  },
+  "giveToClient": {
+    "t": "Efa modirelwa",
+    "h": "bf28979c",
+    "by": "mt"
+  },
+  "giveToClientSubtitle": {
+    "t": "O hwetša khopi ya gagwe yeo o ka e fetolago",
+    "h": "15caca31",
+    "by": "mt"
+  },
+  "duplicate": {
+    "t": "Kopiša",
+    "h": "02cdaabf",
+    "by": "mt"
+  },
+  "nameMissing": {
+    "t": "Efa lenaneo leina.",
+    "h": "576ac215",
+    "by": "mt"
+  },
+  "nameLabel": {
+    "t": "Leina la lenaneo",
+    "h": "e28ee067",
+    "by": "mt"
+  },
+  "backToPrograms": {
+    "t": "Boela mananeong",
+    "h": "8a8e5c25",
+    "by": "mt"
+  },
+  "done": {
+    "t": "Ke feditše",
+    "h": "11a6767d",
+    "by": "mt"
+  },
+  "edit": {
+    "t": "Fetola",
+    "h": "464c4ffd",
+    "by": "mt"
+  },
+  "doneEditing": {
+    "t": "Ke feditše go fetola",
+    "h": "058f24ef",
+    "by": "mt"
+  },
+  "save": {
+    "t": "Boloka",
+    "h": "1509f561",
+    "by": "mt"
+  },
+  "weeksStepper.label": {
+    "t": "Dibeke",
+    "h": "cf64435f",
+    "by": "mt"
+  },
+  "weeksStepper.less": {
+    "t": "Fokotša, {@coach.programs.weeksStepper.label}",
+    "h": "88c98fe5",
+    "by": "mt"
+  },
+  "weeksStepper.more": {
+    "t": "Oketša, {@coach.programs.weeksStepper.label}",
+    "h": "da43e1a8",
+    "by": "mt"
+  },
+  "weeksStepper.spoken": {
+    "t": "{@coach.programs.weeksStepper.label}: {weeks, plural, one {beke ye #} other {dibeke tše #}}",
+    "h": "19680a7c",
+    "by": "mt"
+  },
+  "stepper.less": {
+    "t": "Fokotša, {label}",
+    "h": "9951f626",
+    "by": "mt"
+  },
+  "stepper.more": {
+    "t": "Oketša, {label}",
+    "h": "bc8652c6",
+    "by": "mt"
+  },
+  "stepper.value": {
+    "t": "{label}: {value}",
+    "h": "228959ac",
+    "by": "mt"
+  },
+  "tab.title": {
+    "t": "Mananeo",
+    "h": "b6747064",
+    "by": "mt"
+  },
+  "tab.add": {
+    "t": "Tsenya lenaneo goba boitšhidullo",
+    "h": "011b8b22",
+    "by": "mt"
+  },
+  "tab.segment.programs": {
+    "t": "Mananeo",
+    "h": "b6747064",
+    "by": "mt"
+  },
+  "tab.segment.workouts": {
+    "t": "Maitšhidullo",
+    "h": "f6de4281",
+    "by": "mt"
+  },
+  "tab.segment.templates": {
+    "t": "Mehlala",
+    "h": "56b564b7",
+    "by": "mt"
+  },
+  "tab.refreshFailed": {
+    "t": "Ga se ra kgona go mpshafatša mananeo a gago.",
+    "h": "ce55b520",
+    "by": "mt"
+  },
+  "tab.loadFailed": {
+    "t": "Ga se ra kgona go laiša mananeo a gago.",
+    "h": "1b7a5fd2",
+    "by": "mt"
+  },
+  "tab.yourPrograms": {
+    "t": "Mananeo a gago",
+    "h": "1b8c70b9",
+    "by": "mt"
+  },
+  "tab.programExtra": {
+    "t": "{template, select, yes {{clients, plural, =0 {Go tšwa mohlaleng wa Voltrix} one {E go modirelwa o # · Go tšwa mohlaleng wa Voltrix} other {E go badirelwa ba # · Go tšwa mohlaleng wa Voltrix}}} other {{clients, plural, =0 {} one {E go modirelwa o #} other {E go badirelwa ba #}}}}",
+    "h": "34d823c9",
+    "by": "mt"
+  },
+  "tab.programSpoken": {
+    "t": "{name}, {weeks, plural, one {beke ye #} other {dibeke tše #}}, {days, plural, one {letšatši le # ka beke} other {matšatši a # ka beke}}{template, select, yes {{clients, plural, =0 {, Go tšwa mohlaleng wa Voltrix} one {, E go modirelwa o # · Go tšwa mohlaleng wa Voltrix} other {, E go badirelwa ba # · Go tšwa mohlaleng wa Voltrix}}} other {{clients, plural, =0 {} one {, E go modirelwa o #} other {, E go badirelwa ba #}}}}",
+    "h": "07c9571f",
+    "by": "mt"
+  },
+  "tab.noPrograms.title": {
+    "t": "Ga go mananeo gabjale",
+    "h": "65203220",
+    "by": "mt"
+  },
+  "tab.noPrograms.message": {
+    "t": "Beakanya dibeke tša maitšhidullo gatee, gomme o di fe modirelwa ofe goba ofe.",
+    "h": "35ef1bd8",
+    "by": "mt"
+  },
+  "tab.noPrograms.browse": {
+    "t": "Lebelela mehlala ya Voltrix",
+    "h": "dd1fd2fa",
+    "by": "mt"
+  },
+  "tab.library.title": {
+    "t": "Kgoboketšo ya ditlwaetšo",
+    "h": "31e95a0d",
+    "by": "mt"
+  },
+  "tab.library.subtitle": {
+    "t": "Lebelela ditlwaetšo gomme o tsenye tša gago",
+    "h": "53d00d30",
+    "by": "mt"
+  },
+  "tab.yourWorkouts": {
+    "t": "Maitšhidullo a gago",
+    "h": "c9ff9e2a",
+    "by": "mt"
+  },
+  "tab.noWorkouts.title": {
+    "t": "Ga go maitšhidullo gabjale",
+    "h": "7757945c",
+    "by": "mt"
+  },
+  "tab.noWorkouts.message": {
+    "t": "Hlama boitšhidullo ka kgoboketšo ya ditlwaetšo, goba o thome ka mohlala wa Voltrix.",
+    "h": "129a3bfd",
+    "by": "mt"
+  },
+  "tab.noWorkouts.build": {
+    "t": "Hlama boitšhidullo",
+    "h": "e30d2eb8",
+    "by": "mt"
+  },
+  "tab.deleteWorkout.title": {
+    "t": "Phumola {name}?",
+    "h": "a4b982a9",
+    "by": "mt"
+  },
+  "tab.deleteWorkout.message": {
+    "t": "Badirelwa ba ba nago bjona ba dula ba na le dikhopi tša bona. O ka se kgone go dirolla se.",
+    "h": "9794f577",
+    "by": "mt"
+  },
+  "tab.filter.all": {
+    "t": "Ka moka",
+    "h": "a52ace42",
+    "by": "mt"
+  },
+  "tab.filter.programs": {
+    "t": "Mananeo",
+    "h": "b6747064",
+    "by": "mt"
+  },
+  "tab.filter.workouts": {
+    "t": "Maitšhidullo",
+    "h": "f6de4281",
+    "by": "mt"
+  },
+  "tab.filter.home": {
+    "t": "Ka gae",
+    "h": "fbccda06",
+    "by": "mt"
+  },
+  "tab.noTemplates.title": {
+    "t": "Ga go mehlala mo",
+    "h": "506bbb53",
+    "by": "mt"
+  },
+  "tab.noTemplates.message": {
+    "t": "Mehlala ya Voltrix e tla bonagala mo ge e lokile.",
+    "h": "1d6a3538",
+    "by": "mt"
+  },
+  "tab.addSheet.title": {
+    "t": "Tsenya",
+    "h": "9fd728c6",
+    "by": "mt"
+  },
+  "tab.addSheet.program": {
+    "t": "Lenaneo le leswa",
+    "h": "fde34ae3",
+    "by": "mt"
+  },
+  "tab.addSheet.programSubtitle": {
+    "t": "Dibeke tša maitšhidullo ka matšatši a a beilwego",
+    "h": "a9c656cd",
+    "by": "mt"
+  },
+  "tab.addSheet.workout": {
+    "t": "Boitšhidullo bjo boswa",
+    "h": "9d7301a0",
+    "by": "mt"
+  },
+  "tab.addSheet.workoutSubtitle": {
+    "t": "Ditlwaetšo tša kgoboketšong",
+    "h": "dbac34be",
+    "by": "mt"
+  },
+  "tab.addSheet.template": {
+    "t": "Go tšwa mohlaleng wa Voltrix",
+    "h": "27107ddd",
+    "by": "mt"
+  },
+  "tab.addSheet.templateSubtitle": {
+    "t": "Mananeo le maitšhidullo ao a šetšego a lokišitšwe",
+    "h": "83212c3e",
+    "by": "mt"
+  },
+  "program.headerTitle": {
+    "t": "Lenaneo",
+    "h": "90920d93",
+    "by": "mt"
+  },
+  "program.eyebrow": {
+    "t": "Lenaneo · {weeks, plural, one {beke ye #} other {dibeke tše #}}",
+    "h": "f4a79be8",
+    "by": "mt"
+  },
+  "program.facts": {
+    "t": "{days, plural, =0 {{clients, plural, =0 {} one {E go modirelwa o #} other {E go badirelwa ba #}}} one {Letšatši le # ka beke{clients, plural, =0 {} one { · e go modirelwa o #} other { · e go badirelwa ba #}}} other {Matšatši a # ka beke{clients, plural, =0 {} one { · e go modirelwa o #} other { · e go badirelwa ba #}}}}",
+    "h": "bb0e7539",
+    "by": "mt"
+  },
+  "program.loadFailed": {
+    "t": "Ga se ra kgona go laiša lenaneo.",
+    "h": "5fc0f9e0",
+    "by": "mt"
+  },
+  "program.refreshFailed": {
+    "t": "Ga se ra kgona go mpshafatša lenaneo.",
+    "h": "aa540243",
+    "by": "mt"
+  },
+  "program.missing.title": {
+    "t": "Lenaneo ga se la hwetšwa",
+    "h": "ab0b4d37",
+    "by": "mt"
+  },
+  "program.missing.message": {
+    "t": "Mohlomongwe le phumotšwe.",
+    "h": "992276f7",
+    "by": "mt"
+  },
+  "program.editSpoken": {
+    "t": "Fetola lenaneo",
+    "h": "a343e25b",
+    "by": "mt"
+  },
+  "program.description": {
+    "t": "Tlhalošo",
+    "h": "526e0087",
+    "by": "mt"
+  },
+  "program.descriptionPlaceholder": {
+    "t": "Ke la eng, le gona le swanela mang",
+    "h": "fb4df9a4",
+    "by": "mt"
+  },
+  "program.empty.title": {
+    "t": "Ga go maitšhidullo lenaneong le gabjale",
+    "h": "c8810ee5",
+    "by": "mt"
+  },
+  "program.empty.message": {
+    "t": "Tsenya boitšhidullo gomme o kgethe matšatši le dibeke tša bjona.",
+    "h": "9ac66f6e",
+    "by": "mt"
+  },
+  "program.addWorkout": {
+    "t": "Tsenya boitšhidullo",
+    "h": "c3fbc603",
+    "by": "mt"
+  },
+  "program.later.title": {
+    "t": "Ka morago ga ge lenaneo le fedile",
+    "h": "79fdbaed",
+    "by": "mt"
+  },
+  "program.later.message": {
+    "t": "A a thoma ka morago ga beke ya bo {weeks, number}, ka fao badirelwa ga ba a hwetše. Oketša dibeke goba o fetole dibeke tša ona.",
+    "h": "eb74c585",
+    "by": "mt"
+  },
+  "program.give": {
+    "t": "Efa modirelwa",
+    "h": "bf28979c",
+    "by": "mt"
+  },
+  "program.giveNeedsWorkout": {
+    "t": "Tsenya boitšhidullo pele o ka fa motho lenaneo le.",
+    "h": "51c198e2",
+    "by": "mt"
+  },
+  "program.duplicateSubtitle": {
+    "t": "Khopi yeo o ka e fetolago",
+    "h": "f4e678ed",
+    "by": "mt"
+  },
+  "program.deleteProgram": {
+    "t": "Phumola lenaneo",
+    "h": "b5c822aa",
+    "by": "mt"
+  },
+  "program.delete.title": {
+    "t": "Phumola {name}?",
+    "h": "a4b982a9",
+    "by": "mt"
+  },
+  "program.delete.message": {
+    "t": "Badirelwa ba ba nago lona ba dula ba na le dikhopi tša bona.",
+    "h": "087a46aa",
+    "by": "mt"
+  },
+  "program.removeSlot.title": {
+    "t": "{named, select, yes {Tloša {name}?} other {Tloša boitšhidullo bjo?}}",
+    "h": "ad0fba74",
+    "by": "mt"
+  },
+  "program.removeSlot.shared": {
+    "t": "Bo tlošwa dibekeng tše. Badirelwa ba ba nago le lenaneo ba dula ba na le dikhopi tša bona.",
+    "h": "e32c63c0",
+    "by": "mt"
+  },
+  "program.removeSlot.only": {
+    "t": "Bo tlošwa lenaneong le. Badirelwa ba ba nago le lona ba dula ba na le dikhopi tša bona.",
+    "h": "790ec0c7",
+    "by": "mt"
+  },
+  "program.removeSlot.confirm": {
+    "t": "Tloša",
+    "h": "c3812fc4",
+    "by": "mt"
+  },
+  "program.slot.untitled": {
+    "t": "Boitšhidullo",
+    "h": "7b3abf24",
+    "by": "mt"
+  },
+  "program.slot.line": {
+    "t": "{days, select, any {Letšatši lefe goba lefe} every {Letšatši le lengwe le le lengwe} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · Ga go ditlwaetšo gabjale} one { · tlwaetšo ye # · {minutes, plural, one {# min} other {# min}}} other { · ditlwaetšo tše # · {minutes, plural, one {# min} other {# min}}}}} other {}}",
+    "h": "bccb88af",
+    "by": "mt"
+  },
+  "dayList.separator": {
+    "t": " · ",
+    "h": "588da410",
+    "by": "mt"
+  },
+  "program.slot.spoken": {
+    "t": "{named, select, yes {{name}} other {{@coach.programs.program.slot.untitled}}}, {days, select, any {Letšatši lefe goba lefe} every {Letšatši le lengwe le le lengwe} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · Ga go ditlwaetšo gabjale} one { · tlwaetšo ye # · {minutes, plural, one {# min} other {# min}}} other { · ditlwaetšo tše # · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Fetola matšatši le dibeke} other {Bula boitšhidullo}}",
+    "h": "e4aaa1a9",
+    "by": "mt"
+  },
+  "program.slot.remove": {
+    "t": "{named, select, yes {Tloša {name}} other {Tloša boitšhidullo}}",
+    "h": "5ce64c97",
+    "by": "mt"
+  },
+  "program.slot.sheetTitle": {
+    "t": "Matšatši le dibeke",
+    "h": "c8aab3ae",
+    "by": "mt"
+  },
+  "program.slot.daysHint": {
+    "t": "{count, plural, =0 {Badirelwa ba ka bo dira ka letšatši lefe goba lefe, gatee ka beke.} one {Badirelwa ba bo bona ka letšatši leo ka gare ga app ya Voltrix.} other {Badirelwa ba bo bona ka matšatši ao ka gare ga app ya Voltrix.}}",
+    "h": "86c95051",
+    "by": "mt"
+  },
+  "program.slot.from.label": {
+    "t": "Go tloga bekeng",
+    "h": "9e210d00",
+    "by": "mt"
+  },
+  "program.slot.from.less": {
+    "t": "Fokotša, {@coach.programs.program.slot.from.label}",
+    "h": "b0e81a86",
+    "by": "mt"
+  },
+  "program.slot.from.more": {
+    "t": "Oketša, {@coach.programs.program.slot.from.label}",
+    "h": "fbd56d02",
+    "by": "mt"
+  },
+  "program.slot.from.spoken": {
+    "t": "{@coach.programs.program.slot.from.label}: Beke ya bo {week, number}",
+    "h": "f604b3a9",
+    "by": "mt"
+  },
+  "program.slot.to.label": {
+    "t": "Go fihla bekeng",
+    "h": "6cd57c13",
+    "by": "mt"
+  },
+  "program.slot.to.less": {
+    "t": "Fokotša, {@coach.programs.program.slot.to.label}",
+    "h": "31148c4c",
+    "by": "mt"
+  },
+  "program.slot.to.more": {
+    "t": "Oketša, {@coach.programs.program.slot.to.label}",
+    "h": "a5bb796f",
+    "by": "mt"
+  },
+  "program.slot.to.end": {
+    "t": "Mafelelo",
+    "h": "9ed60853",
+    "by": "mt"
+  },
+  "program.slot.to.spokenEnd": {
+    "t": "{@coach.programs.program.slot.to.label}: Mafelelo a lenaneo, beke ya bo {weeks, number}",
+    "h": "3c2f94cf",
+    "by": "mt"
+  },
+  "program.slot.to.spoken": {
+    "t": "{@coach.programs.program.slot.to.label}: Beke ya bo {week, number}",
+    "h": "e385b0a2",
+    "by": "mt"
+  },
+  "program.slot.afterEnd": {
+    "t": "Beke ya bo {from, number} e tla ka morago ga ge lenaneo le fedile (beke ya bo {weeks, number}).",
+    "h": "24aa3522",
+    "by": "mt"
+  },
+  "program.slot.weeksOf": {
+    "t": "{same, select, yes {Beke ya bo {from, number} go tše {weeks, number}.} other {Dibeke {from, number}–{to, number} go tše {weeks, number}.}}",
+    "h": "0d49fdd4",
+    "by": "mt"
+  },
+  "program.slot.note": {
+    "t": "Nouto ya badirelwa",
+    "h": "dfe6168f",
+    "by": "mt"
+  },
+  "program.slot.notePlaceholder": {
+    "t": "Mohlala: Khutša metsotso ye 2",
+    "h": "1f98b1e4",
+    "by": "mt"
+  },
+  "newProgram.intro": {
+    "t": "Le fe leina o be o bee botelele bja lona. Ka morago o tsenye maitšhidullo gomme o kgethe matšatši le dibeke tša ona.",
+    "h": "10d9ce68",
+    "by": "mt"
+  },
+  "newProgram.namePlaceholder": {
+    "t": "Mohlala: Motheo wa maatla",
+    "h": "aff42d99",
+    "by": "mt"
+  },
+  "newProgram.create": {
+    "t": "Hlama",
+    "h": "4759498a",
+    "by": "mt"
+  },
+  "workoutNameMissing": {
+    "t": "Efa boitšhidullo leina.",
+    "h": "e4eb9429",
+    "by": "mt"
+  },
+  "workoutNameLabel": {
+    "t": "Leina la boitšhidullo",
+    "h": "90652ed8",
+    "by": "mt"
+  },
+  "newWorkout.intro": {
+    "t": "Bo fe leina, ka morago o tsenye ditlwaetšo tša kgoboketšong.",
+    "h": "2e35b932",
+    "by": "mt"
+  },
+  "newWorkout.introProgram": {
+    "t": "Bo fe leina, ka morago o tsenye ditlwaetšo. Kgetha matšatši le dibeke tša bjona lenaneong.",
+    "h": "fac1541c",
+    "by": "mt"
+  },
+  "newWorkout.namePlaceholder": {
+    "t": "Mohlala: Mmele wa godimo A",
+    "h": "1e252aa3",
+    "by": "mt"
+  },
+  "newWorkout.create": {
+    "t": "Hlama boitšhidullo",
+    "h": "48682077",
+    "by": "mt"
+  },
+  "template.headerTitle": {
+    "t": "Mohlala wa Voltrix",
+    "h": "e277e51d",
+    "by": "mt"
+  },
+  "template.loadFailed": {
+    "t": "Ga se ra kgona go laiša mohlala.",
+    "h": "e4fc915a",
+    "by": "mt"
+  },
+  "template.missing.title": {
+    "t": "Mohlala ga se wa hwetšwa",
+    "h": "d35ccdf1",
+    "by": "mt"
+  },
+  "template.missing.message": {
+    "t": "Mohlomongwe ga o sa abja.",
+    "h": "9df5e962",
+    "by": "mt"
+  },
+  "template.missing.back": {
+    "t": "Boela mehlaleng",
+    "h": "1b58f427",
+    "by": "mt"
+  },
+  "template.eyebrow": {
+    "t": "Mohlala wa Voltrix{level, select, beginner { · {@coach.programs.level.beginner}} intermediate { · {@coach.programs.level.intermediate}} advanced { · {@coach.programs.level.advanced}} other {}}",
+    "h": "96f18092",
+    "by": "mt"
+  },
+  "template.stat.weeks": {
+    "t": "Dibeke",
+    "h": "cf64435f",
+    "by": "mt"
+  },
+  "template.stat.days": {
+    "t": "Matšatši ka beke",
+    "h": "825e1e2b",
+    "by": "mt"
+  },
+  "template.stat.minutes": {
+    "t": "Metsotso",
+    "h": "4f846a84",
+    "by": "mt"
+  },
+  "template.stat.exercises": {
+    "t": "Ditlwaetšo",
+    "h": "988f06b3",
+    "by": "mt"
+  },
+  "template.stat.sets": {
+    "t": "Disete",
+    "h": "fbb0f1b4",
+    "by": "mt"
+  },
+  "template.minutesRange": {
+    "t": "{from, number}–{to, number}",
+    "h": "310aec83",
+    "by": "mt"
+  },
+  "template.minutesSpoken": {
+    "t": "{minutes, plural, one {E ka ba motsotso o # ka boitšhidullo} other {E ka ba metsotso ye # ka boitšhidullo}}",
+    "h": "625b4928",
+    "by": "mt"
+  },
+  "template.minutesRangeSpoken": {
+    "t": "E ka ba metsotso ye {from, number} go ya go ye {to, plural, one {#} other {#}} ka boitšhidullo",
+    "h": "f420116f",
+    "by": "mt"
+  },
+  "template.workoutLine": {
+    "t": "{days, select, any {Letšatši lefe goba lefe} every {Letšatši le lengwe le le lengwe} other {{dayList}}} · {count, plural, one {tlwaetšo ye #} other {ditlwaetšo tše #}}",
+    "h": "05613cd7",
+    "by": "mt"
+  },
+  "template.showExercises": {
+    "t": "E bontšha ditlwaetšo",
+    "h": "2dcb577e",
+    "by": "mt"
+  },
+  "template.hideExercises": {
+    "t": "E fihla ditlwaetšo",
+    "h": "2620f570",
+    "by": "mt"
+  },
+  "template.exercises": {
+    "t": "Ditlwaetšo",
+    "h": "988f06b3",
+    "by": "mt"
+  },
+  "template.ownCopy": {
+    "t": "Ge o šomiša mohlala, o hwetša khopi ya gago. Fetola se o se ratago, ga go yo mongwe yo a fetolelwago selo.",
+    "h": "74f3bd0e",
+    "by": "mt"
+  },
+  "template.use": {
+    "t": "Šomiša mohlala wo",
+    "h": "1a439ee5",
+    "by": "mt"
+  },
+  "template.addWorkout": {
+    "t": "Tsenya maitšhidullong a gago",
+    "h": "f8c5f40f",
+    "by": "mt"
+  },
+  "template.give": {
+    "t": "Efa modirelwa",
+    "h": "bf28979c",
+    "by": "mt"
+  },
+  "template.addedWorkout": {
+    "t": "Bo tsentšwe maitšhidullong a gago",
+    "h": "23d0d42e",
+    "by": "mt"
+  },
+  "template.addedProgram": {
+    "t": "Le tsentšwe mananeong a gago. Le dire la gago.",
+    "h": "1385260d",
+    "by": "mt"
+  },
+  "template.addedProgramShort": {
+    "t": "Le tsentšwe mananeong a gago",
+    "h": "df716c97",
+    "by": "mt"
+  },
+  "workout.notFound": {
+    "t": "Boitšhidullo ga se bja hwetšwa",
+    "h": "86da11ca",
+    "by": "mt"
+  },
+  "workout.notFoundMessage": {
+    "t": "Ga se ra hwetša boitšhidullo bjo.",
+    "h": "5bc3045d",
+    "by": "mt"
+  },
+  "workout.editSpoken": {
+    "t": "Fetola boitšhidullo",
+    "h": "baf38c0e",
+    "by": "mt"
+  },
+  "workout.forClient": {
+    "t": "{named, select, yes {Ke bja {name} fela} other {Ke bja modirelwa yo fela}}",
+    "h": "58743561",
+    "by": "mt"
+  },
+  "workout.partOf": {
+    "t": "{named, select, yes {Karolo ya {name}} other {Karolo ya lenaneo}}",
+    "h": "11c1dd82",
+    "by": "mt"
+  },
+  "workout.clientNote": {
+    "t": "{named, select, yes {Diphetogo tša mo ke tša {name} fela.} other {Diphetogo tša mo ke tša modirelwa yo fela.}}",
+    "h": "3e5d3a90",
+    "by": "mt"
+  },
+  "workout.directNote": {
+    "t": "{count, plural, one {Bo leanong la modirelwa o #. Diphetogo di bonagala le go yena.} other {Bo maanong a badirelwa ba #. Diphetogo di bonagala le go bona.}}",
+    "h": "af71ad0e",
+    "by": "mt"
+  },
+  "workout.empty.title": {
+    "t": "Ga go ditlwaetšo gabjale",
+    "h": "4a36966e",
+    "by": "mt"
+  },
+  "workout.empty.message": {
+    "t": "Tsenya ditlwaetšo tša kgoboketšong, ka morago o bee disete, makga le boikhutšo bja ye nngwe le ye nngwe.",
+    "h": "b529d748",
+    "by": "mt"
+  },
+  "workout.addExercise": {
+    "t": "Tsenya tlwaetšo",
+    "h": "e637763d",
+    "by": "mt"
+  },
+  "workout.exercises": {
+    "t": "Ditlwaetšo",
+    "h": "988f06b3",
+    "by": "mt"
+  },
+  "workout.line": {
+    "t": "{sets, number} × {reps, select, number {{repsUnit, select, word {{repsCount, plural, one {lekga le #} other {makga a #}}} other {{repsCount, number}}}} range {{repsUnit, select, word {makga a {repsFrom, number}–{repsTo, plural, one {#} other {#}}} other {{repsFrom, number}–{repsTo, number}}}} hyphen {{repsUnit, select, word {makga a {repsFrom, number}-{repsTo, plural, one {#} other {#}}} other {{repsFrom, number}-{repsTo, number}}}} other {{repsText}}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · Ga go boikhutšo} minutes { · {restMinutes, plural, one {boikhutšo # min} other {boikhutšo # min}}} seconds { · {restSeconds, plural, one {boikhutšo # s} other {boikhutšo # s}}} other {}}",
+    "h": "9654006f",
+    "by": "mt"
+  },
+  "workout.itemSpoken": {
+    "t": "{position, number}. {name}, {sets, number} × {reps, select, number {{repsUnit, select, word {{repsCount, plural, one {lekga le #} other {makga a #}}} other {{repsCount, number}}}} range {{repsUnit, select, word {makga a {repsFrom, number}–{repsTo, plural, one {#} other {#}}} other {{repsFrom, number}–{repsTo, number}}}} hyphen {{repsUnit, select, word {makga a {repsFrom, number}-{repsTo, plural, one {#} other {#}}} other {{repsFrom, number}-{repsTo, number}}}} other {{repsText}}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · Ga go boikhutšo} minutes { · {restMinutes, plural, one {boikhutšo # min} other {boikhutšo # min}}} seconds { · {restSeconds, plural, one {boikhutšo # s} other {boikhutšo # s}}} other {}}. Fetola disete le makga",
+    "h": "e99b2bb1",
+    "by": "mt"
+  },
+  "workout.videos": {
+    "t": "Dibidio",
+    "h": "c9a96394",
+    "by": "mt"
+  },
+  "workout.addVideos": {
+    "t": "Tsenya dibidio",
+    "h": "e4104620",
+    "by": "mt"
+  },
+  "workout.videosLine": {
+    "t": "{workoutVideo, select, yes {Bidio ya boitšhidullo · } other {}}{count, plural, one {tšhupetšo ye {withVideo, number} go ye #} other {ditšhupetšo tše {withVideo, number} go tše #}}",
+    "h": "518ba35d",
+    "by": "mt"
+  },
+  "workout.videosEmpty": {
+    "t": "Ya go itšhidulla le yona le ditšhupetšo",
+    "h": "8a7a7e2d",
+    "by": "mt"
+  },
+  "workout.deleteWorkout": {
+    "t": "Phumola boitšhidullo",
+    "h": "1732fb7b",
+    "by": "mt"
+  },
+  "workout.removeItem.title": {
+    "t": "Tloša tlwaetšo?",
+    "h": "a90d68f8",
+    "by": "mt"
+  },
+  "workout.removeItem.message": {
+    "t": "{named, select, yes {{video, select, yes {{name} e tlošwa boitšhidullong bjo, gomme bidio ya yona ya tšhupetšo e a phumolwa.} other {{name} e tlošwa boitšhidullong bjo.}}} other {{video, select, yes {E tlošwa boitšhidullong bjo, gomme bidio ya yona ya tšhupetšo e a phumolwa.} other {E tlošwa boitšhidullong bjo.}}}}",
+    "h": "01d86a8a",
+    "by": "mt"
+  },
+  "workout.removeItem.confirm": {
+    "t": "Tloša",
+    "h": "c3812fc4",
+    "by": "mt"
+  },
+  "workout.checkFailed.title": {
+    "t": "Ga se ra kgona go lekola maano a a bo šomišago",
+    "h": "4c53e325",
+    "by": "mt"
+  },
+  "workout.checkFailed.message": {
+    "t": "Lekola kgokagano ya gago ya inthanete gomme o leke gape.",
+    "h": "481859b6",
+    "by": "mt"
+  },
+  "workout.delete.title": {
+    "t": "{named, select, yes {Phumola {name}?} other {Phumola boitšhidullo?}}",
+    "h": "8277f0ff",
+    "by": "mt"
+  },
+  "workout.delete.client": {
+    "t": "{named, select, yes {Bo tlošwa leanong la ga {name}. O ka se kgone go dirolla se.} other {Bo tlošwa leanong la modirelwa yo. O ka se kgone go dirolla se.}}",
+    "h": "d354aa3f",
+    "by": "mt"
+  },
+  "workout.delete.program": {
+    "t": "{named, select, yes {Bo tlošwa go {name}. O ka se kgone go dirolla se.} other {Bo tlošwa lenaneong. O ka se kgone go dirolla se.}}",
+    "h": "abc385c6",
+    "by": "mt"
+  },
+  "workout.delete.library": {
+    "t": "{direct, select, yes {Badirelwa ba ba nago bjona ba dula ba na le dikhopi tša bona. Bo tlošwa gape maanong a a bo šomišago thwii. O ka se kgone go dirolla se.} other {Badirelwa ba ba nago bjona ba dula ba na le dikhopi tša bona. O ka se kgone go dirolla se.}}",
+    "h": "f8927e22",
+    "by": "mt"
+  },
+  "workout.saved": {
+    "t": "Bo bolokilwe maitšhidullong a gago",
+    "h": "d39896a8",
+    "by": "mt"
+  },
+  "workout.menu.change": {
+    "t": "Fetola disete le makga",
+    "h": "55d04c33",
+    "by": "mt"
+  },
+  "workout.menu.up": {
+    "t": "Iša godimo",
+    "h": "c66feb5e",
+    "by": "mt"
+  },
+  "workout.menu.upSpoken": {
+    "t": "Iša {name} godimo",
+    "h": "d1332175",
+    "by": "mt"
+  },
+  "workout.menu.down": {
+    "t": "Iša tlase",
+    "h": "40bb50da",
+    "by": "mt"
+  },
+  "workout.menu.downSpoken": {
+    "t": "Iša {name} tlase",
+    "h": "1e946888",
+    "by": "mt"
+  },
+  "workout.menu.remove": {
+    "t": "Tloša boitšhidullong",
+    "h": "184306dc",
+    "by": "mt"
+  },
+  "workout.saveToLibrary": {
+    "t": "Boloka maitšhidullong a gago",
+    "h": "b94a8b01",
+    "by": "mt"
+  },
+  "workout.saveToLibrarySubtitle": {
+    "t": "Khopi maitšhidullong a gago, ya go fa ba bangwe",
+    "h": "f09a6d26",
+    "by": "mt"
+  },
+  "workout.videosIntro": {
+    "t": "Badirelwa ba ba nago le boitšhidullo bjo leanong la bona ba ka bogela tše ka gare ga app ya Voltrix.",
+    "h": "db1e9efa",
+    "by": "mt"
+  },
+  "workout.workoutVideo": {
+    "t": "Bidio ya boitšhidullo",
+    "h": "3c9ac8bb",
+    "by": "mt"
+  },
+  "workout.demos": {
+    "t": "Ditšhupetšo",
+    "h": "f61ec10d",
+    "by": "mt"
+  },
+  "workout.fromExercise": {
+    "t": "E tšwa tlwaetšong",
+    "h": "af213743",
+    "by": "mt"
+  },
+  "workout.details.sets": {
+    "t": "Disete",
+    "h": "fbb0f1b4",
+    "by": "mt"
+  },
+  "workout.details.reps": {
+    "t": "Makga",
+    "h": "85bf5aae",
+    "by": "mt"
+  },
+  "workout.details.repsPlaceholder": {
+    "t": "mohl. {from, number}–{to, number}",
+    "h": "83b28c3f",
+    "by": "mt"
+  },
+  "workout.details.weight": {
+    "t": "Boima ka {unit, select, kg {kg} other {lb}}",
+    "h": "307221b0",
+    "by": "mt"
+  },
+  "workout.details.rest": {
+    "t": "Boikhutšo ka metsotswana",
+    "h": "a8f4197e",
+    "by": "mt"
+  },
+  "workout.details.restPlaceholder": {
+    "t": "mohl. {seconds, number}",
+    "h": "e7977342",
+    "by": "mt"
+  },
+  "video.tip": {
+    "t": "{platform, select, android {Dibidio tše dikopana di šoma bokaone, e ka ba {seconds, plural, one {motsotswana o #} other {metsotswana ye #}}.} ios {Go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}}.} other {Go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}} le {mb, number} MB.}}",
+    "h": "0e992955",
+    "by": "mt"
+  },
+  "video.addHint": {
+    "t": "{platform, select, android {Tsenya bidio, tše dikopana di šoma bokaone, e ka ba {seconds, plural, one {motsotswana o #} other {metsotswana ye #}}} ios {Tsenya bidio, go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}}} other {Tsenya bidio, go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}} le {mb, number} MB}}",
+    "h": "b8b592f2",
+    "by": "mt"
+  },
+  "video.add": {
+    "t": "Tsenya bidio",
+    "h": "f3a1ec1b",
+    "by": "mt"
+  },
+  "video.record": {
+    "t": "Gatiša bidio",
+    "h": "98a8ff31",
+    "by": "mt"
+  },
+  "video.choose": {
+    "t": "Kgetha founong ya gago",
+    "h": "c942790c",
+    "by": "mt"
+  },
+  "video.cancel": {
+    "t": "Khansela",
+    "h": "19766ed6",
+    "by": "mt"
+  },
+  "video.addFailed": {
+    "t": "Ga se ra kgona go tsenya bidio yeo. Leka ye nngwe.",
+    "h": "698d1cf1",
+    "by": "mt"
+  },
+  "video.remove.title": {
+    "t": "Tloša bidio?",
+    "h": "bda911d1",
+    "by": "mt"
+  },
+  "video.remove.message": {
+    "t": "Badirelwa ba gago ba ka se hlwe ba e bona.",
+    "h": "e1d01648",
+    "by": "mt"
+  },
+  "video.remove.confirm": {
+    "t": "Tloša",
+    "h": "c3812fc4",
+    "by": "mt"
+  },
+  "video.preparing": {
+    "t": "E lokiša bidio…",
+    "h": "d7e40632",
+    "by": "mt"
+  },
+  "video.uploading": {
+    "t": "E romela bidio…",
+    "h": "584ab7af",
+    "by": "mt"
+  },
+  "video.keepOpen": {
+    "t": "O se ke wa tswalela Voltrix Coach go fihla e feditše.",
+    "h": "cd6a81dd",
+    "by": "mt"
+  },
+  "video.play": {
+    "t": "Bapala {name}",
+    "h": "8915e145",
+    "by": "mt"
+  },
+  "video.playWorkout": {
+    "t": "Bapala bidio ya boitšhidullo",
+    "h": "f9f92c1b",
+    "by": "mt"
+  },
+  "video.tapToPlay": {
+    "t": "Kgwatha gore e bapale",
+    "h": "cf8f7eb2",
+    "by": "mt"
+  },
+  "video.replace": {
+    "t": "Fetola",
+    "h": "95e15439",
+    "by": "mt"
+  },
+  "video.replaceSpoken": {
+    "t": "Fetola bidio",
+    "h": "e9594fc5",
+    "by": "mt"
+  },
+  "video.useAnother": {
+    "t": "Šomiša ye nngwe",
+    "h": "8aa756c4",
+    "by": "mt"
+  },
+  "video.useAnotherSpoken": {
+    "t": "Tsenya bidio ya boitšhidullo bjo",
+    "h": "89d408e5",
+    "by": "mt"
+  },
+  "video.removeSpoken": {
+    "t": "Tloša bidio",
+    "h": "3a17beb5",
+    "by": "mt"
+  },
+  "video.addSpoken": {
+    "t": "Tsenya bidio",
+    "h": "36aeaefe",
+    "by": "mt"
+  },
+  "video.error.tooBig": {
+    "t": "{platform, select, android {Bidio ye ke ye kgolo go se nene (ka godimo ga {mb, number} MB). Leka ye kopana, e ka ba {seconds, plural, one {motsotswana o #} other {metsotswana ye #}}.} other {Bidio ye ke ye kgolo go se nene (ka godimo ga {mb, number} MB). Leka ye kopana, goba o e gatiše gape ka boleng bja ka tlase.}}",
+    "h": "3180f302",
+    "by": "mt"
+  },
+  "video.error.camera": {
+    "t": "Voltrix Coach e hloka khamera ya gago go dira se. E dumelele dipeakanyong tša founo ya gago, ka morago o leke gape.",
+    "h": "5e7f54bd",
+    "by": "mt"
+  },
+  "video.error.photo": {
+    "t": "Seo ke senepe. Kgetha bidio.",
+    "h": "a6add67a",
+    "by": "mt"
+  },
+  "video.error.tooLong": {
+    "t": "Botelele bja bidio ye ke {length}. Dibidio di ka ba le botelele bja go fihla go {minutes, plural, one {motsotso o #} other {metsotso ye #}}, ka fao leka ye kopana.",
+    "h": "12bbd56f",
+    "by": "mt"
+  },
+  "video.error.type": {
+    "t": "Šomiša bidio ya MP4 goba MOV, gore e bapale go founo ye nngwe le ye nngwe.",
+    "h": "6f271b0d",
+    "by": "mt"
+  },
+  "video.error.upload": {
+    "t": "Ga se ra kgona go romela bidio. Lekola kgokagano ya gago ya inthanete gomme o leke gape.",
+    "h": "9f2c30be",
+    "by": "mt"
+  },
+  "video.error.load": {
+    "t": "Ga se ra kgona go laiša bidio ye. Leka gape ka morago ga nakwana.",
+    "h": "a78c5998",
+    "by": "mt"
+  },
+  "days.which": {
+    "t": "Matšatši afe?",
+    "h": "4078b3fd",
+    "by": "mt"
+  },
+  "days.any": {
+    "t": "Lefe goba lefe",
+    "h": "cff7bafe",
+    "by": "mt"
+  },
+  "days.hint": {
+    "t": "{count, plural, =0 {{name} a ka bo dira ka letšatši lefe goba lefe, gatee ka beke.} one {{name} o bo bona ka letšatši leo ka gare ga app ya Voltrix.} other {{name} o bo bona ka matšatši ao ka gare ga app ya Voltrix.}}",
+    "h": "4ebb5aa1",
+    "by": "mt"
+  },
+  "days.noteLabel": {
+    "t": "Nouto ya {name}",
+    "h": "8421531b",
+    "by": "mt"
+  },
+  "days.notePlaceholder": {
+    "t": "Mohlala: Nolofatša bekeng ye",
+    "h": "840e2265",
+    "by": "mt"
+  },
+  "days.back": {
+    "t": "Morago",
+    "h": "76900f1b",
+    "by": "mt"
+  },
+  "days.remove": {
+    "t": "Tloša leanong",
+    "h": "e1bc7127",
+    "by": "mt"
+  },
+  "addToPlan.added": {
+    "t": "O tsentše {workout} leanong la ga {name}",
+    "h": "3bdf3078",
+    "by": "mt"
+  },
+  "addToPlan.giveWorkout": {
+    "t": "Efa motho {workout}",
+    "h": "3930818e",
+    "by": "mt"
+  },
+  "addToPlan.chooseClient": {
+    "t": "Kgetha modirelwa",
+    "h": "dcd79d7b",
+    "by": "mt"
+  },
+  "addToPlan.giveProgram": {
+    "t": "Efa motho lenaneo",
+    "h": "71a67334",
+    "by": "mt"
+  },
+  "addToPlan.addWorkout": {
+    "t": "Tsenya boitšhidullo",
+    "h": "c3fbc603",
+    "by": "mt"
+  },
+  "addToPlan.title": {
+    "t": "{named, select, yes {Tsenya leanong la ga {name}} other {Tsenya leanong la gagwe}}",
+    "h": "89dcae0e",
+    "by": "mt"
+  },
+  "addToPlan.whoGets": {
+    "t": "Ke mang yo a hwetšago {workout}? O hwetša khopi ya gagwe yeo o ka e fetolago.",
+    "h": "45757e88",
+    "by": "mt"
+  },
+  "addToPlan.program": {
+    "t": "Lenaneo",
+    "h": "8e3bc633",
+    "by": "mt"
+  },
+  "addToPlan.programSubtitle": {
+    "t": "Dibeke tša maitšhidullo ka matšatši a a beilwego",
+    "h": "a9c656cd",
+    "by": "mt"
+  },
+  "addToPlan.workout": {
+    "t": "Boitšhidullo",
+    "h": "1a98b388",
+    "by": "mt"
+  },
+  "addToPlan.workoutSubtitle": {
+    "t": "Boitšhidullo bjo tee ka matšatši ao o a kgethago",
+    "h": "579c660b",
+    "by": "mt"
+  },
+  "addToPlan.submit": {
+    "t": "Tsenya leanong",
+    "h": "0b583b91",
+    "by": "mt"
+  },
+  "pick.newWorkout": {
+    "t": "Boitšhidullo bjo boswa",
+    "h": "9d7301a0",
+    "by": "mt"
+  },
+  "pick.newWorkoutSubtitle": {
+    "t": "Bo hlamele lenaneo le",
+    "h": "d753719a",
+    "by": "mt"
+  },
+  "pick.searchWorkouts": {
+    "t": "Nyaka maitšhidullo",
+    "h": "6da4c999",
+    "by": "mt"
+  },
+  "pick.templatesFailed": {
+    "t": "Ga se ra kgona go laiša mehlala ya Voltrix.",
+    "h": "1dfb3d16",
+    "by": "mt"
+  },
+  "pick.workoutsFailed": {
+    "t": "Ga se ra kgona go laiša maitšhidullo a gago.",
+    "h": "da37b4ce",
+    "by": "mt"
+  },
+  "pick.noWorkouts.title": {
+    "t": "Ga go maitšhidullo gabjale",
+    "h": "7757945c",
+    "by": "mt"
+  },
+  "pick.noWorkouts.message": {
+    "t": "Hlama bjo tee pele, ka morago o bo tsenye mo.",
+    "h": "4cff3102",
+    "by": "mt"
+  },
+  "pick.noWorkouts.build": {
+    "t": "Hlama boitšhidullo",
+    "h": "e30d2eb8",
+    "by": "mt"
+  },
+  "pick.yourWorkouts": {
+    "t": "Maitšhidullo a gago",
+    "h": "c9ff9e2a",
+    "by": "mt"
+  },
+  "pick.templates": {
+    "t": "Mehlala ya Voltrix",
+    "h": "f42f1cf7",
+    "by": "mt"
+  },
+  "pick.addingToProgram": {
+    "t": "Bo tsena lenaneong…",
+    "h": "6d41a786",
+    "by": "mt"
+  },
+  "pick.addingToWorkouts": {
+    "t": "Bo tsena maitšhidullong a gago…",
+    "h": "05fd0feb",
+    "by": "mt"
+  },
+  "pick.noMatch": {
+    "t": "Ga go maitšhidullo a a swanago le seo.",
+    "h": "2031c380",
+    "by": "mt"
+  },
+  "give.searchPrograms": {
+    "t": "Nyaka mananeo",
+    "h": "23e28334",
+    "by": "mt"
+  },
+  "give.programsFailed": {
+    "t": "Ga se ra kgona go laiša mananeo a gago.",
+    "h": "1b7a5fd2",
+    "by": "mt"
+  },
+  "give.noPrograms": {
+    "t": "{templates, select, yes {Ga go mananeo gabjale. Thoma ka mohlala wa Voltrix ka mo tlase.} other {Ga go mananeo gabjale.}}",
+    "h": "126ac5e1",
+    "by": "mt"
+  },
+  "give.addingToPrograms": {
+    "t": "Le tsena mananeong a gago…",
+    "h": "30ffb279",
+    "by": "mt"
+  },
+  "give.searchClients": {
+    "t": "Nyaka badirelwa",
+    "h": "8872b3c9",
+    "by": "mt"
+  },
+  "give.clientsFailed": {
+    "t": "Ga se ra kgona go laiša badirelwa ba gago.",
+    "h": "f947093d",
+    "by": "mt"
+  },
+  "give.noClients.title": {
+    "t": "Ga go badirelwa ba gabjale",
+    "h": "a9ab638c",
+    "by": "mt"
+  },
+  "give.noClients.message": {
+    "t": "Badirelwa bao o ba tsenyago ba bonagala mo.",
+    "h": "578948a3",
+    "by": "mt"
+  },
+  "give.noClients.add": {
+    "t": "Tsenya modirelwa",
+    "h": "dccf98d5",
+    "by": "mt"
+  },
+  "give.otherProgram": {
+    "t": "{program}. Kgetha lenaneo le lengwe",
+    "h": "cbcb5aae",
+    "by": "mt"
+  },
+  "give.otherClient": {
+    "t": "{name}. Kgetha modirelwa yo mongwe",
+    "h": "9e1a7471",
+    "by": "mt"
+  },
+  "give.starts": {
+    "t": "Le thoma",
+    "h": "96dbedec",
+    "by": "mt"
+  },
+  "give.thisWeek": {
+    "t": "Beke ye ({monday, date, medium})",
+    "h": "3e0cf28d",
+    "by": "mt"
+  },
+  "give.weekChoice": {
+    "t": "{monday, date, medium}",
+    "h": "8c0f103b",
+    "by": "mt"
+  },
+  "give.pickWeek": {
+    "t": "Kgetha beke…",
+    "h": "180d0fa5",
+    "by": "mt"
+  },
+  "give.weekEarlier": {
+    "t": "Beke e tee pele",
+    "h": "233d517a",
+    "by": "mt"
+  },
+  "give.weekLater": {
+    "t": "Beke e tee ka morago",
+    "h": "b8d212ab",
+    "by": "mt"
+  },
+  "give.weekOf": {
+    "t": "Beke ya {monday, date, medium}",
+    "h": "56b8fd35",
+    "by": "mt"
+  },
+  "give.planFailed": {
+    "t": "Ga se ra kgona go laiša leano la ga {name}.",
+    "h": "edee233a",
+    "by": "mt"
+  },
+  "give.loading": {
+    "t": "E a laiša",
+    "h": "dc380888",
+    "by": "mt"
+  },
+  "give.endCurrent": {
+    "t": "Fediša leano la gabjale la ga {name}",
+    "h": "1f1eae0e",
+    "by": "mt"
+  },
+  "give.ending": {
+    "t": "{programs, plural, =0 {{workouts, plural, one {Boitšhidullo bjo # bo fela ka {cut, date, medium}.} other {Maitšhidullo a # a fela ka {cut, date, medium}.}}} =1 {{workouts, plural, =0 {{program} le fela ka {cut, date, medium}.} one {{program} le boitšhidullo bjo # di fela ka {cut, date, medium}.} other {{program} le maitšhidullo a # di fela ka {cut, date, medium}.}}} one {{workouts, plural, =0 {Lenaneo le {programs, number} le fela ka {cut, date, medium}.} one {Lenaneo le {programs, number} le boitšhidullo bjo # di fela ka {cut, date, medium}.} other {Lenaneo le {programs, number} le maitšhidullo a {workouts, number} di fela ka {cut, date, medium}.}}} other {{workouts, plural, =0 {Mananeo a {programs, number} a fela ka {cut, date, medium}.} one {Mananeo a {programs, number} le boitšhidullo bjo # di fela ka {cut, date, medium}.} other {Mananeo a {programs, number} le maitšhidullo a {workouts, number} di fela ka {cut, date, medium}.}}}} Maswao le histori di a šala.",
+    "h": "6324cc8b",
+    "by": "mt"
+  },
+  "give.keepRunning": {
+    "t": "Tše di lego leanong gabjale di tšwela pele mmogo le lenaneo le.",
+    "h": "2dbfde95",
+    "by": "mt"
+  },
+  "give.summary": {
+    "t": "{weeks, plural, one {Beke ye #} other {Dibeke tše #}} · {start, date, medium} go fihla {end, date, medium} · {days, plural, one {letšatši le # ka beke} other {matšatši a # ka beke}}",
+    "h": "07bbbc12",
+    "by": "mt"
+  },
+  "give.alongside": {
+    "t": "{program} ya go thoma ka {start, date, medium} e dula leanong la ga {name} gomme e sepela mmogo le le leswa. Ge le leswa le tšea legato la yona, e tloše go “{@coach.records.tab.plan}” letlakaleng la gagwe.",
+    "h": "d39985ae",
+    "by": "mt"
+  },
+  "give.confirm": {
+    "t": "Efa {name}",
+    "h": "36e4a6d8",
+    "by": "mt"
+  },
+  "give.started": {
+    "t": "{name} o thoma {program} ka {start, date, dayMonth}",
+    "h": "2a0686c1",
+    "by": "mt"
+  }
+}

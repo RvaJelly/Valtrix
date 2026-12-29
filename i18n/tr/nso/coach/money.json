@@ -1,0 +1,937 @@
+{
+  "method.cash": {
+    "t": "Kheše",
+    "h": "e2da108f",
+    "by": "mt"
+  },
+  "method.eft": {
+    "t": "Phetišetšo ya panka",
+    "h": "d69d587c",
+    "by": "mt"
+  },
+  "method.card": {
+    "t": "Karata",
+    "h": "be3702e3",
+    "by": "mt"
+  },
+  "method.other": {
+    "t": "Ye nngwe",
+    "h": "f97e9da0",
+    "by": "mt"
+  },
+  "tryAgain": {
+    "t": "Leka gape",
+    "h": "d8b8392e",
+    "by": "mt"
+  },
+  "undo": {
+    "t": "Dirolla",
+    "h": "a8283ade",
+    "by": "mt"
+  },
+  "saved": {
+    "t": "E bolokilwe",
+    "h": "b5c120b3",
+    "by": "mt"
+  },
+  "saveFailed": {
+    "t": "Ga se ra kgona go boloka. Leka gape.",
+    "h": "01b8acde",
+    "by": "mt"
+  },
+  "undoFailed": {
+    "t": "Ga se ra kgona go dirolla. Leka gape.",
+    "h": "429d46ad",
+    "by": "mt"
+  },
+  "save": {
+    "t": "Boloka",
+    "h": "1509f561",
+    "by": "mt"
+  },
+  "pickMethod": {
+    "t": "Kgetha ka moo e lefilwego ka gona.",
+    "h": "0ebe6de1",
+    "by": "mt"
+  },
+  "paidOn.label": {
+    "t": "E lefilwe ka",
+    "h": "45613881",
+    "by": "mt"
+  },
+  "paidOn.today": {
+    "t": "Lehono",
+    "h": "2b065c7c",
+    "by": "mt"
+  },
+  "paidOn.yesterday": {
+    "t": "Maabane",
+    "h": "56618125",
+    "by": "mt"
+  },
+  "paidOn.pick": {
+    "t": "Kgetha letšatši",
+    "h": "ad99c924",
+    "by": "mt"
+  },
+  "note.label": {
+    "t": "Nouto",
+    "h": "d8da2c49",
+    "by": "mt"
+  },
+  "note.placeholder": {
+    "t": "Ditefo tša diripa, seo le dumelelanego ka sona",
+    "h": "8a408426",
+    "by": "mt"
+  },
+  "ends.label": {
+    "t": "Se fela",
+    "h": "e98982c9",
+    "by": "mt"
+  },
+  "ends.none": {
+    "t": "Ga se fele",
+    "h": "6c43e839",
+    "by": "mt"
+  },
+  "ends.months": {
+    "t": "{count, plural, one {Kgwedi ye #} other {Dikgwedi tše #}}",
+    "h": "8abb7083",
+    "by": "mt"
+  },
+  "ends.pick": {
+    "t": "Kgetha letšatši",
+    "h": "ad99c924",
+    "by": "mt"
+  },
+  "ends.title": {
+    "t": "Sephuthelo se fela",
+    "h": "0ea490a1",
+    "by": "mt"
+  },
+  "ends.missing": {
+    "t": "Kgetha letšatši leo sephuthelo se felago ka lona.",
+    "h": "353202c3",
+    "by": "mt"
+  },
+  "pack.priceLabel": {
+    "t": "Theko ya sephuthelo ka moka",
+    "h": "1310a732",
+    "by": "mt"
+  },
+  "pack.priceMissing": {
+    "t": "Ngwala theko ya sephuthelo ka moka.",
+    "h": "e7d8c392",
+    "by": "mt"
+  },
+  "pack.perSession": {
+    "t": "{amount} ka katišo",
+    "h": "392dce86",
+    "by": "mt"
+  },
+  "pack.title": {
+    "t": "{count, plural, one {Sephuthelo sa #} other {Sephuthelo sa #}}",
+    "h": "9ef01efc",
+    "by": "mt"
+  },
+  "item.label": {
+    "t": "{kind, select, pack {{count, plural, one {Sephuthelo sa # · se rekišitšwe ka {sold, date, dayMonthShort}} other {Sephuthelo sa # · se rekišitšwe ka {sold, date, dayMonthShort}}}} other {{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {Ga se a tla} other {E fedile}}} other {{start, date, medium} · {status, select, noShow {Ga se a tla} other {E fedile}}}}}}",
+    "h": "4043a044",
+    "by": "mt"
+  },
+  "item.spoken": {
+    "t": "{kind, select, pack {{count, plural, one {Sephuthelo sa # · se rekišitšwe ka {sold, date, dayMonthShort}, {amount}} other {Sephuthelo sa # · se rekišitšwe ka {sold, date, dayMonthShort}, {amount}}}} other {{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {Ga se a tla, {amount}} other {E fedile, {amount}}}} other {{start, date, medium} · {status, select, noShow {Ga se a tla, {amount}} other {E fedile, {amount}}}}}}}",
+    "h": "a347d033",
+    "by": "mt"
+  },
+  "owed.line": {
+    "t": "{archived, select, yes {Polokelong · } other {}}{count, plural, =0 {{other, select, yes {O kolota ka tšhelete ye nngwe} other {Ga a kolote selo}}} one {Selo se #{dated, select, yes { · go tloga ka {since, date, dayMonthShort}} other {}}{other, select, yes { le tše dingwe ka tšhelete ye nngwe} other {}}} other {Dilo tše #{dated, select, yes { · go tloga ka {since, date, dayMonthShort}} other {}}{other, select, yes { le tše dingwe ka tšhelete ye nngwe} other {}}}}",
+    "h": "c769f96e",
+    "by": "mt"
+  },
+  "client.title": {
+    "t": "Tšhelete",
+    "h": "5ccc2e87",
+    "by": "mt"
+  },
+  "client.loadFailed": {
+    "t": "Ga se ra kgona go laiša letlakala la tšhelete.",
+    "h": "bfab611f",
+    "by": "mt"
+  },
+  "client.refreshFailed": {
+    "t": "Ga se ra kgona go mpshafatša letlakala la tšhelete.",
+    "h": "9f647374",
+    "by": "mt"
+  },
+  "client.empty.title": {
+    "t": "Ga go selo mo gabjale",
+    "h": "75b1ad63",
+    "by": "mt"
+  },
+  "client.empty.message": {
+    "t": "Dikatišo tše o di swayago gore di fedile le diphuthelo tše o di rekišago di bonagala mo.",
+    "h": "0c8e7446",
+    "by": "mt"
+  },
+  "client.sellPack": {
+    "t": "Rekiša sephuthelo",
+    "h": "63982077",
+    "by": "mt"
+  },
+  "client.owes": {
+    "t": "O kolota",
+    "h": "45cc2202",
+    "by": "mt"
+  },
+  "client.paidUp": {
+    "t": "Ga a kolote",
+    "h": "0037e34d",
+    "by": "mt"
+  },
+  "client.owedWhat": {
+    "t": "{packs, plural, =0 {{sessions, plural, one {Katišo ye # · go tloga ka {since, date, dayMonthShort}} other {Dikatišo tše # · go tloga ka {since, date, dayMonthShort}}}} one {{sessions, plural, =0 {Sephuthelo se {packs, number} · go tloga ka {since, date, dayMonthShort}} one {Katišo ye # le sephuthelo · go tloga ka {since, date, dayMonthShort}} other {Dikatišo tše # le sephuthelo · go tloga ka {since, date, dayMonthShort}}}} other {{sessions, plural, =0 {Diphuthelo tše {packs, number} · go tloga ka {since, date, dayMonthShort}} one {Katišo ye # le diphuthelo tše {packs, number} · go tloga ka {since, date, dayMonthShort}} other {Dikatišo tše # le diphuthelo tše {packs, number} · go tloga ka {since, date, dayMonthShort}}}}}",
+    "h": "721d847c",
+    "by": "mt"
+  },
+  "client.alsoOwed": {
+    "t": "O kolota gape ka {currency}: {amount}",
+    "h": "22fac6b3",
+    "by": "mt"
+  },
+  "client.markAll": {
+    "t": "{state, select, amount {Swaya {amount} e lefilwe} other {Swaya e lefilwe}}",
+    "h": "744582a1",
+    "by": "mt"
+  },
+  "client.nothingOwed": {
+    "t": "Ga go seo a se kolotago gabjale.",
+    "h": "d7c3cd05",
+    "by": "mt"
+  },
+  "client.notPaid": {
+    "t": "Ga se tša lefelwa",
+    "h": "1e6a7875",
+    "by": "mt"
+  },
+  "client.packs": {
+    "t": "Diphuthelo",
+    "h": "3e784fc4",
+    "by": "mt"
+  },
+  "client.paidRecently": {
+    "t": "{days, plural, one {Tše di lefilwego letšatšing le # la go feta} other {Tše di lefilwego matšatšing a # a go feta}}",
+    "h": "d9f25b8d",
+    "by": "mt"
+  },
+  "client.packRow": {
+    "t": "{count, plural, one {Katišo ye # · {price}} other {Dikatišo tše # · {price}}}",
+    "h": "0141c0ee",
+    "by": "mt"
+  },
+  "client.packLine": {
+    "t": "{state, select, ended {{remaining, plural, =0 {Ka moka di šomišitšwe} one {Ye # ga se ya šomišwa} other {Tše # ga se tša šomišwa}}} other {{remaining, plural, one {Go šetše ye #} other {Go šetše tše #}} · {booked, plural, one {ye # e beeleditšwe} other {tše # di beeleditšwe}} · {ends, select, yes {se fela ka {end, date, dayMonth}} other {ga se fele}}}}{paid, select, cash { · se lefilwe ka kheše ka {paidOn, date, dayMonth}} eft { · se lefilwe ka phetišetšo ya panka ka {paidOn, date, dayMonth}} card { · se lefilwe ka karata ka {paidOn, date, dayMonth}} unknown { · se lefilwe ka {paidOn, date, dayMonth}} unpaid { · ga se sa lefelwa} other { · se lefilwe ka tsela ye nngwe ka {paidOn, date, dayMonth}}}",
+    "h": "3a584298",
+    "by": "mt"
+  },
+  "client.ended": {
+    "t": "Se fedile",
+    "h": "7cdc804e",
+    "by": "mt"
+  },
+  "client.noPacks": {
+    "t": "{person, select, named {Ga go diphuthelo gabjale. Sephuthelo se lefelwa pele, gomme dikatišo tša ga {first} di a se šomiša, go sa kgathale gore ke mang a di beeletšago.} other {Ga go diphuthelo gabjale. Sephuthelo se lefelwa pele, gomme dikatišo tša modirelwa di a se šomiša, go sa kgathale gore ke mang a di beeletšago.}}",
+    "h": "b40b4355",
+    "by": "mt"
+  },
+  "client.paidSession": {
+    "t": "{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {Ga se a tla} cancelled {E khansetšwe} booked {E beeleditšwe} other {E fedile}}} other {{start, date, medium} · {status, select, noShow {Ga se a tla} cancelled {E khansetšwe} booked {E beeleditšwe} other {E fedile}}}}",
+    "h": "c5c14011",
+    "by": "mt"
+  },
+  "client.paidLine": {
+    "t": "{method, select, cash {{@coach.money.method.cash} ka {day, date, dayMonth}} eft {{@coach.money.method.eft} ka {day, date, dayMonth}} card {{@coach.money.method.card} ka {day, date, dayMonth}} unknown {E lefilwe ka {day, date, dayMonth}} other {{@coach.money.method.other} ka {day, date, dayMonth}}}",
+    "h": "0efb2d36",
+    "by": "mt"
+  },
+  "client.putOnFailed": {
+    "t": "Ga se ra kgona go e tsenya sephuthelong. Leka gape.",
+    "h": "b99deac2",
+    "by": "mt"
+  },
+  "client.putOnDone": {
+    "t": "{person, select, named {E tsentšwe sephuthelong sa ga {first}. Ga e sa kolotwa gabjale.} other {E tsentšwe sephuthelong sa modirelwa. Ga e sa kolotwa gabjale.}}",
+    "h": "c2167338",
+    "by": "mt"
+  },
+  "client.footer": {
+    "t": "{person, select, named {Voltrix ga e amogele ditefo. Mo o ingwalela seo {first} a se lefilego.} other {Voltrix ga e amogele ditefo. Mo o ingwalela seo modirelwa a se lefilego.}}",
+    "h": "59a198ea",
+    "by": "mt"
+  },
+  "pay.paidTitle": {
+    "t": "E lefilwe",
+    "h": "fb81b961",
+    "by": "mt"
+  },
+  "pay.howTitle": {
+    "t": "{person, select, named {{first} o lefile bjang?} other {Go lefilwe bjang?}}",
+    "h": "466279e4",
+    "by": "mt"
+  },
+  "pay.paidLine": {
+    "t": "{method, select, cash {E lefilwe ka kheše ka {day, date, dayMonth}} eft {E lefilwe ka phetišetšo ya panka ka {day, date, dayMonth}} card {E lefilwe ka karata ka {day, date, dayMonth}} unknown {E lefilwe ka {day, date, dayMonth}} other {E lefilwe ka tsela ye nngwe ka {day, date, dayMonth}}}",
+    "h": "1e4dc3db",
+    "by": "mt"
+  },
+  "pay.unpaid": {
+    "t": "Swaya gore ga se ya lefelwa",
+    "h": "39c8fccd",
+    "by": "mt"
+  },
+  "pay.methodSpoken": {
+    "t": "{method, select, cash {E lefilwe ka kheše} eft {E lefilwe ka phetišetšo ya panka} card {E lefilwe ka karata} other {{@coach.money.method.other}: e lefilwe ka tsela ye nngwe}}",
+    "h": "abd27961",
+    "by": "mt"
+  },
+  "pay.toastPaid": {
+    "t": "{method, select, cash {E lefilwe ka kheše} eft {E lefilwe ka phetišetšo ya panka} card {E lefilwe ka karata} other {E lefilwe ka tsela ye nngwe}}",
+    "h": "072d94d1",
+    "by": "mt"
+  },
+  "pay.toastUnpaid": {
+    "t": "E swailwe: ga se ya lefelwa",
+    "h": "dd45e1a7",
+    "by": "mt"
+  },
+  "pay.footnote": {
+    "t": "Mo o ingwalela tšhelete yeo o e lefilwego. Voltrix ga e amogele ditefo.",
+    "h": "890015da",
+    "by": "mt"
+  },
+  "pay.putOn": {
+    "t": "{person, select, named {Tsenya sephuthelong sa ga {first}} other {Tsenya sephuthelong sa modirelwa}}",
+    "h": "eb29e39a",
+    "by": "mt"
+  },
+  "markPaid.title": {
+    "t": "Swaya e lefilwe",
+    "h": "0010ebcb",
+    "by": "mt"
+  },
+  "markPaid.how": {
+    "t": "Bjang",
+    "h": "7470bd3b",
+    "by": "mt"
+  },
+  "markPaid.button": {
+    "t": "{state, select, nothing {Swaya e lefilwe} items {{count, plural, one {Swaya selo se # se lefilwe} other {Swaya dilo tše # di lefilwe}}} other {Swaya {amount} e lefilwe}}",
+    "h": "3997a0c0",
+    "by": "mt"
+  },
+  "markPaid.done": {
+    "t": "{state, select, items {{count, plural, one {Selo se # se swailwe se lefilwe} other {Dilo tše # di swailwe di lefilwe}}} other {{amount} e swailwe e lefilwe}}",
+    "h": "6042f289",
+    "by": "mt"
+  },
+  "markPaid.loadFailed": {
+    "t": "{person, select, named {Ga se ra kgona go laiša seo {first} a se kolotago.} other {Ga se ra kgona go laiša seo modirelwa a se kolotago.}}",
+    "h": "7dd92c06",
+    "by": "mt"
+  },
+  "markPaid.owedIn": {
+    "t": "Sekoloto ka {currency}",
+    "h": "de2fcd63",
+    "by": "mt"
+  },
+  "markPaid.nothing": {
+    "t": "{person, select, named {{first} ga a kolote selo gabjale.} other {Ga go seo se kolotwago gabjale.}}",
+    "h": "489dc402",
+    "by": "mt"
+  },
+  "sell.title": {
+    "t": "{person, select, named {Rekišetša {first} sephuthelo} other {Rekiša sephuthelo}}",
+    "h": "fd313428",
+    "by": "mt"
+  },
+  "sell.sessions": {
+    "t": "Dikatišo",
+    "h": "6fa3cbf4",
+    "by": "mt"
+  },
+  "sell.otherSize": {
+    "t": "Ye nngwe",
+    "h": "f97e9da0",
+    "by": "mt"
+  },
+  "sell.otherLabel": {
+    "t": "Dikatišo tša sephuthelo",
+    "h": "245e177b",
+    "by": "mt"
+  },
+  "sell.example": {
+    "t": "Mohlala: {amount}",
+    "h": "7ccab30a",
+    "by": "mt"
+  },
+  "sell.paidNow": {
+    "t": "Se lefilwe gabjale",
+    "h": "82d4c4d5",
+    "by": "mt"
+  },
+  "sell.useBooked": {
+    "t": "Šomišetša tše di beeleditšwego",
+    "h": "c3672254",
+    "by": "mt"
+  },
+  "sell.bookedMove": {
+    "t": "{person, select, named {{count, plural, one {Katišo ye # ya ga {first} ye e beeleditšwego e ya sephuthelong se.} other {Dikatišo tše # tša ga {first} tše di beeleditšwego di ya sephuthelong se.}}} other {{count, plural, one {Katišo ye # ya modirelwa ye e beeleditšwego e ya sephuthelong se.} other {Dikatišo tše # tša modirelwa tše di beeleditšwego di ya sephuthelong se.}}}}",
+    "h": "f405a87a",
+    "by": "mt"
+  },
+  "sell.bookedKeep": {
+    "t": "Dikatišo tše di beeleditšwego di dula ka theko ya tšona.",
+    "h": "2250993b",
+    "by": "mt"
+  },
+  "sell.useUnpaid": {
+    "t": "Tsenya dikatišo tše di fedilego tše di sego tša lefelwa",
+    "h": "b16021b7",
+    "by": "mt"
+  },
+  "sell.unpaidMove": {
+    "t": "{count, plural, one {Katišo ye # ye e fedilego ye e sego ya lefelwa e ya go sona, ka fao ga e sa kolotwa.} other {Dikatišo tše # tše di fedilego tše di sego tša lefelwa di ya go sona, ka fao ga di sa kolotwa.}}",
+    "h": "2bb29798",
+    "by": "mt"
+  },
+  "sell.countsFailed": {
+    "t": "{person, select, named {Ga se ra kgona go lekola dikatišo tša ga {first}.} other {Ga se ra kgona go lekola dikatišo tša modirelwa.}}",
+    "h": "1358ae8b",
+    "by": "mt"
+  },
+  "sell.save": {
+    "t": "Rekiša sephuthelo",
+    "h": "5785c35e",
+    "by": "mt"
+  },
+  "sell.sold": {
+    "t": "{count, plural, =0 {Sephuthelo se rekišitšwe.} one {Sephuthelo se rekišitšwe. Katišo ye # e a se šomiša.} other {Sephuthelo se rekišitšwe. Dikatišo tše # di a se šomiša.}}",
+    "h": "125f01b8",
+    "by": "mt"
+  },
+  "pack.sold": {
+    "t": "Se rekišitšwe ka {day, date, dayMonth}",
+    "h": "ffa0dbf2",
+    "by": "mt"
+  },
+  "pack.sessions": {
+    "t": "Dikatišo",
+    "h": "6fa3cbf4",
+    "by": "mt"
+  },
+  "pack.less": {
+    "t": "Fokotša, {@coach.money.pack.sessions}",
+    "h": "f40aae25",
+    "by": "mt"
+  },
+  "pack.more": {
+    "t": "Oketša, {@coach.money.pack.sessions}",
+    "h": "00fdc6e6",
+    "by": "mt"
+  },
+  "pack.count": {
+    "t": "{@coach.money.pack.sessions}: {count, number}",
+    "h": "9f4d2ec6",
+    "by": "mt"
+  },
+  "sell.less": {
+    "t": "Fokotša, {@coach.money.sell.otherLabel}",
+    "h": "d6619e28",
+    "by": "mt"
+  },
+  "sell.more": {
+    "t": "Oketša, {@coach.money.sell.otherLabel}",
+    "h": "f4494ad1",
+    "by": "mt"
+  },
+  "sell.count": {
+    "t": "{@coach.money.sell.otherLabel}: {count, number}",
+    "h": "ead8175c",
+    "by": "mt"
+  },
+  "pack.atLeast": {
+    "t": "{count, plural, one {Sephuthelo se se na le katišo ye # ye e beeleditšwego goba ye e fedilego.} other {Sephuthelo se se na le dikatišo tše # tše di beeleditšwego goba tše di fedilego.}}",
+    "h": "194dbc27",
+    "by": "mt"
+  },
+  "pack.notPaid": {
+    "t": "Ga se sa lefelwa",
+    "h": "1e6a7875",
+    "by": "mt"
+  },
+  "pack.paid": {
+    "t": "Se lefilwe",
+    "h": "fb81b961",
+    "by": "mt"
+  },
+  "pack.remove": {
+    "t": "Tloša sephuthelo",
+    "h": "380ae78b",
+    "by": "mt"
+  },
+  "pack.removeTitle": {
+    "t": "Tloša sephuthelo se?",
+    "h": "aa0f6274",
+    "by": "mt"
+  },
+  "pack.removeBooked": {
+    "t": "{person, select, named {{count, plural, one {Katišo ye # ya sona ye e beeleditšwego e boela thekong ya ga {first}.} other {Dikatišo tše # tša sona tše di beeleditšwego di boela thekong ya ga {first}.}}} other {{count, plural, one {Katišo ye # ya sona ye e beeleditšwego e boela thekong ya modirelwa.} other {Dikatišo tše # tša sona tše di beeleditšwego di boela thekong ya modirelwa.}}}}",
+    "h": "4de9d7ed",
+    "by": "mt"
+  },
+  "pack.removeEmpty": {
+    "t": "Ga se na dikatišo gabjale.",
+    "h": "dcb17c31",
+    "by": "mt"
+  },
+  "pack.removed": {
+    "t": "Sephuthelo se tlošitšwe.",
+    "h": "22204077",
+    "by": "mt"
+  },
+  "pack.removeFailed": {
+    "t": "Ga se ra kgona go se tloša. Leka gape.",
+    "h": "e33e7d6e",
+    "by": "mt"
+  },
+  "priceSheet.title": {
+    "t": "Theko ya katišo ya ga {first}",
+    "h": "ff458a14",
+    "by": "mt"
+  },
+  "priceSheet.none": {
+    "t": "Ga go theko ya ka mehla",
+    "h": "11d54ebb",
+    "by": "mt"
+  },
+  "priceSheet.usual": {
+    "t": "Ya ka mehla ({amount})",
+    "h": "59fdfbf6",
+    "by": "mt"
+  },
+  "priceSheet.own": {
+    "t": "Theko ya gagwe",
+    "h": "559e14f7",
+    "by": "mt"
+  },
+  "priceSheet.field": {
+    "t": "Theko ya ga {first} ka katišo",
+    "h": "85af9ca8",
+    "by": "mt"
+  },
+  "priceSheet.note": {
+    "t": "E šoma go dipeeletšo tše mpsha. Dikatišo tše di šetšego di beeleditšwe di dula ka theko ya tšona.",
+    "h": "fa2024b8",
+    "by": "mt"
+  },
+  "earnings.loading": {
+    "t": "E a laiša",
+    "h": "dc380888",
+    "by": "mt"
+  },
+  "earnings.week": {
+    "t": "Beke",
+    "h": "e78041ab",
+    "by": "mt"
+  },
+  "earnings.month": {
+    "t": "Kgwedi",
+    "h": "310ca503",
+    "by": "mt"
+  },
+  "earnings.previous": {
+    "t": "{period, select, week {Beke ye e fetilego} other {Kgwedi ye e fetilego}}",
+    "h": "2e18544c",
+    "by": "mt"
+  },
+  "earnings.next": {
+    "t": "{period, select, week {Beke ye e tlago} other {Kgwedi ye e tlago}}",
+    "h": "37c3c60c",
+    "by": "mt"
+  },
+  "earnings.weekRange": {
+    "t": "{month, select, same {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "h": "9155d8de",
+    "by": "mt"
+  },
+  "earnings.refreshFailed": {
+    "t": "Ga se ra kgona go mpshafatša letseno la gago.",
+    "h": "958735e9",
+    "by": "mt"
+  },
+  "earnings.loadFailed": {
+    "t": "Ga se ra kgona go laiša letseno la gago.",
+    "h": "209d70e8",
+    "by": "mt"
+  },
+  "earnings.notReady": {
+    "t": "Letseno ga le ešo la loka. Dikatišo tša gago tše di fedilego di ka tlase.",
+    "h": "c28fa424",
+    "by": "mt"
+  },
+  "earnings.setPrice.title": {
+    "t": "Bea theko ya katišo ya gago",
+    "h": "6508281f",
+    "by": "mt"
+  },
+  "earnings.setPrice.body": {
+    "t": "Ka morago ga fao, “{@coach.frame.tab.home}” le letlakala le di tla bontšha letseno la gago.",
+    "h": "16bb38b5",
+    "by": "mt"
+  },
+  "earnings.setPrice.button": {
+    "t": "Bea theko",
+    "h": "a7ecc44b",
+    "by": "mt"
+  },
+  "earnings.earned": {
+    "t": "Letseno",
+    "h": "63e39794",
+    "by": "mt"
+  },
+  "earnings.earnedSpoken": {
+    "t": "Letseno: {amount}",
+    "h": "6c8fecce",
+    "by": "mt"
+  },
+  "earnings.counts": {
+    "t": "{noShows, plural, =0 {{done, plural, one {Ye # e fedile} other {Tše # di fedile}}} one {{done, plural, one {Ye # e fedile} other {Tše # di fedile}} · o # ga se a tla} other {{done, plural, one {Ye # e fedile} other {Tše # di fedile}} · ba # ga se ba tla}}",
+    "h": "0901a9f7",
+    "by": "mt"
+  },
+  "earnings.ahead": {
+    "t": "{amount} e sa beeleditšwe",
+    "h": "a1016c98",
+    "by": "mt"
+  },
+  "earnings.plus": {
+    "t": "Le {amount} ka {currency}.",
+    "h": "d9fd199b",
+    "by": "mt"
+  },
+  "earnings.received": {
+    "t": "E amogetšwe",
+    "h": "49f19bee",
+    "by": "mt"
+  },
+  "earnings.owedNow": {
+    "t": "Ba go kolota gabjale",
+    "h": "cf41862d",
+    "by": "mt"
+  },
+  "earnings.fromPacks": {
+    "t": "Go tšwa diphuthelong",
+    "h": "b473e176",
+    "by": "mt"
+  },
+  "earnings.sessions": {
+    "t": "{count, plural, one {Katišo ye #} other {Dikatišo tše #}}",
+    "h": "271438f6",
+    "by": "mt"
+  },
+  "earnings.packsSold": {
+    "t": "Diphuthelo tše di rekišitšwego",
+    "h": "5a776820",
+    "by": "mt"
+  },
+  "earnings.packs": {
+    "t": "{count, plural, one {Sephuthelo se #} other {Diphuthelo tše #}}",
+    "h": "d640fdac",
+    "by": "mt"
+  },
+  "earnings.expired": {
+    "t": "Tše di sego tša šomišwa ge diphuthelo di fela",
+    "h": "5c46fd90",
+    "by": "mt"
+  },
+  "earnings.unpriced": {
+    "t": "{count, plural, one {Katišo ye # ye e fedilego ga e na theko.} other {Dikatišo tše # tše di fedilego ga di na theko.}}",
+    "h": "a5b3d0d0",
+    "by": "mt"
+  },
+  "earnings.usePrices": {
+    "t": "Šomiša ditheko tša gago",
+    "h": "bc13b0cb",
+    "by": "mt"
+  },
+  "earnings.setYourPrice": {
+    "t": "Bea theko ya gago",
+    "h": "9acf49a5",
+    "by": "mt"
+  },
+  "earnings.fill.title": {
+    "t": "Bea theko dikatišong tše di se nago yona?",
+    "h": "cef4e419",
+    "by": "mt"
+  },
+  "earnings.fill.body": {
+    "t": "{period, select, week {Dikatišo tša badirelwa tša beke ye tše di se nago theko di hwetša theko ya modirelwa, goba theko ya gago ya ka mehla. Tše di nago le theko di dula ka yona.} other {Dikatišo tša badirelwa tša kgwedi ye tše di se nago theko di hwetša theko ya modirelwa, goba theko ya gago ya ka mehla. Tše di nago le theko di dula ka yona.}}",
+    "h": "d10ebff8",
+    "by": "mt"
+  },
+  "earnings.fill.confirm": {
+    "t": "Šomiša ditheko",
+    "h": "e8357a86",
+    "by": "mt"
+  },
+  "earnings.priced": {
+    "t": "{count, plural, =0 {Ga go katišo ye e hweditšego theko. Bea theko ya gago ya ka mehla pele.} one {Katišo ye # e beilwe theko} other {Dikatišo tše # di beilwe theko}}",
+    "h": "3b92f668",
+    "by": "mt"
+  },
+  "earnings.fillFailed": {
+    "t": "Ga se ra kgona go bea dikatišo theko. Leka gape.",
+    "h": "9ebe6302",
+    "by": "mt"
+  },
+  "earnings.moreFailed": {
+    "t": "Ga se ra kgona go laiša tše dingwe. Leka gape.",
+    "h": "49789fd0",
+    "by": "mt"
+  },
+  "earnings.done": {
+    "t": "Tše di fedilego",
+    "h": "11a6767d",
+    "by": "mt"
+  },
+  "earnings.more": {
+    "t": "Bontšha tše dingwe",
+    "h": "f5c9bd13",
+    "by": "mt"
+  },
+  "earnings.emptyNow": {
+    "t": "{period, select, week {Ga go letseno bekeng ye gabjale} other {Ga go letseno kgweding ye gabjale}}",
+    "h": "70d421f7",
+    "by": "mt"
+  },
+  "earnings.emptyMonth": {
+    "t": "Ga go letseno ka {month, date, monthYear}",
+    "h": "bda4ccc1",
+    "by": "mt"
+  },
+  "earnings.emptyWeek": {
+    "t": "{month, select, same {Ga go letseno ka {fromDay, number} – {to, date, dayMonthShort}} other {Ga go letseno ka {from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "h": "00b9c93f",
+    "by": "mt"
+  },
+  "earnings.emptyMessage": {
+    "t": "Dikatišo tše o di swayago gore di fedile di bonagala mo le theko ya tšona.",
+    "h": "162718ff",
+    "by": "mt"
+  },
+  "earnings.footMoney": {
+    "t": "“{@coach.money.earnings.earned}” e bala dikatišo tše di fedilego ka theko ya tšona, le dikatišo tša sephuthelo ka karolo ya tšona ya sephuthelo, le ge di se tša lefelwa. “{@coach.money.earnings.received}” e bala seo o se swailego gore se lefilwe matšatšing ao.",
+    "h": "dc7f6f6c",
+    "by": "mt"
+  },
+  "earnings.footOld": {
+    "t": "“{@coach.money.earnings.earned}” e bala dikatišo tše di swailwego gore di fedile, ka theko yeo di beeleditšwego ka yona. Ge modirelwa a se a tla, katišo ga e balwe.",
+    "h": "35fac592",
+    "by": "mt"
+  },
+  "earnings.untitled": {
+    "t": "Katišo",
+    "h": "6959b415",
+    "by": "mt"
+  },
+  "earnings.noPrice": {
+    "t": "Ga go theko",
+    "h": "438bd865",
+    "by": "mt"
+  },
+  "earnings.rowSpoken": {
+    "t": "{priced, select, yes {{name}, {start, time, short}, {amount}} other {{name}, {start, time, short}, ga go theko}}",
+    "h": "99a28f33",
+    "by": "mt"
+  },
+  "owed.title": {
+    "t": "Bao ba go kolotago",
+    "h": "7627c559",
+    "by": "mt"
+  },
+  "owed.refreshFailed": {
+    "t": "Ga se ra kgona go mpshafatša bao ba go kolotago.",
+    "h": "8a950624",
+    "by": "mt"
+  },
+  "owed.loadFailed": {
+    "t": "Ga se ra kgona go laiša “{@coach.money.owed.title}”.",
+    "h": "99a0ae66",
+    "by": "mt"
+  },
+  "owed.empty.title": {
+    "t": "Ga go yo a kolotago",
+    "h": "b24af441",
+    "by": "mt"
+  },
+  "owed.empty.message": {
+    "t": "Dikatišo tše di fedilego le diphuthelo tše di sego tša swaiwa gore di lefilwe di bonagala mo.",
+    "h": "ea554659",
+    "by": "mt"
+  },
+  "owed.total": {
+    "t": "Ba go kolota",
+    "h": "ae4d4f8d",
+    "by": "mt"
+  },
+  "owed.clients": {
+    "t": "{count, plural, one {Modirelwa o #} other {Badirelwa ba #}}",
+    "h": "96873641",
+    "by": "mt"
+  },
+  "owed.markPaid": {
+    "t": "Swaya e lefilwe",
+    "h": "0010ebcb",
+    "by": "mt"
+  },
+  "owed.markSpoken": {
+    "t": "Swaya gore {name} o lefile",
+    "h": "01a6a0e3",
+    "by": "mt"
+  },
+  "owed.rowSpoken": {
+    "t": "{name} o kolota {amount}. Bula letlakala la gagwe la tšhelete",
+    "h": "ebe10166",
+    "by": "mt"
+  },
+  "prices.loadFailed": {
+    "t": "Ga se ra kgona go laiša ditheko tša gago.",
+    "h": "72259ff3",
+    "by": "mt"
+  },
+  "prices.change.title": {
+    "t": "Fetolela go {currency}?",
+    "h": "813f2e66",
+    "by": "mt"
+  },
+  "prices.change.body": {
+    "t": "Dikatišo tše di šetšego di beeleditšwe di dula ka theko ya tšona ka {saved}. Dipeeletšo tše mpsha di šomiša {next}.",
+    "h": "8d6b297e",
+    "by": "mt"
+  },
+  "prices.change.confirm": {
+    "t": "Fetola tšhelete",
+    "h": "bfbf11a4",
+    "by": "mt"
+  },
+  "prices.fill.title": {
+    "t": "Bea dikatišo tša gago theko?",
+    "h": "8b1bbeb6",
+    "by": "mt"
+  },
+  "prices.fill.body": {
+    "t": "{count, plural, one {Katišo ye # ya {days, plural, one {letšatši le # la go feta} other {matšatši a # a go feta}} goba ye e šetšego e beeleditšwe ga e na theko. Na re e fe theko ya gago ya ka mehla, goba theko ya modirelwa ge a na le ya gagwe?} other {Dikatišo tše # tša {days, plural, one {letšatši le # la go feta} other {matšatši a # a go feta}} goba tše di šetšego di beeleditšwe ga di na theko. Na re di fe theko ya gago ya ka mehla, goba theko ya modirelwa ge a na le ya gagwe?}}",
+    "h": "f294745a",
+    "by": "mt"
+  },
+  "prices.fill.confirm": {
+    "t": "Šomiša ditheko",
+    "h": "e8357a86",
+    "by": "mt"
+  },
+  "prices.priced": {
+    "t": "{count, plural, one {Katišo ye # e beilwe theko} other {Dikatišo tše # di beilwe theko}}",
+    "h": "24412926",
+    "by": "mt"
+  },
+  "prices.fillFailed": {
+    "t": "Ga se ra kgona go bea dikatišo tša gago theko. Leka gape go “{@coach.frame.title.earnings}”.",
+    "h": "0c4beb98",
+    "by": "mt"
+  },
+  "prices.usual": {
+    "t": "Theko ya ka mehla",
+    "h": "34c62549",
+    "by": "mt"
+  },
+  "prices.perSession": {
+    "t": "Theko ka katišo",
+    "h": "ca1fe3ad",
+    "by": "mt"
+  },
+  "prices.currency": {
+    "t": "Mohuta wa tšhelete",
+    "h": "3ac1a9ec",
+    "by": "mt"
+  },
+  "prices.currencyValue": {
+    "t": "{name} ({symbol})",
+    "h": "4759f8a9",
+    "by": "mt"
+  },
+  "prices.currencySpoken": {
+    "t": "{@coach.money.prices.currency}: {name}",
+    "h": "54f9edeb",
+    "by": "mt"
+  },
+  "prices.country": {
+    "t": "Naga",
+    "h": "701d021d",
+    "by": "mt"
+  },
+  "prices.countryValue": {
+    "t": "{country} ({code})",
+    "h": "162a7720",
+    "by": "mt"
+  },
+  "prices.countrySpoken": {
+    "t": "{@coach.money.prices.country}: {country}, {code}",
+    "h": "1f98d1bf",
+    "by": "mt"
+  },
+  "prices.footnote": {
+    "t": "Dipeeletšo tše mpsha di šomiša theko ye. Dikatišo tše di šetšego di beeleditšwe di dula ka ya tšona. Naga ke yona e laolago khoutu ya dinomoro tša WhatsApp.",
+    "h": "6a2d7ed3",
+    "by": "mt"
+  },
+  "prices.noShows": {
+    "t": "Bao ba sego ba tla",
+    "h": "d9a54d4c",
+    "by": "mt"
+  },
+  "prices.charge": {
+    "t": "Lefiša bao ba sego ba tla",
+    "h": "30f50179",
+    "by": "mt"
+  },
+  "prices.chargeNote": {
+    "t": "Ge e buletšwe: ge modirelwa a se a tla, katišo e tšewa sephuthelong, goba e a kolotwa bjalo ka ye e fedilego. Ge e timilwe: go se tle ga go lefišwe.",
+    "h": "1653687e",
+    "by": "mt"
+  },
+  "prices.ownFailed": {
+    "t": "Ga se ra kgona go laiša badirelwa bao ba nago le theko ya bona.",
+    "h": "461eccb4",
+    "by": "mt"
+  },
+  "prices.own": {
+    "t": "Badirelwa ba ba nago le theko ya bona",
+    "h": "45473dd9",
+    "by": "mt"
+  },
+  "prices.ownSpoken": {
+    "t": "{cost, select, free {{name}, {@format.app.money.free}} other {{name}, {price} ka katišo}}",
+    "h": "205953ba",
+    "by": "mt"
+  },
+  "prices.ownHint": {
+    "t": "Efa modirelwa theko ya gagwe letlakaleng la gagwe, go “Tše dingwe”.",
+    "h": "fac2fc84",
+    "by": "mt"
+  },
+  "prices.currencyExample": {
+    "t": "{code} · {example}",
+    "h": "29010945",
+    "by": "mt"
+  }
+}

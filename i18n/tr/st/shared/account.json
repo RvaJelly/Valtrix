@@ -4,7 +4,7 @@
   "code.wrong": { "t": "Khoutu eo ha se yona. Hlahloba {digits, plural, one {nomoro e #} other {dinomoro tse #}}, kapa o kope khoutu e ntjha.", "h": "3715ccd1", "by": "mt" },
   "code.wrongAfterNew": { "t": "Khoutu eo ha se yona. Sebedisa khoutu e imeileng ya moraorao.", "h": "f3259b8f", "by": "mt" },
   "code.expired": { "t": "Khoutu ena e feletswe ke nako. Kopa e ntjha.", "h": "f7c62db0", "by": "mt" },
-  "code.tooMany": { "t": "O lekile makgetlo a mangata haholo. Ema metsotso e mmalwa, ebe o leka hape.", "h": "7c60904d", "by": "mt" },
+  "code.tooMany": { "t": "O lekile hangata haholo. Ema metsotso e mmalwa o be o leke hape.", "h": "7c60904d", "by": "mt" },
   "code.wait": { "t": "Ema motsotso, ebe o kopa khoutu e nngwe.", "h": "6d4a71d0", "by": "mt" },
   "code.short": { "t": "Kenya {digits, plural, one {nomoro e #} other {dinomoro tsohle tse #}} tse imeileng.", "h": "4c6e78f0", "by": "mt" },
   "code.emptyClipboard": { "t": "Ha ho khoutu eo o e kopitsitseng. E kopitse imeileng pele.", "h": "2043bfcb", "by": "mt" },

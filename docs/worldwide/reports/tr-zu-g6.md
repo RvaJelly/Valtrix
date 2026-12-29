@@ -16,7 +16,7 @@ Base e29db85. Branch `worldwide-tr-zu-g6`. Handover commit: 91ecec00af860276e929
 | `node i18n/tools/check.mjs --locale zu --group 6` | pass: 467 translated, 0 missing, 0 errors, 126 warnings; 3.5 s |
 | Messages with arguments in seven files, rendered with `i18n/core` and the `zu` format pack (a scratch script) | read by eye: dates, weekdays, counts of 1 and 8 |
 
-Store lengths: client title 29 of 30, short 72 of 80, full 3,159 of 4,000 or less; coach short 78 of 80, full about 3,360 of 4,000.
+Store lengths: client title 29 of 30, short 72 of 80, full 3,159 of 4,000; coach short 78 of 80, full 3,377 of 4,000.
 `store/check.mjs` was not run on the isiZulu listing: the build writes visible languages only.
 
 No speaker, dictionary or corpus was consulted.
@@ -101,7 +101,7 @@ No speaker, dictionary or corpus was consulted.
 **Glossary (88), by term.** Most are the chosen term with another prefix ("sesimemo", "yakhe yezempilo", "ukubhukhele"). Real departures:
 `accept` of the Terms ("vuma"), `exercise` as an activity ("ukuzivocavoca"), `Terms of Service` where the English says "terms",
 `leave` in "leave two reps" and "free to leave", `paused` in "pause at the top" ("yima"), `earnings` in the 80-character
-description ("imali"), `plan` as a verb, `Glute Bridge` (in `same`), and `session` in `leanAndFit.summary`.
+description ("imali"), `plan` as a verb, and `Glute Bridge` (in `same`).
 
 - Home: `site.invite.iosNote`
 - Needs you: `store.listing.coach.play.fullDescription`

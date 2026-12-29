@@ -1,0 +1,18 @@
+{
+  "childSafety": { "t": "Umntwana osengozini", "h": "accdd9b0", "by": "mt" },
+  "intimateImage": { "t": "Umfanekiso wobuze okanye wesondo ekwabelwene ngawo kungekho mvume", "h": "c503a8fe", "by": "mt" },
+  "threat": { "t": "Isigrogriso sobundlobongela", "h": "90bd86e8", "by": "mt" },
+  "selfHarm": { "t": "Ukuzenzakalisa okanye ukuzibulala", "h": "6c414f6f", "by": "mt" },
+  "nudity": { "t": "Ubuze okanye izinto zesondo", "h": "cedcc977", "by": "mt" },
+  "hate": { "t": "Intiyo", "h": "e562e8ea", "by": "mt" },
+  "harassment": { "t": "Ukukhathaza okanye ukulandelela umntu", "h": "6ef94809", "by": "mt" },
+  "falseClaims": { "t": "Izityholo zobuxoki ezonakalisa umntu", "h": "91de84c2", "by": "mt" },
+  "copyright": { "t": "Ilungelo lobunini okanye umculo", "h": "f0c66fb5", "by": "mt" },
+  "dangerous": { "t": "Umngeni oyingozi okanye izinto eziyingozi emzimbeni", "h": "9031bf1c", "by": "mt" },
+  "impersonation": { "t": "Ukuzenza omnye umntu", "h": "3db43948", "by": "mt" },
+  "scam": { "t": "Ubuqhophololo", "h": "c24319fa", "by": "mt" },
+  "underage": { "t": "Ngaphantsi kwe-{age, number}", "h": "d06ec7ec", "by": "mt" },
+  "spam": { "t": "Ugaxekile", "h": "94a9eac4", "by": "mt" },
+  "inappropriate": { "t": "Ukuziphatha okungafanelekanga", "h": "c8b37e90", "by": "mt" },
+  "other": { "t": "Enye into", "h": "cc728431", "by": "mt" }
+}

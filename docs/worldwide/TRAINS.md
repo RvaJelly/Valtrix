@@ -3568,6 +3568,32 @@ section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it
   snapshot files (five client, one coach) in this commit; none of them carries the registered office address (REL-1's
   check). The gate's own `english --train` runs on this commit below.
 
+### Step 1 gate (Train 5)
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on the merge commit 2004b77, in parts as in Train 4
+  (each part a background command of this thread, at most three at a time), 2026-12-29 02:02 UTC to 2026-12-29 04:50
+  UTC. Part 1 (`--only 1 --only 2 --only 3 --only 4` and step 5's `coach-smoke`, `client-smoke`, `suite-language`,
+  `suite-rtl`, `suite-rtl-client`, `suite-rtl-coach`, `suite-scripts` and `coverage`), 43 checks, passed in 16 min 44
+  s (the two smokes 26.1 s and 26.5 s; the suites 2 min 52 s, 2 min 07 s, 1 min 20 s, 1 min 48 s and 1 min 26 s;
+  `cldr.mjs --check` 28.8 s; the two `expo export`s 17.5 s and 21.4 s; the e2e tests 1 min 37 s; the i18n tests 1 min
+  06 s). `english --train`, one command per app: the client all 1,974 screens the same in 38 min 02 s, the coach all
+  2,382 the same in 52 min 00 s; no DIFF, no new, none flaky (the six new states' snapshots are in 2004b77, so every
+  screen compares with its own).
+- The sweep as eight shards (`--shards 8 --only sweep-<i>of8`): all eight passed (33 min 22 s, 34 min 48 s, 34 min 53
+  s, 34 min 54 s, 34 min 46 s, 33 min 59 s, 34 min 38 s and 33 min 10 s), 13,068 screens ok (coach 7,146, client
+  5,922; Train 4's last gate swept 13,014: M5a's six states add 54 screens over three locales and three widths), no
+  FAIL; 116 failures on those screens matched entries of `e2e/known.json` (the log prints each as a `known:` line and
+  the screen stays `ok`).
+
+### Step 1 published
+
+- `worldwide` fast-forwarded from 6f57f41 (the Train 5 start) to the commit that adds this entry (docs only after
+  2004b77). Step 1 of wave A is complete: the ten glossaries and style guides (gl-a-1, gl-a-2), the tools (M5b), the
+  harness (M5a), the peek's format pack (M5c), the format packs of wave A (M5d) and the relative times with the
+  Sotho-Tswana date order (M5e). Step 2 (the sixty translation packages `tr-<l>-g<n>`, PLAN.md "Trains 5 to 8")
+  launches from this commit with `train.js`, each package reading this section, "Notes for Train 5", its language's
+  glossary and style guide and the Follow-ups above that name it.
+
 ### Loans (Train 5, step 1)
 
 - A package's loan request cannot be answered while it runs (the launcher's agents take no messages), so M5b and M5e

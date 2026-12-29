@@ -32,7 +32,7 @@
   "page.statusOffNote": { "t": "Voltrix i nga vhala maga aṋu oṱhe a ḓuvha u bva kha Health Connect, uri maga aṋu a ḓiṅwale nga oṱhe.", "h": "9d43da84", "by": "mt" },
   "page.source": { "t": "Hune a bva hone", "h": "0e570ca6", "by": "mt" },
   "page.healthConnect": { "t": "Health Connect", "h": "83ec67ff", "by": "mt" },
-  "page.lastSync": { "t": "U vusuluswa ha u fhedzisela", "h": "71967fca", "by": "mt" },
+  "page.lastSync": { "t": "U fhedza u vusuluswa", "h": "71967fca", "by": "mt" },
   "page.lastSyncWhen": { "t": "{age, select, now {Zwino} other {{when, relative}}}", "h": "2b03d86e", "by": "mt" },
   "page.neverSynced": { "t": "A athu u vusuluswa", "h": "c1052985", "by": "mt" },
   "page.problem.read": { "t": "Lwo fhiraho ro kundelwa u vhala maga aṋu: Health Connect a yo ngo fhindula.", "h": "020957fc", "by": "mt" },

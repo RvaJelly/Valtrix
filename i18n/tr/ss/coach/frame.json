@@ -43,5 +43,5 @@
   "tab.reels": { "t": "Reels", "h": "d97f1615", "by": "mt" },
   "tab.homeWaiting": { "t": "{@coach.frame.tab.home}, {count, plural, one {sicelo lesi-# silindzile} other {ticelo letingu-# tilindzile}}", "h": "abe04665", "by": "mt" },
   "tab.badge": { "t": "{shown, select, more {{count, number}+} other {{count, number}}}", "h": "387e4347", "by": "mt" },
-  "notYet": { "t": "Loko akukalungi kwanyalo. Tama futsi ngemuva kwesikhatsi.", "h": "6ec525b7", "by": "mt" }
+  "notYet": { "t": "Loko akukalungi. Tama futsi ngemuva kwesikhatsi.", "h": "6ec525b7", "by": "mt" }
 }

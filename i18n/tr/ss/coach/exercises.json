@@ -51,7 +51,7 @@
   "form.deleteTitle": { "t": "Sula umvivinyo?", "h": "363a7838", "by": "mt" },
   "form.deleteBody": { "t": "Utawususwa emtapweni wakho.", "h": "148be685", "by": "mt" },
   "form.deleteConfirm": { "t": "Sula", "h": "e2d0a549", "by": "mt" },
-  "usage.title": { "t": "Lapho usetjentiswa khona", "h": "7055f53e", "by": "mt" },
+  "usage.title": { "t": "Lapho usetjentiswa", "h": "7055f53e", "by": "mt" },
   "usage.none": { "t": "Awusekho kunobe ngukuphi kujima kwakho nyalo. Tama kuwusula futsi.", "h": "1d878444", "by": "mt" },
   "usage.lead": { "t": "Wususe kulokujima kucala, bese uyawusula.", "h": "bf9684fe", "by": "mt" },
   "usage.failed": { "t": "Akukakhoneki kuhlola lapho usetjentiswa khona.", "h": "420dae15", "by": "mt" },

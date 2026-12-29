@@ -1,0 +1,18 @@
+{
+  "childSafety": { "t": "Ngwana yo a lego kotsing", "h": "accdd9b0", "by": "mt" },
+  "intimateImage": { "t": "Senepe sa sephiri seo se abelanwego ntle le tumelelo", "h": "c503a8fe", "by": "mt" },
+  "threat": { "t": "Tšhošetšo ya dikgaruru", "h": "90bd86e8", "by": "mt" },
+  "selfHarm": { "t": "Go ikgobatša goba go ipolaya", "h": "6c414f6f", "by": "mt" },
+  "nudity": { "t": "Bopono goba diteng tša thobalano", "h": "cedcc977", "by": "mt" },
+  "hate": { "t": "Lehloyo", "h": "e562e8ea", "by": "mt" },
+  "harassment": { "t": "Tlhorišo goba go šala motho morago", "h": "6ef94809", "by": "mt" },
+  "falseClaims": { "t": "Maaka ao a senyago leina la motho", "h": "91de84c2", "by": "mt" },
+  "copyright": { "t": "Tokelo ya ngwalollo goba mmino", "h": "f0c66fb5", "by": "mt" },
+  "dangerous": { "t": "Tlhohlo ye kotsi goba sehlare se kotsi", "h": "9031bf1c", "by": "mt" },
+  "impersonation": { "t": "Go itira motho yo mongwe", "h": "3db43948", "by": "mt" },
+  "scam": { "t": "Boradia", "h": "c24319fa", "by": "mt" },
+  "underage": { "t": "Ka fase ga mengwaga ye {age, number}", "h": "d06ec7ec", "by": "mt" },
+  "spam": { "t": "Spam", "h": "94a9eac4", "by": "mt" },
+  "inappropriate": { "t": "Boitshwaro bjo bo sa swanelago", "h": "c8b37e90", "by": "mt" },
+  "other": { "t": "Se sengwe", "h": "cc728431", "by": "mt" }
+}

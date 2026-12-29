@@ -1,6 +1,6 @@
 {
   "tryAgain": { "t": "Go bile le bothata. Lekola kgokagano ya gago ya inthanete gomme o leke gape.", "h": "067b61d2", "by": "mt" },
-  "offline": { "t": "Re paletšwe ke go fihlelela Voltrix. Lekola kgokagano ya gago ya inthanete gomme o leke gape.", "h": "d2a392f1", "by": "mt" },
+  "offline": { "t": "Ga re kgone go fihlelela Voltrix. Lekola kgokagano ya gago ya inthanete gomme o leke gape.", "h": "d2a392f1", "by": "mt" },
   "timeout": { "t": "Go tšere nako ye telele kudu. Leka gape.", "h": "36bb331f", "by": "mt" },
   "signedOut": { "t": "O tšwile akhaontong ya gago. Tsena gape.", "h": "610a9655", "by": "mt" },
   "suspended": { "t": "Akhaonto ye e fegilwe.", "h": "904a64bb", "by": "mt" },
@@ -19,8 +19,8 @@
   "auth.linkExpired": { "t": "Linki yeo e feletšwe ke nako. Kgopela ye mpsha.", "h": "f68f2ac3", "by": "mt" },
   "code.duplicate": { "t": "Seo se šetše se bolokilwe.", "h": "22bf928f", "by": "mt" },
   "code.inUse": { "t": "Seo se sa šomišwa felotsoko, ka gona se ka se fetolwe gabjale.", "h": "9607c2b6", "by": "mt" },
-  "code.notAllowed": { "t": "Tše dingwe tša tše o di ngwadilego ke tše telele kudu goba ga di a dumelelwa. Di lekole gomme o leke gape.", "h": "de116aff", "by": "mt" },
-  "code.tooLong": { "t": "Tše dingwe tša tše o di ngwadilego ke tše telele kudu. Di khutsofatše gomme o leke gape.", "h": "e8479e98", "by": "mt" },
+  "code.notAllowed": { "t": "Se sengwe ke se setelele kudu goba ga se a dumelelwa. Se lekole gomme o leke gape.", "h": "de116aff", "by": "mt" },
+  "code.tooLong": { "t": "Se sengwe ke se setelele kudu. Se khutsofatše gomme o leke gape.", "h": "e8479e98", "by": "mt" },
   "code.badInput": { "t": "Lekola seo o se ngwadilego gomme o leke gape.", "h": "ca8da04b", "by": "mt" },
   "code.forbidden": { "t": "Akhaonto ya gago ga e kgone go dira seo.", "h": "05f003c0", "by": "mt" },
   "code.slow": { "t": "Go tšere nako ye telele kudu. Leka gape.", "h": "36bb331f", "by": "mt" },

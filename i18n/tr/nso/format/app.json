@@ -15,9 +15,9 @@
   "money.free": { "t": "Mahala", "h": "f411a1fb", "by": "mt" },
   "hours.tooMany": { "t": "{max, plural, one {Se fete sehlopha se # sa diiri.} other {Se fete dihlopha tše # tša diiri.}}", "h": "80eac5f0", "by": "mt" },
   "hours.noDay": { "t": "Kgetha letšatši la diiri tše.", "h": "e2a334bb", "by": "mt" },
-  "hours.badTime": { "t": "Kgetha dinako tša iri ka botlalo, goba tše di sepelago ka {step, plural, one {motsotso o #} other {metsotso ye #}}.", "h": "9096654b", "by": "mt" },
-  "hours.endFirst": { "t": "E swanetše go fela morago ga ge e thomile.", "h": "71327559", "by": "mt" },
-  "hours.overlap": { "t": "{from} go fihla ka {to} e thulana le {otherFrom} go fihla ka {otherTo}.", "h": "af767083", "by": "mt" },
+  "hours.badTime": { "t": "Kgetha dinako ka iri, goba ka {step, plural, one {motsotso o #} other {metsotso ye #}}.", "h": "9096654b", "by": "mt" },
+  "hours.endFirst": { "t": "Fetša ka morago ga go thoma.", "h": "71327559", "by": "mt" },
+  "hours.overlap": { "t": "{from}–{to} e thulana le {otherFrom}–{otherTo}.", "h": "af767083", "by": "mt" },
   "hours.closed": { "t": "Go tswaletšwe", "h": "c21ead06", "by": "mt" },
   "duration.weeks": { "t": "{count, plural, one {beke ye #} other {dibeke tše #}}", "h": "943a16b1", "by": "mt" },
   "duration.days": { "t": "{count, plural, one {letšatši le #} other {matšatši a #}}", "h": "52e7b5cd", "by": "mt" },
@@ -52,8 +52,8 @@
   "check.zones": { "t": "Dizone tša nako", "h": "1b0013ea", "by": "mt" },
   "check.vectors": { "t": "Matšatši, dinako le dinomoro", "h": "862a9d28", "by": "mt" },
   "check.pass": { "t": "E fetile", "h": "ebdf8cc0", "by": "mt" },
-  "check.fail": { "t": "E paletšwe", "h": "09230b3d", "by": "mt" },
+  "check.fail": { "t": "Ga se ya feta", "h": "09230b3d", "by": "mt" },
   "check.notRun": { "t": "Ga se ya dirwa", "h": "25f0c23a", "by": "mt" },
   "check.expected": { "t": "Go letetšwe {text}", "h": "636b06dc", "by": "mt" },
-  "check.got": { "t": "Go hweditšwe {text}", "h": "be534678", "by": "mt" }
+  "check.got": { "t": "E file {text}", "h": "be534678", "by": "mt" }
 }

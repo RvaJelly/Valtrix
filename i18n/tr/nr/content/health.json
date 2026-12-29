@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "Kghani udorhodere wakhe wakutjela bona unesifo sehliziyo namkha umfutho weengazi ophakemeko?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "Kghani uzwa ubuhlungu, ukuqina namkha ukugandeleleka esifubeni, nawuphumulako namkha nawusebenzisa umzimba?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "Kghani {months, plural, one {enyangeni e-# edlulileko} other {eenyangeni ezi-# ezidlulileko}}, ukhe waquleka, namkha wehluleka ukujama uqine ngombana bewunesiyezi?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "Kghani unesinye isifo esithatha isikhathi eside, njengesifo setjhukela, i-asma, isithuthwana, namkha isifo samaphaphu namkha seenso?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "Kghani usebenzisa imitjhoga oyitlolelweko yesifo esithatha isikhathi eside?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "Kghani unomraro wamathambo, wamalunga womzimba namkha wemisipha (isibonelo, umhlana, amadolo, iinyonga namkha amahlombe) ongaba mumbi khulu ngokuzithabulula?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "Kghani udorhodere ukutjele bona unciphise ukusebenzisa umzimba, namkha uzithabulule kwaphela ngaphasi kokutjhejwa ngezokwelapha?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "Kghani ukhulelwe, namkha ubelethe {months, plural, one {enyangeni e-# edlulileko} other {eenyangeni ezi-# ezidlulileko}}?", "h": "3a1b2488", "by": "mt" }
+}

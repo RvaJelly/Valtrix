@@ -1,0 +1,18 @@
+{
+  "childSafety": { "t": "Umntwana osengozini", "h": "accdd9b0", "by": "mt" },
+  "intimateImage": { "t": "Isithombe sangasese ekwabelenwe ngaso ngaphandle kwemvumo", "h": "c503a8fe", "by": "mt" },
+  "threat": { "t": "Ukuthusela ngenturhu", "h": "90bd86e8", "by": "mt" },
+  "selfHarm": { "t": "Ukuzilimaza namkha ukuzibulala", "h": "6c414f6f", "by": "mt" },
+  "nudity": { "t": "Ubunqunu namkha okomseme", "h": "cedcc977", "by": "mt" },
+  "hate": { "t": "Ihloyo", "h": "e562e8ea", "by": "mt" },
+  "harassment": { "t": "Ukutlhorisa namkha ukulandelela umuntu", "h": "6ef94809", "by": "mt" },
+  "falseClaims": { "t": "Amala alimaza igama lomuntu", "h": "91de84c2", "by": "mt" },
+  "copyright": { "t": "Ilungelo lomnikazi namkha umvumo", "h": "f0c66fb5", "by": "mt" },
+  "dangerous": { "t": "Isitjhijilo namkha isidakamizwa esiyingozi", "h": "9031bf1c", "by": "mt" },
+  "impersonation": { "t": "Ukuzenza omunye umuntu", "h": "3db43948", "by": "mt" },
+  "scam": { "t": "Ubukhohlisi", "h": "c24319fa", "by": "mt" },
+  "underage": { "t": "Ungaphasi kwe-{age, number}", "h": "d06ec7ec", "by": "mt" },
+  "spam": { "t": "Ispamu", "h": "94a9eac4", "by": "mt" },
+  "inappropriate": { "t": "Ukuziphatha okungakafaneli", "h": "c8b37e90", "by": "mt" },
+  "other": { "t": "Enye into", "h": "cc728431", "by": "mt" }
+}

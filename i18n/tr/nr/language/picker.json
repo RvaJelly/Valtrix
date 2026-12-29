@@ -1,0 +1,11 @@
+{
+  "title": { "t": "Khetha ilimi lakho", "h": "8e2d0664", "by": "mt" },
+  "suggested": { "t": "Okuphakanyisiweko", "h": "93b63bab", "by": "mt" },
+  "all": { "t": "Woke amalimi", "h": "acce3d0e", "by": "mt" },
+  "search": { "t": "Sesha amalimi", "h": "98cdcf4f", "by": "mt" },
+  "none": { "t": "Akunalimi elikhambelana no-“{query}”.", "h": "f78ed724", "by": "mt" },
+  "machine": { "t": "Ngomtjhini", "h": "eb828b3c", "by": "mt" },
+  "rowLabel": { "t": "{own}, {name}", "h": "965e6274", "by": "mt" },
+  "continue": { "t": "Ragela phambili", "h": "31fbef16", "by": "mt" },
+  "later": { "t": "Ungakutjhugulula ngemva kwesikhathi ku-“{@shared.notify.label.settings}”.", "h": "1b9295d8", "by": "mt" }
+}

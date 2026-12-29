@@ -1,0 +1,302 @@
+{
+  "plan.title": {
+    "t": "Leano la phepo",
+    "h": "8dd371a3",
+    "by": "mt"
+  },
+  "plan.checkFood": {
+    "t": "Lekola sejo",
+    "h": "234501ff",
+    "by": "mt"
+  },
+  "plan.checkFoodSpoken": {
+    "t": "{@coach.nutrition.plan.checkFood}: nyaka dikhalori le diphepo tša sona",
+    "h": "d3517b46",
+    "by": "mt"
+  },
+  "plan.loadFailed": {
+    "t": "Leano la phepo la ga {first} ga se la laišwa.",
+    "h": "0be46ff7",
+    "by": "mt"
+  },
+  "plan.kcalField": {
+    "t": "Dikhalori ka letšatši (kcal)",
+    "h": "622b2400",
+    "by": "mt"
+  },
+  "plan.kcalExample": {
+    "t": "Mohlala: {example}",
+    "h": "e68628ef",
+    "by": "mt"
+  },
+  "plan.macroField": {
+    "t": "{macro, select, protein {Proteine (g)} carbs {Carbs (g)} other {Makhura (g)}}",
+    "h": "1bc047bd",
+    "by": "mt"
+  },
+  "plan.macroSum": {
+    "t": "{state, select, under {Proteine, carbs le makhura ka moka di dira {kcal, number} kcal. Ke {diff, number} kcal ka tlase ga dikhalori tša letšatši.} over {Proteine, carbs le makhura ka moka di dira {kcal, number} kcal. Ke {diff, number} kcal ka godimo ga dikhalori tša letšatši.} same {Proteine, carbs le makhura ka moka di dira {kcal, number} kcal.} other {Proteine le carbs di na le {carbs, number} kcal ka gramo, makhura a na le {fat, number}.}}",
+    "h": "08314207",
+    "by": "mt"
+  },
+  "plan.meals": {
+    "t": "Dinako tša dijo",
+    "h": "6b2598d9",
+    "by": "mt"
+  },
+  "plan.mealField": {
+    "t": "Dijo tša {n, number}",
+    "h": "59ae09d9",
+    "by": "mt"
+  },
+  "plan.mealExample": {
+    "t": "Mohlala: Difihlolo",
+    "h": "462bf1df",
+    "by": "mt"
+  },
+  "plan.removeMeal": {
+    "t": "{named, select, yes {Tloša {name}} other {Tloša dijo tša {n, number}}}",
+    "h": "f60bc23d",
+    "by": "mt"
+  },
+  "plan.whatToEat": {
+    "t": "Seo se jewago",
+    "h": "7ed2f339",
+    "by": "mt"
+  },
+  "plan.whatToEatExample": {
+    "t": "Mohlala: mae a mararo, borotho bjo bo bešitšwego le kofi",
+    "h": "14caf573",
+    "by": "mt"
+  },
+  "plan.addMeal": {
+    "t": "Tsenya dijo",
+    "h": "fe642f18",
+    "by": "mt"
+  },
+  "plan.notesField": {
+    "t": "Dinouto tša leano",
+    "h": "9c92b363",
+    "by": "mt"
+  },
+  "plan.notesExample": {
+    "t": "Mohlala: enwa dilitara tše pedi tša meetse ka letšatši",
+    "h": "fdaea99b",
+    "by": "mt"
+  },
+  "plan.emptyMeals": {
+    "t": "{count, plural, =1 {Dijo tše di se nago selo go “{@coach.nutrition.plan.whatToEat}” di ka se bolokwe.} one {Dijo tše di se nago selo go “{@coach.nutrition.plan.whatToEat}” di ka se bolokwe.} other {Dijo tše di se nago selo go “{@coach.nutrition.plan.whatToEat}” di ka se bolokwe.}}",
+    "h": "3d9d18db",
+    "by": "mt"
+  },
+  "plan.wholeNumbers": {
+    "t": "Šomiša dipalo tše di feletšego go dikhalori, proteine, carbs le makhura.",
+    "h": "9de3f505",
+    "by": "mt"
+  },
+  "plan.kcalRange": {
+    "t": "Dikhalori tša letšatši di be magareng ga {min, number} le {max, number}.",
+    "h": "23bf0ed4",
+    "by": "mt"
+  },
+  "plan.gramsHigh": {
+    "t": "Digramo tšeo di bonala di le godimo kudu. Di lekole.",
+    "h": "42aa0fb5",
+    "by": "mt"
+  },
+  "plan.nothing": {
+    "t": "Tsenya dikhalori tša letšatši, dijo goba nouto pele.",
+    "h": "6fab4081",
+    "by": "mt"
+  },
+  "plan.save": {
+    "t": "Boloka leano",
+    "h": "ff092576",
+    "by": "mt"
+  },
+  "plan.cancel": {
+    "t": "Khansela",
+    "h": "19766ed6",
+    "by": "mt"
+  },
+  "plan.remove": {
+    "t": "Tloša leano",
+    "h": "6421a03a",
+    "by": "mt"
+  },
+  "plan.saveFailed": {
+    "t": "Leano ga se la bolokwa. Leka gape.",
+    "h": "2c602a91",
+    "by": "mt"
+  },
+  "plan.saveOffline": {
+    "t": "Leano ga se la bolokwa. Lekola kgokagano ya gago ya inthanete gomme o leke gape.",
+    "h": "1f9e4fcf",
+    "by": "mt"
+  },
+  "plan.removeFailed": {
+    "t": "Leano ga se la tlošwa. Leka gape.",
+    "h": "7f4ec567",
+    "by": "mt"
+  },
+  "plan.removeTitle": {
+    "t": "Tloša leano la phepo?",
+    "h": "77900ecb",
+    "by": "mt"
+  },
+  "plan.removeBody": {
+    "t": "{first} a ka se hlwe a le bona ka gare ga app ya Voltrix.",
+    "h": "1042c88b",
+    "by": "mt"
+  },
+  "plan.removeConfirm": {
+    "t": "Tloša",
+    "h": "c3812fc4",
+    "by": "mt"
+  },
+  "plan.intro": {
+    "t": "{linked, select, yes {Beela {first} dikhalori, proteine, carbs le makhura tša letšatši le seo a ka se jago nakong ye nngwe le ye nngwe ya dijo. O di bona ka gare ga app ya Voltrix.} other {Beela {first} dikhalori, proteine, carbs le makhura tša letšatši le seo a ka se jago nakong ye nngwe le ye nngwe ya dijo. O tla di bona ka gare ga app ya Voltrix ge a amogetše taletšo ya gago.}}",
+    "h": "67cfa751",
+    "by": "mt"
+  },
+  "plan.set": {
+    "t": "Bea leano la phepo",
+    "h": "6c6625da",
+    "by": "mt"
+  },
+  "plan.dailyCalories": {
+    "t": "Dikhalori ka letšatši",
+    "h": "13611de4",
+    "by": "mt"
+  },
+  "plan.notSet": {
+    "t": "Ga se tša bewa",
+    "h": "4895f731",
+    "by": "mt"
+  },
+  "plan.notes": {
+    "t": "Dinouto",
+    "h": "8a7525b1",
+    "by": "mt"
+  },
+  "plan.seen": {
+    "t": "{linked, select, yes {{first} o bona leano le ka gare ga app ya Voltrix.} other {{first} o tla bona leano le ka gare ga app ya Voltrix ge a amogetše taletšo ya gago.}}",
+    "h": "9deb2289",
+    "by": "mt"
+  },
+  "plan.edit": {
+    "t": "Fetola leano",
+    "h": "799a7a72",
+    "by": "mt"
+  },
+  "diary.title": {
+    "t": "Pukutšatši ya dijo",
+    "h": "193839fa",
+    "by": "mt"
+  },
+  "diary.dayBefore": {
+    "t": "Letšatši le le fetilego",
+    "h": "20dff249",
+    "by": "mt"
+  },
+  "diary.dayAfter": {
+    "t": "Letšatši le le latelago",
+    "h": "e689fd04",
+    "by": "mt"
+  },
+  "diary.dayTitle": {
+    "t": "{which, select, today {{@format.app.day.today}} yesterday {{@format.app.day.yesterday}. Eya go lehono} tomorrow {{@format.app.day.tomorrow}. Eya go lehono} other {{day, date, long}. Eya go lehono}}",
+    "h": "2762beee",
+    "by": "mt"
+  },
+  "diary.loadFailed": {
+    "t": "Pukutšatši ya dijo ga se ya laišwa. Lekola kgokagano ya gago ya inthanete gomme o leke gape.",
+    "h": "a39f48fa",
+    "by": "mt"
+  },
+  "diary.daySpoken": {
+    "t": "{which, select, today {{@format.app.day.today}} yesterday {{@format.app.day.yesterday}} tomorrow {{@format.app.day.tomorrow}} other {{day, date, long}}}: {logged, select, yes {{kcal, number} kcal} other {ga go selo se se ngwadilwego}}",
+    "h": "927e0093",
+    "by": "mt"
+  },
+  "diary.empty": {
+    "t": "{first} ga se a ngwala dijo letšatšing le.",
+    "h": "80951fa9",
+    "by": "mt"
+  },
+  "diary.foodSpoken": {
+    "t": "{name}, {unit, select, g {{amount, number} g} ml {{amount, number} ml} other {{amount, plural, one {kabelo ye #} other {dikabelo tše #}}}}, {kcal, number} kcal",
+    "h": "d8179873",
+    "by": "mt"
+  },
+  "diary.foodLine": {
+    "t": "{branded, select, yes {{brand} · {unit, select, g {{amount, number} g} ml {{amount, number} ml} other {{amount, plural, one {kabelo ye #} other {dikabelo tše #}}}}} other {{unit, select, g {{amount, number} g} ml {{amount, number} ml} other {{amount, plural, one {Kabelo ye #} other {Dikabelo tše #}}}}}}",
+    "h": "7fa2c9cf",
+    "by": "mt"
+  },
+  "check.title": {
+    "t": "Lekola sejo",
+    "h": "234501ff",
+    "by": "mt"
+  },
+  "check.scan": {
+    "t": "Sekena barcode",
+    "h": "d5b6f0c5",
+    "by": "mt"
+  },
+  "check.scanHint": {
+    "t": "Šupa pakete ka khamera",
+    "h": "2407ec1f",
+    "by": "mt"
+  },
+  "check.or": {
+    "t": "goba nyaka ka leina",
+    "h": "1b616b89",
+    "by": "mt"
+  },
+  "check.example": {
+    "t": "Mohlala: Weet-Bix",
+    "h": "62a52bd4",
+    "by": "mt"
+  },
+  "check.searchSpoken": {
+    "t": "Nyaka dijo",
+    "h": "daf5a226",
+    "by": "mt"
+  },
+  "check.search": {
+    "t": "Nyaka",
+    "h": "49c266ba",
+    "by": "mt"
+  },
+  "check.searchFailed": {
+    "t": "Ga se ra kgona go nyaka gabjale. Leka gape.",
+    "h": "7885ce1c",
+    "by": "mt"
+  },
+  "check.openFailed": {
+    "t": "Ga se ra kgona go bula sejo seo. Leka gape.",
+    "h": "e7373e14",
+    "by": "mt"
+  },
+  "check.credit": {
+    "t": "{@shared.food.credit}. Ditšweletšwa tša seleteng sa gago di bonala pele.",
+    "h": "56862b82",
+    "by": "mt"
+  },
+  "check.nothing": {
+    "t": "Ga go selo se se hweditšwego ka “{query}”. Leka mantšu a mangwe goba o sekene barcode.",
+    "h": "d7325b37",
+    "by": "mt"
+  },
+  "scan.notFound": {
+    "t": "Ga se ra hwetša {code}. Leka go se nyaka ka leina.",
+    "h": "d0c76e26",
+    "by": "mt"
+  },
+  "scan.failed": {
+    "t": "Ga se ra kgona go nyaka seo gabjale. Leka gape.",
+    "h": "81f08cff",
+    "by": "mt"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "question": {
+    "t": "Tirhisa {app, select, coach {Voltrix Coach} other {Voltrix}} hi Xitsonga?",
+    "h": "3394ca08",
+    "by": "mt"
+  },
+  "switch": {
+    "t": "Cinca",
+    "h": "39921a74",
+    "by": "mt"
+  },
+  "keep": {
+    "t": "Tshama na Xitsonga",
+    "h": "ca351f6f",
+    "by": "mt"
+  }
+}

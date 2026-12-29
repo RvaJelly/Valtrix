@@ -1,0 +1,682 @@
+{
+  "accountIsntReadyYet": {
+    "t": "Akhawunti ya wena a yi si lunga. Ringeta nakambe endzhaku ka nkarhinyana.",
+    "h": "fe8900d2",
+    "by": "mt"
+  },
+  "addWorkoutProgramsWeeks": {
+    "t": "Rhanga u engetela ku jima eka mavhiki ya nongonoko.",
+    "h": "ae709c80",
+    "by": "mt"
+  },
+  "agreeSeeFirst": {
+    "t": "Rhanga u pfumela leswi {name} a nga ta swi vona.",
+    "h": "909d3e6b",
+    "by": "mt"
+  },
+  "agreeSeeFirstNoName": {
+    "t": "Rhanga u pfumela leswi muleteri loyi a nga ta swi vona.",
+    "h": "7d8db284",
+    "by": "mt"
+  },
+  "alreadyTrainerChangeLeave": {
+    "t": "Se u na muleteri. Ku cinca, rhanga u siya muleteri wa wena eka Malulamiselo.",
+    "h": "c9359f41",
+    "by": "mt"
+  },
+  "answerEveryQuestionYes": {
+    "t": "Hlamula swivutiso hinkwaswo hi ina kumbe e-e.",
+    "h": "7fa42507",
+    "by": "mt"
+  },
+  "answeredRequestAlready": {
+    "t": "Se u hlamurile xikombelo lexi.",
+    "h": "7fbb26db",
+    "by": "mt"
+  },
+  "appSentSomethingUnexpected": {
+    "t": "Ku rhumeriwile leswi nga languteriwangiki. Pfuxeta Voltrix u tlhela u ringeta.",
+    "h": "8820d82c",
+    "by": "mt"
+  },
+  "askedTrainerAlreadyWait": {
+    "t": "Se u komberile muleteri. Yimela nhlamulo, kumbe u rhanga u koka xikombelo xexo.",
+    "h": "d78f1cd8",
+    "by": "mt"
+  },
+  "bookOwnTrainerOnly": {
+    "t": "U nga bukha na muleteri wa wena ntsena.",
+    "h": "cd20066a",
+    "by": "mt"
+  },
+  "bookedLotTodayTry": {
+    "t": "U bukhile ko tala namuntlha. Ringeta nakambe mundzuku.",
+    "h": "bf7fc71e",
+    "by": "mt"
+  },
+  "cantCallYourself": {
+    "t": "A wu nge tifoneli",
+    "h": "dd495c0c",
+    "by": "mt"
+  },
+  "cantReport": {
+    "t": "A wu nge swi viki sweswo.",
+    "h": "82019737",
+    "by": "mt"
+  },
+  "cantReportYourself": {
+    "t": "A wu nge tiviki.",
+    "h": "b2c6d06f",
+    "by": "mt"
+  },
+  "checkInNoLonger": {
+    "t": "Xiviko lexi xa vhiki a xa ha kumeki.",
+    "h": "0d429a48",
+    "by": "mt"
+  },
+  "chooseOnOrOff": {
+    "t": "Hlawula: lumeka kumbe tima.",
+    "h": "726f7103",
+    "by": "mt"
+  },
+  "chooseReason": {
+    "t": "Hlawula xivangelo.",
+    "h": "afb1e2e2",
+    "by": "mt"
+  },
+  "chooseReport": {
+    "t": "Hlawula leswi u swi vikaka.",
+    "h": "c5b4c690",
+    "by": "mt"
+  },
+  "clientAlreadyConnected": {
+    "t": "Se u hlangene na khasimende leri.",
+    "h": "1a903c8e",
+    "by": "mt"
+  },
+  "clientArchivedRestoreFirst": {
+    "t": "Khasimende leri ri le vuhlayiselweni. Rhanga u ri tlherisela.",
+    "h": "ea4ec49c",
+    "by": "mt"
+  },
+  "clientCantBooked": {
+    "t": "Khasimende leri a ri nge bukheriwi sweswi.",
+    "h": "657b6778",
+    "by": "mt"
+  },
+  "clientCantGetPack": {
+    "t": "Khasimende leri a ri nge kumi phakeji sweswi.",
+    "h": "2058b716",
+    "by": "mt"
+  },
+  "clientCantGetPlan": {
+    "t": "Khasimende leri a ri nge kumi pulani sweswi.",
+    "h": "ef3ffaa7",
+    "by": "mt"
+  },
+  "clientCantInvited": {
+    "t": "Khasimende leri a ri nge rhambiwi.",
+    "h": "3ef71e6c",
+    "by": "mt"
+  },
+  "clientWithdrewRequest": {
+    "t": "Khasimende ri kokile xikombelo lexi.",
+    "h": "cbe18611",
+    "by": "mt"
+  },
+  "confirmEmailFirstEnter": {
+    "t": "Rhanga u tiyisisa imeyili ya wena, kutani u nghenisa khodi.",
+    "h": "ac451751",
+    "by": "mt"
+  },
+  "confirmEmailFirstSend": {
+    "t": "Rhanga u tiyisisa imeyili ya wena, kutani u rhumela xikombelo.",
+    "h": "0f2733a4",
+    "by": "mt"
+  },
+  "dayTooFarAhead": {
+    "t": "Siku rero ra ha ri kule ngopfu ku ri bukha. Hlawula siku ra le kusuhi.",
+    "h": "be0c83db",
+    "by": "mt"
+  },
+  "emailAddressCantUsed": {
+    "t": "Adirese yoleyo ya imeyili a yi nge tirhisiwi eka Voltrix.",
+    "h": "a8a4af7e",
+    "by": "mt"
+  },
+  "enterPackPriceUp": {
+    "t": "Nghenisa nxavo wa phakeji wo fika eka {max, number} hi sexini.",
+    "h": "85139d9e",
+    "by": "mt"
+  },
+  "enterPriceUp": {
+    "t": "Nghenisa nxavo wo fika eka {max, number}.",
+    "h": "c14233d1",
+    "by": "mt"
+  },
+  "enterPriceWholePack": {
+    "t": "Nghenisa nxavo wa phakeji hinkwayo, ku fika eka {max, number}.",
+    "h": "7f88061f",
+    "by": "mt"
+  },
+  "freeTrialEndedSubscribe": {
+    "t": "Nkarhi wa wena wo ringeta wa mahala wu herile. Tsarisela ku ya emahlweni.",
+    "h": "07738d34",
+    "by": "mt"
+  },
+  "generic": {
+    "t": "Ku na leswi nga fambangiki kahle. Ringeta nakambe.",
+    "h": "4def98c8",
+    "by": "mt"
+  },
+  "giveTimeNameLike": {
+    "t": "Nyika nkarhi lowu vito, ku fana na “Tlilasi ya ntlawa”.",
+    "h": "a3fed2db",
+    "by": "mt"
+  },
+  "habitCantSaved": {
+    "t": "Ntolovelo wolowo a wu nge hlayisiwi.",
+    "h": "14390332",
+    "by": "mt"
+  },
+  "habitsLoggedLastMonth": {
+    "t": "Mitolovelo yi nga tsariwa ya n’hweti leyi hundzeke ntsena.",
+    "h": "4e41a060",
+    "by": "mt"
+  },
+  "inviteNoLongerAvailable": {
+    "t": "Xirhambo lexi a xa ha kumeki.",
+    "h": "457aedb3",
+    "by": "mt"
+  },
+  "language.invalid": {
+    "t": "Khodi yoleyo ya ririmi a yi tirhi.",
+    "h": "f24bde7b",
+    "by": "mt"
+  },
+  "markUpTime": {
+    "t": "Fungha ku fika eka {max, number} hi nkarhi wun’we.",
+    "h": "04d76d1d",
+    "by": "mt"
+  },
+  "messageCancel": {
+    "t": "Rhumela {name} hungu ku khansela.",
+    "h": "029306ad",
+    "by": "mt"
+  },
+  "messageCancelNoName": {
+    "t": "Rhumela muleteri wa wena hungu ku khansela.",
+    "h": "5fbd7571",
+    "by": "mt"
+  },
+  "nameBusinessFirst": {
+    "t": "Rhanga u nyika bindzu ra wena vito.",
+    "h": "d7c00afb",
+    "by": "mt"
+  },
+  "nothingSave": {
+    "t": "A ku na swo hlayisa.",
+    "h": "af809a44",
+    "by": "mt"
+  },
+  "onlyTrainerChange": {
+    "t": "I muleteri ntsena loyi a nga cincaka leswi.",
+    "h": "085b561e",
+    "by": "mt"
+  },
+  "onlyVoltrixCoachAccount": {
+    "t": "Akhawunti ya Voltrix Coach ntsena yi na nkarhi wo ringeta wa mahala.",
+    "h": "b29e07d8",
+    "by": "mt"
+  },
+  "ownProfile": {
+    "t": "Leyi i phurofayili ya wena.",
+    "h": "0837f1bf",
+    "by": "mt"
+  },
+  "packAnotherClient": {
+    "t": "Phakeji yoleyo i ya khasimende rin’wana.",
+    "h": "391abdf5",
+    "by": "mt"
+  },
+  "packEndsBeforeSession": {
+    "t": "Phakeji yoleyo yi hela sexini leyi yi nga si fika.",
+    "h": "550bbe34",
+    "by": "mt"
+  },
+  "packHoldsSessions": {
+    "t": "Phakeji yi va na {max, plural, one {sexini ya {min, number}–#} other {tisexini ta {min, number}–#}}.",
+    "h": "fa6aaf86",
+    "by": "mt"
+  },
+  "packNoSessionsLeft": {
+    "t": "Phakeji yoleyo a ya ha ri na tisexini.",
+    "h": "c9ddd9f9",
+    "by": "mt"
+  },
+  "packSessionsBookedOr": {
+    "t": "Phakeji leyi yi na {count, plural, one {sexini ya # leyi bukhiweke kumbe leyi endliweke} other {tisexini ta # leti bukhiweke kumbe leti endliweke}}. Hlawula {count, number} kumbe ku tlula.",
+    "h": "cc86f06b",
+    "by": "mt"
+  },
+  "personIsntOnVoltrix": {
+    "t": "Munhu yoloye a nga ha ri kona eka Voltrix.",
+    "h": "2915ef17",
+    "by": "mt"
+  },
+  "personJoinedAnotherTrainer": {
+    "t": "Munhu loyi u joyinile muleteri un’wana.",
+    "h": "ac99a408",
+    "by": "mt"
+  },
+  "personJoinedClientDeleted": {
+    "t": "Munhu loyi a joyineke tanihi khasimende leri u surile akhawunti ya yena ya Voltrix. N’wi engetele nakambe tanihi khasimende lerintshwa.",
+    "h": "ccba3e43",
+    "by": "mt"
+  },
+  "personsVoltrixAccountNo": {
+    "t": "Akhawunti ya Voltrix ya munhu loyi a ya ha kumeki.",
+    "h": "c82fc8a5",
+    "by": "mt"
+  },
+  "phoneNumberCantUsed": {
+    "t": "Nomboro yoleyo ya foni a yi nge tirhisiwi eka Voltrix.",
+    "h": "e28cb72d",
+    "by": "mt"
+  },
+  "phoneNumberCantUsedOn": {
+    "t": "Nomboro yoleyo ya foni a yi nge tirhisiwi eka Voltrix. Yi tshike, kumbe u tirhisa nomboro yin’wana.",
+    "h": "2f5883ff",
+    "by": "mt"
+  },
+  "phonesNotificationAddressIsnt": {
+    "t": "Adirese ya switiviso ya foni leyi a yi tirhi.",
+    "h": "fad43504",
+    "by": "mt"
+  },
+  "pickDayInSame": {
+    "t": "Hlawula siku ra vhiki rero leri u lavaka ku yisa tisexini hinkwato eka rona.",
+    "h": "7d27580d",
+    "by": "mt"
+  },
+  "pickDayPaid": {
+    "t": "Hlawula siku leri ku hakeriweke.",
+    "h": "fb0f2e72",
+    "by": "mt"
+  },
+  "pickDaysFromMonday": {
+    "t": "Hlawula masiku, Musumbhunuku ku fika Sonta.",
+    "h": "64611819",
+    "by": "mt"
+  },
+  "pickEndDateFrom": {
+    "t": "Hlawula siku ro hetelela ku sukela namuntlha, ku fika {max, plural, one {lembe ra #} other {malembe ya #}}.",
+    "h": "54e653dd",
+    "by": "mt"
+  },
+  "pickFirstDayWithin": {
+    "t": "Hlawula siku ro sungula ku nga si hundza lembe.",
+    "h": "a43b3742",
+    "by": "mt"
+  },
+  "pickHowPaid": {
+    "t": "Hlawula ndlela yo hakela.",
+    "h": "0ebe6de1",
+    "by": "mt"
+  },
+  "pickLastDayAfter": {
+    "t": "Hlawula siku ro hetelela endzhaku ka ro sungula, ku nga si hundza lembe.",
+    "h": "338c92bb",
+    "by": "mt"
+  },
+  "pickLastDayWithin": {
+    "t": "Hlawula siku ro hetelela ku nga si hundza lembe ku suka eka ro sungula.",
+    "h": "77c4cf77",
+    "by": "mt"
+  },
+  "pickMondayFromWeek": {
+    "t": "Hlawula Musumbhunuku ku sukela vhiki leri ku fika lembe leri taka.",
+    "h": "aa378597",
+    "by": "mt"
+  },
+  "pickSessionLengthsTrainer": {
+    "t": "Hlawula nkarhi wa sexini lowu muleteri wa wena a wu nyikaka.",
+    "h": "5b65916e",
+    "by": "mt"
+  },
+  "pickStartTimeLength": {
+    "t": "Hlawula nkarhi wo sungula, na ku leha ka {min, plural, one {minete ya #} other {timinete ta #}} ku fika eka {max, plural, one {awara ya #} other {tiawara ta #}}.",
+    "h": "a4a90b67",
+    "by": "mt"
+  },
+  "pickTime": {
+    "t": "Hlawula nkarhi.",
+    "h": "20976b66",
+    "by": "mt"
+  },
+  "pickTimeOnQuarter": {
+    "t": "Hlawula nkarhi wa kotara ya awara.",
+    "h": "635e735a",
+    "by": "mt"
+  },
+  "pickTimeStillCome": {
+    "t": "Hlawula nkarhi lowu nga si fikaka.",
+    "h": "8f386745",
+    "by": "mt"
+  },
+  "pickUpYearSessions": {
+    "t": "Hlawula tisexini to fika eka ta lembe.",
+    "h": "59c9b734",
+    "by": "mt"
+  },
+  "planEndedSubscribeAgain": {
+    "t": "Pulani ya wena yi herile. Tsarisela nakambe ku ya emahlweni.",
+    "h": "f64197e4",
+    "by": "mt"
+  },
+  "programNoLongerAvailable": {
+    "t": "Nongonoko wolowo a wa ha kumeki.",
+    "h": "ac37627d",
+    "by": "mt"
+  },
+  "programNoLongerOn": {
+    "t": "Nongonoko wolowo a wa ha ri kona eka pulani ya khasimende leri.",
+    "h": "4ec75519",
+    "by": "mt"
+  },
+  "programTooBigCopy": {
+    "t": "Nongonoko wolowo wu kule ngopfu ku wu khopiya.",
+    "h": "c12d02db",
+    "by": "mt"
+  },
+  "programTooBigGive": {
+    "t": "Nongonoko wolowo wu kule ngopfu ku wu nyika khasimende. Wu avanyise wu va minongonoko yimbirhi.",
+    "h": "96f3badf",
+    "by": "mt"
+  },
+  "programsRemoveNoLonger": {
+    "t": "U na {count, plural, one {nongonoko wa #} other {minongonoko ya #}}. Rhanga u susa leyi u nga ha yi tirhisiki.",
+    "h": "07cacb32",
+    "by": "mt"
+  },
+  "quietHoursNeedStart": {
+    "t": "Tiawara to miyela ti fanele ti sungula ni ku hela hi minkarhi yo hambana.",
+    "h": "7c1b4f2b",
+    "by": "mt"
+  },
+  "reelCantShared": {
+    "t": "Reel leyi a yi nge avelaniwi",
+    "h": "f6966198",
+    "by": "mt"
+  },
+  "repeatBookingNoLonger": {
+    "t": "Ku bukha koloko loku vuyelelaka a ka ha kumeki.",
+    "h": "7dc46df4",
+    "by": "mt"
+  },
+  "repeatBookingsStopNo": {
+    "t": "U na {count, plural, one {ku bukha ka # loku vuyelelaka} other {ku bukha ka # loku vuyelelaka}}. Rhanga u yimisa loku u nga ha ku tirhisiki.",
+    "h": "cc773412",
+    "by": "mt"
+  },
+  "requestExpiredTimePassed": {
+    "t": "Xikombelo lexi xi hundzeriwile: nkarhi wa xona wu hundzile.",
+    "h": "b9780910",
+    "by": "mt"
+  },
+  "requestNoLongerAvailable": {
+    "t": "Xikombelo lexi a xa ha kumeki.",
+    "h": "5d115973",
+    "by": "mt"
+  },
+  "requestWithdrawn": {
+    "t": "Xikombelo lexi xi kokiwile.",
+    "h": "86362957",
+    "by": "mt"
+  },
+  "seeUpWeeksAhead": {
+    "t": "U nga vona {max, plural, one {vhiki ra # leri taka} other {mavhiki ya # lama taka}} ntsena.",
+    "h": "cb5e42d9",
+    "by": "mt"
+  },
+  "sentLotReportsToday": {
+    "t": "U rhumerile swivilelo swo tala namuntlha. Ringeta nakambe mundzuku.",
+    "h": "38e81cec",
+    "by": "mt"
+  },
+  "sentRequestsTodayTry": {
+    "t": "U rhumerile {count, plural, one {xikombelo xa #} other {swikombelo swa #}} namuntlha. Ringeta nakambe mundzuku.",
+    "h": "f5f327a9",
+    "by": "mt"
+  },
+  "sessionDoesntRepeat": {
+    "t": "Sexini leyi a yi vuyeleli.",
+    "h": "043b0eb5",
+    "by": "mt"
+  },
+  "sessionMarkedAlready": {
+    "t": "Sexini leyi se yi funghiwile.",
+    "h": "d247cf38",
+    "by": "mt"
+  },
+  "sessionMarkedDoneOr": {
+    "t": "Sexini yi nga funghiwa “Endliwile” kumbe “Ku nga ti” loko yi sungurile ntsena.",
+    "h": "c4b9d3ef",
+    "by": "mt"
+  },
+  "sessionMarkedPaidMark": {
+    "t": "Sexini leyi yi funghiwile “Hakeriwile”. Yi funghe “A yi si hakeriwa” u nga si yi veka eka phakeji.",
+    "h": "b259839a",
+    "by": "mt"
+  },
+  "sessionNoLongerAvailable": {
+    "t": "Sexini leyi a ya ha kumeki.",
+    "h": "5d1652d7",
+    "by": "mt"
+  },
+  "sessionPaidPackMark": {
+    "t": "Sexini leyi yi hakeriwile hi phakeji ya yona. Fungha leswaku phakeji yi hakeriwile.",
+    "h": "587d5438",
+    "by": "mt"
+  },
+  "sessionsBookedAlreadyBook": {
+    "t": "Se u na {count, plural, one {sexini ya # leyi bukhiweke} other {tisexini ta # leti bukhiweke}}. Bukha tin’wana endzhaku ka leyi landzelaka.",
+    "h": "f7b4ac8d",
+    "by": "mt"
+  },
+  "sessionsOnPackRun": {
+    "t": "Tisexini ta phakeji leyi ti hundza siku rero. Hlawula siku ra le ndzhaku.",
+    "h": "f2818d95",
+    "by": "mt"
+  },
+  "showDaysTime": {
+    "t": "Kombisa {max, plural, one {siku ra {min, number}–#} other {masiku ya {min, number}–#}} hi nkarhi wun’we.",
+    "h": "4c745e83",
+    "by": "mt"
+  },
+  "signInFirst": {
+    "t": "Rhanga u nghena.",
+    "h": "1ba0ae88",
+    "by": "mt"
+  },
+  "skipUpWeeks": {
+    "t": "Tlula ku fika eka {max, plural, one {vhiki ra #} other {mavhiki ya #}}.",
+    "h": "b7a60fd1",
+    "by": "mt"
+  },
+  "somethingElseTime": {
+    "t": "Sweswi u na swin’wana hi nkarhi wolowo.",
+    "h": "464ca71c",
+    "by": "mt"
+  },
+  "startProgramOnMonday": {
+    "t": "Sungula nongonoko hi Musumbhunuku.",
+    "h": "a385409c",
+    "by": "mt"
+  },
+  "startRepeatBookingTime": {
+    "t": "Sungula ku bukha loku vuyelelaka hi nkarhi lowu nga si fikaka.",
+    "h": "5113f1fe",
+    "by": "mt"
+  },
+  "templateNoLongerAvailable": {
+    "t": "Xivumbeko xexo a xa ha kumeki.",
+    "h": "f452f09c",
+    "by": "mt"
+  },
+  "thatsLotWorkoutsDay": {
+    "t": "Koloko i ku jima ko tala ngopfu eka siku rin’we. Ringeta nakambe mundzuku.",
+    "h": "886a0418",
+    "by": "mt"
+  },
+  "thatsMoreSetsWorkout": {
+    "t": "Tisete ti tlula leti nga hlayisiwaka eka ku jima kun’we.",
+    "h": "6fd3af8a",
+    "by": "mt"
+  },
+  "tickAllThreeBoxes": {
+    "t": "Thika mabokisi hinkwawo manharhu ku pfumela Swipimelo.",
+    "h": "98d044f3",
+    "by": "mt"
+  },
+  "tickOffLeastSet": {
+    "t": "Thika sete yin’we kumbe ku tlula ku hlayisa ku jima.",
+    "h": "ff34feff",
+    "by": "mt"
+  },
+  "timeIsntOpenBooking": {
+    "t": "Nkarhi wolowo a wu pfulekelangi ku bukha. Hlawula nkarhi wun’wana.",
+    "h": "1803a0f3",
+    "by": "mt"
+  },
+  "timeTakenPickAnother": {
+    "t": "Nkarhi wolowo wa ha ku tekiwa. Hlawula nkarhi wun’wana.",
+    "h": "0c68f979",
+    "by": "mt"
+  },
+  "timeTooSoonBook": {
+    "t": "Nkarhi wolowo wu le kusuhi ngopfu. Hlawula nkarhi wa le ndzhaku.",
+    "h": "cf2e6148",
+    "by": "mt"
+  },
+  "timeZoneIsntKnown": {
+    "t": "Zoni yoleyo ya nkarhi a yi tiveki. Hlawula yin’we eka nxaxamelo.",
+    "h": "4bf02197",
+    "by": "mt"
+  },
+  "tooLateCancelIn": {
+    "t": "Nkarhi wo khansela eka Voltrix wu hundzile. Rhumela {name} hungu.",
+    "h": "5ac9d5a1",
+    "by": "mt"
+  },
+  "tooLateCancelInNoName": {
+    "t": "Nkarhi wo khansela eka Voltrix wu hundzile. Rhumela muleteri wa wena hungu.",
+    "h": "87275687",
+    "by": "mt"
+  },
+  "tooManyTriesWait": {
+    "t": "U ringetile ko tala ngopfu. Yima awara u tlhela u ringeta.",
+    "h": "6cdfbe6d",
+    "by": "mt"
+  },
+  "trainerCantTakeBookings": {
+    "t": "Muleteri wa wena a nge swi koti ku amukela ku bukha eka Voltrix sweswi. N’wi rhumele hungu ku bukha.",
+    "h": "ab05fa91",
+    "by": "mt"
+  },
+  "trainerDoesntTakeBookings": {
+    "t": "Muleteri wa wena a nga amukeli ku bukha eka Voltrix. N’wi rhumele hungu ku bukha.",
+    "h": "7707140e",
+    "by": "mt"
+  },
+  "trainerIsntTakingNew": {
+    "t": "Muleteri loyi a nga teki makhasimende lamantshwa sweswi.",
+    "h": "49bc8398",
+    "by": "mt"
+  },
+  "trainerIsntTakingRequests": {
+    "t": "Muleteri loyi a nga amukeli swikombelo eka Voltrix.",
+    "h": "67def01b",
+    "by": "mt"
+  },
+  "trainerPausedSessionsMessage": {
+    "t": "Muleteri wa wena u wisisile tisexini ta wena. N’wi rhumele hungu ku bukha.",
+    "h": "e5eb19d8",
+    "by": "mt"
+  },
+  "trainerSaidNoLast": {
+    "t": "Muleteri loyi u arile xikombelo xa wena xo hetelela. U nga kombela nakambe {days, plural, one {siku ra #} other {masiku ya #}} endzhaku ka nhlamulo ya yena.",
+    "h": "132bc678",
+    "by": "mt"
+  },
+  "typeFullNameSign": {
+    "t": "Tsala vito ra wena hinkwaro ku sayina.",
+    "h": "c1bb2efc",
+    "by": "mt"
+  },
+  "versionTermsIsntPublished": {
+    "t": "Vhexini yoleyo ya Swipimelo a yi si humesiwa.",
+    "h": "86d0bc23",
+    "by": "mt"
+  },
+  "voltrixCantMakeAccount": {
+    "t": "Voltrix a yi swi koti ku pfula akhawunti hi vuxokoxoko lebyi.",
+    "h": "3007981d",
+    "by": "mt"
+  },
+  "voltrixCoachAccountDelete": {
+    "t": "Leyi i akhawunti ya Voltrix Coach. Yi sule eka Voltrix Coach.",
+    "h": "4016d389",
+    "by": "mt"
+  },
+  "voltrixCoachNotificationsTrainers": {
+    "t": "Switiviso swa Voltrix Coach i swa valeteri.",
+    "h": "d733f0a1",
+    "by": "mt"
+  },
+  "voltrixCoachPlanIsnt": {
+    "t": "Pulani ya wena ya Voltrix Coach a yi tirhi.",
+    "h": "637922f4",
+    "by": "mt"
+  },
+  "workoutCantSaved": {
+    "t": "Ku jima loku a ku nge hlayisiwi.",
+    "h": "28bdcea6",
+    "by": "mt"
+  },
+  "workoutIsntOnPlan": {
+    "t": "Ku jima loku a ku kona eka pulani ya wena hi siku rero.",
+    "h": "7493f6cb",
+    "by": "mt"
+  },
+  "workoutNeedsName": {
+    "t": "Ku jima ku lava vito.",
+    "h": "ce6aed46",
+    "by": "mt"
+  },
+  "workoutNoLongerAvailable": {
+    "t": "Ku jima koloko a ka ha kumeki.",
+    "h": "a713416d",
+    "by": "mt"
+  },
+  "workoutTooLongCopy": {
+    "t": "Ku jima koloko ku lehe ngopfu ku ku khopiya.",
+    "h": "8ec4f54e",
+    "by": "mt"
+  },
+  "workoutsSavedUpWeek": {
+    "t": "Ku jima ku nga hlayisiwa ku nga si hundza vhiki endzhaku ka loko ku endliwile.",
+    "h": "9f665cbe",
+    "by": "mt"
+  },
+  "workoutsStartTimeDoesnt": {
+    "t": "Nkarhi wo sungula wa ku jima a wu languteki wu ri kahle.",
+    "h": "7c41decf",
+    "by": "mt"
+  },
+  "writeReplyUpCharacters": {
+    "t": "Tsala nhlamulo ya {max, plural, one {letere ra #} other {maletere yo fika eka #}}.",
+    "h": "775a5fc2",
+    "by": "mt"
+  }
+}

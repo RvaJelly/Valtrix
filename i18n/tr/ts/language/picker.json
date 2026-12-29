@@ -1,0 +1,47 @@
+{
+  "title": {
+    "t": "Hlawula ririmi ra wena",
+    "h": "8e2d0664",
+    "by": "mt"
+  },
+  "suggested": {
+    "t": "Leti ringanyetiwaka",
+    "h": "93b63bab",
+    "by": "mt"
+  },
+  "all": {
+    "t": "Tindzimi hinkwato",
+    "h": "acce3d0e",
+    "by": "mt"
+  },
+  "search": {
+    "t": "Lavisisa tindzimi",
+    "h": "98cdcf4f",
+    "by": "mt"
+  },
+  "none": {
+    "t": "Ku hava ririmi ro fana na “{query}”.",
+    "h": "f78ed724",
+    "by": "mt"
+  },
+  "machine": {
+    "t": "Hi muchini",
+    "h": "eb828b3c",
+    "by": "mt"
+  },
+  "rowLabel": {
+    "t": "{own}, {name}",
+    "h": "965e6274",
+    "by": "mt"
+  },
+  "continue": {
+    "t": "Yana emahlweni",
+    "h": "31fbef16",
+    "by": "mt"
+  },
+  "later": {
+    "t": "U nga swi cinca endzhaku ka nkarhi eka {@shared.notify.label.settings}.",
+    "h": "1b9295d8",
+    "by": "mt"
+  }
+}

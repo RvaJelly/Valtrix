@@ -1,0 +1,12 @@
+{
+  "restart": {
+    "t": "Pfala {app, select, coach {Voltrix Coach} other {Voltrix}} u tlhela u yi pfula ku heta ku cinca",
+    "h": "b4abc5b7",
+    "by": "mt"
+  },
+  "restartSaved": {
+    "t": "Ririmi ra wena ri hlayisiwile.",
+    "h": "9155e37e",
+    "by": "mt"
+  }
+}

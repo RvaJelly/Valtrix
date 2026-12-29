@@ -1,0 +1,392 @@
+{
+  "welcome.kicker": {
+    "t": "Na muleteri wa wena",
+    "h": "30a9d6c4",
+    "by": "mt"
+  },
+  "welcome.headline": {
+    "t": "Tlakuka na\nmuleteri wa wena.",
+    "h": "ae61f114",
+    "by": "mt"
+  },
+  "welcome.tagline": {
+    "t": "Tisexini, ku jima na swakudya swo huma eka muleteri wa wena, endhawini yin’we yo rhula.",
+    "h": "70051504",
+    "by": "mt"
+  },
+  "welcome.sessions.title": {
+    "t": "Tisexini ta wena",
+    "h": "ae54860b",
+    "by": "mt"
+  },
+  "welcome.sessions.text": {
+    "t": "Ku bukha hinkwako, ku ri na xitsundzuxo.",
+    "h": "cf5da5b6",
+    "by": "mt"
+  },
+  "welcome.training.title": {
+    "t": "Ku jima ka wena",
+    "h": "7dc9f1f1",
+    "by": "mt"
+  },
+  "welcome.training.text": {
+    "t": "Ku jima loku humaka eka muleteri wa wena.",
+    "h": "734a3339",
+    "by": "mt"
+  },
+  "welcome.progress.title": {
+    "t": "Nhluvuko wa wena",
+    "h": "433a720b",
+    "by": "mt"
+  },
+  "welcome.progress.text": {
+    "t": "Vona ntirho wa wena wu tswala mihandzu, vhiki na vhiki.",
+    "h": "5263e895",
+    "by": "mt"
+  },
+  "welcome.invite.title": {
+    "t": "Xirhambo xa muleteri wa wena xi lunghile",
+    "h": "bfe49b11",
+    "by": "mt"
+  },
+  "welcome.invite.text": {
+    "t": "Pfula akhawunti ya wena kumbe u nghena, xi ta pfuleka eka “{@client.home.tab.home}”.",
+    "h": "72a111d4",
+    "by": "mt"
+  },
+  "welcome.invite.code": {
+    "t": "Khodi ya xirhambo",
+    "h": "c6a8991e",
+    "by": "mt"
+  },
+  "welcome.createAccount": {
+    "t": "Pfula akhawunti ya wena",
+    "h": "9e709348",
+    "by": "mt"
+  },
+  "welcome.haveAccount": {
+    "t": "Se ndzi na akhawunti",
+    "h": "86975132",
+    "by": "mt"
+  },
+  "welcome.trainer.lead": {
+    "t": "Xana u muleteri?",
+    "h": "e4ac1a62",
+    "by": "mt"
+  },
+  "welcome.trainer.link": {
+    "t": "Nghena hi akhawunti ya wena ya Voltrix Coach",
+    "h": "dd9308c2",
+    "by": "mt"
+  },
+  "invite.broken": {
+    "t": "Linki leyi ya xirhambo a yi helelanga. Kombela muleteri wa wena a yi rhumela nakambe.",
+    "h": "1d0b5231",
+    "by": "mt"
+  },
+  "invite.ok": {
+    "t": "OK",
+    "h": "565339bc",
+    "by": "mt"
+  },
+  "paste.lead": {
+    "t": "U na xirhambo?",
+    "h": "849427f8",
+    "by": "mt"
+  },
+  "paste.button": {
+    "t": "Nameka",
+    "h": "f3380f7b",
+    "by": "mt"
+  },
+  "paste.nothing": {
+    "t": "Ku hava khodi ya xirhambo leyi u yi khopiyeke. Yi khopiye eka hungu ra muleteri wa wena, kutani u tshikelela “{@client.start.paste.button}”.",
+    "h": "4b711325",
+    "by": "mt"
+  },
+  "auth.email.label": {
+    "t": "Imeyili",
+    "h": "969ccbd3",
+    "by": "mt"
+  },
+  "auth.email.placeholder": {
+    "t": "wena@example.com",
+    "h": "53e6cdc3",
+    "by": "mt"
+  },
+  "auth.email.enter": {
+    "t": "Nghenisa imeyili ya wena.",
+    "h": "9aa4a2ab",
+    "by": "mt"
+  },
+  "auth.password.label": {
+    "t": "Phasiwedi",
+    "h": "e7cf3ef4",
+    "by": "mt"
+  },
+  "auth.password.placeholder": {
+    "t": "{min, plural, one {Letere ra # kumbe ku tlula} other {Maletere ya # kumbe ku tlula}}",
+    "h": "a8d0d319",
+    "by": "mt"
+  },
+  "auth.password.short": {
+    "t": "Tirhisa {min, plural, one {letere ra #} other {maletere ya #}} kumbe ku tlula.",
+    "h": "faf517af",
+    "by": "mt"
+  },
+  "auth.checkEmail": {
+    "t": "Kambela imeyili ya wena",
+    "h": "77322879",
+    "by": "mt"
+  },
+  "auth.openMail": {
+    "t": "Pfula imeyili",
+    "h": "f115d4d6",
+    "by": "mt"
+  },
+  "auth.sendAgain": {
+    "t": "Yi rhumele nakambe",
+    "h": "f3d4b89c",
+    "by": "mt"
+  },
+  "auth.sentAgain": {
+    "t": "Yi rhumeriwile",
+    "h": "481a5944",
+    "by": "mt"
+  },
+  "auth.backToSignIn": {
+    "t": "Tlhelela eka ku nghena",
+    "h": "71fe31cc",
+    "by": "mt"
+  },
+  "auth.differentEmail": {
+    "t": "Tirhisa imeyili yin’wana",
+    "h": "b7337027",
+    "by": "mt"
+  },
+  "auth.forgot": {
+    "t": "U rivele phasiwedi?",
+    "h": "30c1d8d3",
+    "by": "mt"
+  },
+  "signIn.title": {
+    "t": "Hoyohoyo nakambe",
+    "h": "66212495",
+    "by": "mt"
+  },
+  "signIn.intro": {
+    "t": "Nghena eka akhawunti ya wena ya Voltrix.",
+    "h": "6fa4ba5d",
+    "by": "mt"
+  },
+  "signIn.enterPassword": {
+    "t": "Nghenisa phasiwedi ya wena.",
+    "h": "f0d4a579",
+    "by": "mt"
+  },
+  "signIn.confirmByCode": {
+    "t": "Rhanga u tiyisisa imeyili ya wena. Hi ta ku rhumela khodi yo endla sweswo.",
+    "h": "9b9057a4",
+    "by": "mt"
+  },
+  "signIn.sendCode": {
+    "t": "Rhumela khodi",
+    "h": "8e54425b",
+    "by": "mt"
+  },
+  "signIn.sendLink": {
+    "t": "Yi rhumele nakambe",
+    "h": "f3d4b89c",
+    "by": "mt"
+  },
+  "signIn.linkSent": {
+    "t": "Hi rhumerile linki leyintshwa eka {email}. Yi pfule ku tiyisisa akhawunti ya wena, kutani u nghena.",
+    "h": "12cb10a6",
+    "by": "mt"
+  },
+  "signIn.button": {
+    "t": "Nghena",
+    "h": "bfd402b2",
+    "by": "mt"
+  },
+  "signIn.newHere.lead": {
+    "t": "U muntshwa laha?",
+    "h": "38c1c445",
+    "by": "mt"
+  },
+  "signIn.newHere.link": {
+    "t": "Pfula akhawunti",
+    "h": "c07d5d92",
+    "by": "mt"
+  },
+  "signUp.title": {
+    "t": "Pfula akhawunti ya wena",
+    "h": "9e709348",
+    "by": "mt"
+  },
+  "signUp.intro": {
+    "t": "Tirhisa imeyili leyi muleteri wa wena a nga na yona, leswaku hi ta ku hlanganisa na yena.",
+    "h": "f3e20d64",
+    "by": "mt"
+  },
+  "signUp.inviteIntro": {
+    "t": "Xirhambo xa muleteri wa wena xi lunghile. Pfula akhawunti hi imeyili yihi na yihi, xi ta pfuleka eka “{@client.home.tab.home}”.",
+    "h": "a1e69f3c",
+    "by": "mt"
+  },
+  "signUp.button": {
+    "t": "Pfula akhawunti",
+    "h": "798ca2ce",
+    "by": "mt"
+  },
+  "signUp.name.label": {
+    "t": "Vito ra wena",
+    "h": "2c6b2e25",
+    "by": "mt"
+  },
+  "signUp.name.placeholder": {
+    "t": "Vito na xivongo",
+    "h": "25c5a0fc",
+    "by": "mt"
+  },
+  "signUp.name.enter": {
+    "t": "Nghenisa vito ra wena.",
+    "h": "a480220a",
+    "by": "mt"
+  },
+  "signUp.codeNote": {
+    "t": "Muleteri wa wena u ku nyikile khodi ya xirhambo? Pfula akhawunti hi imeyili yihi na yihi, kutani u nghenisa khodi eka “{@client.home.tab.home}”.",
+    "h": "cf0ad5e8",
+    "by": "mt"
+  },
+  "signUp.haveAccount.lead": {
+    "t": "Se u na akhawunti?",
+    "h": "e77fea93",
+    "by": "mt"
+  },
+  "signUp.haveAccount.link": {
+    "t": "Nghena",
+    "h": "487fea86",
+    "by": "mt"
+  },
+  "signUp.existing": {
+    "t": "Imeyili leyi se yi na akhawunti ya Voltrix kumbe Voltrix Coach. Nghena hi yona.",
+    "h": "b135e306",
+    "by": "mt"
+  },
+  "signUp.tickAgain": {
+    "t": "Ku hundze ku tlula {minutes, plural, one {minete ya #} other {timinete ta #}}, kutani thika mabokisi nakambe.",
+    "h": "5917e708",
+    "by": "mt"
+  },
+  "signUp.checkEmail": {
+    "t": "Hi rhumerile linki eka {email}. Yi pfule ku tiyisisa akhawunti ya wena, kutani u nghena.",
+    "h": "c27ab912",
+    "by": "mt"
+  },
+  "signUp.confirmed.lead": {
+    "t": "Se u yi tiyisisile?",
+    "h": "260df1aa",
+    "by": "mt"
+  },
+  "signUp.confirmed.link": {
+    "t": "Nghena",
+    "h": "487fea86",
+    "by": "mt"
+  },
+  "forgot.title": {
+    "t": "Cinca phasiwedi ya wena",
+    "h": "59fa4379",
+    "by": "mt"
+  },
+  "forgot.intro": {
+    "t": "{by, select, link {Nghenisa imeyili ya wena, hi ta ku rhumela linki yo hlawula phasiwedi leyintshwa.} other {Nghenisa imeyili ya wena, hi ta ku rhumela khodi yo hlawula phasiwedi leyintshwa.}}",
+    "h": "b9a47387",
+    "by": "mt"
+  },
+  "forgot.send": {
+    "t": "{by, select, link {Rhumela linki} other {Rhumela khodi}}",
+    "h": "3601bfe9",
+    "by": "mt"
+  },
+  "forgot.enter": {
+    "t": "Nghenisa imeyili ya akhawunti ya wena.",
+    "h": "df14b61d",
+    "by": "mt"
+  },
+  "forgot.linkSent": {
+    "t": "Loko {email} yi ri na akhawunti ya Voltrix, hi yi rhumerile linki yo hlawula phasiwedi leyintshwa.",
+    "h": "c42f179d",
+    "by": "mt"
+  },
+  "forgot.codeSent": {
+    "t": "Loko {email} yi ri na akhawunti ya Voltrix, hi yi rhumerile {digits, plural, =8 {khodi ya tinomboro ta #} one {khodi ya nomboro ya #} other {khodi ya tinomboro ta #}}. Yi tirha {minutes, plural, one {minete ya #} other {timinete ta #}}.",
+    "h": "61c34121",
+    "by": "mt"
+  },
+  "newPassword.title": {
+    "t": "Hlawula phasiwedi leyintshwa",
+    "h": "833b8512",
+    "by": "mt"
+  },
+  "newPassword.intro": {
+    "t": "U ta yi tirhisa loko u nghena nkarhi lowu taka.",
+    "h": "338040a8",
+    "by": "mt"
+  },
+  "newPassword.label": {
+    "t": "Phasiwedi leyintshwa",
+    "h": "3dd9df44",
+    "by": "mt"
+  },
+  "newPassword.save": {
+    "t": "Hlayisa phasiwedi",
+    "h": "e86cf7b8",
+    "by": "mt"
+  },
+  "newPassword.cancel": {
+    "t": "Khansela",
+    "h": "19766ed6",
+    "by": "mt"
+  },
+  "lock.title": {
+    "t": "Yi khiyiwile",
+    "h": "a424e33d",
+    "by": "mt"
+  },
+  "lock.use": {
+    "t": "{kind, select, faceId {Tirhisa Face ID ku pfula Voltrix.} touchId {Tirhisa Touch ID ku pfula Voltrix.} face {Tirhisa xikandza ku pfula Voltrix.} fingerprint {Tirhisa rintiho ku pfula Voltrix.} other {Tirhisa xikandza kumbe rintiho ku pfula Voltrix.}}",
+    "h": "9fddce19",
+    "by": "mt"
+  },
+  "lock.useAny": {
+    "t": "Tirhisa Face ID kumbe rintiho ku pfula Voltrix.",
+    "h": "ebc8ceec",
+    "by": "mt"
+  },
+  "lock.unlock": {
+    "t": "Pfula",
+    "h": "4ac709aa",
+    "by": "mt"
+  },
+  "lock.unlockSpoken": {
+    "t": "{kind, select, faceId {Pfula hi Face ID} touchId {Pfula hi Touch ID} face {Pfula hi xikandza} fingerprint {Pfula hi rintiho} other {Pfula hi xikandza kumbe rintiho}}",
+    "h": "2db5b0d0",
+    "by": "mt"
+  },
+  "lock.unlockSpokenAny": {
+    "t": "Pfula hi Face ID kumbe rintiho",
+    "h": "5feb7eb6",
+    "by": "mt"
+  },
+  "lock.reason": {
+    "t": "Pfula Voltrix",
+    "h": "bc3d5251",
+    "by": "mt"
+  },
+  "lock.password": {
+    "t": "Nghena hi phasiwedi",
+    "h": "ba717002",
+    "by": "mt"
+  }
+}

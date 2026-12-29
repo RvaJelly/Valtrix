@@ -26,7 +26,7 @@
   "reason.harassment": { "t": "Bekuhlukumeza omunye umuntu.", "h": "11a2f24b", "by": "mt" },
   "reason.scam": { "t": "Bekuzama ukuthatha imali noma imininingwane yabantu.", "h": "e24f9074", "by": "mt" },
   "reason.impersonation": { "t": "Bekuzenza omunye umuntu.", "h": "1468e568", "by": "mt" },
-  "reason.underage": { "t": "I-Voltrix ingeyabantu abaneminyaka engu-{age, number} nangaphezulu.", "h": "9fb1b3fe", "by": "mt" },
+  "reason.underage": { "t": "Ama-akhawunti ngawabantu abaneminyaka engu-{age, number} nangaphezulu.", "h": "9fb1b3fe", "by": "mt" },
   "reason.childSafety": { "t": "Bekubeka izingane engozini.", "h": "e29276d9", "by": "mt" },
   "reason.privacy": { "t": "Kwabelwane ngemininingwane yomunye umuntu ngaphandle kwemvume yakhe.", "h": "f3070473", "by": "mt" },
   "reason.copyright": { "t": "Kusetshenziswe umsebenzi ongowomunye umuntu.", "h": "dab0c529", "by": "mt" },

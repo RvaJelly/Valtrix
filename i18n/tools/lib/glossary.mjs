@@ -233,16 +233,47 @@ export function stems(entry, locale, tables) {
   return [...out].filter((s) => s.trim() !== '');
 }
 
-// The glossary terms an English text uses whose chosen term the translation lacks.
+// What stands where a kept name was: no letter, digit or space, so the words around it never read as one term.
+const KEPT = '\ufffc';
+
+// The text without these phrases, as whole words, case ignored; the longest first ("Voltrix Coach" before "Voltrix").
+function without(text, phrases) {
+  let s = spaced(text);
+  for (const w of [...phrases].sort((a, b) => b.length - a.length)) {
+    s = s.replace(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escape(spaced(w))}(?![\\p{L}\\p{M}\\p{N}])`, 'giu'), KEPT);
+  }
+  return s;
+}
+
+const sameWord = (a, b) => spaced(a).toLowerCase() === spaced(b).toLowerCase();
+
+// Whether the phrase is more than one word ("Goblet Squat", "Push-Up").
+const compound = (phrase) => (phrase.match(/[\p{L}\p{M}\p{N}]+/gu) || []).length > 1;
+
+// The glossary terms an English text uses whose chosen term the translation lacks. A term inside a kept name does not
+// count, in either text: "Health Connect" is not `connect`. Kept names are the English glossary's `names` and the
+// language's `same`. A `same` word that is itself the term ("reel"), or stands in a longer one ("doctor's OK"), hides
+// nothing: only a longer phrase around the term does.
 export function missingTerms(english, translation, enGlossary, glossary, locale, tables) {
   if (!enGlossary || !glossary) return [];
   const out = [];
-  const folded = fold(spaced(translation), locale, tables);
+  const folding = (s) => fold(spaced(s), locale, tables);
+  const names = [...BRAND_NAMES, ...(enGlossary.names || [])];
+  const same = glossary.same || [];
+  const kept = [...new Set([...names, ...same])];
+  // In a translation a term is matched by its stem, so a plain loanword of `same` ("squats") still shows the term.
+  const keptThere = [...new Set([...names, ...same.filter(compound)].map(folding))];
+  const folded = folding(translation);
   for (const [id, t] of enGlossary.terms) {
     const chosen = glossary.terms.get(id);
     if (!chosen) continue;
-    if (![t.word, ...t.forms].some((w) => hasWord(english, w))) continue;
-    if (stems(chosen, locale, tables).some((s) => folded.includes(s))) continue;
+    const around = (w) => kept.filter((k) => hasWord(k, w) && !sameWord(k, w));
+    const used = (w) => hasWord(english, w) && hasWord(without(english, around(w)), w);
+    if (![t.word, ...t.forms].some(used)) continue;
+    const forms = [chosen.term, ...chosen.forms].map(folding);
+    const hiding = (s) => keptThere.filter((k) => k.includes(s) && !forms.includes(k));
+    const shown = (s) => folded.includes(s) && without(folded, hiding(s)).includes(s);
+    if (stems(chosen, locale, tables).some(shown)) continue;
     out.push({ id, word: t.word, term: chosen.term });
   }
   return out;

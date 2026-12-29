@@ -1,0 +1,14 @@
+{
+  "client.photos": { "t": "Vumela i-Voltrix isebenzise iinthombe zakho ukuze wabelane ngama-story, ama-reel neenthombe zeenkulumo, ufake isithombe sephrofayili neenthombe zetuthuko.", "h": "a4ca9dd2", "by": "mt" },
+  "client.camera": { "t": "Vumela i-Voltrix isebenzise ikhamera yakho ukuskena amabhakhowudi wokudla, nokwenza amakholi wevidiyo, iinthombe zeenkulumo, ama-story, ama-reel neenthombe zetuthuko.", "h": "65b7e703", "by": "mt" },
+  "client.microphone": { "t": "Vumela i-Voltrix isebenzise imakhrofoni yakho ukwenza amakholi welizwi newevidiyo, nokobana amavidiyo wakho abe nomdumo.", "h": "e2fced6f", "by": "mt" },
+  "client.faceId": { "t": "Vumela i-Voltrix isebenzise i-Face ID ukuvula i-app.", "h": "31f03235", "by": "mt" },
+  "client.location": { "t": "Vumela i-Voltrix isebenzise indawo okiyo ukuthola ababanduli abaseduze nawe.", "h": "dae974b9", "by": "mt" },
+  "client.savePhotos": { "t": "Vumela i-Voltrix ibulunge amavidiyo wokujima efowunini yakho.", "h": "5ee6052f", "by": "mt" },
+  "coach.photos": { "t": "Vumela i-Voltrix Coach isebenzise iinthombe zakho ukuze wabelane ngama-story, ama-reel, amavidiyo wokujima neenthombe zeenkulumo, ufake nesithombe sephrofayili.", "h": "134962ee", "by": "mt" },
+  "coach.camera": { "t": "Vumela i-Voltrix Coach isebenzise ikhamera yakho ukuskena amabhakhowudi wokudla, ukuthwebula amavidiyo wokujima, nokwenza amakholi wevidiyo, iinthombe zeenkulumo, ama-story nama-reel.", "h": "106b7aa2", "by": "mt" },
+  "coach.microphone": { "t": "Vumela i-Voltrix Coach isebenzise imakhrofoni yakho ukwenza amakholi welizwi newevidiyo, nokobana amavidiyo wakho abe nomdumo.", "h": "32971745", "by": "mt" },
+  "coach.faceId": { "t": "Vumela i-Voltrix Coach isebenzise i-Face ID ukuvula i-app.", "h": "3a0b52ab", "by": "mt" },
+  "coach.location": { "t": "Vumela i-Voltrix Coach isebenzise indawo okiyo ukuze amaklayenti aseduze nawe akuthole.", "h": "9a3d2dae", "by": "mt" },
+  "coach.savePhotos": { "t": "Vumela i-Voltrix Coach ibulunge amavidiyo wokujima efowunini yakho.", "h": "2d3332cb", "by": "mt" }
+}

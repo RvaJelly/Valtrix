@@ -1,0 +1,20 @@
+{
+  "weightLoss": { "t": "Ukwehla isisindo", "h": "5ff09c8c", "by": "mt" },
+  "strength": { "t": "Amandla", "h": "63ee3a1b", "by": "mt" },
+  "muscleGain": { "t": "Ukwakha imisipha", "h": "61cc44aa", "by": "mt" },
+  "bodybuilding": { "t": "Ukwakha umzimba", "h": "e4c31e1c", "by": "mt" },
+  "hiit": { "t": "HIIT", "h": "b3aab3df", "by": "mt" },
+  "cardioAndEndurance": { "t": "I-cardio nokukghodlhelela", "h": "a4544bc4", "by": "mt" },
+  "running": { "t": "Ukugijima", "h": "f4ccae29", "by": "mt" },
+  "mobility": { "t": "Ukunyakaza", "h": "e8f000ee", "by": "mt" },
+  "injuryRehab": { "t": "Ngemva kokulimala", "h": "ade5d9dc", "by": "mt" },
+  "sportsPerformance": { "t": "Ikghono lezemidlalo", "h": "7c12c6ee", "by": "mt" },
+  "nutrition": { "t": "Ezokudla", "h": "7ab78b70", "by": "mt" },
+  "preAndPostnatal": { "t": "Ukukhulelwa nokubeletha", "h": "71e45a0f", "by": "mt" },
+  "seniors": { "t": "Abalupheleko", "h": "6ac9a4db", "by": "mt" },
+  "boxing": { "t": "Isibhakela", "h": "db1ba037", "by": "mt" },
+  "crossFit": { "t": "CrossFit", "h": "a7be004f", "by": "mt" },
+  "yoga": { "t": "I-yoga", "h": "b49d7e8d", "by": "mt" },
+  "pilates": { "t": "I-Pilates", "h": "23941c7b", "by": "mt" },
+  "onlineCoaching": { "t": "Ibandulo le-inthanethi", "h": "4cfb2431", "by": "mt" }
+}

@@ -68,7 +68,7 @@
   "scan.blocked.web": { "t": "Hierdie blaaier laat nie toe dat {app, select, coach {Voltrix Coach} other {Voltrix}} die kamera gebruik nie. Laat die kamera vir hierdie webwerf in jou blaaier se instellings toe, of tik die nommer onder die strepieskode in.", "h": "af1bc29f", "by": "mt" },
   "scan.blocked.phone": { "t": "{app, select, coach {Voltrix Coach} other {Voltrix}} mag nie jou kamera gebruik nie. Skakel dit in jou foon se instellings aan, of tik die nommer onder die strepieskode in.", "h": "dcc353ff", "by": "mt" },
   "scan.openSettings": { "t": "Maak foon se instellings oop", "h": "6be9306f", "by": "mt" },
-  "scan.intro.title": { "t": "Skandeer kosprodukte", "h": "dac52e06", "by": "mt" },
+  "scan.intro.title": { "t": "Skandeer strepieskodes", "h": "dac52e06", "by": "mt" },
   "scan.intro.body": { "t": "Rig jou kamera op die strepieskode op die verpakking om die kalorieë te sien. {app, select, coach {Voltrix Coach} other {Voltrix}} gebruik die kamera net terwyl hierdie skerm oop is.", "h": "12c2eee7", "by": "mt" },
   "scan.turnOn": { "t": "Skakel kamera aan", "h": "01263d85", "by": "mt" },
   "scan.hint": { "t": "Tik die ry syfers in wat onder die strepies gedruk is.", "h": "a91c5e94", "by": "mt" },

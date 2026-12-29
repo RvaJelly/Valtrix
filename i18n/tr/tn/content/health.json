@@ -1,0 +1,10 @@
+{
+  "heart": { "t": "A ngaka e kile ya go bolelela gore o na le bolwetse jwa pelo kgotsa kgatelelo e e kwa godimo ya madi?", "h": "1dec7ff2", "by": "mt" },
+  "chestPain": { "t": "A o utlwa botlhoko, go gagamala kgotsa kgatelelo mo sehubeng sa gago, fa o ikhuditse kgotsa fa o tshikinya mmele?", "h": "1c77886d", "by": "mt" },
+  "dizzy": { "t": "Mo {months, plural, one {kgweding e le # e e fetileng} other {dikgweding di le # tse di fetileng}}, a o kile wa idibala, kgotsa wa latlhegelwa ke tekatekano ka gonne o ne o tshwerwe ke sedidi?", "h": "197617ef", "by": "mt" },
+  "condition": { "t": "A o na le bolwetse bo bongwe jo bo nnang lobaka lo loleele, jaaka bolwetse jwa sukiri, asma, mototwane, kgotsa bolwetse jwa makgwafo kgotsa jwa diphilo?", "h": "6527a7ed", "by": "mt" },
+  "medicine": { "t": "A o dirisa melemo e o e kwaletsweng ke ngaka ka ntlha ya bolwetse jo bo nnang lobaka lo loleele?", "h": "70eb5918", "by": "mt" },
+  "joints": { "t": "A o na le bothata jwa marapo, jwa malokololo kgotsa jwa mesifa (sekao, mo mokwatleng, mo mangoleng, mo dinokeng kgotsa mo magetleng) jo bo ka gakadiwang ke go itshidila?", "h": "328bdec0", "by": "mt" },
+  "supervised": { "t": "A ngaka e go boleletse gore o lekanyetse go tshikinya mmele ga gago, kgotsa gore o itshidile fela fa o beilwe leitlho ke modiri wa tsa kalafi?", "h": "89eecd13", "by": "mt" },
+  "pregnant": { "t": "A o moimana, kgotsa a o belegile ngwana mo {months, plural, one {kgweding e le # e e fetileng} other {dikgweding di le # tse di fetileng}}?", "h": "3a1b2488", "by": "mt" }
+}

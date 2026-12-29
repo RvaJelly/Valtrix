@@ -1,0 +1,14 @@
+{
+  "client.photos": { "t": "Letlelela Voltrix go dirisa dinepe tsa gago gore o kgone go abelana ditori, reels le dinepe tsa puisano, le go tsenya senepe sa porofaele le dinepe tsa kgatelopele.", "h": "a4ca9dd2", "by": "mt" },
+  "client.camera": { "t": "Letlelela Voltrix go dirisa khamera ya gago go sekena barcodes tsa dijo, le go dira megala ya bidio, dinepe tsa puisano, ditori, reels le dinepe tsa kgatelopele.", "h": "65b7e703", "by": "mt" },
+  "client.microphone": { "t": "Letlelela Voltrix go dirisa maekerofouno ya gago go dira megala ya lentswe le ya bidio, le gore dibidio tsa gago di nne le modumo.", "h": "e2fced6f", "by": "mt" },
+  "client.faceId": { "t": "Letlelela Voltrix go dirisa Face ID go notlolola app.", "h": "31f03235", "by": "mt" },
+  "client.location": { "t": "Letlelela Voltrix go dirisa lefelo le o leng mo go lone go batla bakatisi ba ba gaufi le wena.", "h": "dae974b9", "by": "mt" },
+  "client.savePhotos": { "t": "Letlelela Voltrix go boloka dibidio tsa boitshidilo mo founong ya gago.", "h": "5ee6052f", "by": "mt" },
+  "coach.photos": { "t": "Letlelela Voltrix Coach go dirisa dinepe tsa gago gore o kgone go abelana ditori, reels, dibidio tsa boitshidilo le dinepe tsa puisano, le go tsenya senepe sa porofaele.", "h": "134962ee", "by": "mt" },
+  "coach.camera": { "t": "Letlelela Voltrix Coach go dirisa khamera ya gago go sekena barcodes tsa dijo, go tsaya dibidio tsa boitshidilo, le go dira megala ya bidio, dinepe tsa puisano, ditori le reels.", "h": "106b7aa2", "by": "mt" },
+  "coach.microphone": { "t": "Letlelela Voltrix Coach go dirisa maekerofouno ya gago go dira megala ya lentswe le ya bidio, le gore dibidio tsa gago di nne le modumo.", "h": "32971745", "by": "mt" },
+  "coach.faceId": { "t": "Letlelela Voltrix Coach go dirisa Face ID go notlolola app.", "h": "3a0b52ab", "by": "mt" },
+  "coach.location": { "t": "Letlelela Voltrix Coach go dirisa lefelo le o leng mo go lone gore badirelwa ba ba gaufi le wena ba go bone.", "h": "9a3d2dae", "by": "mt" },
+  "coach.savePhotos": { "t": "Letlelela Voltrix Coach go boloka dibidio tsa boitshidilo mo founong ya gago.", "h": "2d3332cb", "by": "mt" }
+}

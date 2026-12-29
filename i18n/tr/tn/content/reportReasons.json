@@ -1,0 +1,18 @@
+{
+  "childSafety": { "t": "Ngwana yo o mo kotsing", "h": "accdd9b0", "by": "mt" },
+  "intimateImage": { "t": "Senepe sa sephiri sa mmele se se abelanweng kwa ntle ga tumelelo", "h": "c503a8fe", "by": "mt" },
+  "threat": { "t": "Matshosetsi a tirisodikgoka", "h": "90bd86e8", "by": "mt" },
+  "selfHarm": { "t": "Go ikgobatsa kgotsa go ipolaya", "h": "6c414f6f", "by": "mt" },
+  "nudity": { "t": "Go sa apara kgotsa diteng tsa thobalano", "h": "cedcc977", "by": "mt" },
+  "hate": { "t": "Letlhoo", "h": "e562e8ea", "by": "mt" },
+  "harassment": { "t": "Tshwenyo kgotsa go sala motho morago", "h": "6ef94809", "by": "mt" },
+  "falseClaims": { "t": "Maaka a a senyang motho leina", "h": "91de84c2", "by": "mt" },
+  "copyright": { "t": "Khopiraete kgotsa mmino", "h": "f0c66fb5", "by": "mt" },
+  "dangerous": { "t": "Kgwetlho e e kotsi kgotsa selo se se kotsi mmeleng", "h": "9031bf1c", "by": "mt" },
+  "impersonation": { "t": "Go itira motho yo mongwe", "h": "3db43948", "by": "mt" },
+  "scam": { "t": "Boferefere", "h": "c24319fa", "by": "mt" },
+  "underage": { "t": "Kwa tlase ga {age, number}", "h": "d06ec7ec", "by": "mt" },
+  "spam": { "t": "Spam", "h": "94a9eac4", "by": "mt" },
+  "inappropriate": { "t": "Maitsholo a a sa tshwanelang", "h": "c8b37e90", "by": "mt" },
+  "other": { "t": "Sengwe se sele", "h": "cc728431", "by": "mt" }
+}

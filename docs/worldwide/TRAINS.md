@@ -3437,8 +3437,12 @@ section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it
 - Translation, review and fix packages run their row's checks only (`check.mjs --locale <l> --group <n>`); the
   conductor runs the gate after each step's merge; CI runs `check.mjs --locale <l>` alone on these branches.
 - Harness and tool packages run `english --base` as two shards per app in background commands (Notes for Train 4);
-  until M5a merges, a shard that hits the browser-closed failure is run again by hand.
+  since M5a (step 1) the shards may start together (the second waits for the first's build), a run stops at the first
+  browser-closed failure and prints the command for the screens left.
 - Package commits may carry the agents' own model trailer beside the task's (Train 4's rule stands).
+- A file outside a package's Owns that its checks need (a test, a fixture): the package leaves the tested patch in its
+  report's "For the conductor" section and the conductor applies it at the merge; a loan request cannot be answered
+  while the package runs (step 1: M5b, M5e).
 - The ids and spec pointers of steps 2 to 7 are in PLAN.md Train 5, "Steps 2 to 7 of wave A".
 
 ### Sent to M5a, M5b, M5c, M5d and M5e
@@ -3467,3 +3471,122 @@ section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that names it
 | M5b the tools: the style-guide check, provenance by resolved English | e58c772 | 15019a5 | fix on the first review (report 9c01d24: the handover failed one i18n test in `check.test.mjs`, outside its Owns, whose loan request could not reach the conductor, so it left the tested two-line patch in its report; a minor in `styleSections()`: inline code in three backticks and `<!--` inside a code block, fixed with two tests in 2c525ef), fix again on the second (report 85234e5: the same file; a new minor: a code fence opened on a list item’s own line hid the headings after it, fixed with a test in a4b4713) and on the third (report 15019a5: the same file alone, the workflow’s two fix rounds spent). The conductor applied the patch at the merge; the reviewer’s trial merge with it passed every i18n test and `--glossary` for the ten wave A languages. |
 | M5a the harness: the browser-closed stop, the build lock, the clash check, six states | 68367de | 999b264 | merge on the first review, with one minor finding for the conductor (`sweep.mjs` still does not stop when its browser closes; the spec named `english.mjs` only): Follow-ups below. The reviewer ran `english --train` and the sweep on the changed screens only; the rest of the gate passed. |
 | M5c the peek’s format pack | fca8136 | b998494 | merge on the first review, with two minor findings for the conductor (README, DESIGN 1.5 and 1.12 and Train 2’s kept difference still described a peek reading the full bundle: applied at the merge; `loadersWithPacks()` in `app.mjs` wraps `loadersTs()` because `lib/codegen.mjs` is in no Owns list: Follow-ups below). The reviewer ran every spec check but the gate’s `english --train` and full sweep. |
+
+### Step 1 merge (Train 5)
+
+- On `worldwide-merge-5` from 6f57f41, in this order: 89a654d adds M5d's spec (PLAN.md and this section); 97ec5b2
+  merges gl-a-1 (`worldwide-gl-a-1` at f800a66; review: merge, three minors); b634d62 merges gl-a-2
+  (`worldwide-gl-a-2` at f2fd5cc after its fix round; review: fix, then merge with two minors); 1822d12 applies the
+  two reviews' notes and the exercise-names decision (below); c6d395f adds M5e's spec; 2611214 merges M5d
+  (`worldwide-m5d` at 726ef75; review: merge, three minors); b1191f1 fills M5d's row and corrects M5e's Checks line;
+  3d87715 merges M5e (`worldwide-m5e` at 175eca7; review: fix on three test files outside its Owns alone, so the
+  conductor stopped the fix round) and a01300c applies its tested patch and the two minors; 1952c64 merges M5b
+  (`worldwide-m5b` at 15019a5 after two fix rounds; review: fix three times on one test file outside its Owns) and
+  e89c4aa applies its patch; 649cd94 merges M5a (`worldwide-m5a` at 999b264; review: merge, one minor) and 984d51c
+  fills its row; 7151856 merges M5c (`worldwide-m5c` at b998494; review: merge, two minors) and dc846fc applies its
+  documentation items (below). The packages change no file in common but `docs/worldwide/reports/`, each its own file.
+- Applied by the conductor at 1822d12 (`step1-minors.py` in the conductor's scratch folder), from the two reviews and
+  the reports: the class 15, 2 and 14 possessive concords with examples in the zu, xh, ss, nr and ts guides ("kuka-"
+  in zu and xh, "kwa-" in ss, "kwaka-" in nr, "ka" in ts); xh.md's "Okthobha 2026" and its `weekdayDayMonth` sentence;
+  a note on `resistanceBand` in the five Nguni and Xitsonga glossaries (the full term stands on the equipment chip,
+  its length warning is expected, no shorter word replaces it); the word for "now" in nso.md (gabjale) and tn.md
+  (jaanong, gone jaanong) as the `relative.now` gap; ve.md's one-letter weekdays (M, V, R, Ṋ, Ṱ, M, S) and that AM and
+  PM stay. DECISIONS.md records the decision gl-a-1 asked for: the gym exercise names stay in English in nine of the
+  ten wave A languages (44 names in the Nguni and Xitsonga glossaries' `same`; Sotho-Tswana and Tshivenḓa also keep
+  the equipment loanwords dumbbell, kettlebell and barbell; Afrikaans keeps fourteen).
+- Applied at a01300c: M5e's patch (`format-thin.test.mjs`, `format-intl.test.mjs`, `fixtures/cldr/locales.json`: the
+  nine thin languages, the three Sotho-Tswana ones taking en-ZA's formats) and, from its report, the nso, tn and st
+  guides' date sentences (the app writes the day first and then the month's name since M5e: "9 Oktobore 2026",
+  "Oktobore 2026"), AM and PM, and the relative times as `format.cldr` messages that keep `{0}`. The twelve English
+  `format.cldr.relative.*` keys M5e added have `en-changes.json` entries and no ENGLISH-CHANGES.md row: an English
+  reader sees no change (they fill the format packs of the languages whose CLDR data has no relative-time patterns).
+  `docs/worldwide/english-changes/m5e.json`, written at this merge, lists the twelve as added (DESIGN 12.1), so
+  `provenance.mjs --base 6f57f41` reports them listed; their words equal English's own CLDR patterns.
+- Applied at e89c4aa: M5b's two-line patch (`check.test.mjs` plants a style guide beside the planted Russian
+  glossary), a README sentence that a relative-time gap keeps its `{0}`, and the README's Errors paragraph rewrapped.
+  After it `node --test 'i18n/tests/*.test.mjs'` 355 pass; `check.mjs --glossary <l>` 0 errors, 0 warnings for the ten
+  wave A languages with M5b's style-guide check; the locked check 4,475 messages, 0 errors.
+- Applied at dc846fc, from M5c's report 4: `i18n/README.md`'s table of generated files gains the row for
+  `bundles/format/<code>.i18n` (`{ v, locale, format }`) and names `formatPacks` in the loaders' row; DESIGN 1.5 lists
+  the format-pack asset and the third loader map; DESIGN 1.12's "Kept difference (Train 2, M2c)" bullet gives way to
+  the pack a peek reads (about 20 KB); Train 2's kept difference and its follow-up above are closed.
+- M5a's six new harness states (coach `money-prices-own-free`; client `booking-home-invite-nameless`,
+  `progress-check-in-reply-nameless`, `progress-check-in-reply-arabic`, `progress-reply-nameless`,
+  `progress-reply-arabic`), each at 360, 390 and 1280 px, get their snapshots at this merge (`english --write`, below).
+  The "Notes for Train 5" harness bullet now says the shards may start together and that a run stops at the first
+  browser-closed failure.
+- The packages' other items for the conductor, and what became of each:
+  - gl-a-1 and gl-a-2 consulted no speaker, dictionary or corpus (isiZulu, isiXhosa and Afrikaans the surest; siSwati,
+    isiNdebele, Xitsonga and Tshivenḓa the least): the terms their reports mark (check) and name for a first read (nr
+    and ts `exercise`, nr `book`, ss and nr `glutes`, ts `settings`, the ss and nr possessives before names, check-in,
+    subscription, the exercise/workout split, ve booking, invite, client, suspended and "inwi" for you) go to the top
+    of KIT-A's kits, with the questions below (Follow-ups).
+  - isiZulu's plural category `one` also covers 0, so that branch shows `#` (the zu guide says so): a step 2 and 3
+    check by eye, and a KIT-A question.
+  - siSwati and isiNdebele month names come from `format/cldr.json` (isiNdebele without a prefix, for "ngo-{date}";
+    siSwati dates after a colon): in tr-ss-g5's and tr-nr-g5's `extra` at step 2.
+  - Short terms (sula, susa, ngena, phuma, ts ala) match inside other words, so `--glossary` can miss a wrong or
+    absent term: the step 3 reviewers read delete/remove, sign in/out and decline by eye (their `extra`).
+  - gl-a-2's CLDR faults of nso, tn and st ("or" lists in English, "+5 min" relative times, the year first, English
+    narrow weekdays): M5d (the "or" word and the narrow weekdays as gaps) and M5e (relative times as gaps; the three
+    languages take en-ZA's date patterns, `formatsFrom` in `locales.json`, keeping their own names, numbers and the tn
+    apostrophe group mark). M5d's spec item 3 said Sepedi contributors wrote nso's year-first pattern: wrong, it
+    equals root's, hence M5e; whether the year may come first goes to the native reviews.
+  - `check.mjs --locale af` gives 5 glossary warnings on `site.invite.iosNote` and `openNote`, from `{@…}` references
+    to labels not translated yet: expected to go once the g5 and g6 files land (checked at step 2's merge).
+  - Expected warnings the step 3 fixers record: Glute Bridge kept in English in nso, tn, st and ve; the nso tab label
+    "Dipoledišano" (12 letters on a 10-letter tab).
+  - M5d: the own-data languages' "or" end pattern keeps root's comma ("{0}, {w} {1}"): the apps'
+    `tests/format-locales.test.ts` compare zu with Intl, and nothing joins a list with "or" today. `ts` gained 72 city
+    names from its regional overlay. `coverage.json` counts one-letter root patterns.
+  - M5e: AM and PM stay the language's or root's data unless a native review gives words.
+  - M5b: `styleSections()` reads inline code in three backticks, `<!--` inside a code block and a code fence opened on
+    a list item's own line (fixed in its fix rounds, with tests). The style-guide check allows extra `## ` sections; a
+    missing, repeated, out-of-order or empty required heading is error code `style`.
+  - M5c: Home's language offer card reads the peek bundle and the pack (about 20 KB) and never the full bundle, so
+    Train 2's follow-up is met in its first form; the web `_headers` rule already covers the new folder; carrying each
+    pack twice costs 6 to 9 percent more language assets. Another load flake, coach `social-comments-owner` at 360 px
+    recorded without its options menu once in the package's gate: it matched in the review's English diff; the
+    re-recording and M5a's waits cover it.
+  - M5a: the clash-check flake was the harness's clock jump running out the app's 15-second request limit while the
+    question was open; the four booking states now wait for the form's answer, and text differences are not retried.
+    The `.pid` files hold the process's start time, so a reused id does not look alive.
+- Checks on dc846fc, the merged tree (this commit adds only the entry, `english-changes/m5e.json` and the six
+  snapshots): `npm run i18n` coach 3,015 keys, client 2,284; `tsc --noEmit` and `expo lint` clean in both apps; the
+  apps' tests 360 (client) and 417 (coach) pass; `check.mjs` 4,475 messages, English locked, 0 errors, 0 warnings;
+  `--twins` 153 listed, 0 differ; `--locale en` 0 errors, 0 warnings; `--glossary <l>` 0 errors, 0 warnings for the
+  ten wave A languages (with M5b's style-guide check); `literals --check` 514 files, no count above the baseline;
+  `provenance.mjs --base 6f57f41 --files "i18n/en/*/*.json"` 12 added texts, all listed in `english-changes/m5e.json`,
+  0 neither; `build.mjs --site --store --native --check` generated files match; `raises --check` and `--check-map`;
+  `cldr --check` 105 files match CLDR 48; `store/check.mjs`; `contract.mjs --only functions`; `legal/build.mjs
+  --check` all 8 files match; `presses.mjs --check` 204 steps, 0 missing ids; tests: e2e 153 pass (1 skipped), i18n
+  359 pass, scripts 35 pass (1 skipped). (`merge-static.sh` in the conductor's scratch folder, copied to the project
+  files.)
+- English: `english --train` on dc846fc, each app as its own background run (01:09 to 02:01 UTC): client 1,959 same, 0
+  DIFF, 15 new (the five new states at three widths), 0 flaky; coach 2,379 same, 0 DIFF, 3 new
+  (`money-prices-own-free`), 0 flaky; both passed. `english --write --screens <the new states>` wrote their six
+  snapshot files (five client, one coach) in this commit; none of them carries the registered office address (REL-1's
+  check). The gate's own `english --train` runs on this commit below.
+
+### Loans (Train 5, step 1)
+
+- A package's loan request cannot be answered while it runs (the launcher's agents take no messages), so M5b and M5e
+  left their tested patches in their reports' "For the conductor" sections and the conductor applied them at the
+  merge. The note in "Notes for Train 5" now says so for steps 2 to 7.
+- M5e: `i18n/tests/format-thin.test.mjs`, `i18n/tests/format-intl.test.mjs`, `i18n/tests/fixtures/cldr/locales.json`
+  (applied at a01300c).
+- M5b: `i18n/tests/check.test.mjs` (applied at e89c4aa).
+
+### Follow-ups (Train 5, step 1)
+
+- KIT-A's native review asks, beside the (check) terms: the tn apostrophe group mark (1'250,5) and Botswana's "P"; the
+  tn and st all-number date y/MM/dd (en-ZA's since M5e); whether nso, tn and st may write the year first in a
+  month-and-year; words for AM and PM; isiZulu's `one` covering 0.
+- `glossary.mjs` `FENCE_RE` was fixed for list-item fences in M5b's second fix round; no wave A guide needed it.
+- `loadersTs()` in `i18n/tools/lib/codegen.mjs` could carry the third map `formatPacks` itself instead of `app.mjs`'s
+  `loadersWithPacks()` around it (M5c's report 4.3): a tidy-up with the same output.
+- The coach ar-XB bundle is 388,249 bytes of the 409,600-byte budget (DESIGN 1.12): a long real language could come
+  near it; watch the bundle sizes at each wave's merge.
+- `sweep.mjs` still does not stop when its browser closes (M5a fixed `english.mjs` only; `browserGone()` in
+  `e2e/lib/english.mjs` can be reused); a stopped `english` run prints the command for the screens left without
+  `--shard`, so it may repeat a width already compared.

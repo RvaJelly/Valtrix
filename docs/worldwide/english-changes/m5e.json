@@ -1,0 +1,110 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.day.future.one",
+    "before": "",
+    "after": "in {0} day",
+    "why": "New (M5e, Train 5): a relative time counted in days, from now, the “one” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.day.future.other",
+    "before": "",
+    "after": "in {0} days",
+    "why": "New (M5e, Train 5): a relative time counted in days, from now, the “other” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.day.past.one",
+    "before": "",
+    "after": "{0} day ago",
+    "why": "New (M5e, Train 5): a relative time counted in days, ago, the “one” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.day.past.other",
+    "before": "",
+    "after": "{0} days ago",
+    "why": "New (M5e, Train 5): a relative time counted in days, ago, the “other” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.hour.future.one",
+    "before": "",
+    "after": "in {0} hour",
+    "why": "New (M5e, Train 5): a relative time counted in hours, from now, the “one” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.hour.future.other",
+    "before": "",
+    "after": "in {0} hours",
+    "why": "New (M5e, Train 5): a relative time counted in hours, from now, the “other” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.hour.past.one",
+    "before": "",
+    "after": "{0} hour ago",
+    "why": "New (M5e, Train 5): a relative time counted in hours, ago, the “one” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.hour.past.other",
+    "before": "",
+    "after": "{0} hours ago",
+    "why": "New (M5e, Train 5): a relative time counted in hours, ago, the “other” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.minute.future.one",
+    "before": "",
+    "after": "in {0} min.",
+    "why": "New (M5e, Train 5): a relative time counted in minutes, from now, the “one” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.minute.future.other",
+    "before": "",
+    "after": "in {0} min.",
+    "why": "New (M5e, Train 5): a relative time counted in minutes, from now, the “other” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.minute.past.one",
+    "before": "",
+    "after": "{0} min. ago",
+    "why": "New (M5e, Train 5): a relative time counted in minutes, ago, the “one” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.cldr.relative.minute.past.other",
+    "before": "",
+    "after": "{0} min. ago",
+    "why": "New (M5e, Train 5): a relative time counted in minutes, ago, the “other” plural form, as a `format.cldr` gap for the languages whose CLDR data has only root’s “+{0} min” patterns (nso, tn, st and others of wave A). English readers see no change: English has its own patterns; the twelve texts are the same words the format core writes for English. `i18n/en-changes.json` lists the twelve keys as added under the lock (DESIGN 14).",
+    "kind": "change"
+  }
+]

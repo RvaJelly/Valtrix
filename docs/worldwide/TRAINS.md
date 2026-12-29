@@ -3715,3 +3715,90 @@ this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that nam
 - `sweep.mjs` still does not stop when its browser closes (M5a fixed `english.mjs` only; `browserGone()` in
   `e2e/lib/english.mjs` can be reused); a stopped `english` run prints the command for the screens left without
   `--shard`, so it may repeat a width already compared.
+
+### Step 2 merge (Train 5)
+
+- On `worldwide-merge-5` from e29db85 (step 1's publication), in three parts as the reviews came in, each merge
+  `--no-ff` after a `merge-tree` dry run with no conflict and a check that the package's commits start at e29db85 and
+  touch only `i18n/tr/<l>/` and its own report: part a, Afrikaans, isiZulu and isiXhosa (2f5fe15 tr-af-g1 to 0d204a7
+  tr-xh-g6, eighteen merges), then 09d5f87 adds the specs of M5f, M5g, gl-a-3 and the `tx-<l>` rule; part b, Sepedi,
+  Setswana and Sesotho (85d336b tr-nso-g1 to 7a946cc tr-st-g6), then 2c85946 merges tx-zu (`worldwide-tx-zu` at
+  5063658), 51648b5 tx-st (`worldwide-tx-st` at b9671b4) and e577213 M5f (`worldwide-m5f` at 1a521c0); part c in two
+  rounds, c729e35 tr-ts-g2, 52cfeb4 tr-ts-g6, 49197ea tr-ss-g1 and 4c6248e tr-ss-g2 first, then 0d80d54 (M5f's rule as
+  built in PLAN.md, and the Notes bullet that the i18n tests need both apps' `node_modules`) and 12e9f72, then the
+  other twenty (f642498 tr-ts-g1 to 460598d tr-nr-g6: Xitsonga, siSwati, Tshivenḓa and isiNdebele); ff1385a adds
+  `docs/worldwide/reports/step2-reviews.md`, 6de458d M5h's spec and `reports/step2-notes.md`, 9100553 M5i's spec,
+  9ce4fb2 the rows above. «M5 MERGES» Each translation package's handover and report are in the table; every review
+  said merge on the first reading but tr-zu-g4's and tr-st-g3's, which had one blocking finding each, fixed in a round
+  inside the workflow and merged on the second review. The 62 reviews' 196 minor findings are in `step2-reviews.md`,
+  by language and group, for the step 3 reviewers; the sixty reports' closing sections are digested in
+  `step2-notes.md` (glossary and style for gl-a-3, cross-group consistency and per-language extras for step 3, KIT-A
+  questions, tooling and process for the conductor, English wishes under the lock, counts).
+- The usage limit of 29 December (06:39 to 08:40 UTC) stopped part c's twenty running agents (seventeen reviews and
+  the builds of tr-nr-g3, tr-nr-g5 and tr-nr-g6) and M5g's build, and the machine restarted. The half-pushed work was
+  kept in local branches, `worldwide-tr-nr-g5`, `worldwide-tr-nr-g6` and `worldwide-m5g` were set back to their bases
+  (a forced push to the base commit, since the host refuses a branch deletion), the workflow was resumed from its
+  journal (25 saved results served from the cache, 23 agents ran again, every verdict merge) and M5g was launched
+  again from 0d80d54 with a note that its branch had been reset. The notes' "interrupted runs" item (tr-nr-g3 found an
+  uncommitted draft, tr-nr-g5 five unpushed commits) is this pause seen from the agents.
+- Checks after the sixty merges (460598d): the locked `node i18n/tools/check.mjs` 4,475 messages, 0 errors, 0
+  warnings, with translations in the ten languages (and the Arabic site seed); `--locale <l>` 0 errors for each, once
+  tx-zu and tx-st had merged: two isiZulu and one Sesotho `max` errors appeared only on the merged tree, where
+  `{@format.app.money.free}` resolves to the language's word ("Mahhala", "Mahala"), which is why the `tx-<l>` rule
+  exists; warnings before gl-a-3: af 158, zu 926, xh 1,023, nso 552, tn 615, st 451, ts 909, ss 732, ve 538, nr 818
+  (the packages counted 7,601 in their own trees; references to other groups resolve on the merged tree, and M5f hides
+  kept names and path signs); `--glossary <l>` 0 errors, 0 warnings for the ten; `node i18n/tools/build.mjs --memory
+  --locale <l> --check` for the ten: 0 messages to fill, every message being its package's own, so the deliberate
+  double translations the notes name (xh g1, tn g1, zu g5) stayed apart. «FINAL CHECKS»
+- The notes' items for the conductor (`step2-notes.md`, "Tooling, data and process"), and what became of each:
+  - CLDR faults no translation can mend (the isiZulu full stop after `relative.day.past.other`, Sesotho's "Jan" for
+    June and "Leo", isiXhosa's two spellings of October and "Lwesb"): M5h. Wording rather than faults (isiZulu short
+    durations and bare past hour and minute, Sesotho's and Sepedi's English unit words and currency names, siSwati's
+    short names being the translator's own, city and country prefixes): KIT-A questions and the step 3 reviewers
+    (Follow-ups below). The reports' miscounts of copied `format.cldr.*` entries (tr-af-g5, tr-xh-g5) change nothing.
+  - `check.mjs` reading "Health Connect" as the term `connect` and the path sign `›` as a quotation mark: M5f, merged
+    before part c. Its refusal of a translation without `{fromDay}` or `{firstDay}`: M5g gives the four week messages
+    the last day's number instead (the ten languages' translations of those keys go stale at its merge: step 4).
+  - The glossary matcher's limits (separable verbs, fused noun-class prefixes, inflected forms, an English word in
+    another sense, references compared unresolved): gl-a-3 adds the forms and `same` words a form can carry; the rest
+    are warnings the step 3 reviewers read past, and a tool change goes to Follow-ups.
+  - `max` too tight on nine keys, a narrow place in `client.workouts.plan.week.anyDay`, fixed style-guide sentences
+    that always warn, push lines measured without their names: Follow-ups (step 4 decides on a `max`, which is a
+    change to the locked English catalogue; the screenshot step sees the narrow place).
+  - `groups.json` counts distinct English texts, not keys (g1 561 of 608, g2 561 of 660, g3 737 of 909, g4 618 of 846,
+    g5 617 of 971, g6 434 of 467): nothing was missing; later briefs give the key counts. Entries for `translate:
+    false` keys are refused by design (twelve such keys per language stay absent). The reports rule (PLAN.md rule 12
+    against the briefs) was already settled in "Notes for Train 5". The host's "moved" notice on pushes is harmless.
+  - No step-2 package looked at a screen: the SCR lines of the notes' section 3 are the first list for the screenshot
+    review (`sr-<l>-coach`, `sr-<l>-client`); the cross-group and per-language items of sections 2 and 3 go into the
+    step 3 briefs (`rv-<l>-g<n>`), with the by-eye reads of short terms and the g3 and g4 check-in wording that must
+    match.
+«PACKAGE NOTES»
+
+### Follow-ups (Train 5, step 2)
+
+- `max` too tight for several languages, to decide at step 4 (a change is an English-catalogue change under the lock):
+  `coach.calendar.status.cancelled` 10 (af "Gekanselleer" 12; tn and st want a "Booked" of at most 10),
+  `coach.records.markPaid` 14, the last check-in label 14 (af), `coach.records.stat.day` and `stat.week` 12 (tn, ts),
+  `chat.call.control.openSettings` 20 (tn, nr), `stories.yours` 12 (tn, st), `client.progress.weight.chartRange` 11
+  (st); `coach.calendar.form.price.usual` 24 and `.theirs` 18 depend on the word for "free" (xh "Simahla" fits
+  exactly). Fixed style-guide sentences ("check your connection" in nso, "Ringeta nakambe" in ts, the fixed failure
+  sentences of ss, nr and tn) always warn on length: one disposition per sentence, or an exemption in the check.
+- After M5g, the four week messages (`coach.calendar.tab.week`, `client.trainers.week.range`,
+  `coach.money.earnings.weekRange`, `earnings.emptyWeek`) have new English, so their forty translations show as stale
+  and the step 4 fixers write them with the last day's number (the notes' section 6 asked for exactly this).
+- English wishes under the lock, for a later English round: `coach.money.prices.ownHint` and
+  `errors.server.alreadyTrainerChangeLeave` name buttons in plain words where a `{@key}` reference would keep them
+  equal to the labels.
+- For KIT-A, beside the (check) terms: the isiZulu short durations ("1 hora", "2 hr", "30 iminithi") and bare past
+  hour and minute; Sesotho "Leo" beside "Lwetse" and "Phj" for June (our choice); isiXhosa "Sept" inside a date
+  against "Sep" alone; Sesotho's and Sepedi's English unit words and currency names; siSwati's short month and weekday
+  names (the translator's own); the locative prefixes of isiXhosa country names (`{country}` stands after a colon) and
+  of city names.
+- `i18n/tr/st/format/cldr.json` still says "Jan" for June in `months.format.abbr.m6` and the stand-alone form: not
+  gaps, so they reach no screen, but a kit made from that file would show them; tf-st puts "Phj" there.
+- The glossary matcher could resolve `{@key}` references before comparing and carry a list of excepted keys per term
+  ("Leave" a page against "Leave" a trainer): a tooling package if the warnings stay noisy at step 4.
+- Before a launch, compare the local `worldwide-*` branches with the host's: an interrupted agent leaves half-pushed
+  work that the next one finds (tr-nr-g3, tr-nr-g5, M5g this time).
+«LATER FOLLOW-UPS»

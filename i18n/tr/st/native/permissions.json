@@ -1,0 +1,14 @@
+{
+  "client.photos": { "t": "Dumella Voltrix ho sebedisa dinepe tsa hao hore o arolelane ditori, reels le dinepe tsa puisano, o kenye senepe sa profaele le dinepe tsa kgatelopele.", "h": "a4ca9dd2", "by": "mt" },
+  "client.camera": { "t": "Dumella Voltrix ho sebedisa khamera ya hao ho skena barcodes tsa dijo, le bakeng sa mehala ya vidio, dinepe tsa puisano, ditori, reels le dinepe tsa kgatelopele.", "h": "65b7e703", "by": "mt" },
+  "client.microphone": { "t": "Dumella Voltrix ho sebedisa maekrofono ya hao bakeng sa mehala ya lentswe le ya vidio, le hore dividio tsa hao di be le modumo.", "h": "e2fced6f", "by": "mt" },
+  "client.faceId": { "t": "Dumella Voltrix ho sebedisa Face ID ho notlolla app.", "h": "31f03235", "by": "mt" },
+  "client.location": { "t": "Dumella Voltrix ho sebedisa sebaka sa hao ho fumana bakwetlisi ba haufi le wena.", "h": "dae974b9", "by": "mt" },
+  "client.savePhotos": { "t": "Dumella Voltrix ho boloka dividio tsa boikwetliso fonong ya hao.", "h": "5ee6052f", "by": "mt" },
+  "coach.photos": { "t": "Dumella Voltrix Coach ho sebedisa dinepe tsa hao hore o arolelane ditori, reels, dividio tsa boikwetliso le dinepe tsa puisano, o be o kenye senepe sa profaele.", "h": "134962ee", "by": "mt" },
+  "coach.camera": { "t": "Dumella Voltrix Coach ho sebedisa khamera ya hao ho skena barcodes tsa dijo, ho nka dividio tsa boikwetliso, le bakeng sa mehala ya vidio, dinepe tsa puisano, ditori le reels.", "h": "106b7aa2", "by": "mt" },
+  "coach.microphone": { "t": "Dumella Voltrix Coach ho sebedisa maekrofono ya hao bakeng sa mehala ya lentswe le ya vidio, le hore dividio tsa hao di be le modumo.", "h": "32971745", "by": "mt" },
+  "coach.faceId": { "t": "Dumella Voltrix Coach ho sebedisa Face ID ho notlolla app.", "h": "3a0b52ab", "by": "mt" },
+  "coach.location": { "t": "Dumella Voltrix Coach ho sebedisa sebaka sa hao hore ditlelaente tse haufi le wena di o fumane.", "h": "9a3d2dae", "by": "mt" },
+  "coach.savePhotos": { "t": "Dumella Voltrix Coach ho boloka dividio tsa boikwetliso fonong ya hao.", "h": "2d3332cb", "by": "mt" }
+}

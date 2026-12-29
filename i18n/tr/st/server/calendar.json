@@ -1,0 +1,8 @@
+{
+  "name": { "t": "{app, select, coach {Voltrix Coach} other {Voltrix}}", "h": "9c726eef", "by": "mt" },
+  "event.client": { "t": "{first} {initial}.", "h": "1a6ae6f3", "by": "mt" },
+  "event.busy": { "t": "Ke phathahane", "h": "2b9cf77b", "by": "mt" },
+  "event.trainingWith": { "t": "Kwetliso le {name}", "h": "be51fabf", "by": "mt" },
+  "event.trainingWithNoName": { "t": "Kwetliso le mokwetlisi wa hao", "h": "5b6fab40", "by": "mt" },
+  "event.online": { "t": "Mohala wa vidio ho Voltrix", "h": "015f0198", "by": "mt" }
+}

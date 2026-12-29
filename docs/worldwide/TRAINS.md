@@ -3468,6 +3468,11 @@ this section, "Notes for Train 5" and every Train 4 "Follow-ups" bullet that nam
 - A package that links only `i18n/node_modules` runs the i18n tests short: one suite (7 tests) does not load and 3
   tests are skipped, yet `node --test` exits 0 (M5f's report, 29 December). Packages whose checks include the i18n
   tests link both apps' `node_modules` as well; the conductor's briefs say so from gl-a-3 on.
+- `site/src/i/l/af.json` is kept by hand until Afrikaans is visible on the web (DESIGN 9.2) and must equal what its
+  seeded translations give, byte for byte (`site/tests/languages.test.mjs`); since step 2 it quotes the client app's
+  Afrikaans labels through `{@key}` references (M5i). A merge that changes the Afrikaans `site.invite` texts or the
+  labels they quote (steps 3 to 6) rewrites the file from `strings()` of `i18n/tools/lib/targets/site.mjs`
+  (`site-af.mjs` in the conductor's scratch folder, `--check` to compare) and runs `npm test` in `site/`.
 
 ### Sent to M5a, M5b, M5c, M5d, M5e, M5f, M5g, M5h, M5i, tx-zu, tx-st and gl-a-3
 

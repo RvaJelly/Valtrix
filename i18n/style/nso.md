@@ -26,6 +26,9 @@ or a plain s): “katišo”, “tšhelete”. No circumflex on e and o.
   describes: “E khansetšwe” (katišo), “Se feletšwe ke nako” (sephuthelo). Where one message serves several nouns, use
   the bare participle: “Khansetšwe”.
 - In a plural, write both forms with their own concords: `one {katišo ye #} other {dikatišo tše #}`.
+- With an object concord or the reflexive “i-” before it, the imperative ends in -e: “E kopiše” (copy it),
+  “Itšhidulle”.
+- “Couldn’t …” is “Ga se ra kgona go …”; where that is too long, the thing is the subject: “Ga se ya bolokwa”.
 
 ## A named person as the subject
 
@@ -60,6 +63,9 @@ or a plain s): “katišo”, “tšhelete”. No circumflex on e and o.
 - AM and PM (`periods.am`, `periods.pm`) and the relative times (“in {0} min.”, “{0} days ago”, “in {0} hours”:
   `format.cldr.relative.*`) are `format.cldr` messages for this language too: keep “AM” and “PM” unless the native
   review gives words, and keep `{0}` exactly as it is in the relative times.
+- “Every Monday”, and every other weekday: “beke le beke ka Mošupologo”. No weekday then has to agree with “every”.
+- Relative times as `format/cldr.json` has them: “matšatši a 3 a go feta” (3 days ago), “ka morago ga matšatši a 3”
+  (in 3 days).
 
 
 ## Capitals in titles and buttons
@@ -78,6 +84,7 @@ or a plain s): “katišo”, “tšhelete”. No circumflex on e and o.
   title.
 - An apostrophe is not needed in normal spelling; don’t write contractions such as “g’a”.
 - Digits stay digits and take the noun’s concord before them: “matšatši a 14”, “beke ya bo 3”.
+- A count of people takes the concord of the person: “modirelwa o 1”, “badirelwa ba 3”.
 
 ## Loanwords
 
@@ -90,6 +97,10 @@ or a plain s): “katišo”, “tšhelete”. No circumflex on e and o.
 - Don’t invent a word where an English one is what trainers say, and don’t explain a loan in brackets.
 - Shared with Setswana and Sesotho where the three agree (“lenaneo”, “leano”, “kgatelopele”, “sephuthelo”); the `note`
   of a term says where they part.
+- “app” and “apps” are the words for an app. English is “Seisimane”.
+- Words that stand in few messages and have no glossary entry: another device “sedirišwa”, to bully “go tlaiša”, to
+  harass “go hloriša”, self-harm “go ikgobatša”, the rest timer “sešupanako sa boikhutšo”. g1 wrote “nako ya
+  boikhutšo” for the timer, which is the rest itself.
 
 ## Tone
 

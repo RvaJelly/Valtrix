@@ -27,6 +27,9 @@ d, l, n or t in their place, and never another mark.
   describes: “Wo khantselwa” (mutangano), “Tsho fhelelwa nga tshifhinga” (tshiputelo). Where one message serves several
   nouns, use the bare form: “Khantselwa”.
 - In a plural, write both forms with their own concords: `one {mutangano wa #} other {mitangano ya #}`.
+- “Couldn’t …” is “Ho kundelwa u …”, which blames nobody, not “Ro kundelwa u …”.
+- “Choose” and “pick” are “nanga”, “nangani”, not “khetha”.
+- “Paid” agrees with tshelede (“yo badelwa”) where one text serves a session, a pack and an amount.
 
 ## A named person as the subject
 
@@ -41,6 +44,7 @@ d, l, n or t in their place, and never another mark.
 - Don’t use the honorific plural “vho” for a named client or trainer: “{name} o ni ramba”, not “{name} vho ni ramba”.
   It is respectful, but it reads as several people beside a first name.
 - After a name, “their” is “wawe, yawe, tshawe …”: “{name} o shandukisa fomo yawe ya mutakalo.”
+- “Muraḓo wa Voltrix” (Voltrix member) is class 3 and takes “wo” and “a u”: “Muraḓo wa Voltrix a u tsha thivhelwa”.
 
 ## Names that need an affix, a case ending or a possessive
 
@@ -92,6 +96,12 @@ d, l, n or t in their place, and never another mark.
 - The names of lifts and machine exercises stay as gyms say them (“Goblet Squat”, “Lat Pulldown”): they are in `same`.
   Names made of everyday words are translated: “U gidima kha treadmill”.
 - Don’t invent a word where an English one is what trainers say, and don’t explain a loan in brackets.
+- “app” and “apps” are the words for an app.
+- Words that stand in few messages and have no glossary entry: another device “tshishumiswa”, to bully “u shengedza”,
+  to harass “u tambudza”, self-harm “u ḓihuvhadza”, the rest timer “tshifhinga tsha u awela”. g1 wrote “u tambudza”
+  for bullying and “u dina muthu lu sa fheli” for harassment, and “founu kana khomphiyutha” for the other device.
+- “Loading” alone on the screen is “I khou vulea”, not “Lindelani”; a minute is “muthethe”, “mithethe”, not “mineti”;
+  to refresh, and to update the app, is “vusuludza”, not “vusulusa” or “khwinisa”.
 
 ## Tone
 
@@ -102,3 +112,4 @@ d, l, n or t in their place, and never another mark.
 - No blame about money, missed sessions or weight. “Hana” is for the trainer’s button; a client reads that it cannot
   work now.
 - Speak of the body with respect: “misipha ya marago”, not “marago” alone, in a sentence.
+- A greeting that suits everyone is “Ndi a ni lumelisa”: “Ndaa” and “Aa” show whether the speaker is a man or a woman.

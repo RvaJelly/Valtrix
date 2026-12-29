@@ -26,6 +26,9 @@ For translators and reviewers. Terms are in `i18n/glossary/st.json`; this guide 
 - “Tlelaente” is class 9, so it takes “e” and “ya”, though it is a person: “Tlelaente e amohetse memo”, “tlelaente ya
   hao”. Its pronoun is “yona”, its plural “ditlelaente tse”.
 - In a plural, write both forms with their own concords: `one {kwetliso e #} other {dikwetliso tse #}`.
+- “Couldn’t …” is “Ha re a kgona ho …”. For something that didn’t load, the thing is the subject: “… ha e a buleha”.
+- “sa” before a verb can read as “not” or as “still” (“e sa tlang”: that did not come, or that is still to come). Read
+  the sentence both ways, and turn it where the screen does not settle it.
 
 ## A named person as the subject
 
@@ -58,6 +61,9 @@ For translators and reviewers. Terms are in `i18n/glossary/st.json`; this guide 
 - AM and PM (`periods.am`, `periods.pm`) and the relative times (“in {0} min.”, “{0} days ago”, “in {0} hours”:
   `format.cldr.relative.*`) are `format.cldr` messages for this language too: keep “AM” and “PM” unless the native
   review gives words, and keep `{0}` exactly as it is in the relative times.
+- “Every Monday”, and every other weekday: “beke le beke ka Mantaha”. No weekday then has to agree with “every”.
+- Relative times as `format/cldr.json` has them: “matsatsi a 3 a fetileng” (3 days ago), “kamora matsatsi a 3” (in 3
+  days).
 
 
 ## Capitals in titles and buttons
@@ -87,6 +93,11 @@ For translators and reviewers. Terms are in `i18n/glossary/st.json`; this guide 
 - Don’t invent a word where an English one is what trainers say, and don’t explain a loan in brackets.
 - Shared with Sepedi and Setswana where the three agree (“lenaneo”, “leano”, “kgatelopele”, “sephuthelo”); the `note` of
   a term says where they part (“tlelaente”, “setho”, “memo”, “phomolo”, “tlaleho”).
+- A word in English spelling takes the English plural, never “di-”: “apps”, “screenshots”.
+- Words that stand in few messages and have no glossary entry: another device “sesebediswa”, to bully “ho sotla”, to
+  harass “ho hlorisa”, self-harm “ho ikutlwisa bohloko”, the rest timer “sebali sa phomolo”. g6 wrote “ho hlorisa” for
+  bullying and “tlhekefetso” for harassment; g1 “ho intsha kotsi” for self-harm, and for the timer “nako ya phomolo”,
+  which is the rest itself.
 
 ## Tone
 
